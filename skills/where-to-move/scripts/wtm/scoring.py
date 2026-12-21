@@ -4,6 +4,9 @@ from dataclasses import dataclass, field
 import datetime
 
 from .data import fact, has_fact
+from .geo import flight_hours
+from .languages import language_score, target_score
+from .visa import best_entry
 
 HOUSEHOLD = {"single": 1.0, "married": 1.5, "married_children": 2.1}
 
@@ -197,7 +200,109 @@ def _score_ownership(code, country, answers, ctx):
     return sum(parts.values()) / len(parts)
 
 
+ENTRY_POINTS = {"own": 10, "visa_free": 10, "on_arrival": 8, "e_visa": 7, "visa_required": 4, "no_admission": 0}
+
+
+def entry_for(code, answers, ctx):
+    if code in answers.get("nationalities", []):
+        return "own"
+    return best_entry(ctx.matrix, answers.get("nationalities", []), code)
+
+
+def _score_entry(code, country, answers, ctx):
+    level = entry_for(code, answers, ctx)
+    return None if level is None else ENTRY_POINTS[level]
+
+
+def _score_culture(code, country, answers, ctx):
+    got = _facts(country, "culture_regions")
+    chosen = _prefs(answers).get("cultures")
+    if got is None or not chosen:
+        return None
+    regions = got[0]
+    if regions[0] in chosen:
+        return 10
+    return 6 if any(r in chosen for r in regions[1:]) else 0
+
+
+def _majority(share):
+    return 10 if share >= 0.5 else 5 if share >= 0.2 else 2
+
+
+def _score_religion(code, country, answers, ctx):
+    got = _facts(country, "religion_shares", "worship_access", "religious_restrictions")
+    if got is None:
+        return None
+    shares, access, restrictions = got
+    env = _prefs(answers).get("religion_env", "practise_freely")
+    faith = answers.get("religion")
+    if env == "muslim_majority":
+        score = _majority(shares.get("muslim", 0))
+    elif env == "christian_majority":
+        score = _majority(shares.get("christian", 0))
+    elif faith in access:
+        score = {"many": 10, "some": 7, "one": 4, "none": 0}[access[faith]]
+    else:
+        score = {"none": 10, "some": 6, "high": 3}[restrictions]
+    cap = {"none": 10, "some": 6, "high": 3}[restrictions]
+    return min(score, cap)
+
+
+def _score_language(code, country, answers, ctx):
+    got = _facts(country, "languages")
+    if got is None:
+        return None
+    pref = _prefs(answers).get("language") or {"mode": "speak"}
+    if pref.get("mode") == "target" and pref.get("target"):
+        return target_score(pref["target"], got[0], ctx.languages)
+    return language_score(answers.get("languages", []), got[0], ctx.languages)
+
+
+NATURE_FACTS = ("coast", "mountains", "forests")
+
+
+def _score_climate(code, country, answers, ctx):
+    prefs = _prefs(answers)
+    wanted = prefs.get("climate") or []
+    nature = [n for n in prefs.get("nature") or [] if n in NATURE_FACTS]
+    if not wanted and not nature:
+        return None
+    if wanted and not has_fact(country, "climate"):
+        return None
+    if any(not has_fact(country, n) for n in nature):
+        return None
+    climate_part = 7 if wanted and set(wanted) & set(fact(country, "climate")) else 0
+    nature_part = 3 * sum(1 for n in nature if fact(country, n)) / len(nature) if nature else 0
+    if not nature:
+        return climate_part * 10 / 7
+    if not wanted:
+        return nature_part * 10 / 3
+    return climate_part + nature_part
+
+
+def _capital(country):
+    cap = (country or {}).get("capital") or {}
+    if cap.get("lat") is None or cap.get("lon") is None:
+        return None
+    return (cap["lat"], cap["lon"])
+
+
+def _score_distance(code, country, answers, ctx):
+    home = _capital(ctx.countries.get(answers.get("current_country")))
+    there = _capital(country)
+    if home is None or there is None:
+        return None
+    h = flight_hours(home, there)
+    return _band(h, [(lambda x: x <= 2, 10), (lambda x: x <= 4, 8), (lambda x: x <= 6, 6), (lambda x: x <= 9, 3)], 1)
+
+
 SCORERS = {
+    "entry": _score_entry,
+    "culture": _score_culture,
+    "religion": _score_religion,
+    "language": _score_language,
+    "climate": _score_climate,
+    "distance": _score_distance,
     "residence": _score_residence,
     "citizenship": _score_citizenship,
     "cost": _score_cost,
