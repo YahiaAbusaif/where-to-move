@@ -1,0 +1,160 @@
+"""Check answers.json and weights.json before the engine uses them."""
+
+import re
+
+from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES
+
+CODE = re.compile(r"^[A-Z]{2}$")
+CODE_LISTS = ("nationalities", "spouse_nationalities", "blacklist", "auto_exclusions_kept", "kept_countries")
+ENUMS = {
+    "income_source": ("remote_job", "freelance_business", "job_seeker", "retired_passive", "student"),
+    "need_local_job": ("yes", "maybe", "no"),
+    "career_change": ("yes", "maybe", "no"),
+    "age_band": ("under_30", "30_44", "45_59", "60_plus"),
+    "family": ("single", "married", "married_children", "other"),
+    "stay": ("short_visits", "up_to_3y", "3_to_5y", "over_5y"),
+}
+NUMBERS = ("monthly_income_usd", "savings_usd", "budget_usd")
+BAND_MAXES = ("income_band_max", "savings_band_max")
+PREF_ENUMS = {
+    "entry_max": ("visa_free", "on_arrival", "easy_visa"),
+    "taxes": ("low", "balanced", "high_ok"),
+    "religion_env": ("muslim_majority", "christian_majority", "practise_freely"),
+}
+PREF_LISTS = {
+    "cultures": CULTURE_REGIONS,
+    "services": ("healthcare", "schools", "utilities", "transport"),
+    "climate": ("cold", "mild", "warm_hot"),
+    "nature": ("coast", "mountains", "forests"),
+    "ownership": ("property", "business"),
+}
+WHY_MOVE = ("climate", "cost", "services", "rule_of_law")
+LANGUAGE_MODES = ("speak", "close", "learn_any", "target")
+
+
+def _is_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _one_of(name, value, allowed):
+    return [] if value in allowed else [f"{name}: {value!r} is not one of {', '.join(allowed)}"]
+
+
+def _list_of(name, value, allowed):
+    if not isinstance(value, list):
+        return [f"{name}: must be a list"]
+    bad = [v for v in value if v not in allowed]
+    return [f"{name}: {', '.join(map(repr, bad))} is not one of {', '.join(allowed)}"] if bad else []
+
+
+def _codes(answers):
+    problems = []
+    if not answers.get("nationalities"):
+        problems.append("nationalities: list at least one passport")
+    for name in CODE_LISTS:
+        value = answers.get(name, [])
+        if not isinstance(value, list):
+            problems.append(f"{name}: must be a list of country codes")
+            continue
+        bad = [v for v in value if not (isinstance(v, str) and CODE.match(v))]
+        if bad:
+            problems.append(f"{name}: {', '.join(map(repr, bad))} must be uppercase two-letter codes such as BR")
+    current = answers.get("current_country")
+    if not (isinstance(current, str) and CODE.match(current)):
+        problems.append(f"current_country: {current!r} must be an uppercase two-letter code such as BR")
+    return problems
+
+
+def _importance(answers):
+    importance = answers.get("importance")
+    if not isinstance(importance, dict):
+        return ["importance: must give must, very, nice or none for each category"]
+    problems = []
+    missing = [k for k in CATEGORY_KEYS if k not in importance]
+    if missing:
+        problems.append(f"importance: missing for {', '.join(missing)}")
+    for k, v in importance.items():
+        if k not in CATEGORY_KEYS:
+            problems.append(f"importance: unknown category {k!r}")
+        elif v not in IMPORTANCE_SHARES:
+            problems.append(f"importance.{k}: {v!r} is not one of must, very, nice, none")
+    return problems
+
+
+def _preferences(answers):
+    prefs = answers.get("preferences", {})
+    if not isinstance(prefs, dict):
+        return ["preferences: must be an object"]
+    problems = []
+    for name, allowed in PREF_ENUMS.items():
+        if name in prefs:
+            problems += _one_of(f"preferences.{name}", prefs[name], allowed)
+    for name, allowed in PREF_LISTS.items():
+        if name in prefs:
+            problems += _list_of(f"preferences.{name}", prefs[name], allowed)
+    for name in ("citizenship_within", "max_flight_hours"):
+        v = prefs.get(name)
+        if v is not None and (not _is_number(v) or v <= 0):
+            problems.append(f"preferences.{name}: must be a positive number or null")
+    if "keep_nationality" in prefs and not isinstance(prefs["keep_nationality"], bool):
+        problems.append("preferences.keep_nationality: must be true or false")
+    lang = prefs.get("language")
+    if lang is not None:
+        if not isinstance(lang, dict) or lang.get("mode") not in LANGUAGE_MODES:
+            problems.append(f"preferences.language: mode must be one of {', '.join(LANGUAGE_MODES)}")
+        elif lang["mode"] == "target" and not lang.get("target"):
+            problems.append("preferences.language: target mode needs a target such as es or branch:romance")
+    return problems
+
+
+def _custom(answers):
+    customs = answers.get("custom_categories", [])
+    if not isinstance(customs, list):
+        return ["custom_categories: must be a list"]
+    problems = ["custom_categories: at most 2"] if len(customs) > 2 else []
+    for c in customs:
+        if not isinstance(c, dict) or not c.get("key"):
+            problems.append("custom_categories: each needs a key")
+        elif c.get("importance") not in IMPORTANCE_SHARES:
+            problems.append(f"custom_categories.{c['key']}: importance must be must, very, nice or none")
+    return problems
+
+
+def validate_answers(answers):
+    """Plain-language problems with answers.json; empty when it is usable."""
+    if not isinstance(answers, dict):
+        return ["answers.json must hold one JSON object"]
+    problems = _codes(answers)
+    langs = answers.get("languages")
+    if not isinstance(langs, list) or not all(isinstance(x, str) for x in langs):
+        problems.append("languages: must be a list of language codes such as pt")
+    for name, allowed in ENUMS.items():
+        problems += _one_of(name, answers.get(name), allowed)
+    problems += _list_of("why_move", answers.get("why_move", []), WHY_MOVE)
+    for name in NUMBERS:
+        v = answers.get(name)
+        if not _is_number(v) or v < 0:
+            problems.append(f"{name}: must be a number of USD, 0 or more")
+    for name in BAND_MAXES:
+        v = answers.get(name)
+        if v is not None and not _is_number(v):
+            problems.append(f"{name}: must be a number or null")
+    return problems + _importance(answers) + _preferences(answers) + _custom(answers)
+
+
+def validate_weights(weights, answers):
+    """Plain-language problems with weights.json; empty when it is usable."""
+    if not isinstance(weights, dict):
+        return ["weights.json must hold one JSON object"]
+    customs = answers.get("custom_categories", []) if isinstance(answers, dict) else []
+    allowed = set(CATEGORY_KEYS) | {f"custom:{c['key']}" for c in customs if isinstance(c, dict) and c.get("key")}
+    problems = []
+    for k, v in weights.items():
+        if k not in allowed:
+            problems.append(f"weights: unknown key {k!r}; use the keys weights.json was written with, such as rule_of_law")
+        elif not _is_number(v) or v < 0:
+            problems.append(f"weights.{k}: must be a number, 0 or more")
+    total = sum(v for v in weights.values() if _is_number(v))
+    if abs(total - 100) > 1e-6:
+        problems.append(f"weights: total is {total:g}, must be 100")
+    return problems

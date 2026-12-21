@@ -66,6 +66,28 @@ class CliTest(unittest.TestCase):
         self.assertEqual(p.returncode, 1)
         self.assertIn("weights", p.stdout + p.stderr)
 
+    def test_cli_weights_invalid_answers_exits_1(self):
+        self.write_answers(answers(importance={k: "nice" for k in CATEGORY_KEYS}, income_source="freelance"))
+        p = self.run_cli("weights", str(self.ws))
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("income_source", p.stdout)
+        self.assertNotIn("Traceback", p.stderr)
+
+    def test_cli_rank_unknown_weight_key_exits_1(self):
+        self.write_answers(answers(importance={k: "nice" for k in CATEGORY_KEYS}))
+        w = {k: 0 for k in CATEGORY_KEYS}
+        w["rule of law"] = 100
+        (self.ws / "weights.json").write_text(json.dumps(w), encoding="utf-8")
+        p = self.run_cli("rank", str(self.ws))
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("rule of law", p.stdout)
+
+    def test_cli_missing_answers_exits_1_plainly(self):
+        p = self.run_cli("weights", str(self.ws))
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("answers.json", p.stdout)
+        self.assertNotIn("Traceback", p.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

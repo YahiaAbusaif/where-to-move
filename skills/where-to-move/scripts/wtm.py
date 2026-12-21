@@ -12,6 +12,7 @@ from wtm import data, visa  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
 from wtm.rank import rank, write_outputs  # noqa: E402
 from wtm.scoring import make_context  # noqa: E402
+from wtm.validate import validate_answers, validate_weights  # noqa: E402
 from wtm.weights import propose_weights  # noqa: E402
 
 DEFAULT_DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
@@ -30,6 +31,29 @@ def _optional_json(path):
     return data.load_json(path) if path.exists() else None
 
 
+def _report(title, problems):
+    print(title)
+    for p in problems:
+        print(f"- {p}")
+
+
+def _answers(ws):
+    path = ws / "answers.json"
+    if not path.exists():
+        print(f"No answers.json in {ws} yet. Finish the intake first.")
+        return None
+    try:
+        answers = data.load_json(path)
+    except ValueError as e:
+        print(f"answers.json is not valid JSON: {e}")
+        return None
+    problems = validate_answers(answers)
+    if problems:
+        _report("answers.json has problems. Fix them and run the command again:", problems)
+        return None
+    return answers
+
+
 def cmd_check_data(args):
     countries = data.load_countries(args.data_dir / "countries.json")
     languages = data.load_languages(args.data_dir / "languages.json")
@@ -44,7 +68,9 @@ def cmd_check_data(args):
 
 
 def cmd_weights(args):
-    answers = data.load_json(args.workspace / "answers.json")
+    answers = _answers(args.workspace)
+    if answers is None:
+        return 1
     try:
         weights, lines = propose_weights(answers)
     except ValueError as e:
@@ -57,7 +83,9 @@ def cmd_weights(args):
 
 
 def cmd_exclusions(args):
-    answers = data.load_json(args.workspace / "answers.json")
+    answers = _answers(args.workspace)
+    if answers is None:
+        return 1
     countries = data.load_countries(args.data_dir / "countries.json")
     skip = set(answers.get("auto_exclusions_kept", [])) | set(answers.get("blacklist", []))
     found = [(c, r) for c, r in proposed_exclusions(countries) if c not in skip]
@@ -70,10 +98,16 @@ def cmd_exclusions(args):
 
 def cmd_rank(args):
     ws = args.workspace
-    answers = data.load_json(ws / "answers.json")
+    answers = _answers(ws)
+    if answers is None:
+        return 1
     weights = _optional_json(ws / "weights.json")
     if weights is None:
         print("No weights.json yet. Run the weights command first.")
+        return 1
+    problems = validate_weights(weights, answers)
+    if problems:
+        _report("weights.json has problems. Fix them and run the command again:", problems)
         return 1
     ctx = _load(args.data_dir, args.today)
     result = rank(
