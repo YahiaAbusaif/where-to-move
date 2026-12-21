@@ -1,0 +1,260 @@
+"""Hard filters: "must have" knockouts, the residence route gate, automatic exclusions."""
+
+from .data import fact, has_fact
+from .geo import flight_hours
+from .languages import language_score
+from .scoring import SERVICE_FACTS, _capital, entry_for, household_multiplier, score_category
+from .visa import ENTRY_RANK
+
+ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
+AGE_TOP = {"under_30": 29, "30_44": 44, "45_59": 59, "60_plus": 120}
+
+
+def _prefs(answers):
+    return answers.get("preferences", {})
+
+
+def _need(country, *keys):
+    return all(has_fact(country, k) for k in keys)
+
+
+def _entry(code, country, answers, ctx):
+    level = entry_for(code, answers, ctx)
+    allowed = ENTRY_MAX_RANK.get(_prefs(answers).get("entry_max", "easy_visa"), 3)
+    if level is not None and ENTRY_RANK[level] > allowed:
+        return f"entry needs {level.replace('_', ' ')}, more than you accept"
+    return None
+
+
+def _residence(code, country, answers, ctx):
+    if _need(country, "pr_path") and not fact(country, "pr_path"):
+        return "no path to permanent residence"
+    return None
+
+
+def _citizenship(code, country, answers, ctx):
+    if not _need(country, "naturalization_years", "dual_citizenship"):
+        return None
+    years = fact(country, "naturalization_years")
+    prefs = _prefs(answers)
+    if years is None:
+        return "no path to citizenship"
+    within = prefs.get("citizenship_within")
+    if within is not None and years > within:
+        return f"citizenship takes {years} years, more than your {within}"
+    if prefs.get("keep_nationality") and fact(country, "dual_citizenship") == "no":
+        return "dual nationality is not allowed"
+    return None
+
+
+def _cost(code, country, answers, ctx):
+    budget = answers.get("budget_usd")
+    if not _need(country, "cost_single_usd") or not budget:
+        return None
+    household = fact(country, "cost_single_usd") * household_multiplier(answers.get("family"))
+    if household > budget:
+        return f"cost {household:,.0f} USD/month for the household is above the {budget:,.0f} budget"
+    return None
+
+
+def _taxes(code, country, answers, ctx):
+    if not _need(country, "tax_revenue_pct_gdp"):
+        return None
+    t = fact(country, "tax_revenue_pct_gdp")
+    pref = _prefs(answers).get("taxes", "balanced")
+    if (pref == "low" and t > 25) or (pref == "balanced" and t > 35):
+        return f"tax revenue is {t}% of GDP, higher than you want"
+    return None
+
+
+def _economy(code, country, answers, ctx):
+    score = score_category("economy", code, country, answers, ctx)
+    return "currency collapse or very high inflation" if score == 0 else None
+
+
+def _jobs(code, country, answers, ctx):
+    if _need(country, "foreign_job_openness") and fact(country, "foreign_job_openness") == 0:
+        return "local job market is closed to foreigners"
+    return None
+
+
+def _rule_of_law(code, country, answers, ctx):
+    if _need(country, "cpi") and fact(country, "cpi") <= 33:
+        return f"corruption index {fact(country, 'cpi')} is 33 or lower"
+    return None
+
+
+def _safety(code, country, answers, ctx):
+    if _need(country, "homicide_rate") and fact(country, "homicide_rate") >= 8:
+        return f"homicide rate {fact(country, 'homicide_rate')} per 100,000 is 8 or more"
+    if _need(country, "conflict_risk") and fact(country, "conflict_risk") == "active_war":
+        return "active war"
+    return None
+
+
+def _culture(code, country, answers, ctx):
+    score = score_category("culture", code, country, answers, ctx)
+    return "culture is not one you chose" if score == 0 else None
+
+
+def _religion(code, country, answers, ctx):
+    if not _need(country, "religion_shares", "worship_access", "religious_restrictions"):
+        return None
+    env = _prefs(answers).get("religion_env", "practise_freely")
+    shares = fact(country, "religion_shares")
+    if env == "muslim_majority" and shares.get("muslim", 0) < 0.5:
+        return "not a Muslim majority country"
+    if env == "christian_majority" and shares.get("christian", 0) < 0.5:
+        return "not a Christian majority country"
+    if env == "practise_freely":
+        if fact(country, "religious_restrictions") == "high":
+            return "high restrictions on religious practice"
+        if fact(country, "worship_access").get(answers.get("religion")) == "none":
+            return "no place of worship for your faith"
+    return None
+
+
+def _language(code, country, answers, ctx):
+    if not _need(country, "languages"):
+        return None
+    pref = _prefs(answers).get("language") or {"mode": "speak"}
+    mode = pref.get("mode", "speak")
+    if mode == "learn_any":
+        return None
+    if mode == "target":
+        score = score_category("language", code, country, answers, ctx)
+        return None if score == 10 else f"{pref.get('target')} is not spoken there"
+    score = language_score(answers.get("languages", []), fact(country, "languages"), ctx.languages)
+    if mode == "speak" and score < 8:
+        return "none of your languages is widely spoken"
+    if mode == "close" and score < 6:
+        return "no language there is close to one you speak"
+    return None
+
+
+def _services(code, country, answers, ctx):
+    chosen = _prefs(answers).get("services") or []
+    weak = [s for s in chosen if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < 4]
+    return f"weak {', '.join(weak)}" if weak else None
+
+
+def _climate(code, country, answers, ctx):
+    wanted = _prefs(answers).get("climate") or []
+    if wanted and _need(country, "climate") and not set(wanted) & set(fact(country, "climate")):
+        return "climate is not one you chose"
+    return None
+
+
+def _distance(code, country, answers, ctx):
+    limit = _prefs(answers).get("max_flight_hours")
+    home = _capital(ctx.countries.get(answers.get("current_country")))
+    there = _capital(country)
+    if limit is None or home is None or there is None:
+        return None
+    hours = flight_hours(home, there)
+    return f"about {hours:.1f} hours by air, more than {limit}" if hours > limit else None
+
+
+def _ownership(code, country, answers, ctx):
+    chosen = _prefs(answers).get("ownership") or []
+    if "property" in chosen and _need(country, "foreign_property") and fact(country, "foreign_property") == "no":
+        return "foreigners cannot buy property"
+    if "business" in chosen and _need(country, "business_without_partner") and not fact(country, "business_without_partner"):
+        return "a business needs a local partner"
+    return None
+
+
+MUST_CHECKS = {
+    "entry": _entry,
+    "residence": _residence,
+    "citizenship": _citizenship,
+    "cost": _cost,
+    "taxes": _taxes,
+    "economy": _economy,
+    "jobs": _jobs,
+    "rule_of_law": _rule_of_law,
+    "safety": _safety,
+    "culture": _culture,
+    "religion": _religion,
+    "language": _language,
+    "services": _services,
+    "climate": _climate,
+    "distance": _distance,
+    "ownership": _ownership,
+}
+
+
+def must_fail(key, code, country, answers, ctx):
+    return MUST_CHECKS[key](code, country, answers, ctx)
+
+
+def _meets(value, band_max, minimum):
+    if minimum is None:
+        return "yes"
+    if (value or 0) >= minimum:
+        return "yes"
+    if band_max is not None and band_max >= minimum:
+        return "near"
+    return "no"
+
+
+def _combine(*results):
+    if "no" in results:
+        return "no"
+    return "near" if "near" in results else "yes"
+
+
+def _route_result(route, answers):
+    passports = answers.get("nationalities", [])
+    excluded = route.get("excluded_nationalities") or []
+    if passports and all(p in excluded for p in passports):
+        return "no"
+    src = answers.get("income_source")
+    income = _meets(answers.get("monthly_income_usd"), answers.get("income_band_max"), route.get("min_income_usd_month"))
+    funds = _meets(answers.get("savings_usd"), answers.get("savings_band_max"), route.get("min_funds_usd"))
+    kind = route["type"]
+    if kind == "digital_nomad":
+        return income if src in ("remote_job", "freelance_business") else "no"
+    if kind == "self_employed":
+        return _combine(income, funds) if src == "freelance_business" else "no"
+    if kind in ("retirement", "passive_income"):
+        if src != "retired_passive":
+            return "no"
+        if kind == "retirement" and route.get("min_age") and AGE_TOP.get(answers.get("age_band"), 0) < route["min_age"]:
+            return "no"
+        return _combine(income, funds)
+    if kind == "investor":
+        return _meets(answers.get("savings_usd"), answers.get("savings_band_max"), route.get("min_investment_usd"))
+    if kind in ("job_seeker", "work_permit"):
+        return "yes" if src == "job_seeker" or answers.get("need_local_job") == "yes" else "no"
+    if kind == "study":
+        return "yes" if src == "student" else "no"
+    return "no"
+
+
+def residence_gate(code, country, answers):
+    if answers.get("stay") == "short_visits" or code in answers.get("nationalities", []):
+        return True, []
+    if not has_fact(country, "residence_routes"):
+        return True, ["unknown-route"]
+    near = None
+    for route in fact(country, "residence_routes"):
+        result = _route_result(route, answers)
+        if result == "yes":
+            return True, []
+        if result == "near" and near is None:
+            near = route["type"]
+    if near:
+        return True, [f"near-threshold:{near}"]
+    return False, []
+
+
+def proposed_exclusions(countries):
+    out = []
+    for code in sorted(countries):
+        c = countries[code]
+        if fact(c, "conflict_risk") == "active_war":
+            out.append((code, "active war"))
+        elif fact(c, "sanctions_daily_life"):
+            out.append((code, "sanctions that affect daily life"))
+    return out

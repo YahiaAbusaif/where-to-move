@@ -1,0 +1,93 @@
+import unittest
+
+from tests.scoring_helpers import answers, context, country
+from wtm.knockouts import must_fail, proposed_exclusions, residence_gate
+
+
+class MustFailTest(unittest.TestCase):
+    def setUp(self):
+        self.ctx = context()
+
+    def mf(self, key, c=None, code="AA", **kw):
+        if c is None:
+            c = self.ctx.countries.get(code, country())
+        return must_fail(key, code, c, answers(**kw), self.ctx)
+
+    def test_cost_must_fails_over_budget(self):
+        reason = self.mf("cost", country(cost_single_usd=2500), budget_usd=2000)
+        self.assertIn("budget", reason)
+
+    def test_cost_within_budget_passes(self):
+        self.assertIsNone(self.mf("cost", country(cost_single_usd=1500), budget_usd=2000))
+
+    def test_entry_must_respects_max(self):
+        self.assertIsNotNone(self.mf("entry", code="BB", nationalities=["AA"], entry_max="visa_free"))
+        self.assertIsNone(self.mf("entry", code="BB", nationalities=["AA"], entry_max="on_arrival"))
+
+    def test_citizenship_keep_nationality(self):
+        c = country(naturalization_years=5, dual_citizenship="no")
+        self.assertIsNotNone(self.mf("citizenship", c, keep_nationality=True))
+        self.assertIsNone(self.mf("citizenship", c, keep_nationality=False))
+
+    def test_citizenship_too_slow(self):
+        c = country(naturalization_years=10, dual_citizenship="yes")
+        self.assertIn("10", self.mf("citizenship", c, citizenship_within=5))
+
+    def test_learn_any_language_never_fails(self):
+        c = country(languages=[{"code": "ja", "share": 1.0, "official": True}])
+        self.assertIsNone(self.mf("language", c, languages=["ar"], language={"mode": "learn_any"}))
+        self.assertIsNotNone(self.mf("language", c, languages=["ar"], language={"mode": "speak"}))
+
+    def test_distance_over_max(self):
+        self.assertIsNotNone(self.mf("distance", code="BB", current_country="AA", max_flight_hours=4))
+        self.assertIsNone(self.mf("distance", code="BB", current_country="AA", max_flight_hours=6))
+
+    def test_missing_fact_never_fails(self):
+        self.assertIsNone(self.mf("safety", country()))
+
+
+class ResidenceGateTest(unittest.TestCase):
+    def setUp(self):
+        self.ctx = context()
+        self.c = self.ctx.countries
+
+    def test_gate_short_visits_pass(self):
+        self.assertEqual(residence_gate("AA", self.c["AA"], answers(stay="short_visits", monthly_income_usd=0)), (True, []))
+
+    def test_gate_own_passport_pass(self):
+        self.assertEqual(residence_gate("BB", self.c["BB"], answers(nationalities=["BB"], monthly_income_usd=0)), (True, []))
+
+    def test_gate_nomad_income_too_low(self):
+        a = answers(income_source="remote_job", monthly_income_usd=2000, income_band_max=None)
+        self.assertFalse(residence_gate("AA", self.c["AA"], a)[0])
+
+    def test_gate_near_threshold(self):
+        a = answers(income_source="remote_job", monthly_income_usd=1500, income_band_max=3000)
+        self.assertEqual(residence_gate("AA", self.c["AA"], a), (True, ["near-threshold:digital_nomad"]))
+
+    def test_gate_excluded_nationality(self):
+        a = dict(income_source="retired_passive", monthly_income_usd=2000, age_band="60_plus", savings_usd=0)
+        self.assertFalse(residence_gate("BB", self.c["BB"], answers(nationalities=["AA"], **a))[0])
+        self.assertTrue(residence_gate("BB", self.c["BB"], answers(nationalities=["ZZ"], **a))[0])
+
+    def test_gate_retirement_needs_age(self):
+        a = answers(income_source="retired_passive", monthly_income_usd=2000, age_band="30_44", savings_usd=0)
+        self.assertFalse(residence_gate("BB", self.c["BB"], a)[0])
+
+    def test_gate_investor_by_savings(self):
+        a = answers(income_source="job_seeker", monthly_income_usd=0, savings_usd=300000)
+        self.assertTrue(residence_gate("BB", self.c["BB"], a)[0])
+
+    def test_gate_missing_routes_flags(self):
+        self.assertEqual(residence_gate("DD", self.c["DD"], answers()), (True, ["unknown-route"]))
+
+
+class ExclusionsTest(unittest.TestCase):
+    def test_proposed_exclusions(self):
+        excluded = proposed_exclusions(context().countries)
+        self.assertEqual([c for c, _ in excluded], ["CC"])
+        self.assertIn("war", excluded[0][1])
+
+
+if __name__ == "__main__":
+    unittest.main()
