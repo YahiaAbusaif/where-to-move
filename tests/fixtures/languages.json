@@ -1,0 +1,50 @@
+{
+ "en": {
+  "name": "English",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
+ "nl": {
+  "name": "Dutch",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
+ "es": {
+  "name": "Spanish",
+  "family": "indo_european",
+  "branch": "romance",
+  "script": "latin"
+ },
+ "pt": {
+  "name": "Portuguese",
+  "family": "indo_european",
+  "branch": "romance",
+  "script": "latin"
+ },
+ "fr": {
+  "name": "French",
+  "family": "indo_european",
+  "branch": "romance",
+  "script": "latin"
+ },
+ "ar": {
+  "name": "Arabic",
+  "family": "afro_asiatic",
+  "branch": "semitic",
+  "script": "arabic"
+ },
+ "fa": {
+  "name": "Persian",
+  "family": "indo_european",
+  "branch": "iranian",
+  "script": "arabic"
+ },
+ "ja": {
+  "name": "Japanese",
+  "family": "japonic",
+  "branch": "japonic",
+  "script": "japanese"
+ }
+}

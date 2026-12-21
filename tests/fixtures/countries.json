@@ -1,0 +1,707 @@
+{
+ "schema_version": 1,
+ "countries": {
+  "AA": {
+   "name": "Alphaland",
+   "capital": {
+    "name": "Alpha City",
+    "lat": 30.04,
+    "lon": 31.24
+   },
+   "facts": {
+    "pr_path": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "naturalization_years": {
+     "value": 8,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "cost_single_usd": {
+     "value": 1200,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 19,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "currency_change_5y_pct": {
+     "value": -20,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 4,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "unemployment_pct": {
+     "value": 6.5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "cpi": {
+     "value": 72,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "wjp_rule_of_law": {
+     "value": null,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "homicide_rate": {
+     "value": 1.5,
+     "date": "2025-05",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "political_stability_pct": {
+     "value": 45,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.9,
+      "christian": 0.1
+     },
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some"
+     },
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": false
+      }
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "healthcare_index": {
+     "value": 6,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "schools_index": {
+     "value": 5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 7,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "forests": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 2500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    }
+   }
+  },
+  "BB": {
+   "name": "Betaland",
+   "capital": {
+    "name": "Beta City",
+    "lat": 38.72,
+    "lon": -9.14
+   },
+   "facts": {
+    "pr_path": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "cost_single_usd": {
+     "value": 1500,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 34,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "currency_change_5y_pct": {
+     "value": 0,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 2.5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "unemployment_pct": {
+     "value": 6.4,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "cpi": {
+     "value": 57,
+     "date": "2025-07",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "wjp_rule_of_law": {
+     "value": 0.68,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "homicide_rate": {
+     "value": 0.7,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "political_stability_pct": {
+     "value": 75,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "culture_regions": {
+     "value": [
+      "western"
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.8,
+      "muslim": 0.01
+     },
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many"
+     },
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "languages": {
+     "value": [
+      {
+       "code": "pt",
+       "share": 1.0,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.6,
+       "official": false
+      }
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "healthcare_index": {
+     "value": 8,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "schools_index": {
+     "value": 7,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 9,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 7,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "climate": {
+     "value": [
+      "mild"
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "forests": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 250000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 50,
+       "leads_to_pr": true,
+       "excluded_nationalities": [
+        "AA"
+       ]
+      }
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    }
+   }
+  },
+  "CC": {
+   "name": "Gammaland",
+   "capital": {
+    "name": "Gamma City",
+    "lat": 35.68,
+    "lon": 139.69
+   },
+   "facts": {
+    "pr_path": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "cost_single_usd": {
+     "value": 2600,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 31,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 3,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "unemployment_pct": {
+     "value": 2.5,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "cpi": {
+     "value": 73,
+     "date": "2025-05",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "wjp_rule_of_law": {
+     "value": 0.79,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "homicide_rate": {
+     "value": 0.3,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "political_stability_pct": {
+     "value": 85,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "culture_regions": {
+     "value": [
+      "east_asian"
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.4,
+      "none": 0.5
+     },
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "some"
+     },
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "languages": {
+     "value": [
+      {
+       "code": "ja",
+       "share": 1.0,
+       "official": true
+      }
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "healthcare_index": {
+     "value": 9,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "schools_index": {
+     "value": 9,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 10,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 10,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "forests": {
+     "value": true,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    },
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
+    }
+   }
+  },
+  "DD": {
+   "name": "Côte Test",
+   "capital": {
+    "name": "Delta City",
+    "lat": 5.32,
+    "lon": -4.03
+   },
+   "facts": {}
+  }
+ }
+}
