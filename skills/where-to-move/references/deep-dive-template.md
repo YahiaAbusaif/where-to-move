@@ -1,0 +1,65 @@
+# Deep dive template (stage 7)
+
+## First, ask the scope
+
+Deep dives use a lot of research. Ask once:
+
+- Options: Every country that passed the route screen · The top N (you pick N) · K countries per session (you pick K)
+
+Record the choice in `STATUS.md` with the list of countries still to do.
+
+## One file per country
+
+File: `relocation-plan/deep-dives/NN-<country>.md`, NN = its rank when the dive started (`03-portugal.md`). Follow `source-rules.md`: tier and date on every key fact.
+
+```markdown
+# <Country>: deep dive (<date>)
+
+## Summary
+Three to five lines: fits or not, the main reason, the main risk.
+
+## Entry
+Visa level for each of their passports, and for the spouse's passport when it differs. Official source.
+
+## Residence route
+The route that fits, its conditions (income, funds, proof, insurance, length, renewal), fees and processing time.
+
+## Permanent residence and citizenship
+Years to each, language or integration tests, dual nationality.
+
+## Tax
+How their income would be taxed as a resident (foreign income, special regimes, social contributions).
+
+## Cost in a suitable mid-sized city
+Named city, rent and monthly costs for their household, against their budget.
+
+## Religion and society
+Places of worship for their faith, restrictions, attitudes toward foreigners.
+
+## Climate
+Seasons in the named city, against their climate and nature choices.
+
+## Property and business
+Only if they chose ownership: buying property, opening a business without a local partner.
+
+## Re-score
+| Category | Cached score | Verified score | Why | Tier |
+| :--- | ---: | ---: | :--- | :---: |
+
+## Feasibility
+Monthly budget vs cost, setup costs (visa, deposit, flights, insurance), what is left of their savings as a reserve.
+
+## Open questions
+What could not be confirmed.
+
+## Sources
+| Fact | Source | Tier | Date |
+| :--- | :--- | :---: | :--- |
+```
+
+## After each dive
+
+1. Write every changed score to `relocation-plan/verified-scores.json`, for example `{"PT": {"religion": 7.0, "cost": 6.0}}`. Only tier A (or tier B where no official page exists) changes a score.
+2. Re-run `python3 <skill folder>/scripts/wtm.py rank relocation-plan` and tell the person if the order changed.
+3. If the dive shows the country fails a "must have", add it to `blacklist` and to `removed.md` below the script's block with the reason and date.
+4. Update `STATUS.md`: dives done, dives left, next step.

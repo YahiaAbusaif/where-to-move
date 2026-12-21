@@ -1,0 +1,72 @@
+# Categories and scoring
+
+Every category scores a country from 0 to 10. The weighted total is out of 100: `total = sum(weight x score / 10)`. Use this file to explain any number in `ranking.md`.
+
+## Weights
+
+`wtm.py weights` proposes the split:
+
+- Shares per importance: Must have 3, Very important 3, Nice to have 1, Doesn't matter 0.
+- Each "why move" choice adds 1 share to its category (`climate`, `cost`, `services`, `rule_of_law`).
+- A planned stay of over 5 years adds 1 share each to `residence` and `citizenship`.
+- Needing a local job adds 1 share to `jobs`.
+- Shares are scaled to 100 and rounded so the total is exactly 100. Bonuses never apply to a category set to "Doesn't matter".
+
+The person may change any number; keep the total at 100. One category may get more than 10.
+
+## Scales
+
+| Key | Inputs | Score 0 to 10 | "Must have" fails when |
+| :--- | :--- | :--- | :--- |
+| `entry` | best visa level over all their passports | own passport or visa-free 10, visa on arrival 8, e-visa 7, visa required 4, no admission 0 | the level is worse than the accepted one (visa-free, then on arrival or e-visa, then visa required). No admission removes the country whatever the importance |
+| `residence` | permanent residence path, years to it | no path 0; 3 years or less 10, up to 5 8, up to 8 5, more 3; path with unknown years 5 | no path to permanent residence |
+| `citizenship` | years to naturalize, dual nationality, passport strength | years part of 5 (up to 5 years 5, up to 8 4, up to 10 3, more 1) + dual part of 3 (allowed 3, restricted 1, not allowed 0) + strength part of 2 (150 or more visa-free or on-arrival destinations 2, 100 or more 1). No path at all scores 0 | no path, or slower than their limit, or dual nationality not allowed when they must keep theirs |
+| `cost` | solo monthly cost in a mid-sized city x household (single 1.0, married 1.5, married with children 2.1, other 1.0), divided by budget = r | r up to 0.5 10, 0.6 9, 0.7 8, 0.8 7, 0.9 6, 1.0 5, 1.15 3, 1.3 1, more 0 | r above 1.0 |
+| `taxes` | tax revenue as % of GDP, t (income tax, social contributions, VAT) | low: 10 - (t - 10) / 3; balanced: 10 when t is 15 to 30, else 10 - distance to that range / 2; high is fine: 10. Clamped to 0 to 10 | low: t above 25; balanced: t above 35; high is fine: never |
+| `economy` | currency change against the US dollar over 5 years c, inflation i | 2 x the worse of: currency (c from -5 up 5, from -15 4, from -30 3, from -50 1, else 0) and inflation (under 5 5, under 10 4, under 20 3, else 0) | score 0 (currency collapse or inflation of 20% or more) |
+| `jobs` | openness of the local market to foreigners o (0 to 2), unemployment u | 3o + (u under 5 4, under 8 3, under 12 2, under 20 1, else 0) | o = 0 (market closed to foreigners) |
+| `rule_of_law` | corruption index p (CPI), WJP rule of law w | CPI part of 6 (80+ 6, 70+ 5, 60+ 4, 50+ 3, 40+ 2, 31+ 1) + WJP part of 4 (0.75+ 4, 0.65+ 3, 0.55+ 2, 0.45+ 1). Without WJP: CPI part x 10 / 6 | p of 33 or lower |
+| `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (60+ 2, 30+ 1) | h of 8 or more, or active war |
+| `culture` | the country's cultural regions (main one first), their chosen cultures | main region chosen 10, another listed region chosen 6, else 0 | score 0 |
+| `religion` | religion shares, places of worship by faith, restrictions | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 | majority wanted and share under 0.5; or practise freely and no place of worship or high restrictions |
+| `language` | the country's languages and shares, their languages, their choice | speak, close, learn any: the language score below. A named language or family: 10 when it is official or spoken by half, 6 when it is in the same branch, else 0 | speak: under 8; close: under 6; learn any: never; named: under 10 |
+| `services` | healthcare, schools, utilities (power, water, internet), public transport, each 0 to 10 | mean of the chosen services (all four when none chosen) | a chosen service under 4 |
+| `climate` | climate types, coast, mountains, forests | 7 if a chosen climate is present, plus 3 x share of chosen nature present; no nature chosen: climate part x 10 / 7 | no chosen climate present |
+| `distance` | great-circle distance between capitals | hours = km / 800 + 0.5; up to 2 10, up to 4 8, up to 6 6, up to 9 3, more 1 | hours above their limit |
+| `ownership` | foreigners may buy property; business without a local partner | property free 10, restricted 5, no 0; business yes 10, no 0; mean of the chosen rights | a chosen right scores 0 |
+
+Political stability is the World Bank WGI score on its 0 to 100 scale (the WGI percentile ranks were retired in 2025).
+
+## Language score
+
+The best match over all their languages counts.
+
+| Score | Meaning | Example |
+| :---: | :--- | :--- |
+| 10 | An official language spoken by at least half the people is one they speak | Arabic speaker in Jordan |
+| 8 | One of their languages is spoken by at least 40% | English speaker in the Netherlands |
+| 6 | A main local language is in the same branch as one they speak | Spanish speaker in Portugal; Polish speaker in Czechia |
+| 3 | Different branch, same script | Arabic speaker in Iran |
+| 0 | Unrelated | Arabic speaker in Japan |
+
+Branches and scripts come from `data/languages.json` (Romance, Germanic, Slavic, Semitic and so on). The big family alone is too broad: Hindi and English are both Indo-European.
+
+## Residence route gate
+
+Not a weighted category. It applies when the stay is longer than repeated 90-day visits and the country is not one of their nationalities. The country stays in only if at least one cached route fits:
+
+- digital nomad: remote job or freelance income at or above the route's minimum
+- self-employed: freelance or own business, income and funds at or above the minimums
+- retirement and passive income: retired or passive income, income and funds at or above the minimums; retirement also needs the top of their age band to reach the minimum age
+- investor: savings at or above the minimum investment, any income source
+- job seeker and work permit: they will look for a job there, or they need a local job
+- study: they are a student
+
+A route closed to every passport they hold does not fit. A missing minimum passes. When a minimum is above their band's floor but within the band's top, the route passes with the flag `near-threshold:<route>`. A country with no cached routes passes with `unknown-route`. The route screen confirms all of this live.
+
+## Missing and old data
+
+- A fact the dataset lacks scores 5 with the flag `missing:<category>`.
+- A "must have" that cannot be checked never removes the country; it gets `unknown-must:<category>`.
+- A fact older than 18 months adds `stale:<fact>`.
+- Scores in `verified-scores.json` replace computed ones; extra categories come from `custom-scores.json`.

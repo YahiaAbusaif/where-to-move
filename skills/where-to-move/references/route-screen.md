@@ -1,0 +1,44 @@
+# Route screen (stage 6)
+
+A quick live check, before any deep dive, that a residence route exists for this person. It saves deep dives on countries they could not live in.
+
+## Scope
+
+The top N countries of `ranking.md`, default 20. Ask whether they want a different N. Skip this stage when `stay` is `short_visits` (the visa level is enough) and for countries whose passport they hold.
+
+## For each country
+
+1. List the routes that could fit their `income_source`, income band, savings band, age band and family (the cached routes are in `data/countries.json`; also look for routes the cache lacks).
+2. Find the official page for the best candidate route. Note its income or funds threshold, how income is proven (months of statements, contract), nationality restrictions, length, renewal and whether it leads to permanent residence.
+3. Check the opposite (see `source-rules.md`): quotas, nationality lists, recent changes, end dates.
+4. Decide:
+   - **pass**: an official page shows a route they meet.
+   - **fail**: official pages show no route they meet.
+   - **unverified**: only tier B or C sources, or the threshold is close to their band.
+
+## Output
+
+Write `relocation-plan/route-screen.md`:
+
+```markdown
+# Route screen (<date>, top <N>)
+
+| Rank | Country | Result | Route | Threshold vs theirs | Tier | Source (date) |
+| ---: | :--- | :--- | :--- | :--- | :---: | :--- |
+| 1 | Portugal | pass | D8 digital nomad | 3,940 USD/month vs 3,000 to 5,000 band | A | <link> (2026-12) |
+
+## Notes
+- <anything near a threshold, or a route the cache did not have>
+```
+
+For every **fail**, append a row to `removed.md` below the script's block (never inside `<!-- rank.py start -->` ... `<!-- rank.py end -->`):
+
+```markdown
+## Removed by the route screen (<date>)
+
+| Code | Country | Reason | Information date |
+| :--- | :--- | :--- | :--- |
+| XX | Country | no residence route for remote job income under 3,000 USD [A] | 2026-12 |
+```
+
+Add the failed codes to `blacklist` in `answers.json` with a note in `STATUS.md`, then re-run `rank` so later stages work from the screened list. Update `STATUS.md`.
