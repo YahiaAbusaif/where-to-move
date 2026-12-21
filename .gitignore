@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+relocation-plan/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
