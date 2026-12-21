@@ -184,7 +184,12 @@ MUST_CHECKS = {
 }
 
 
+OWN_PASSPORT_PASSES = ("entry", "residence", "citizenship")
+
+
 def must_fail(key, code, country, answers, ctx):
+    if key in OWN_PASSPORT_PASSES and code in answers.get("nationalities", []):
+        return None
     return MUST_CHECKS[key](code, country, answers, ctx)
 
 
@@ -235,6 +240,8 @@ def _route_result(route, answers):
 def residence_gate(code, country, answers):
     if answers.get("stay") == "short_visits" or code in answers.get("nationalities", []):
         return True, []
+    if code in answers.get("spouse_nationalities", []):
+        return True, ["family-route"]
     if not has_fact(country, "residence_routes"):
         return True, ["unknown-route"]
     near = None

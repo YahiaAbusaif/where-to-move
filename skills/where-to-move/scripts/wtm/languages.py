@@ -18,7 +18,7 @@ def _pair_score(person_lang, country_langs, languages):
         return best
     for c in _main_languages(country_langs):
         theirs = languages.get(c["code"])
-        if theirs is None or c["code"] == person_lang:
+        if theirs is None:
             continue
         if theirs["branch"] == mine["branch"]:
             best = max(best, 6)

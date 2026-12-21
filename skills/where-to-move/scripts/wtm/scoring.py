@@ -317,5 +317,10 @@ SCORERS = {
 }
 
 
+OWN_PASSPORT_TEN = ("residence", "citizenship")
+
+
 def score_category(key, code, country, answers, ctx):
+    if key in OWN_PASSPORT_TEN and code in answers.get("nationalities", []):
+        return 10
     return SCORERS[key](code, country, answers, ctx)

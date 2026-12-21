@@ -29,6 +29,10 @@ class LanguageTest(unittest.TestCase):
     def test_unrelated_is_0(self):
         self.assertEqual(language_score(["ar"], [lang("ja", 1.0, True)], self.L), 0)
 
+    def test_own_language_official_with_low_share_is_6(self):
+        country = [lang("en", 0.3, True), lang("ar", 0.9, True)]
+        self.assertEqual(language_score(["en"], country, self.L), 6)
+
     def test_best_of_several_languages(self):
         self.assertEqual(language_score(["ar", "es"], [lang("pt", 1.0, True)], self.L), 6)
 

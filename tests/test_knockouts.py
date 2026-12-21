@@ -45,6 +45,12 @@ class MustFailTest(unittest.TestCase):
     def test_missing_fact_never_fails(self):
         self.assertIsNone(self.mf("safety", country()))
 
+    def test_own_passport_country_never_fails_entry_residence_citizenship(self):
+        c = country(pr_path=False, naturalization_years=None, dual_citizenship="no")
+        kw = dict(code="BB", nationalities=["ZZ", "BB"], keep_nationality=True, citizenship_within=5, entry_max="visa_free")
+        for key in ("entry", "residence", "citizenship"):
+            self.assertIsNone(self.mf(key, c, **kw), key)
+
 
 class ResidenceGateTest(unittest.TestCase):
     def setUp(self):
@@ -80,6 +86,10 @@ class ResidenceGateTest(unittest.TestCase):
 
     def test_gate_missing_routes_flags(self):
         self.assertEqual(residence_gate("DD", self.c["DD"], answers()), (True, ["unknown-route"]))
+
+    def test_gate_spouse_passport_passes_as_family_route(self):
+        a = answers(income_source="remote_job", monthly_income_usd=0, family="married", spouse_nationalities=["AA"])
+        self.assertEqual(residence_gate("AA", self.c["AA"], a), (True, ["family-route"]))
 
 
 class ExclusionsTest(unittest.TestCase):

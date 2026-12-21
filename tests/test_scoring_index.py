@@ -9,6 +9,11 @@ def sc(key, c, code="AA", strength=None, **kw):
 
 
 class IndexScoringTest(unittest.TestCase):
+    def test_own_passport_scores_citizenship_and_residence_10(self):
+        c = country(pr_path=False, pr_years=None, naturalization_years=None, dual_citizenship="no")
+        self.assertEqual(sc("citizenship", c, code="BB", nationalities=["ZZ", "BB"]), 10)
+        self.assertEqual(sc("residence", c, code="BB", nationalities=["ZZ", "BB"]), 10)
+
     def test_residence(self):
         self.assertEqual(sc("residence", country(pr_path=True, pr_years=5)), 8)
         self.assertEqual(sc("residence", country(pr_path=False, pr_years=None)), 0)
