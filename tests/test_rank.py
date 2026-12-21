@@ -88,6 +88,16 @@ class RankTest(unittest.TestCase):
         self.assertNotIn("DD", result.no_data)
         self.assertIn("DD", [r.code for r in result.removed])
 
+    def test_kept_country_skips_must_filters_and_is_flagged(self):
+        self.assertIn("EE", [r.code for r in self.result.removed])
+        result = rank(*build(kept_countries=["EE"]))
+        self.assertNotIn("EE", [r.code for r in result.removed])
+        self.assertIn("kept-by-you", by_code(result, "EE").flags)
+
+    def test_blacklist_wins_over_kept(self):
+        result = rank(*build(kept_countries=["BB"]))
+        self.assertIn("BB", [r.code for r in result.removed])
+
     def test_custom_must_removes_on_estimate(self):
         a, w, ctx = build(custom_categories=[{"key": "pets", "label": "Pet import rules", "importance": "must"}])
         result = rank(a, w, ctx, custom={"pets": {"CC": 3}})

@@ -52,6 +52,30 @@ def _is_stale(date, today):
     return bool(date) and months_between(date, today) > 18
 
 
+def _score_row(code, country, answers, weights, ctx, verified, custom, customs, flags):
+    scores = {}
+    for key in list(CATEGORY_KEYS) + [f"custom:{c['key']}" for c in customs]:
+        if not weights.get(key):
+            continue
+        if code in verified and key in verified[code]:
+            scores[key] = float(verified[code][key])
+            continue
+        if key.startswith("custom:"):
+            value = custom.get(key.split(":", 1)[1], {}).get(code)
+        else:
+            value = score_category(key, code, country, answers, ctx)
+            for f in CATEGORY_FACTS[key]:
+                if _is_stale(fact_date(country, f), ctx.today):
+                    flags.append(f"stale:{f}")
+        if value is None:
+            scores[key] = 5.0
+            flags.append(f"missing:{key}")
+        else:
+            scores[key] = round(float(value), 2)
+    total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
+    return Row(code, country["name"], total, scores, flags)
+
+
 def rank(answers, weights, ctx, verified=None, custom=None):
     verified = verified or {}
     custom = custom or {}
@@ -61,6 +85,7 @@ def rank(answers, weights, ctx, verified=None, custom=None):
     customs = answers.get("custom_categories", [])
     blacklist = set(answers.get("blacklist", []))
     kept = set(answers.get("auto_exclusions_kept", []))
+    kept_by_you = set(answers.get("kept_countries", []))
     auto = dict(proposed_exclusions(ctx.countries))
     counts = {}
     ranked, removed, no_data = [], [], []
@@ -78,6 +103,9 @@ def rank(answers, weights, ctx, verified=None, custom=None):
             continue
         if not country.get("facts"):
             no_data.append(code)
+            continue
+        if code in kept_by_you:
+            ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, ["kept-by-you"]))
             continue
         if code in auto and code not in kept:
             remove(code, country, f"automatic exclusion: {auto[code]}", _first_date(country, ["safety"], run_date))
@@ -119,28 +147,7 @@ def rank(answers, weights, ctx, verified=None, custom=None):
         if reasons:
             remove(code, country, "; ".join(reasons), _first_date(country, failed, run_date))
             continue
-
-        scores = {}
-        for key in list(CATEGORY_KEYS) + [f"custom:{c['key']}" for c in customs]:
-            if not weights.get(key):
-                continue
-            if code in verified and key in verified[code]:
-                scores[key] = float(verified[code][key])
-                continue
-            if key.startswith("custom:"):
-                value = custom.get(key.split(":", 1)[1], {}).get(code)
-            else:
-                value = score_category(key, code, country, answers, ctx)
-                for f in CATEGORY_FACTS[key]:
-                    if _is_stale(fact_date(country, f), ctx.today):
-                        flags.append(f"stale:{f}")
-            if value is None:
-                scores[key] = 5.0
-                flags.append(f"missing:{key}")
-            else:
-                scores[key] = round(float(value), 2)
-        total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
-        ranked.append(Row(code, country["name"], total, scores, flags))
+        ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, flags))
 
     ranked.sort(key=lambda r: (-r.total, r.name))
     return RankResult(run_date, ranked, removed, counts, no_data)
