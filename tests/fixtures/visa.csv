@@ -1,0 +1,12 @@
+Passport,Destination,Requirement
+AA,AA,-1
+AA,BB,e-visa
+AA,CC,visa required
+AA,DD,visa on arrival
+BB,AA,eta
+BB,BB,-1
+BB,CC,30
+BB,DD,visa required
+CC,AA,no admission
+CC,BB,visa free
+CC,CC,-1
