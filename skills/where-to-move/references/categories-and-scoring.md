@@ -62,7 +62,17 @@ Not a weighted category. It applies when the stay is longer than repeated 90-day
 - job seeker and work permit: they will look for a job there, or they need a local job
 - study: they are a student
 
+When their spouse holds the country's passport, the gate passes with the flag `family-route` (a spouse or family route; the route screen confirms it).
+
 A route closed to every passport they hold does not fit. A missing minimum passes. When a minimum is above their band's floor but within the band's top, the route passes with the flag `near-threshold:<route>`. A country with no cached routes passes with `unknown-route`. The route screen confirms all of this live.
+
+## Their own passport
+
+A country whose passport they hold gets entry `own`, residence 10 and citizenship 10, passes the route gate, and never fails the entry, residence or citizenship "must have" filters.
+
+## Brought back by the person
+
+Codes in `kept_countries` skip the automatic exclusions, the no admission rule, the route gate and every "must have" filter. They are scored as usual and flagged `kept-by-you`. The blacklist and the current country still remove them.
 
 ## Missing and old data
 

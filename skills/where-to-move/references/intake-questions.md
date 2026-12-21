@@ -123,7 +123,7 @@ Ask: "Is there anything else that matters to you that we did not ask about?" (fr
 
 Ask: "Any countries you want removed without scoring?" (free text, optional) → `blacklist`, ISO codes.
 
-`auto_exclusions_kept` starts empty; stage 4 fills it with the proposed automatic exclusions the person wants kept in the ranking.
+`auto_exclusions_kept` starts empty; stage 4 fills it with the proposed automatic exclusions the person wants kept in the ranking. `kept_countries` starts empty; it holds countries the person brings back after a removal they dispute (see `categories-and-scoring.md`).
 
 ## The answers.json shape
 
@@ -157,6 +157,7 @@ Ask: "Any countries you want removed without scoring?" (free text, optional) →
   },
   "custom_categories": [],
   "blacklist": [],
-  "auto_exclusions_kept": []
+  "auto_exclusions_kept": [],
+  "kept_countries": []
 }
 ```

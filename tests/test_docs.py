@@ -77,6 +77,21 @@ class DocsTest(unittest.TestCase):
     def test_skill_forbids_writing_facts_into_skill_data(self):
         self.assertIn("Never write facts into the skill's `data/` folder", SKILL.read_text(encoding="utf-8"))
 
+    def test_skill_explains_kept_countries(self):
+        text = SKILL.read_text(encoding="utf-8")
+        self.assertIn("kept_countries", text)
+        self.assertIn("kept-by-you", text)
+
+    def test_scoring_reference_names_new_flags(self):
+        text = (REFS / "categories-and-scoring.md").read_text(encoding="utf-8")
+        self.assertIn("family-route", text)
+        self.assertIn("kept-by-you", text)
+
+    def test_reality_checks_do_not_rank_before_weights_or_overwrite_weights(self):
+        text = (REFS / "reality-checks.md").read_text(encoding="utf-8")
+        self.assertIn("no weights yet", text)
+        self.assertIn("re-apply", text)
+
 
 if __name__ == "__main__":
     unittest.main()

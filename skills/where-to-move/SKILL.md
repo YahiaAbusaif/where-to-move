@@ -56,7 +56,7 @@ python3 <skill folder>/scripts/wtm.py rank relocation-plan         # write ranki
 python3 <skill folder>/scripts/wtm.py check-data                   # maintainers: validate the cached data
 ```
 
-`weights` exits 1 with a plain message when every category is "Doesn't matter". `rank` exits 1 if `weights.json` is missing. Otherwise both exit 0, even when no country survives.
+`weights` exits 1 with a plain message when every category is "Doesn't matter". `rank` exits 1 if `weights.json` is missing. Both exit 1 and list the problems when `answers.json` or `weights.json` does not match the documented shape: fix the file and run again. Otherwise both exit 0, even when no country survives.
 
 ## Stages
 
@@ -79,7 +79,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 - **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band. When the person gives an exact income or savings figure at any stage, set the value and its `*_band_max` to null, then re-run `rank`.
 - **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice.
 - **Stage 4:** extra categories have no cached data. Estimate 0 to 10 for every country that has facts in `data/countries.json`, in one pass, and mark them as estimates [C].
-- **Stage 5:** flags in `ranking.md` mean: `missing:<category>` (no data, scored 5), `unknown-must:<category>` (a "must have" could not be checked), `stale:<fact>` (older than 18 months), `near-threshold:<route>` (passes only at the top of their income or savings band), `unknown-route` (no cached routes). Mention them; the route screen and deep dives settle them.
+- **Stage 5:** flags in `ranking.md` mean: `missing:<category>` (no data, scored 5), `unknown-must:<category>` (a "must have" could not be checked), `stale:<fact>` (older than 18 months), `near-threshold:<route>` (passes only at the top of their income or savings band), `unknown-route` (no cached routes), `family-route` (their spouse holds that passport), `kept-by-you` (brought back by the person). Mention them; the route screen and deep dives settle them. If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` in `answers.json` and re-run `rank`: it skips the route gate and the "must have" filters, gets the flag `kept-by-you`, and the route screen checks it like any other.
 - **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`) and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
 
 ## Source rules

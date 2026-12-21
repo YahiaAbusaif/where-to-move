@@ -41,4 +41,6 @@ For every **fail**, append a row to `removed.md` below the script's block (never
 | XX | Country | no residence route for remote job income under 3,000 USD [A] | 2026-12 |
 ```
 
+If the person believes a country removed by the cached route gate fits them another way, add it to `kept_countries` in `answers.json`, re-run `rank` and screen it here like the others.
+
 Add the failed codes to `blacklist` in `answers.json` with a note in `STATUS.md`, then re-run `rank` so later stages work from the screened list. Update `STATUS.md`.
