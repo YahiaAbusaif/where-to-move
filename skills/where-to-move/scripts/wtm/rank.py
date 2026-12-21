@@ -1,0 +1,218 @@
+"""Rank every country for one person and write the workspace outputs."""
+
+from dataclasses import asdict, dataclass, field
+import json
+
+from .constants import CATEGORY_FACTS, CATEGORY_KEYS
+from .data import fact_date, months_between, write_text
+from .knockouts import must_fail, proposed_exclusions, residence_gate
+from .scoring import entry_for, score_category
+
+START = "<!-- rank.py start -->"
+END = "<!-- rank.py end -->"
+NO_COUNTRY = 'No country passed all your "must have" filters.'
+
+
+@dataclass
+class Row:
+    code: str
+    name: str
+    total: float
+    scores: dict
+    flags: list = field(default_factory=list)
+
+
+@dataclass
+class Removal:
+    code: str
+    name: str
+    reason: str
+    info_date: str
+
+
+@dataclass
+class RankResult:
+    run_date: str
+    ranked: list
+    removed: list
+    knockout_counts: dict
+    no_data: list
+
+
+def _first_date(country, keys, fallback):
+    for key in keys:
+        for f in CATEGORY_FACTS.get(key, ()):
+            d = fact_date(country, f)
+            if d:
+                return d
+    return fallback
+
+
+def _is_stale(date, today):
+    return bool(date) and months_between(date, today) > 18
+
+
+def rank(answers, weights, ctx, verified=None, custom=None):
+    verified = verified or {}
+    custom = custom or {}
+    run_date = ctx.today.isoformat()
+    importance = answers.get("importance", {})
+    must_keys = [k for k in CATEGORY_KEYS if importance.get(k) == "must"]
+    customs = answers.get("custom_categories", [])
+    blacklist = set(answers.get("blacklist", []))
+    kept = set(answers.get("auto_exclusions_kept", []))
+    auto = dict(proposed_exclusions(ctx.countries))
+    counts = {}
+    ranked, removed, no_data = [], [], []
+
+    def remove(code, country, reason, info_date):
+        removed.append(Removal(code, country["name"], reason, info_date))
+
+    for code in sorted(ctx.countries):
+        country = ctx.countries[code]
+        if not country.get("facts"):
+            no_data.append(code)
+            continue
+        if code in blacklist:
+            remove(code, country, "on your blacklist", run_date)
+            continue
+        if code == answers.get("current_country"):
+            remove(code, country, "your current country", run_date)
+            continue
+        if code in auto and code not in kept:
+            remove(code, country, f"automatic exclusion: {auto[code]}", _first_date(country, ["safety"], run_date))
+            continue
+        if entry_for(code, answers, ctx) == "no_admission":
+            counts["entry_no_admission"] = counts.get("entry_no_admission", 0) + 1
+            remove(code, country, "no admission for your passport", ctx.matrix_date or run_date)
+            continue
+        flags = []
+        passes, gate_flags = residence_gate(code, country, answers)
+        if not passes:
+            counts["route_gate"] = counts.get("route_gate", 0) + 1
+            remove(
+                code,
+                country,
+                "no cached residence route fits your income source and funds (unverified until the route screen)",
+                fact_date(country, "residence_routes") or run_date,
+            )
+            continue
+        flags.extend(gate_flags)
+
+        reasons, failed = [], []
+        for key in must_keys:
+            if score_category(key, code, country, answers, ctx) is None:
+                flags.append(f"unknown-must:{key}")
+                continue
+            reason = must_fail(key, code, country, answers, ctx)
+            if reason:
+                reasons.append(f"{key}: {reason}")
+                failed.append(key)
+                counts[key] = counts.get(key, 0) + 1
+        for c in customs:
+            if c.get("importance") == "must":
+                est = custom.get(c["key"], {}).get(code)
+                if est is not None and est < 4:
+                    ckey = f"custom:{c['key']}"
+                    reasons.append(f"{c.get('label', c['key'])} below 4 (estimate, unverified)")
+                    counts[ckey] = counts.get(ckey, 0) + 1
+        if reasons:
+            remove(code, country, "; ".join(reasons), _first_date(country, failed, run_date))
+            continue
+
+        scores = {}
+        for key in list(CATEGORY_KEYS) + [f"custom:{c['key']}" for c in customs]:
+            if not weights.get(key):
+                continue
+            if code in verified and key in verified[code]:
+                scores[key] = float(verified[code][key])
+                continue
+            if key.startswith("custom:"):
+                value = custom.get(key.split(":", 1)[1], {}).get(code)
+            else:
+                value = score_category(key, code, country, answers, ctx)
+                for f in CATEGORY_FACTS[key]:
+                    if _is_stale(fact_date(country, f), ctx.today):
+                        flags.append(f"stale:{f}")
+            if value is None:
+                scores[key] = 5.0
+                flags.append(f"missing:{key}")
+            else:
+                scores[key] = round(float(value), 2)
+        total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
+        ranked.append(Row(code, country["name"], total, scores, flags))
+
+    ranked.sort(key=lambda r: (-r.total, r.name))
+    return RankResult(run_date, ranked, removed, counts, no_data)
+
+
+def _fmt(score):
+    return f"{score:g}"
+
+
+def _ranking_md(result, ctx):
+    lines = ["# Ranking", ""]
+    if not result.ranked:
+        lines += [NO_COUNTRY, ""]
+    stale = {f for r in result.ranked for f in r.flags if f.startswith("stale:")}
+    lines += [
+        f"Run date: {result.run_date}",
+        f"Visa data date: {ctx.matrix_date or 'unknown'}",
+        f"Stale facts used (older than 18 months): {len(stale)} kinds, flagged per country as stale:<fact>",
+        f"Ranked: {len(result.ranked)} · Removed: {len(result.removed)} · Not enough data yet: {len(result.no_data)}",
+        "",
+        "## Filters that removed countries",
+        "",
+        "| Filter | Countries removed |",
+        "| :--- | ---: |",
+    ]
+    for key, n in sorted(result.knockout_counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        lines.append(f"| {key} | {n} |")
+    lines.append("")
+    if result.ranked:
+        cols = list(result.ranked[0].scores)
+        lines += [
+            "## Ranking",
+            "",
+            "| Rank | Country | Total | " + " | ".join(cols) + " | Flags |",
+            "| ---: | :--- | ---: | " + " | ".join("---:" for _ in cols) + " | :--- |",
+        ]
+        for i, r in enumerate(result.ranked, 1):
+            cells = " | ".join(_fmt(r.scores[c]) for c in cols)
+            lines.append(f"| {i} | {r.name} | {r.total:g} | {cells} | {', '.join(r.flags)} |")
+        lines.append("")
+    if result.no_data:
+        lines += ["## Not enough data yet", "", ", ".join(result.no_data), ""]
+    return "\n".join(lines)
+
+
+def _removed_block(result):
+    lines = [
+        START,
+        f"## Removed by the ranking ({result.run_date})",
+        "",
+        "| Code | Country | Reason | Information date |",
+        "| :--- | :--- | :--- | :--- |",
+    ]
+    for r in sorted(result.removed, key=lambda r: r.code):
+        lines.append(f"| {r.code} | {r.name} | {r.reason} | {r.info_date} |")
+    lines.append(END)
+    return "\n".join(lines)
+
+
+def write_outputs(result, workspace, ctx):
+    write_text(workspace / "ranking.md", _ranking_md(result, ctx))
+    write_text(workspace / "ranking.json", json.dumps(asdict(result), ensure_ascii=False, indent=2))
+    path = workspace / "removed.md"
+    block = _removed_block(result)
+    if path.exists():
+        text = path.read_text(encoding="utf-8")
+        if START in text and END in text:
+            before, rest = text.split(START, 1)
+            after = rest.split(END, 1)[1]
+            text = before + block + after
+        else:
+            text = text.rstrip("\n") + "\n\n" + block + "\n"
+    else:
+        text = "# Removed countries\n\n" + block + "\n"
+    write_text(path, text)

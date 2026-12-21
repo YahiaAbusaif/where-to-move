@@ -82,3 +82,23 @@ FACT_SPECS = {
     "business_without_partner": {"kind": "bool"},
     "residence_routes": {"kind": "routes"},
 }
+
+# Facts each category reads, used to flag stale data on ranked countries.
+CATEGORY_FACTS = {
+    "entry": (),
+    "residence": ("pr_path", "pr_years"),
+    "citizenship": ("naturalization_years", "dual_citizenship"),
+    "cost": ("cost_single_usd",),
+    "taxes": ("tax_revenue_pct_gdp",),
+    "economy": ("currency_change_5y_pct", "inflation_pct"),
+    "jobs": ("foreign_job_openness", "unemployment_pct"),
+    "rule_of_law": ("cpi", "wjp_rule_of_law"),
+    "safety": ("homicide_rate", "conflict_risk", "political_stability_pct"),
+    "culture": ("culture_regions",),
+    "religion": ("religion_shares", "worship_access", "religious_restrictions"),
+    "language": ("languages",),
+    "services": ("healthcare_index", "schools_index", "utilities_index", "transport_index"),
+    "climate": ("climate", "coast", "mountains", "forests"),
+    "distance": (),
+    "ownership": ("foreign_property", "business_without_partner"),
+}

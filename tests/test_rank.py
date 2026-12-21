@@ -1,0 +1,118 @@
+import copy
+import pathlib
+import tempfile
+import unittest
+
+from tests.scoring_helpers import answers, context
+from wtm.constants import CATEGORY_KEYS
+from wtm.rank import rank, write_outputs
+from wtm.weights import propose_weights
+
+
+def build(**overrides):
+    ctx = context()
+    ee = copy.deepcopy(ctx.countries["BB"])
+    ee["name"] = "Côte Removed"
+    ee["facts"]["cost_single_usd"]["value"] = 3500
+    ctx.countries["EE"] = ee
+    importance = {k: "nice" for k in CATEGORY_KEYS}
+    importance.update(cost="must", economy="must")
+    a = answers(
+        nationalities=["ZZ"],
+        current_country="AA",
+        blacklist=["BB"],
+        auto_exclusions_kept=["CC"],
+        importance=importance,
+        budget_usd=3000,
+        stay="over_5y",
+        income_source="remote_job",
+        monthly_income_usd=3000,
+    )
+    a.update(overrides)
+    weights, _ = propose_weights(a)
+    return a, weights, ctx
+
+
+def by_code(result, code):
+    return next(r for r in result.ranked if r.code == code)
+
+
+class RankTest(unittest.TestCase):
+    def setUp(self):
+        self.a, self.w, self.ctx = build()
+        self.result = rank(self.a, self.w, self.ctx)
+
+    def test_blacklist_and_current_country_removed(self):
+        codes = [r.code for r in self.result.removed]
+        self.assertIn("BB", codes)
+        self.assertIn("AA", codes)
+
+    def test_must_failure_counted(self):
+        self.assertEqual(self.result.knockout_counts["cost"], 1)
+        removed = {r.code: r.reason for r in self.result.removed}
+        self.assertIn("budget", removed["EE"])
+
+    def test_missing_fact_neutral_and_flagged(self):
+        row = by_code(self.result, "CC")
+        self.assertEqual(row.scores["economy"], 5.0)
+        self.assertIn("missing:economy", row.flags)
+
+    def test_must_on_missing_fact_keeps_country(self):
+        self.assertIn("unknown-must:economy", by_code(self.result, "CC").flags)
+
+    def test_route_flag_carried(self):
+        self.assertIn("unknown-route", by_code(self.result, "CC").flags)
+
+    def test_stale_fact_flagged_on_row(self):
+        self.assertIn("stale:cpi", by_code(self.result, "CC").flags)
+
+    def test_verified_overrides(self):
+        result = rank(self.a, self.w, self.ctx, verified={"CC": {"safety": 9.0}})
+        self.assertEqual(by_code(result, "CC").scores["safety"], 9.0)
+
+    def test_total_is_weighted_sum(self):
+        row = by_code(self.result, "CC")
+        expected = round(sum(self.w[k] * s / 10 for k, s in row.scores.items()), 1)
+        self.assertEqual(row.total, expected)
+
+    def test_no_facts_country_listed_as_no_data(self):
+        self.assertIn("DD", self.result.no_data)
+
+    def test_custom_must_removes_on_estimate(self):
+        a, w, ctx = build(custom_categories=[{"key": "pets", "label": "Pet import rules", "importance": "must"}])
+        result = rank(a, w, ctx, custom={"pets": {"CC": 3}})
+        reasons = {r.code: r.reason for r in result.removed}
+        self.assertIn("(estimate, unverified)", reasons["CC"])
+
+
+class OutputTest(unittest.TestCase):
+    def test_all_removed_still_writes_ranking(self):
+        # CC costs 2600 and EE 3500: a 2000 budget removes both by the cost must
+        a, w, ctx = build(budget_usd=2000)
+        result = rank(a, w, ctx)
+        self.assertEqual(result.ranked, [])
+        with tempfile.TemporaryDirectory() as d:
+            ws = pathlib.Path(d)
+            write_outputs(result, ws, ctx)
+            text = (ws / "ranking.md").read_text(encoding="utf-8")
+            self.assertIn('No country passed all your "must have" filters.', text)
+            self.assertIn("| cost | 2 |", text)
+
+    def test_removed_block_replaced_not_duplicated(self):
+        a, w, ctx = build()
+        result = rank(a, w, ctx)
+        with tempfile.TemporaryDirectory() as d:
+            ws = pathlib.Path(d)
+            write_outputs(result, ws, ctx)
+            with open(ws / "removed.md", "a", encoding="utf-8") as f:
+                f.write("\nmy note\n")
+            write_outputs(result, ws, ctx)
+            t = (ws / "removed.md").read_text(encoding="utf-8")
+            self.assertEqual(t.count("<!-- rank.py start -->"), 1)
+            self.assertIn("my note", t)
+            self.assertIn("Côte Removed", t)
+            self.assertTrue((ws / "ranking.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,116 @@
+"""where-to-move command line: check-data, weights, exclusions, rank."""
+
+import argparse
+import datetime
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+from wtm import data, visa  # noqa: E402
+from wtm.knockouts import proposed_exclusions  # noqa: E402
+from wtm.rank import rank, write_outputs  # noqa: E402
+from wtm.scoring import make_context  # noqa: E402
+from wtm.weights import propose_weights  # noqa: E402
+
+DEFAULT_DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
+
+
+def _load(data_dir, today):
+    countries = data.load_countries(data_dir / "countries.json")
+    languages = data.load_languages(data_dir / "languages.json")
+    matrix = visa.load_visa_matrix(data_dir / "visa-matrix.csv")
+    meta_path = data_dir / "visa-matrix.meta.json"
+    matrix_date = data.load_json(meta_path).get("date", "") if meta_path.exists() else ""
+    return make_context(countries, languages, matrix, today, matrix_date)
+
+
+def _optional_json(path):
+    return data.load_json(path) if path.exists() else None
+
+
+def cmd_check_data(args):
+    countries = data.load_countries(args.data_dir / "countries.json")
+    languages = data.load_languages(args.data_dir / "languages.json")
+    problems = data.validate(countries, languages)
+    for p in problems:
+        print(p)
+    stale = data.stale_facts(countries, args.today)
+    print(f"{len(problems)} problems, {len(stale)} stale facts")
+    for code, key, date in stale[:50]:
+        print(f"stale: {code} {key} {date}")
+    return 1 if problems else 0
+
+
+def cmd_weights(args):
+    answers = data.load_json(args.workspace / "answers.json")
+    try:
+        weights, lines = propose_weights(answers)
+    except ValueError as e:
+        print(e)
+        return 1
+    data.write_text(args.workspace / "weights.json", json.dumps(weights, indent=2))
+    for line in lines:
+        print(line)
+    return 0
+
+
+def cmd_exclusions(args):
+    answers = data.load_json(args.workspace / "answers.json")
+    countries = data.load_countries(args.data_dir / "countries.json")
+    skip = set(answers.get("auto_exclusions_kept", [])) | set(answers.get("blacklist", []))
+    found = [(c, r) for c, r in proposed_exclusions(countries) if c not in skip]
+    for code, reason in found:
+        print(f"{code} {countries[code]['name']}: {reason}")
+    if not found:
+        print("No automatic exclusions.")
+    return 0
+
+
+def cmd_rank(args):
+    ws = args.workspace
+    answers = data.load_json(ws / "answers.json")
+    weights = _optional_json(ws / "weights.json")
+    if weights is None:
+        print("No weights.json yet. Run the weights command first.")
+        return 1
+    ctx = _load(args.data_dir, args.today)
+    result = rank(
+        answers,
+        weights,
+        ctx,
+        verified=_optional_json(ws / "verified-scores.json"),
+        custom=_optional_json(ws / "custom-scores.json"),
+    )
+    write_outputs(result, ws, ctx)
+    print(f"Ranked {len(result.ranked)}, removed {len(result.removed)}, not enough data {len(result.no_data)}")
+    for i, r in enumerate(result.ranked[:5], 1):
+        print(f"{i}. {r.name} {r.total:g}")
+    if not result.ranked:
+        print("No country passed all the must-have filters. See ranking.md for what removed them.")
+    return 0
+
+
+def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(prog="wtm.py")
+    parser.add_argument("--data-dir", type=pathlib.Path, default=DEFAULT_DATA)
+    parser.add_argument("--today", type=datetime.date.fromisoformat, default=datetime.date.today())
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("check-data")
+    for name in ("weights", "exclusions", "rank"):
+        sub.add_parser(name).add_argument("workspace", type=pathlib.Path)
+    args = parser.parse_args(argv)
+    handlers = {
+        "check-data": cmd_check_data,
+        "weights": cmd_weights,
+        "exclusions": cmd_exclusions,
+        "rank": cmd_rank,
+    }
+    return handlers[args.command](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
