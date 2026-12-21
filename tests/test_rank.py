@@ -78,6 +78,16 @@ class RankTest(unittest.TestCase):
     def test_no_facts_country_listed_as_no_data(self):
         self.assertIn("DD", self.result.no_data)
 
+    def test_blacklisted_country_without_facts_is_removed_not_no_data(self):
+        result = rank(*build(blacklist=["BB", "DD"]))
+        self.assertNotIn("DD", result.no_data)
+        self.assertIn("DD", [r.code for r in result.removed])
+
+    def test_current_country_without_facts_is_removed_not_no_data(self):
+        result = rank(*build(current_country="DD"))
+        self.assertNotIn("DD", result.no_data)
+        self.assertIn("DD", [r.code for r in result.removed])
+
     def test_custom_must_removes_on_estimate(self):
         a, w, ctx = build(custom_categories=[{"key": "pets", "label": "Pet import rules", "importance": "must"}])
         result = rank(a, w, ctx, custom={"pets": {"CC": 3}})

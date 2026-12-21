@@ -70,14 +70,14 @@ def rank(answers, weights, ctx, verified=None, custom=None):
 
     for code in sorted(ctx.countries):
         country = ctx.countries[code]
-        if not country.get("facts"):
-            no_data.append(code)
-            continue
         if code in blacklist:
             remove(code, country, "on your blacklist", run_date)
             continue
         if code == answers.get("current_country"):
             remove(code, country, "your current country", run_date)
+            continue
+        if not country.get("facts"):
+            no_data.append(code)
             continue
         if code in auto and code not in kept:
             remove(code, country, f"automatic exclusion: {auto[code]}", _first_date(country, ["safety"], run_date))
