@@ -69,6 +69,14 @@ class DocsTest(unittest.TestCase):
         self.assertIn("python3", text)
         self.assertIn("`python` on Windows", text)
 
+    def test_skill_says_exact_figure_clears_band_max_at_any_stage(self):
+        text = SKILL.read_text(encoding="utf-8")
+        self.assertIn("at any stage", text)
+        self.assertIn("`*_band_max` to null", text)
+
+    def test_skill_forbids_writing_facts_into_skill_data(self):
+        self.assertIn("Never write facts into the skill's `data/` folder", SKILL.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

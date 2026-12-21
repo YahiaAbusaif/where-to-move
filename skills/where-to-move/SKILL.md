@@ -76,7 +76,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 
 ### Stage notes
 
-- **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band.
+- **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band. When the person gives an exact income or savings figure at any stage, set the value and its `*_band_max` to null, then re-run `rank`.
 - **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice.
 - **Stage 4:** extra categories have no cached data. Estimate 0 to 10 for every country that has facts in `data/countries.json`, in one pass, and mark them as estimates [C].
 - **Stage 5:** flags in `ranking.md` mean: `missing:<category>` (no data, scored 5), `unknown-must:<category>` (a "must have" could not be checked), `stale:<fact>` (older than 18 months), `near-threshold:<route>` (passes only at the top of their income or savings band), `unknown-route` (no cached routes). Mention them; the route screen and deep dives settle them.
@@ -92,7 +92,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 
 ## Data
 
-`data/countries.json` holds cached facts (value, date, source, tier). `data/visa-matrix.csv` is the passport visa table, tier C, dated in `data/visa-matrix.meta.json`. Countries with no facts yet are listed in `ranking.md` under "Not enough data yet"; say so if the person asks about one. Maintainers: `references/maintaining-data.md`.
+`data/countries.json` holds cached facts (value, date, source, tier). `data/visa-matrix.csv` is the passport visa table, tier C, dated in `data/visa-matrix.meta.json`. Countries with no facts yet are listed in `ranking.md` under "Not enough data yet"; say so if the person asks about one. They cannot be ranked. Never write facts into the skill's `data/` folder from a conversation. To consider such a country, give it a deep dive and compare it by hand with the ranked ones, marked as outside the ranking. Maintainers: `references/maintaining-data.md`.
 
 ## Common mistakes
 
