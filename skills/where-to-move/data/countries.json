@@ -1060,11 +1060,29 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "High Commission for Antigua and Barbuda UK, Nomad Digital Residence page (antigua-barbuda.com/ova_sev/nomad-digital-residence-visa-programme, fetched 2026-12). digital_nomad: Nomad Digital Residence, expected income of at least USD 50,000 a year for each year of the stay = USD 4,167 a month, valid up to 2 years, fees USD 1,500 single, USD 2,000 couple, USD 3,000 family, no PR, leads_to_pr false. A search summary says one guide claims the programme was discontinued in November, with several 2026 guides still listing it; the fetched official page shows it as offered with no notice. Citizenship by investment (Wikipedia: USD 230,000 as of 2025) grants citizenship, not residence, so no investor route is stored. Absent: retirement, passive_income, self_employed, work_permit, study, job_seeker, because no page read covers them (Rio Times Antigua page failed with 404)",
-     "tier": "B"
+     "source": "High Commission for Antigua and Barbuda UK, Nomad Digital Residence page (antigua-barbuda.com/ova_sev/nomad-digital-residence-visa-programme, fetched 2026-12). digital_nomad: Nomad Digital Residence, expected income of at least USD 50,000 a year for each year of the stay = USD 4,167 a month, valid up to 2 years, fees USD 1,500 single, USD 2,000 couple, USD 3,000 family, no PR, leads_to_pr false. A search summary says one guide claims the programme was discontinued in November, with several 2026 guides still listing it; the fetched official page shows it as offered with no notice. Citizenship by investment (Wikipedia: USD 230,000 as of 2025) grants citizenship, not residence, so no investor route is stored. Absent: retirement, passive_income, self_employed, work_permit, study, job_seeker, because no page read covers them (Rio Times Antigua page failed with 404). FIX ROUND 1: work_permit: Visahunter Antigua and Barbuda page (visahunter.com, fetched 2026-12): the Ministry of Labour issues the permit, the employer applies to the Commissioner of Labour, normally valid up to 1 year; no PR path stated, leads_to_pr false. study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -3158,10 +3176,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Barbados Welcome Stamp page (visitbarbados.org/barbados-welcome-stamp, fetched 2026-12) and Rio Times 'Moving to Barbados 2026' (fetched). digital_nomad: Welcome Stamp, USD 50,000 over the 12 months = USD 4,167 a month, from outside Barbados, USD 2,000 fee (USD 3,000 family), 12 months, reapply to stay longer, Cabinet approval published only to 2026-12-31, leads_to_pr false. retirement: Special Entry and Reside Permit, over 60, means of support, Invest Barbados targets USD 5,000,000 assets and a USD 2,000,000 investment but that is a target, not a stated rule, so thresholds null, fees quoted USD 3,500 to 5,000, leads_to_pr false. work_permit: short term up to 11 months, long term up to 3 years, employer sponsored, no PR path, leads_to_pr false. Absent: passive_income, investor, self_employed, study, job_seeker, no page read. Tier C because the retirement thresholds are null",
+     "source": "Barbados Welcome Stamp page (visitbarbados.org/barbados-welcome-stamp, fetched 2026-12) and Rio Times 'Moving to Barbados 2026' (fetched). digital_nomad: Welcome Stamp, USD 50,000 over the 12 months = USD 4,167 a month, from outside Barbados, USD 2,000 fee (USD 3,000 family), 12 months, reapply to stay longer, Cabinet approval published only to 2026-12-31, leads_to_pr false. retirement: Special Entry and Reside Permit, over 60, means of support, Invest Barbados targets USD 5,000,000 assets and a USD 2,000,000 investment but that is a target, not a stated rule, so thresholds null, fees quoted USD 3,500 to 5,000, leads_to_pr false. work_permit: short term up to 11 months, long term up to 3 years, employer sponsored, no PR path, leads_to_pr false. Absent: passive_income, investor, self_employed, study, job_seeker, no page read. Tier C because the retirement thresholds are null. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -5349,7 +5376,7 @@
        "min_funds_usd": null,
        "min_investment_usd": 1000000,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -5369,10 +5396,19 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched) and Stamped Nomad BEATS page (fetched). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years, grants a permanent residence certificate, leads_to_pr true. retirement: annual residence permit for retirees and the financially independent, renewable yearly, no work, no fee or income threshold given on the page, leads_to_pr false. digital_nomad: BEATS (USD 1,000 permit fee, no income minimum, 12 months, renewable to 3 years, no PR) per Stamped Nomad, but Rio Times says it was not listed on Immigration Department pages as of 2026-12-17, so not stored. work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, stored leads_to_pr true, no threshold. Absent: passive_income, self_employed, study, job_seeker, no page read",
+     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched) and Stamped Nomad BEATS page (fetched). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years, grants a permanent residence certificate, leads_to_pr true. retirement: annual residence permit for retirees and the financially independent, renewable yearly, no work, no fee or income threshold given on the page, leads_to_pr false. digital_nomad: BEATS (USD 1,000 permit fee, no income minimum, 12 months, renewable to 3 years, no PR) per Stamped Nomad, but Rio Times says it was not listed on Immigration Department pages as of 2026-12-17, so not stored. work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, stored leads_to_pr true, no threshold. Absent: passive_income, self_employed, study, job_seeker, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C. investor leads_to_pr set false: Chambers 'Economic permanent residency in the Bahamas' (chambers.com, fetched 2026-12) says EPR is lifelong but revocable and the holder 'must maintain ownership of the residence for a minimum of 10 years', so the title depends on the kept investment; pr_years 10 stays from the long term resident route",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -6295,10 +6331,28 @@
        "min_age": 40,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Belize Tourism Board QRP page (belizetourismboard.org, fetched 2026-12) and Rio Times 'Retire in Belize 2026' (fetched). retirement: Qualified Retired Persons programme, age 40 and over (the 2023 amendment lowered it from 45; one published Act text still says 45), USD 2,000 a month from outside Belize (USD 24,000 a year), 30 days a year in Belize, no local gainful work, fees USD 150 plus USD 1,000, tax exemptions on foreign income, does not lead to PR or citizenship per the Tourism Board page, leads_to_pr false. Absent: passive_income, digital_nomad, investor, self_employed, work_permit, study, job_seeker, because no page read covers them (ordinary work permits and student permits exist but no source was read, so tier C)",
+     "source": "Belize Tourism Board QRP page (belizetourismboard.org, fetched 2026-12) and Rio Times 'Retire in Belize 2026' (fetched). retirement: Qualified Retired Persons programme, age 40 and over (the 2023 amendment lowered it from 45; one published Act text still says 45), USD 2,000 a month from outside Belize (USD 24,000 a year), 30 days a year in Belize, no local gainful work, fees USD 150 plus USD 1,000, tax exemptions on foreign income, does not lead to PR or citizenship per the Tourism Board page, leads_to_pr false. Absent: passive_income, digital_nomad, investor, self_employed, work_permit, study, job_seeker, because no page read covers them (ordinary work permits and student permits exist but no source was read, so tier C). FIX ROUND 1: work_permit: Belize Immigration and Nationality Department page immigration.gov.bz/?p=405 (fetched 2026-12) describes the Temporary Employment Permit, applied for at a Labour Department office by the employer or the self employed person (Labour approval, income tax and social security letters), issued by the Immigration Office for one week or less, one crop season or one year; the page does not say it leads to PR, leads_to_pr false. study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -8135,11 +8189,29 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Residency in Costa Rica for foreigners 2026' (updated 2026-11-08, fetched 2026-12), Expatden 'Costa Rica permanent residency' (fetched) and Global Citizen Solutions Costa Rica 2026 report (fetched). retirement: pensionado, lifelong pension USD 1,000 a month, no minimum age stated, temporary 2 years renewable then PR after 3, leads_to_pr true. passive_income: rentista, USD 2,500 a month guaranteed for 2 years (advisers suggest a USD 60,000 deposit, not official), leads_to_pr true. investor: inversionista; Law 9996 had cut the minimum to USD 150,000 but that window closed 2026-07-14 and Rio Times says law firms now put new files at USD 200,000 with no official notice, so USD 200,000 stored (Expatden and Global Citizen Solutions still print 150,000, undated), leads_to_pr true. digital_nomad: USD 3,000 a month individual (families USD 4,000 or 5,000 by source) plus USD 50,000 medical insurance, 1 year extendable once, not residence and does not count toward PR, leads_to_pr false. Absent: work_permit, study and self_employed (Costa Rica has work and student temporary permits but no page read on them, so not stored), job_seeker (none found)",
-     "tier": "B"
+     "source": "Rio Times 'Residency in Costa Rica for foreigners 2026' (updated 2026-11-08, fetched 2026-12), Expatden 'Costa Rica permanent residency' (fetched) and Global Citizen Solutions Costa Rica 2026 report (fetched). retirement: pensionado, lifelong pension USD 1,000 a month, no minimum age stated, temporary 2 years renewable then PR after 3, leads_to_pr true. passive_income: rentista, USD 2,500 a month guaranteed for 2 years (advisers suggest a USD 60,000 deposit, not official), leads_to_pr true. investor: inversionista; Law 9996 had cut the minimum to USD 150,000 but that window closed 2026-07-14 and Rio Times says law firms now put new files at USD 200,000 with no official notice, so USD 200,000 stored (Expatden and Global Citizen Solutions still print 150,000, undated), leads_to_pr true. digital_nomad: USD 3,000 a month individual (families USD 4,000 or 5,000 by source) plus USD 50,000 medical insurance, 1 year extendable once, not residence and does not count toward PR, leads_to_pr false. Absent: work_permit, study and self_employed (Costa Rica has work and student temporary permits but no page read on them, so not stored), job_seeker (none found). FIX ROUND 1: work_permit: Chambers Corporate Immigration 2026 Costa Rica (chambers.com, fetched 2026-12): employer sponsored temporary residence with work authorisation tied to the employer and role (labour market test, or the recognised company programme), 12 to 18 months standard, after about 3 consecutive years as a temporary resident the holder can apply for permanent residence (needs ongoing employment or solvency), leads_to_pr true; the same page says no dedicated study visa is described. study (Chambers fetched says it describes no dedicated study visa, only dependants studying, so existence is not confirmed): stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -8373,10 +8445,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "No page read on routes: Rio Times 'Cuba visa residency' returned 404. A search summary (Havana Times 2014) mentions a one year residence visa for foreigners who buy or lease real estate and a draft law for wealthy foreigners; none read. work_permit stored with null thresholds, leads_to_pr false. Absent: every other type, no page read",
+     "source": "No page read on routes: Rio Times 'Cuba visa residency' returned 404. A search summary (Havana Times 2014) mentions a one year residence visa for foreigners who buy or lease real estate and a draft law for wealthy foreigners; none read. work_permit stored with null thresholds, leads_to_pr false. Absent: every other type, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -10008,11 +10089,20 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12) and IMI Daily 'Dominica digital nomad visa' (fetched 2026-12). digital_nomad: Work in Nature visa, at least USD 50,000 over the next 12 months = USD 4,167 a month (or means to support yourself), up to 18 months, USD 100 application plus USD 800 single or USD 1,200 family, no PR or citizenship, leads_to_pr false. work_permit: one year, no fixed fee published, 5 work permits lead to permanent residence at the minister's discretion, leads_to_pr true, no threshold. Residence permit without a local job exists (EC$800, no income threshold stated), not stored as a separate type. Citizenship by investment (USD 200,000 donation or real estate per Rio Times) grants citizenship, not residence, so no investor route. Absent: retirement, passive_income, self_employed, study, job_seeker, no page read",
-     "tier": "B"
+     "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12) and IMI Daily 'Dominica digital nomad visa' (fetched 2026-12). digital_nomad: Work in Nature visa, at least USD 50,000 over the next 12 months = USD 4,167 a month (or means to support yourself), up to 18 months, USD 100 application plus USD 800 single or USD 1,200 family, no PR or citizenship, leads_to_pr false. work_permit: one year, no fixed fee published, 5 work permits lead to permanent residence at the minister's discretion, leads_to_pr true, no threshold. Residence permit without a local job exists (EC$800, no income threshold stated), not stored as a separate type. Citizenship by investment (USD 200,000 donation or real estate per Rio Times) grants citizenship, not residence, so no investor route. Absent: retirement, passive_income, self_employed, study, job_seeker, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -10217,13 +10307,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Conflict, no official DGM page fetched. Rio Times 'Dominican Republic residency' (2026-09, fetched 2026-12): temporary residence 1 year renewable, one section says permanent residence is for 4 years, years of temporary status needed not stated. Search summaries disagree (immediate PR for pensionado, rentista and investor vs conversion after temporary); Wikipedia 'Dominican Republic nationality law' (fetched) implies temporary residence first. Stored 1, tier C",
+     "source": "Conflict, no official DGM page fetched. Rio Times 'Dominican Republic residency' (2026-09, fetched 2026-12): temporary residence 1 year renewable, one section says permanent residence is for 4 years, years of temporary status needed not stated. Search summaries disagree (immediate PR for pensionado, rentista and investor vs conversion after temporary); Wikipedia 'Dominican Republic nationality law' (fetched) implies temporary residence first. Stored 1, tier C. FIX ROUND 1: official DGM RP-1 page (migracion.gob.do/servicio/pe) fetch failed with 403, so no page read. Its search excerpt says permanent residence is granted to those who renewed ordinary temporary residence (RT-9) annually for 5 years, replacing the unsourced 1 and Rio Times' 4. Tier C. Earlier text: ",
      "tier": "C"
     },
     "pr_years": {
-     "value": 1,
+     "value": 5,
      "date": "2026-12",
-     "source": "Conflict, no official DGM page fetched. Rio Times 'Dominican Republic residency' (2026-09, fetched 2026-12): temporary residence 1 year renewable, one section says permanent residence is for 4 years, years of temporary status needed not stated. Search summaries disagree (immediate PR for pensionado, rentista and investor vs conversion after temporary); Wikipedia 'Dominican Republic nationality law' (fetched) implies temporary residence first. Stored 1, tier C",
+     "source": "Conflict, no official DGM page fetched. Rio Times 'Dominican Republic residency' (2026-09, fetched 2026-12): temporary residence 1 year renewable, one section says permanent residence is for 4 years, years of temporary status needed not stated. Search summaries disagree (immediate PR for pensionado, rentista and investor vs conversion after temporary); Wikipedia 'Dominican Republic nationality law' (fetched) implies temporary residence first. Stored 1, tier C. FIX ROUND 1: official DGM RP-1 page (migracion.gob.do/servicio/pe) fetch failed with 403, so no page read. Its search excerpt says permanent residence is granted to those who renewed ordinary temporary residence (RT-9) annually for 5 years, replacing the unsourced 1 and Rio Times' 4. Tier C. Earlier text: ",
      "tier": "C"
     },
     "religion_shares": {
@@ -10270,11 +10360,29 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Dominican Republic residency' (2026-09, updated 2026-09-08, fetched 2026-12). retirement: pensionado, about USD 1,500 a month foreign pension plus extra per dependant, leads_to_pr true (temporary residence renewable, conversion to permanent; timing disputed). passive_income: rentista, about USD 2,000 a month stable foreign passive income, leads_to_pr true. investor: USD 200,000 in real estate or a ProDominicana certified project, residence card stage after 6 months for property owners, leads_to_pr true. digital_nomad: the page does not mention it; search summaries say none exists and remote workers use rentista. Absent: self_employed, work_permit, study, job_seeker, no page read",
-     "tier": "B"
+     "source": "Rio Times 'Dominican Republic residency' (2026-09, updated 2026-09-08, fetched 2026-12). retirement: pensionado, about USD 1,500 a month foreign pension plus extra per dependant, leads_to_pr true (temporary residence renewable, conversion to permanent; timing disputed). passive_income: rentista, about USD 2,000 a month stable foreign passive income, leads_to_pr true. investor: USD 200,000 in real estate or a ProDominicana certified project, residence card stage after 6 months for property owners, leads_to_pr true. digital_nomad: the page does not mention it; search summaries say none exists and remote workers use rentista. Absent: self_employed, work_permit, study, job_seeker, no page read. FIX ROUND 1: work_permit: Globalization Partners Dominican Republic visa page (globalization-partners.com, fetched 2026-12): business visa for employment, one year, renewable while the work contract lasts, plus a residence permit for stays over two months, employer contract needed. Official DGM RP-1 page (migracion.gob.do/servicio/pe) returned 403; its search excerpt says permanent residence follows 5 years of renewed ordinary temporary residence, so leads_to_pr true, tier C. study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -13180,10 +13288,19 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Global Citizen Solutions 'Grenada immigration 2026' (fetched 2026-12) and Rio Times 'Moving to Grenada 2026' (fetched). digital_nomad: Global Citizen Solutions says a one year remote worker visa needs EC$100,000 (about USD 37,000) a year in foreign income = USD 3,086 a month, health insurance, clean record, but the Rio Times Grenada page lists no such route, so one commercial page only, tier C, leads_to_pr false. work_permit: EC$3,000 a year for US, Canadian, UK and EU citizens plus EC$100 fee, 12 months, one employer, extensions until PR is possible, leads_to_pr true. Citizenship by investment (about USD 235,000 donation, USD 270,000 to 350,000 real estate) grants citizenship, not residence, so no investor route. Absent: retirement (the page lists no retirement visa), passive_income, self_employed, study, job_seeker, no page read",
+     "source": "Global Citizen Solutions 'Grenada immigration 2026' (fetched 2026-12) and Rio Times 'Moving to Grenada 2026' (fetched). digital_nomad: Global Citizen Solutions says a one year remote worker visa needs EC$100,000 (about USD 37,000) a year in foreign income = USD 3,086 a month, health insurance, clean record, but the Rio Times Grenada page lists no such route, so one commercial page only, tier C, leads_to_pr false. work_permit: EC$3,000 a year for US, Canadian, UK and EU citizens plus EC$100 fee, 12 months, one employer, extensions until PR is possible, leads_to_pr true. Citizenship by investment (about USD 235,000 donation, USD 270,000 to 350,000 real estate) grants citizenship, not residence, so no investor route. Absent: retirement (the page lists no retirement visa), passive_income, self_employed, study, job_seeker, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -14440,10 +14557,37 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 2000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Guatemala 2026' (published 2026-09-12, fetched 2026-12). retirement and passive_income: the pensionado and rentista category, USD 1,250 a month for the principal applicant plus USD 300 per dependant (Article 33 of Acuerdo IGM-016-2025; the page calls the figure widely reported, not verified with IGM), pension, rental income abroad, dividends and annuities all count, permanent residence from the start, no paid work, leads_to_pr true; both types stored with the same threshold because the page treats them as one category, no minimum age read. Absent: investor (one search excerpt says about USD 100,000, no page fetched), digital_nomad, self_employed, work_permit, study, job_seeker, because no page read covers them. Tier C: official IGM page not read",
+     "source": "Rio Times 'Retire in Guatemala 2026' (published 2026-09-12, fetched 2026-12). retirement and passive_income: the pensionado and rentista category, USD 1,250 a month for the principal applicant plus USD 300 per dependant (Article 33 of Acuerdo IGM-016-2025; the page calls the figure widely reported, not verified with IGM), pension, rental income abroad, dividends and annuities all count, permanent residence from the start, no paid work, leads_to_pr true; both types stored with the same threshold because the page treats them as one category, no minimum age read. Absent: investor (one search excerpt says about USD 100,000, no page fetched), digital_nomad, self_employed, work_permit, study, job_seeker, because no page read covers them. Tier C: official IGM page not read. FIX ROUND 1: work_permit: Globalization Partners Guatemala page (globalization-partners.com, fetched 2026-12): MINTRAB work permit (employer files, electronic platform since 2022-02, about 15 to 20 days) after a temporary residence permit from the Direccion General de Migracion; the page does not say it leads to PR, leads_to_pr false. digital_nomad: Consortium Legal 'Working from Guatemala' (2025-10-08, fetched 2026-12): residence of 1 to 5 years for professionals working for foreign employers, fixed monthly income of at least USD 2,000 (USD 3,000 with dependents, stored 2,000), no income earned in Guatemala and no local employment relationship; effective 2025-10-08 per EY alert (fetched, no detail). Neither page says it leads to PR, leads_to_pr false (one search excerpt claims PR after 5 years, no page fetched). study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -15200,10 +15344,28 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Honduras 2026' (2026-09, updated 2026-09-23, fetched 2026-12) citing Decree 208-2003. retirement: pensionado, foreign pension of at least USD 1,500 a month (Article 24), no age read, no paid work, cards renewed yearly, leads_to_pr true is not confirmed on a page (search summary says PR after 5 years), stored false. passive_income: rentista, USD 2,500 a month stable income from abroad or inside Honduras (Article 23), stored same way. Ministerial Agreement 374-2025 lets authorities consider applicants meeting half the requirement, discretionary. investor: exists (USD 300 fee) but the investment amount was not stated on the page, so stored with null and the fact is tier C. Absent: digital_nomad (genki.world guide title in search says what exists in 2026, not read), self_employed, work_permit, study, job_seeker, no page read",
+     "source": "Rio Times 'Retire in Honduras 2026' (2026-09, updated 2026-09-23, fetched 2026-12) citing Decree 208-2003. retirement: pensionado, foreign pension of at least USD 1,500 a month (Article 24), no age read, no paid work, cards renewed yearly, leads_to_pr true is not confirmed on a page (search summary says PR after 5 years), stored false. passive_income: rentista, USD 2,500 a month stable income from abroad or inside Honduras (Article 23), stored same way. Ministerial Agreement 374-2025 lets authorities consider applicants meeting half the requirement, discretionary. investor: exists (USD 300 fee) but the investment amount was not stated on the page, so stored with null and the fact is tier C. Absent: digital_nomad (genki.world guide title in search says what exists in 2026, not read), self_employed, work_permit, study, job_seeker, no page read. FIX ROUND 1: work_permit: Globalization Partners Honduras page (globalization-partners.com, fetched 2026-12): employment contract approval and compliance statement from the Labor Ministry, then temporary residence (Special Stay Permit with work contract), valid 1 to 5 years; holders of the Special Stay Permit for at least 5 years can apply for permanent residence, leads_to_pr true. study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -15757,10 +15919,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "No page read on routes: Rio Times 'Haiti visa residency' (two URLs, 404). A search summary (HaitiLibre 2012, US embassy archive) describes a residence permit application, and a trade.gov excerpt says non-nationals need a Ministry of Labor work permit. work_permit stored with null thresholds, leads_to_pr false. Absent: every other type, no page read",
+     "source": "No page read on routes: Rio Times 'Haiti visa residency' (two URLs, 404). A search summary (HaitiLibre 2012, US embassy archive) describes a residence permit application, and a trade.gov excerpt says non-nationals need a Ministry of Labor work permit. work_permit stored with null thresholds, leads_to_pr false. Absent: every other type, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -18695,10 +18866,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Jamaica residency visa requirements' (fetched 2026-12), Jamaica Gleaner 2026-03-18 and Observer 2026-03-18 via search. retirement: listed as a permanent residence category, no age, income or savings threshold given, thresholds null (one aggregator says about USD 1,500 a month, not read), leads_to_pr true. work_permit: employer applies, about 10 business days, more than 3 years of work leads to PR, leads_to_pr true. investor: investors apply for work permits through JAMPRO, no amount given, null, leads_to_pr false. digital_nomad: no route in force, a 2026 digital nomad programme is an opposition proposal per the Gleaner. Absent: passive_income, self_employed, study, job_seeker, no page read. Tier C: null thresholds",
+     "source": "Rio Times 'Jamaica residency visa requirements' (fetched 2026-12), Jamaica Gleaner 2026-03-18 and Observer 2026-03-18 via search. retirement: listed as a permanent residence category, no age, income or savings threshold given, thresholds null (one aggregator says about USD 1,500 a month, not read), leads_to_pr true. work_permit: employer applies, about 10 business days, more than 3 years of work leads to PR, leads_to_pr true. investor: investors apply for work permits through JAMPRO, no amount given, null, leads_to_pr false. digital_nomad: no route in force, a 2026 digital nomad programme is an opposition proposal per the Gleaner. Absent: passive_income, self_employed, study, job_seeker, no page read. Tier C: null thresholds. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -20315,8 +20495,8 @@
     "naturalization_years": {
      "value": 14,
      "date": "2026-12",
-     "source": "Wikipedia 'Saint Kitts and Nevis nationality law' (fetched 2026-12): ordinary naturalisation generally needs about 14 years of residence plus 12 months before applying; a consultancy excerpt gives 7 years to PR then 7 more. Total 14",
-     "tier": "B"
+     "source": "Wikipedia 'Saint Kitts and Nevis nationality law' (fetched 2026-12): ordinary naturalisation generally needs about 14 years of residence plus 12 months before applying; a consultancy excerpt gives 7 years to PR then 7 more. Total 14. FIX ROUND 1: the Citizenship (Amendment) Bill 2020 (sknis.gov.kn/2020/10/14/saint-christopher-and-nevis-citizenship-amendment-bill-2020, fetched 2026-12) would replace 'fourteen' with 'seven' in section 3 and two schedules, but the page is the unsigned bill (passage date blank, no assent or commencement date). Searches found only first reading on 2020-10-15 and no passage or assent. Wikipedia 'Kittitian and Nevisian nationality law' (fetched) still states at least 14 years. 14 kept as enacted law, enactment of the cut unconfirmed. Earlier text: ",
+     "tier": "C"
     },
     "political_stability_pct": {
      "value": 85.3,
@@ -20373,10 +20553,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Moving to Saint Kitts and Nevis 2026' (2026-11-02, fetched 2026-12). passive_income: Nevis Special Annual Residency Status, EC$2,700 (USD 1,000) a year, extended to a deadline of 2026-10-30 with no further extension published, no income threshold stated, thresholds null, leads_to_pr false. work_permit: requested from outside the country by an employer for a specialised post after a 3 week local advertisement, tied to one employer, no fee given, leads_to_pr false. Citizenship by investment (SISC donation USD 250,000, real estate from USD 325,000) grants citizenship, not residence, so no investor route. Absent: retirement, digital_nomad, self_employed, study, job_seeker, no page read. Tier C: null thresholds",
+     "source": "Rio Times 'Moving to Saint Kitts and Nevis 2026' (2026-11-02, fetched 2026-12). passive_income: Nevis Special Annual Residency Status, EC$2,700 (USD 1,000) a year, extended to a deadline of 2026-10-30 with no further extension published, no income threshold stated, thresholds null, leads_to_pr false. work_permit: requested from outside the country by an employer for a specialised post after a 3 week local advertisement, tied to one employer, no fee given, leads_to_pr false. Citizenship by investment (SISC donation USD 250,000, real estate from USD 325,000) grants citizenship, not residence, so no investor route. Absent: retirement, digital_nomad, self_employed, study, job_seeker, no page read. Tier C: null thresholds. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -22279,10 +22468,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Moving to Saint Lucia 2026' (2026-10-04, fetched 2026-12) and Stamped Nomad 'Saint Lucia digital nomad visa' (fetched 2026-12). work_permit: needs a job offer and a work permit, no fixed fee or timeline, leads_to_pr false (a work permit is still needed even with PR per a search excerpt). The 'Live It' extended stay promotion is discontinued per Stamped Nomad (no longer listed by the Tourism Authority), so no digital_nomad route. The page says Saint Lucia has no single retirement visa. Citizenship by investment (USD 240,000 National Economic Fund contribution) grants citizenship, not residence, so no investor route. Absent: retirement (confirmed none by Rio Times), digital_nomad (Live It discontinued), passive_income, self_employed, study, job_seeker, no page read",
+     "source": "Rio Times 'Moving to Saint Lucia 2026' (2026-10-04, fetched 2026-12) and Stamped Nomad 'Saint Lucia digital nomad visa' (fetched 2026-12). work_permit: needs a job offer and a work permit, no fixed fee or timeline, leads_to_pr false (a work permit is still needed even with PR per a search excerpt). The 'Live It' extended stay promotion is discontinued per Stamped Nomad (no longer listed by the Tourism Authority), so no digital_nomad route. The page says Saint Lucia has no single retirement visa. Citizenship by investment (USD 240,000 National Economic Fund contribution) grants citizenship, not residence, so no investor route. Absent: retirement (confirmed none by Rio Times), digital_nomad (Live It discontinued), passive_income, self_employed, study, job_seeker, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -27818,10 +28016,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 309778,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "SRE Embassy of Mexico Washington sheets 'Temporary resident' and 'Permanent resident visa, retiree' (2026, PDFs saved and read 2026-12); Mexperience financial criteria and residency pages (2026-12, fetched); rate 18 MXN per USD (the Mexperience page's rate). passive_income: temporary resident by economic solvency, MXN 83,640 a month after tax over 6 months = USD 4,647, or MXN 1,394,000 average balance over 12 months = USD 77,444 (Washington consulate; other consulates differ by 5 to 10%); remote workers use this route, there is no digital nomad visa. Temporary lasts 1 to 4 years and converts to permanent after 4 years, leads_to_pr true. retirement: permanent resident visa for retired persons or age 62 and over (the sheet says 'officially retired or 62+'), MXN 139,400 a month pension = USD 7,744, or MXN 5,576,000 balance = USD 309,778, age 62 stored, permanent from the start, leads_to_pr true (the 62 age is a Washington sheet condition, retired persons of any age qualify). work_permit: temporary residence with a job offer arranged by the employer through INM, counts toward the 4 years, stored with no threshold, leads_to_pr true. study: temporary student residence, does not count toward permanent residence, no threshold. Absent: self_employed (Mexperience says self employment applications exist but are complex and need a specialist, no threshold read; absent), investor (real estate based residence exists but no amount was read), job_seeker (none). Thresholds are consulate set and vary",
+     "source": "SRE Embassy of Mexico Washington sheets 'Temporary resident' and 'Permanent resident visa, retiree' (2026, PDFs saved and read 2026-12); Mexperience financial criteria and residency pages (2026-12, fetched); rate 18 MXN per USD (the Mexperience page's rate). passive_income: temporary resident by economic solvency, MXN 83,640 a month after tax over 6 months = USD 4,647, or MXN 1,394,000 average balance over 12 months = USD 77,444 (Washington consulate; other consulates differ by 5 to 10%); remote workers use this route, there is no digital nomad visa. Temporary lasts 1 to 4 years and converts to permanent after 4 years, leads_to_pr true. retirement: permanent resident visa for retired persons or age 62 and over (the sheet says 'officially retired or 62+'), MXN 139,400 a month pension = USD 7,744, or MXN 5,576,000 balance = USD 309,778, age 62 stored, permanent from the start, leads_to_pr true (the 62 age is a Washington sheet condition, retired persons of any age qualify). work_permit: temporary residence with a job offer arranged by the employer through INM, counts toward the 4 years, stored with no threshold, leads_to_pr true. study: temporary student residence, does not count toward permanent residence, no threshold. Absent: self_employed (Mexperience says self employment applications exist but are complex and need a specialist, no threshold read; absent), investor (real estate based residence exists but no amount was read), job_seeker (none). Thresholds are consulate set and vary. FIX ROUND 1: investor: SRE Washington sheet 'Residente Temporal (Inversionista)' (2026, PDF read with pdftotext 2026-12): equity of a Mexican company actually paid in of at least MXN 5,576,000 (or Mexican movable or fixed assets of that value, or business activity with 3 IMSS employees), 180 days to 4 years, at 18 MXN per USD = USD 309,778. UMA 2026 is MXN 117.31 a day, so that is about 47,530 UMA days; search excerpts (not fetched) cite 45,850 UMA days for company investment (about MXN 5.38M, USD 299k) and 40,000 or 91,710 UMA days for real estate. Other consulates publish different pesos figures (the reviewer cites about USD 259k Houston and USD 546k Omaha, not read); the Washington figure is the only one read, stored, thresholds are consulate set. Counts toward the 4 years, leads_to_pr true",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -28717,9 +28924,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 10,
+     "value": 7,
      "date": "2026-12",
-     "source": "Conflict. Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12) says naturalisation needs 7 years as a permanent resident, so total about 10 with 3 years to PR; Wikipedia 'Nicaraguan nationality law' (fetched, last edited 2024-08) says 4 years of continuous residence. Stored 10, tier C, single secondary page for the 7 years",
+     "source": "Conflict. Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12) says naturalisation needs 7 years as a permanent resident, so total about 10 with 3 years to PR; Wikipedia 'Nicaraguan nationality law' (fetched, last edited 2024-08) says 4 years of continuous residence. Stored 10, tier C, single secondary page for the 7 years. FIX ROUND 1: Ley 149 Ley de Nacionalidad (nicaragua.justia.com, fetched 2026-12) Art. 7: 'cuatro años continuos' of residence counted from the permanent residence card, with renunciation of the prior nationality; Arts. 8 and 9 give 2 years for Spaniards, reciprocity states, spouses and economic contributors. Total from arrival is PR first (3 years of temporary residence per Globalization Partners Nicaragua, fetched) plus 4 = 7. The older Rio Times figure (7 years as PR, total about 10) is unconfirmed and the 1992 text may have been reformed, so tier C. Earlier text: ",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -28777,10 +28984,28 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12). retirement: pensioner residence, the page gives only a referential USD 1,200 a month from a regional law firm in 2026-01 (the old Law 694 floors of USD 600 and USD 1,000 are no longer the benchmark and no official threshold has replaced them), age not mentioned, one year renewable, no longer leads to permanent residence after the 2024 reform, leads_to_pr false. passive_income: rentista, no current figure given, stored null. Absent: investor (amounts not mentioned), digital_nomad, self_employed, work_permit, study, job_seeker, no page read. Tier C: unofficial and uncertain thresholds",
+     "source": "Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12). retirement: pensioner residence, the page gives only a referential USD 1,200 a month from a regional law firm in 2026-01 (the old Law 694 floors of USD 600 and USD 1,000 are no longer the benchmark and no official threshold has replaced them), age not mentioned, one year renewable, no longer leads to permanent residence after the 2024 reform, leads_to_pr false. passive_income: rentista, no current figure given, stored null. Absent: investor (amounts not mentioned), digital_nomad, self_employed, work_permit, study, job_seeker, no page read. Tier C: unofficial and uncertain thresholds. FIX ROUND 1: work_permit: Globalization Partners Nicaragua page (globalization-partners.com, fetched 2026-12): employer letter showing no qualified local worker, temporary residence 1 year renewable, temporary residents must apply for permanent residence after 3 years, leads_to_pr true. study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -30360,11 +30585,29 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Global Citizen Solutions 'Pensionado visa Panama' and Relofirm 'Retire in Panama' (fetched 2026-12). retirement: Pensionado, lifelong pension USD 1,000 a month (USD 750 with Panama property over USD 100,000), no maximum age, 18 and over, permanent residence from the start, leads_to_pr true. investor: Qualified Investor visa USD 300,000 (Global Citizen Solutions page), immediate PR, leads_to_pr true. Other routes named but amounts not read: Friendly Nations visa, Short-Stay Remote Worker visa and Self-Economic Solvency visa (Relofirm only links them; Expatfocus visa page failed with 403), so digital_nomad, self_employed and work_permit are not stored. Absent: passive_income (no page read), study and job_seeker (none read)",
-     "tier": "B"
+     "source": "Global Citizen Solutions 'Pensionado visa Panama' and Relofirm 'Retire in Panama' (fetched 2026-12). retirement: Pensionado, lifelong pension USD 1,000 a month (USD 750 with Panama property over USD 100,000), no maximum age, 18 and over, permanent residence from the start, leads_to_pr true. investor: Qualified Investor visa USD 300,000 (Global Citizen Solutions page), immediate PR, leads_to_pr true. Other routes named but amounts not read: Friendly Nations visa, Short-Stay Remote Worker visa and Self-Economic Solvency visa (Relofirm only links them; Expatfocus visa page failed with 403), so digital_nomad, self_employed and work_permit are not stored. Absent: passive_income (no page read), study and job_seeker (none read). FIX ROUND 1: work_permit: Kraemer Law 'Panama work permit' (kraemerlaw.com, fetched 2026-12): MITRADEL issues work permits under Executive Decree 6 of 2023-04-13 with seven categories (percentage quotas, special laws, investment, humanitarian, special migration status incl. students, temporary permits); residency must be obtained first through the immigration service; the permit itself is not a residence title and the page ties PR to other conditions (quota worker with two extensions and B/. 850 may apply), so stored leads_to_pr false. Fragomen 2023 alert (fetched) confirms the seven categories. study: the Kraemer page lists students under the special migration status category 6 of work permits, no requirements read, no threshold, leads_to_pr false, tier C",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -36130,11 +36373,29 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Retire in El Salvador 2026' (2026-09, fetched 2026-12), minimum wage USD 408.80 since 2025-06-01. retirement: pensionado, foreign pension of at least 3 minimum wages = USD 1,226 a month (Article 144), no paid work, 90 days a year in the country, leads_to_pr true (PR after 1 year). passive_income: rentista, 4 minimum wages = USD 1,635 a month (USD 2,453 for two or more family members, Article 145), leads_to_pr true. Figures move with the minimum wage. Absent: investor (a USD 1,000,000 bitcoin Freedom Visa appears only in a search summary, no page fetched), digital_nomad (Teleworker visa not on the fetched page), self_employed, work_permit, study, job_seeker, no page read",
-     "tier": "B"
+     "source": "Rio Times 'Retire in El Salvador 2026' (2026-09, fetched 2026-12), minimum wage USD 408.80 since 2025-06-01. retirement: pensionado, foreign pension of at least 3 minimum wages = USD 1,226 a month (Article 144), no paid work, 90 days a year in the country, leads_to_pr true (PR after 1 year). passive_income: rentista, 4 minimum wages = USD 1,635 a month (USD 2,453 for two or more family members, Article 145), leads_to_pr true. Figures move with the minimum wage. Absent: investor (a USD 1,000,000 bitcoin Freedom Visa appears only in a search summary, no page fetched), digital_nomad (Teleworker visa not on the fetched page), self_employed, work_permit, study, job_seeker, no page read. FIX ROUND 1: work_permit: Consortium Legal 'Work permits for foreigners in El Salvador' (2025-07-29, fetched 2026-12): the employer starts DGME temporary residence with work authorisation, and non Central Americans also need an MTPS work permit (90% of staff and 85% of wages for Salvadorans). Globalization Partners El Salvador page (fetched): work permit combined with temporary residence, other nationals can apply for PR after renewing temporary residence 3 consecutive times, so leads_to_pr true. study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -38650,10 +38911,19 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Trinidad and Tobago residency' (fetched 2026-12). work_permit: 5 consecutive years on work permits or a CSME certificate leads to permanent residence, no threshold, leads_to_pr true. The country runs no residence by investment programme per a search summary. Absent: retirement (a search summary cites a Mexican consulate checklist, not a Trinidad route), digital_nomad (nothing found), passive_income, investor, self_employed, study, job_seeker, no page read",
+     "source": "Rio Times 'Trinidad and Tobago residency' (fetched 2026-12). work_permit: 5 consecutive years on work permits or a CSME certificate leads to permanent residence, no threshold, leads_to_pr true. The country runs no residence by investment programme per a search summary. Absent: retirement (a search summary cites a Mexican consulate checklist, not a Trinidad route), digital_nomad (nothing found), passive_income, investor, self_employed, study, job_seeker, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -40685,10 +40955,19 @@
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Moving to Saint Vincent and the Grenadines 2026' (2026-10-07, fetched 2026-12) and search summary of Wheretoemigrate and others on nomad visas. work_permit: non-CARICOM EC$2,400 for 12 months, 6 to 8 weeks processing, leads_to_pr true because 7 consecutive years of temporary residence lead to PR (stored with no threshold). Temporary residence permit (EC$2,400 a year) is the same route. No digital nomad visa found (search summaries say none exists). Citizenship by investment is 'coming soon' with nothing published. Absent: digital_nomad (none exists per summaries), retirement, passive_income, investor, self_employed, study, job_seeker, no page read",
+     "source": "Rio Times 'Moving to Saint Vincent and the Grenadines 2026' (2026-10-07, fetched 2026-12) and search summary of Wheretoemigrate and others on nomad visas. work_permit: non-CARICOM EC$2,400 for 12 months, 6 to 8 weeks processing, leads_to_pr true because 7 consecutive years of temporary residence lead to PR (stored with no threshold). Temporary residence permit (EC$2,400 a year) is the same route. No digital nomad visa found (search summaries say none exists). Citizenship by investment is 'coming soon' with nothing published. Absent: digital_nomad (none exists per summaries), retirement, passive_income, investor, self_employed, study, job_seeker, no page read. FIX ROUND 1: study: stored by the batch ruling (a student permit exists in nearly every country unless a page says foreigners cannot get one). No page read says foreigners cannot study here (G-P visa pages fetched for Jamaica, Trinidad and Tobago, Bahamas, Barbados, Costa Rica, Panama, El Salvador, Guatemala, Honduras, Nicaragua list only work permits and do not exclude students). No page read gives a threshold, so thresholds null, leads_to_pr false, tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
