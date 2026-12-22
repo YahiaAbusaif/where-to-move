@@ -618,6 +618,39 @@
     "lon": 69.1658
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page read covers it. Foreign investment under Taliban rule is unclear and a licence plus local sponsor is usual, general knowledge",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Judgement: Kabul has heavily depleted groundwater, imported electricity and aid-dependent hospitals after 2021 (World Bank blog fetched 2026-12 notes liquidity and aid collapse, no direct statement on services). Not verified on a page, tier C",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Search results of Al Jazeera, NPR, Arab News and KSAT (read 2026-12, page fetches mostly failed): 2026-02 Pakistani strikes on Nangarhar and Paktika, Pakistan claimed 70 fighters then more than 300 Afghan forces killed, UN reported at least 372 Afghan civilians killed in cross-border fighting in the first 3 months of 2026, more Pakistani strikes 2026-06 (13 to 26 killed). With ISKP and internal violence the total on Afghan territory in 12 months is likely above 1,000 but this is the least certain figure, claims come from the warring governments. Tier B, uncertain",
+     "tier": "B"
+    },
     "cpi": {
      "value": 17,
      "date": "2026-12",
@@ -625,12 +658,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian",
+      "caucasus_central_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -20.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2020, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2020
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Afghan nationality law' (fetched 2026-12): Afghans may hold a second nationality since 2001, in conflict with the law, and the legal status after 2021 is unclear. Foreign naturalisers not covered, so restricted at tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "No page read covers it (visaatlas.org/afghanistan and Wikipedia do not). Afghan law has barred foreign ownership of land, general knowledge",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -660,12 +720,104 @@
      "tier": "A",
      "data_year": 2024
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ps",
+       "share": 0.5,
+       "official": true
+      },
+      {
+       "code": "fa",
+       "share": 0.5,
+       "official": true
+      },
+      {
+       "code": "uz",
+       "share": 0.1,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Afghan nationality law' (fetched 2026-12): 5 years of residence on paper, but 'since the Taliban took control in 2021 it is unclear what laws are in place' and the regime is unrecognised; no foreigner is known to have naturalised, so null and tier C",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 29.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Visa Atlas 'Afghanistan' (fetched 2026-12): 8 routes listed, none leads to settlement, no permanent or long-term residence route",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Visa Atlas 'Afghanistan' (fetched 2026-12): 8 routes listed, none leads to settlement, no permanent or long-term residence route",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.99
+     },
+     "date": "2026-12",
+     "source": "Pew Research and CIA estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Visa Atlas 'Afghanistan' (fetched 2026-12): employment visa needs a licensed host and Foreign Ministry approval plus labour permission; recognised-university student visa; business visa (short, no sponsor); continued-stay residence visa at USD 50 a month for holders of service, business, student or crew visas. The page lists no investor visa and no permanent or long-term residence route. Stored: work_permit and study, no thresholds. Absent: digital_nomad, self_employed, retirement, passive_income, investor, job_seeker (none on the page)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "World Bank blog 'Rethinking payments in Afghanistan' https://blogs.worldbank.org/en/endpovertyinsouthasia/rethinking-payments-afghanistan (fetched 2026-12, dated 2023-08-04): Afghanistan is all but cut off from formal international payment channels, international banks de-risk. Pajhwok (fetched 2026-12, 2026-08-13): HesabPay launched a Visa card for online payments abroad, a first, so access is only beginning. Still true",
+     "tier": "B"
     },
     "schools_index": {
      "value": 1.8,
@@ -674,12 +826,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 9.9,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2017, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2017
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 13.4,
@@ -701,6 +865,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "none",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "AFG"
@@ -1125,6 +1301,39 @@
     "lon": 44.5144
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "armenian-lawyer.com 'Armenia Foreign Ownership Rules' (fetched 2026-12) says Armenian entities may be 100% foreign-owned; armenian-lawyer.com overhaul page lists a sole individual entrepreneur route with no partner",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "CFR Global Conflict Tracker 'Tensions Between Armenia and Azerbaijan' (fetched 2026-12): peace agreement initialed 2025-08, not signed or ratified (Azerbaijan demands Armenian constitutional change, July 2026), no casualty figures or border clashes reported for 2025 to 2026. Karabakh war ended 2020 and the 2023-09 offensive. No deaths in the last 12 months found, so not active_war; open unsettled border and treaty, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1024,
      "date": "2026-12",
@@ -1139,12 +1348,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "caucasus_central_asian",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 26.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Armenian nationality law' (fetched 2026-12): dual nationality allowed since 2005, the state is notified; Libertymundo 'Residency in Armenia' agrees",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "armenian-lawyer.com 'Armenia Foreign Ownership Rules' (fetched 2026-12): foreigners freely own apartments, commercial premises and housing plots; only agricultural land is barred",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -1174,12 +1410,124 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "hy",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.4,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Wikipedia 'Armenian nationality law' and Libertymundo 'Residency in Armenia' (fetched 2026-12): 3 years of permanent residence or lawful residence, plus Armenian language and Constitution test. armenian-lawyer.com overhaul page also says the standard route runs on a 3-year qualification. No official page fetched",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 58.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Armenian-lawyer.com 'Armenia immigration law overhaul November 2026' and MFA Armenia residency page https://www.mfa.am/en/residency/ (both fetched 2026-12): permanent permit is 5 years and extendable by 5 more (MFA, no renewal conditions listed, counted as renewed as of right); from the 2026-11-01 reform most applicants need at least 3 of the preceding 5 years on a temporary permit; investors and ethnic Armenians apply directly. The MFA page is official but gives 3 years only for the family route, so tier B",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Armenian-lawyer.com 'Armenia immigration law overhaul November 2026' and MFA Armenia residency page https://www.mfa.am/en/residency/ (both fetched 2026-12): permanent permit is 5 years and extendable by 5 more (MFA, no renewal conditions listed, counted as renewed as of right); from the 2026-11-01 reform most applicants need at least 3 of the preceding 5 years on a temporary permit; investors and ethnic Armenians apply directly. The MFA page is official but gives 3 years only for the family route, so tier B",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.94,
+      "none": 0.03,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Armenia 2011 census (Armenian Apostolic 92.5%) and Pew-type estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": 2532,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 5063,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "armenian-lawyer.com 'Armenia immigration law overhaul November 2026', Libertymundo 'Residency in Armenia' and MFA Armenia residency page (all fetched 2026-12); reform in force since 2026-11-01, only a 1-year temporary permit and a 5-year permanent permit remain. Rate about AMD 395 per USD (page converts AMD 155,950 to USD 395). Self-employed: individual entrepreneur needs AMD 1,000,000 (USD 2,532) in an Armenian bank account or turnover, which is also the remote-worker route (no separate digital nomad permit; remote work for foreign clients needs no work permit). Investor: company shareholder AMD 2,000,000 (USD 5,063) capital; investor permanent-residence thresholds unpublished, USD 150,000 figures online were a 2022 draft never enacted. Work permit: labour market test abolished, annual quota replaces it, no income test. Study: temporary permit ground. leads_to_pr True for the work, business and investor grounds (temporary permit time counts toward the 3 of 5 years), study stored False. Absent: digital_nomad (no separate permit), retirement, passive_income and job_seeker (the permit grounds on mfa.am and the overhaul page are employment, business, study, family, volunteer, scientific). Implementing acts such as quotas were unpublished, so thresholds may change",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.8,
@@ -1188,12 +1536,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 22.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 12.9,
@@ -1215,6 +1575,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "ARM"
@@ -1833,6 +2205,38 @@
     "lon": 49.8352
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Chambers 'Investing in 2026, Azerbaijan' and Caspian Legal Center FAQ (fetched 2026-12): national treatment, LLC with no minimum capital, no local partner condition stated, 100% foreign-owned domestic companies exist; only banking and insurance carry caps",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "CFR Global Conflict Tracker (fetched 2026-12): peace agreement with Armenia initialed 2025-08, unsigned, Baku demands Armenian constitutional change (July 2026); no casualty figures or border clashes reported 2025 to 2026. Karabakh war 2020 and offensive 2023-09. No deaths in the last 12 months found, so tension, not active_war",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 798,
      "date": "2026-12",
@@ -1847,12 +2251,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "caucasus_central_asian",
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Azerbaijani nationality law' (fetched 2026-12): Azerbaijan does not recognise dual nationality; criminal liability for holding another nationality abolished in 2020",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Caspian Legal Center FAQ 'Buying property' https://www.caspianlegalcenter.az/faq/category/buying-property (fetched 2026-12): foreigners may buy apartments and houses without permission or residency, but not land (lease only); a 100% foreign-owned local company may own land",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -1882,12 +2313,123 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "az",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Azerbaijani nationality law' (fetched 2026-12): at least 5 years of continuous residence counted from the start of the permanent residence permit, which itself follows 2 years of temporary residence (migration.gov.az), so 7 years in total. Wikipedia text last amendment 2020, no official nationality page fetched",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 64.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "State Migration Service of Azerbaijan, 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): permanent residence needs at least 2 years of temporary residence on the listed grounds; the permit is issued for 5 years and can be extended for another 5 years with no limit on extensions and no re-test of the original ground listed, counted as renewed as of right. Language and law test applies (exempt aged 65 and over)",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "State Migration Service of Azerbaijan, 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): permanent residence needs at least 2 years of temporary residence on the listed grounds; the permit is issued for 5 years and can be extended for another 5 years with no limit on extensions and no re-test of the original ground listed, counted as renewed as of right. Language and law test applies (exempt aged 65 and over)",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.97,
+      "christian": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 58800,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "State Migration Service 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): 20+ grounds. Rate about AZN 1.70 per USD. Investor: real estate worth AZN 100,000 (USD 58,800; the checklist note on the same page says AZN 200,000, so the figure is inconsistent), or a bank deposit of AZN 100,000, or investment of AZN 500,000 (USD 294,000), lowest stored 58800; permit up to 3 years for investors. Work permit and highly qualified specialist grounds, no income threshold. Entrepreneurship ground (self_employed) turnover set by the Ministry of Economy, amount not stated, so tier B with null income. Study: full-time education ground. All temporary grounds except study feed the 2-year path to permanent residence. Absent: digital_nomad, retirement, passive_income, job_seeker (not among the grounds on the official page; veles-club.com fetch failed)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.9,
@@ -1896,12 +2438,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 22.9,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.5,
@@ -1923,6 +2477,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "AZE"
@@ -2333,6 +2899,38 @@
     "lon": 90.3944
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Legalseba (fetched 2026-12) covers foreign equity amounts but no ownership cap; globalpropertyguide 403 and gratanet Bangladesh page 404. Foreign investors may hold 100% of a company under the Foreign Private Investment Act, general knowledge",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Search results of ACLED, Al Jazeera, Arab News (read 2026-12): political violence only, ACLED at least 18 killed in about 80 acts around the 2026-02 election, MSF-linked monitor at least 14 in 2026-03, Odhikar nearly 300 since Hasina's fall in 2024-08. Far under 1,000 deaths in 12 months and no armed conflict dyad on the territory, so none. Borderline, political violence continues under the 2026 government",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 716,
      "date": "2026-12",
@@ -2347,12 +2945,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -30.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Bangladeshi nationality law' (fetched 2026-12): dual citizenship allowed only for a list of 101 selected countries (by 2023-02) for people of Bangladeshi origin; foreign naturalisers must renounce, so restricted",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page read states it: Legalseba and Imidaily (fetched 2026-12) do not cover property, globalpropertyguide.com Bangladesh page returned 403. Foreigners generally need approval and cannot buy land freely, general knowledge",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -2382,12 +3006,110 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "bn",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Bangladeshi nationality law' (fetched 2026-12): 5 years of legal residence, good character, Bengali, discretionary with an oath. Legalseba (fetched 2026-12) says 5 years of continuous lawful PR residence, so ordinary residents on work permits rarely qualify. No official page fetched",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 49.1,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Legalseba 'Bangladesh investment visa, PR and citizenship' and Imidaily 'Bangladesh investor residence' (both fetched 2026-12): PR needs USD 200,000 or more, 'no expiry as long as the capital stays invested', the former USD 75,000 tier discontinued. Status that needs the investment kept, so not PR under the rubric. No other route to PR found",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Legalseba 'Bangladesh investment visa, PR and citizenship' and Imidaily 'Bangladesh investor residence' (both fetched 2026-12): PR needs USD 200,000 or more, 'no expiry as long as the capital stays invested', the former USD 75,000 tier discontinued. Status that needs the investment kept, so not PR under the rubric. No other route to PR found",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.91,
+      "hindu": 0.08,
+      "buddhist": 0.01
+     },
+     "date": "2026-12",
+     "source": "Bangladesh 2022 census (Muslim 91.1%, Hindu 7.95%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 100000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Legalseba and Imidaily (fetched 2026-12): Private Investor (PI) visa USD 100,000 foreign equity (Legalseba adds USD 40,000 remitted personally; Imidaily says USD 75,000 wired), 1 to 2 years, work permit tied to it, renewable while the investment stays; lowest stored 100000, leads_to_pr False. A Daily Sun search excerpt (2026-09) says the new Visa Policy 2026 has 34 categories and an investor visa at USD 100,000. Work permit through BIDA, study visas exist (general knowledge, no thresholds). Absent: digital_nomad, self_employed (covered by the investor route), retirement, passive_income, job_seeker (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.3,
@@ -2396,12 +3118,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 6.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.8,
@@ -2423,6 +3157,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "many",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BGD"
@@ -4020,6 +4766,38 @@
     "lon": 89.6337
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Search excerpt of the World Bank 'Bhutan attracting FDI' note and the 2025 FDI Rules: foreign investment mostly through joint ventures, 100% only in selected service sectors, a negative list of 16 areas. Pages not fetched (fetch of the PDFs not attempted, Visa Atlas does not cover it), so tier C; a small consultancy or cafe would need a local partner",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No armed conflict on territory: UCDP lists none for Bhutan (general knowledge, not re-fetched); the Doklam standoff of 2017 ended without deaths and no clashes with China since; no deaths in the last 12 months known",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 604,
      "date": "2026-12",
@@ -4034,12 +4812,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -15.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Bhutanese nationality law' (fetched 2026-12): citizens who acquire a foreign citizenship cease to be citizens of Bhutan, no dual citizenship",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "No page read states it: Visa Atlas and Wikipedia do not cover property, globalpropertyguide.com Bhutan page returned 403. A World Bank note in search results (excerpt) says foreign investors may buy land for projects; individual home ownership by foreigners is not allowed, general knowledge",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -4069,12 +4873,111 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "dz",
+       "share": 0.6,
+       "official": true
+      },
+      {
+       "code": "tsj",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "ne",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.4,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Bhutanese nationality law' (fetched 2026-12): non-Bhutanese need 20 years of residence on the census register and be 21 (15 for government employees); foreigners are not on the census and are practically never naturalised, so null",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 90.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Visa Atlas 'Bhutan' (fetched 2026-12): six routes (tourist, business, work permit, student, dependent, residence permit), none leads to settlement, no permanent residence. Wikipedia 'Bhutanese nationality law' (fetched 2026-12) has no PR either",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Visa Atlas 'Bhutan' (fetched 2026-12): six routes (tourist, business, work permit, student, dependent, residence permit), none leads to settlement, no permanent residence. Wikipedia 'Bhutanese nationality law' (fetched 2026-12) has no PR either",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.75,
+      "hindu": 0.23,
+      "muslim": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Visa Atlas 'Bhutan' (fetched 2026-12): work permit (employer gets Labour approval first, then immigration permit, sponsor required), student visa (institution-led), dependent permit, residence permit for marriage and certain categories. All temporary and sponsor-led. Absent: digital_nomad, self_employed, retirement, passive_income, investor, job_seeker (none on the page; Bhutan has no investor residence). No thresholds exist for the stored routes",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.9,
@@ -4083,12 +4986,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 13.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.2,
@@ -4110,6 +5025,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "one",
+      "jewish": "none",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BTN"
@@ -10276,30 +11203,35 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Gratanet (fetched 2026-12): no general equity caps, a foreigner may own 100% of an LLC or JSC; only state-reserved sectors and agricultural land are limited",
+     "tier": "B"
     },
     "climate": {
      "value": [
-      "mild",
       "warm_hot",
-      "cold"
+      "mild"
      ],
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
      "tier": "B"
     },
     "coast": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Georgia: Russian occupied Abkhazia and South Ossetia since 2008 with a ceasefire line and borderisation incidents, no armed conflict deaths in the last 12 months known (UCDP lists no active conflict dyad, general knowledge, not re-fetched), so tension as a serious open territorial conflict",
+     "tier": "B"
     },
     "cost_single_usd": {
      "value": 991,
@@ -10321,7 +11253,7 @@
       "eastern_european"
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "currency_change_5y_pct": {
@@ -10334,20 +11266,20 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Georgian nationality law: renounce unless granted by presidential decree",
-     "tier": "C"
+     "source": "Matsne Organic Law on Georgian Citizenship Art. 3(3), 17, 21-1 (fetched 2026-12): dual citizenship only by presidential grant (exceptional merit, investment) or prior state consent to retain; no general right",
+     "tier": "A"
     },
     "foreign_job_openness": {
      "value": 1,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Foreigners may buy non-agricultural property; agricultural land is restricted",
-     "tier": "C"
+     "source": "Gratanet 'Foreign ownership restrictions in Georgia' (fetched 2026-12): no restriction on residential or commercial real estate for foreign entities; agricultural land barred for foreign legal entities, with a government-approved investment plan exception. OECD summary also notes an agricultural land ban. Homes are free",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -10381,45 +11313,35 @@
      "value": [
       {
        "code": "ka",
-       "share": 0.88,
+       "share": 0.9,
        "official": true
       },
       {
        "code": "ru",
-       "share": 0.5,
+       "share": 0.3,
        "official": false
       },
       {
        "code": "en",
-       "share": 0.2,
-       "official": false
-      },
-      {
-       "code": "az",
-       "share": 0.06,
-       "official": false
-      },
-      {
-       "code": "hy",
-       "share": 0.04,
+       "share": 0.15,
        "official": false
       }
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "mountains": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
     },
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Georgian nationality law summaries: about 10 years of residence",
-     "tier": "C"
+     "source": "Matsne Organic Law on Georgian Citizenship Art. 12(1)(a) and sda.gov.ge citizenship page (fetched 2026-12): 10 consecutive years of lawful residence plus language, history and law test, and a job, real estate or business in Georgia. 5 years for spouses and stateless persons. Matsne lists amendments dated 2026-06 and 2026-12 whose content was not shown",
+     "tier": "A"
     },
     "political_stability_pct": {
      "value": 56.9,
@@ -10431,35 +11353,46 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Immigration guides (gegidze.com, visaatlas.org): permanent residence after 6 years on residence permits; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12): after 6 years of continuous temporary residence apply for permanent residence, valid 11 years and renewable; counted as renewed as of right (page gives no renewal conditions, so tier B not A). sda.gov.ge residence pages fetch failed (DNS), so no official page",
+     "tier": "B"
     },
     "pr_years": {
      "value": 6,
      "date": "2026-12",
-     "source": "Immigration guides: 6 years on permits, visa-free time does not count",
-     "tier": "C"
+     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12): after 6 years of continuous temporary residence apply for permanent residence, valid 11 years and renewable; counted as renewed as of right (page gives no renewal conditions, so tier B not A). sda.gov.ge residence pages fetch failed (DNS), so no official page",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "muslim": 0.11
+      "christian": 0.87,
+      "muslim": 0.11,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
-     "tier": "B"
+     "source": "Georgia 2014 census (Orthodox 83.4%, Muslim 10.7%, Armenian Apostolic 2.9%), general knowledge, to verify",
+     "tier": "C"
     },
     "religious_restrictions": {
-     "value": "none",
+     "value": "some",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
     },
     "residence_routes": {
      "value": [
       {
+       "type": "digital_nomad",
+       "min_income_usd_month": 233,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "self_employed",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 1540,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -10470,7 +11403,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 100000,
+       "min_investment_usd": 150000,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -10490,18 +11423,18 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Immigration guides: work permit plus Right to Work from March 2026, investment or property residence from about USD 100,000, individual entrepreneur; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12) and IMI Daily 'Georgia to hike property-based investor visa' (fetched 2026-12). Rate assumed 2.7 GEL per USD. Remote work: Special Labour Activity Permit needed from 2026-03-01 for freelancers and remote workers, income 5 times the subsistence minimum (about GEL 630 a month, USD 233) or GEL 50,000 turnover a year, so digital_nomad income 233; visa-free stay up to 365 days for about 94 nationalities is not a permit. Self-employed: register an individual entrepreneur or LLC, turnover at least GEL 50,000 a year (USD 18,500, USD 1,540 a month). Investor: property of USD 150,000 (raised from USD 100,000 on 2026-03-01) gives a renewable 1-year permit, or USD 300,000 gives a 5-year permit, lowest stored 150000. Work permit: employer turnover over GEL 50,000 per foreign employee. Study: D3 visa then permit renewed yearly up to 5 years. IT residency permit (since 2025-09) is a work variant. Whether the property and study time counts toward the 6 years is not stated; leads_to_pr True for employment, business and investor (temporary permits), False for study. Absent: retirement, passive_income and job_seeker (no such permit on the Libertymundo page, which lists retirees only as a profile). Tier B secondary page, sda.gov.ge fetch failed",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "schools_index": {
@@ -10511,6 +11444,12 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 25.0,
      "date": "2026-12",
@@ -10519,9 +11458,9 @@
      "data_year": 2024
     },
     "transport_index": {
-     "value": 4,
+     "value": 6,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "unemployment_pct": {
@@ -10547,12 +11486,14 @@
     },
     "worship_access": {
      "value": {
-      "christian": "many",
       "muslim": "some",
-      "jewish": "some"
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
      },
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     }
    },
@@ -13123,6 +14064,39 @@
     "lon": 77.2089
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Wikipedia 'Foreign direct investment in India' (fetched 2026-12) lists 100% automatic-route sectors but does not address a small foreign-owned consultancy or cafe, and gratanet.com India page returned 404. An ordinary services company is under the automatic route at 100%, from general knowledge",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Counted for the whole country. Manipur: HRW 'India: renewed ethnic violence in Manipur' (fetched 2026-12): 34 dead in Naga-Kuki-Zo violence since 2026-02, more than 260 since 2023-05. Maoist areas: PIB 'Naxal-free India' (2026-08-01, read via PDF): LWE fatalities down from 310 in 2014 to 11 in 2026 to 29 July, India declared effectively free of Naxalism on 2026-03-31. Kashmir: indianmasterminds.com (fetched 2026-12, SATP data to 2026-10-31): 2 civilians, 2 security personnel and 23 militants dead in 2026. Total on territory in the last 12 months is a few hundred, far under 1,000, but several smaller armed conflicts are still open (Manipur, Kashmir), so tension. India-Pakistan clashes were in 2025-05, more than 12 months ago",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 569,
      "date": "2026-12",
@@ -13137,12 +14111,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -15.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Indian nationality law' (fetched 2026-12): naturalised and registered citizens must give up previous nationalities, a citizen who acquires a foreign citizenship loses Indian citizenship; OCI is not citizenship",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "RBI FAQ 'Purchase of Immovable Property' https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=117 (fetched 2026-12): foreign nationals resident in India may acquire immovable property (not agricultural land, per FEMA rules), non-residents only lease up to 5 years or inherit, citizens of Pakistan, Bangladesh, Sri Lanka, Afghanistan, China, Iran, Nepal, Bhutan and others need RBI permission. Restricted by residence and nationality",
+     "tier": "A"
     },
     "forests": {
      "value": false,
@@ -13172,12 +14172,127 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "hi",
+       "share": 0.55,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.15,
+       "official": true
+      },
+      {
+       "code": "bn",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 12,
+     "date": "2026-12",
+     "source": "Wikipedia 'Indian nationality law' (fetched 2026-12): 11 of the previous 14 years plus the 12 months before applying, 12 years in all (6 years for some minorities from Afghanistan, Bangladesh and Pakistan who arrived before 2015, a different group). Page cites sources to 2023, no official page fetched",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 55.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Wikipedia 'Indian nationality law' (fetched 2026-12) does not discuss permanent residence; Mackrell 'India golden visa' (fetched 2026-12): India offers no golden visa, only an investor Permanent Residency Status valid 10 years, renewable for 10 more subject to no adverse notice, tied to INR 100,000,000 invested and 20 jobs created, so a renewable permit and not as of right. Ordinary foreigners have no permanent residence; OCI is only for people of Indian origin",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Indian nationality law' (fetched 2026-12) does not discuss permanent residence; Mackrell 'India golden visa' (fetched 2026-12): India offers no golden visa, only an investor Permanent Residency Status valid 10 years, renewable for 10 more subject to no adverse notice, tied to INR 100,000,000 invested and 20 jobs created, so a renewable permit and not as of right. Ordinary foreigners have no permanent residence; OCI is only for people of Indian origin",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "hindu": 0.79,
+      "muslim": 0.15,
+      "christian": 0.02,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "India 2011 census (Hindu 79.8%, Muslim 14.2%, Christian 2.3%, Sikh 1.7%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 1111000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": [
+        "PK"
+       ]
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": 2083,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Mackrell 'India golden visa' (fetched 2026-12): investor PRS INR 100,000,000 within 18 months (about USD 1,111,000 at INR 90 per USD, assumed), B-4 visa first, 10 years renewable, 20 jobs a year, Pakistani nationals excluded, leads_to_pr False (renewable permit). Business visa with FRRO residence permit (not for money lending, petty trade or employment, up to 10 years): self_employed, no amount stated. Employment visa: a search excerpt (not fetched, fetch failed: indianvisaonline.gov.in 404 and expatfocus.com 403) gives a minimum salary of USD 25,000 a year (USD 2,083 a month), up to 5 years, extendable, sponsor-bound. Student visas exist (general knowledge). Absent: digital_nomad (none exists), retirement (none found), passive_income (none), job_seeker (none), and no route leads to PR for ordinary foreigners. Tier C because the employment figure is excerpt only and the business route has no amount",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.3,
@@ -13186,12 +14301,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 6.9,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2022, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2022
+    },
+    "transport_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.2,
@@ -13213,6 +14340,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "many",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "IND"
@@ -15175,6 +16314,39 @@
     "lon": 74.5667
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Gratanet Kyrgyzstan page (fetched 2026-12): foreign participants may own 100% of shares without a local partner, strategic sectors excepted",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Fergana Agency 'Kyrgyzstan-Tajikistan Border Treaty Comes into Force' (fetched 2026-12): treaty signed 2025-03-13, protocol 2025-03-31, checkpoints reopened, no clashes or deaths mentioned; last deadly border clashes 2021-04 and 2022-09 (more than 3 years ago, general knowledge); no deaths in the last 12 months found, so none",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 839,
      "date": "2026-12",
@@ -15189,12 +16361,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "caucasus_central_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -11.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Dualcitizenship.com 'Kyrgyzstan' (fetched 2026-12): dual citizenship only with Russia by treaty or by presidential approval. Imidaily says recognised in principle except for citizens of China, Kazakhstan, Tajikistan and Uzbekistan; Economist.kg (fetched 2026-12) reports 2026-06 Decree 219 requiring proof of leaving the previous citizenship for former citizens of neighbouring states. Sources conflict, so restricted",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Gratanet 'Foreign ownership restrictions in Kyrgyzstan' (fetched 2026-12): foreigners cannot own agricultural land, but may own buildings and structures; special zones restricted. Homes are open",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -15217,12 +16415,115 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ky",
+       "share": 0.75,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.5,
+       "official": true
+      },
+      {
+       "code": "uz",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Dualcitizenship.com 'Kyrgyzstan' (fetched 2026-12): 5 years of continuous residence, Kyrgyz language and integration; spouses 5 years of residence. Decree No. 219 of 2026-06-17 changes procedure (Economist.kg, fetched 2026-12), no change to the years found. Wikipedia pages for Kyrgyzstan nationality law returned 404. Imidaily says investors about 2 years",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 65.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Imidaily 'Kyrgyzstan investment visa' (fetched 2026-12): an approved investor (at least KGS 10 million, about USD 114,000, in the past 3 years) is granted permanent residency after a one-month check. The expatexchange.com guide (fetch returned 403) and a search excerpt say a permanent permit follows about 5 years on temporary permits. Renewal terms not read, tier B",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Imidaily 'Kyrgyzstan investment visa' (fetched 2026-12): an approved investor (at least KGS 10 million, about USD 114,000, in the past 3 years) is granted permanent residency after a one-month check. The expatexchange.com guide (fetch returned 403) and a search excerpt say a permanent permit follows about 5 years on temporary permits. Renewal terms not read, tier B",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.9,
+      "christian": 0.07,
+      "none": 0.02
+     },
+     "date": "2026-12",
+     "source": "Kyrgyzstan 2009 census and Pew-type estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 114000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Imidaily 'Kyrgyzstan investment visa' and 'Central Asia golden visa guide' (fetched 2026-12). Rate about KGS 87.7 per USD (page: KGS 10 million is about USD 114,000). Investor: KGS 10 million into industry, farming, banking, education, ICT and similar sectors within 3 years, no passive investment, leads to permanent residency. Ordinary work permit and study permits exist (not read, no thresholds). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker (Imidaily states no other routes; expatexchange fetch failed with 403). Tier B on one secondary source",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.0,
@@ -15231,12 +16532,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 21.9,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.5,
@@ -15258,6 +16571,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "KGZ"
@@ -16073,6 +17398,39 @@
     "lon": 71.4333
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Uppersetup 2026 real estate guide (fetched 2026-12) describes Kazakh LLPs with 100% foreign capital, so no local partner is needed, but no page states the rule directly. gratanet.com Kazakhstan page returned 404 and the Chambers real estate guide returned 404, so tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No armed conflict on territory: UCDP lists none for Kazakhstan; January 2022 unrest ended with order restored (general knowledge, not re-fetched, tier B by convention); no deaths in the last 12 months known",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 916,
      "date": "2026-12",
@@ -16087,12 +17445,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "caucasus_central_asian",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -20.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Kazakhstani nationality law', Uppersetup and Imidaily (fetched 2026-12): dual citizenship prohibited, naturalising means renouncing the previous one",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Uppersetup 'Buying real estate in Kazakhstan as a foreigner 2026' (fetched 2026-12): housing in personal ownership is only clearly open to permanent-residence holders (Law on Legal Status of Foreigners Art. 9); non-residential property open; agricultural land barred (Land Code Art. 24, moratorium to 2026-12-31)",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -16122,12 +17507,133 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "kk",
+       "share": 0.85,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.85,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Kazakhstani nationality law' and Uppersetup 2026 guide (fetched 2026-12): 5 years of lawful residence (permanent), 3 years for spouses. Imidaily counts about 7 years in practice via the investor path (2 to permanent residence plus 5). Wikipedia sources are from 2024-03, no official page fetched",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 62.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Imidaily 'What Central Asia's New Golden Visas Actually Deliver', Uppersetup 'Kazakhstan residence permits in 2026' and gov.kz 'Who can obtain residence permit' (all fetched 2026-12): permanent residence authorisation then a residence card valid 10 years (Tengrinews, fetched 2026-12), held while the holder spends 183 days a year in the country, no re-test of the original ground, counted as renewed as of right. Permanent residence comes about 2 years after the 10-year A6 investor visa; the 2026 points pilot (14 Feb to 31 Dec 2026) and the Astana Hub digital nomad residence grant it directly. No official page lists the years, so tier B",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Imidaily 'What Central Asia's New Golden Visas Actually Deliver', Uppersetup 'Kazakhstan residence permits in 2026' and gov.kz 'Who can obtain residence permit' (all fetched 2026-12): permanent residence authorisation then a residence card valid 10 years (Tengrinews, fetched 2026-12), held while the holder spends 183 days a year in the country, no re-test of the original ground, counted as renewed as of right. Permanent residence comes about 2 years after the 10-year A6 investor visa; the 2026 points pilot (14 Feb to 31 Dec 2026) and the Astana Hub digital nomad residence grant it directly. No official page lists the years, so tier B",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.7,
+      "christian": 0.2,
+      "none": 0.09
+     },
+     "date": "2026-12",
+     "source": "Kazakhstan 2021 census (Muslim 69.3%, Christian 17.2%) and Pew-type estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 300000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Imidaily Central Asia golden visa guide, Uppersetup 'Kazakhstan residence permits in 2026' and Tengrinews (fetched 2026-12). Rate about KZT 520 per USD, assumed. Investor: A6 visa, more than USD 300,000 into Kazakh company capital or listed securities, a renewable 10-year permit, PR after about 2 years, so leads_to_pr True. AIFC investment tax residency from USD 60,000 gives a 5-year visa, not stored (not clearly a residence permit). Digital nomad: Astana Hub Digital Nomad Residency (a permanent-residence pilot until 2026-12-31, no income threshold; Neo Nomad B12-1 visa up to 1 year, USD 3,000 a month in ministry guidance, not in rules), so income null and tier C. Work permit: permanent residents work without a permit, other foreigners need a labour permit, no income test. Self-employed: business immigrant temporary permit exists (Chambers/Mondaq title), thresholds not read. Study: student visa and temporary permit. Absent: retirement, passive_income, job_seeker (not found on any page read; the gov.kz page lists the permanent-residence grounds as permanent-residence visa, investor visa, in-demand profession, visa-free nationals, refugees, ethnic Kazakhs)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.9,
@@ -16136,12 +17642,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 17.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.8,
@@ -16163,6 +17681,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "KAZ"
@@ -16873,6 +18403,38 @@
     "lon": 79.8606
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read states the ownership rule: internationalinvestment.biz (fetched 2026-12) mentions only 10% voting share and foreign branches, globalpropertyguide.com Sri Lanka returned 403 and gratanet Sri Lanka 404. Foreigners may own 100% of most companies under the Board of Investment regime, general knowledge",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No armed conflict on territory: the civil war ended 2009 (more than 3 years ago); no UCDP conflict for Sri Lanka in the last 12 months (general knowledge, not re-fetched); no deaths in armed conflict known",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 674,
      "date": "2026-12",
@@ -16887,12 +18449,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -38.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Sri Lankan nationality law' (fetched 2026-12): dual citizenship by retention or resumption of Sri Lankan citizenship with ministerial approval, one other nationality at most; not open to foreign naturalisers",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Internationalinvestment.biz 'Sri Lanka residence by investment' (fetched 2026-12): foreign land purchases banned in 2014 with exceptions; condominiums above ground floor allowed for foreigners, full price remitted from abroad; leases up to 99 years (general knowledge)",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -16922,12 +18510,125 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "si",
+       "share": 0.75,
+       "official": true
+      },
+      {
+       "code": "ta",
+       "share": 0.3,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Sri Lankan nationality law' (fetched 2026-12): the law 'does not provide a general pathway to naturalisation' based on residence; only spouses (1 year) and discretionary grants, so null",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 64.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Internationalinvestment.biz 'Sri Lanka residence by investment' (fetched 2026-12): the Individual Investor Residence Visa is a 5 or 10 year permit that needs the investment kept and reviewed every 2 years; the page body does not discuss permanent residence. Visa Atlas and the immigration.gov.lk digital nomad PDF show no PR route either. Wikipedia 'Sri Lankan nationality law' offers no residence-based route",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Internationalinvestment.biz 'Sri Lanka residence by investment' (fetched 2026-12): the Individual Investor Residence Visa is a 5 or 10 year permit that needs the investment kept and reviewed every 2 years; the page body does not discuss permanent residence. Visa Atlas and the immigration.gov.lk digital nomad PDF show no PR route either. Wikipedia 'Sri Lankan nationality law' offers no residence-based route",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.7,
+      "hindu": 0.13,
+      "muslim": 0.1,
+      "christian": 0.07
+     },
+     "date": "2026-12",
+     "source": "Sri Lanka 2012 census (Buddhist 70.2%, Hindu 12.6%, Muslim 9.7%, Christian 7.4%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 2000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 18,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 100000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Department of Immigration and Emigration 'Digital Nomad Visa Category' https://www.immigration.gov.lk/content/files/visa/digital_nomad/Digital%20Nomad%20Visa%20Category.pdf (read 2026-12 from the PDF): age 18+, remote work or own foreign business, USD 2,000 a month remittance for the main applicant, 1 year, extendable with tax registration, no local work, no PR. Investor: internationalinvestment.biz (fetched 2026-12) says the Individual Investor Residence Visa from 2025-10 needs USD 100,000 for 5 years and USD 200,000 for up to 10 years (replacing Golden Paradise, whose immigration.gov.lk page returned 503). Retirement: Visa Atlas 'My Dream Home' (fetched 2026-12) says the scheme is renewal-only for existing holders, a new permit has not been established (USD 15,000 fixed deposit and USD 1,500 a month for renewals), so absent for a new mover. Work permit (employment visa) and study visas exist (general knowledge, no thresholds read). Absent: self_employed, passive_income, job_seeker (not found). Investor tier B (secondary page) so routes stored at B",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.3,
@@ -16936,12 +18637,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 12.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.0,
@@ -16963,6 +18676,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "many",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "LKA"
@@ -20850,6 +22575,38 @@
     "lon": 73.5083
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Visa Atlas and IMI Daily (fetched 2026-12) say nothing on ownership; globalpropertyguide 403. Small ordinary businesses are reserved to citizens and foreign investment needs minimum capital and sector approval, general knowledge",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No armed conflict on territory: UCDP lists none for the Maldives (general knowledge, not re-fetched); no deaths in armed conflict known",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1553,
      "date": "2026-12",
@@ -20864,12 +22621,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -0.2,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Maldivian nationality law' (fetched 2026-12): naturalisation criteria require renouncing any other citizenship, although Maldivians keep theirs on acquiring another",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "IMI Daily (fetched 2026-12) says the planned investor visa is tied to luxury real estate but gives no title rules; globalpropertyguide.com Maldives page returned 403. Foreigners cannot own land, only lease (general knowledge)",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -20899,6 +22682,35 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "dv",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.4,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 12,
+     "date": "2026-12",
+     "source": "Wikipedia 'Maldivian nationality law' (fetched 2026-12): 12 years of continuous residence, and the applicant must be Muslim (the constitution: a non-Muslim may not become a citizen), so only Muslims can naturalise. Page last edited 2026-03",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 67.0,
      "date": "2026-12",
@@ -20906,12 +22718,82 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Visa Atlas 'Maldives' (fetched 2026-12): seven routes (work, business, meeting, marriage, resident, dependent, sponsorship declaration), none leads to settlement, no permanent residence. IMI Daily 'Maldives to launch investor visa' (fetched 2026-12): investor visa is a renewable 5-year permit, not PR",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Visa Atlas 'Maldives' (fetched 2026-12): seven routes (work, business, meeting, marriage, resident, dependent, sponsorship declaration), none leads to settlement, no permanent residence. IMI Daily 'Maldives to launch investor visa' (fetched 2026-12): investor visa is a renewable 5-year permit, not PR",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.99
+     },
+     "date": "2026-12",
+     "source": "Constitution (Sunni Islam state religion) and Pew estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Visa Atlas 'Maldives' (fetched 2026-12, verified 2026-06): Work Visa employer-sponsored; Resident Visa for eligible family members of citizens and qualifying Corporate Resident Visa investors (investor threshold not stated, so null and tier C). IMI Daily (fetched 2026-12): a real-estate investor visa (about USD 250,000 in other sources, 5-year renewable, announced 2025-07 with Henley and Partners) had no published amount or launch date, so not stored separately. The government is only considering a remote work visa. Absent: digital_nomad (not launched), self_employed, retirement, passive_income, job_seeker, study (not on the Visa Atlas page)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 26.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.5,
@@ -20933,6 +22815,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "none",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "MDV"
@@ -22479,6 +24373,39 @@
     "lon": 85.32
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Nitipartners 'Foreign investor visa Nepal 2026' (fetched 2026-12): foreign investment needs FDI approval under FITTA 2075 and a minimum of NPR 20 million, no ownership cap stated. 100% foreign ownership is allowed by FITTA, general knowledge, so tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No armed conflict on territory: the Maoist civil war ended 2006 (more than 3 years ago); UCDP lists no conflict for Nepal in the last 12 months (general knowledge, not re-fetched); the 2025-09 protests caused deaths but not armed conflict",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 716,
      "date": "2026-12",
@@ -22493,12 +24420,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -14.9,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Nepali nationality law' (fetched 2026-12): total prohibition on dual nationality, a citizen who acquires foreign citizenship loses Nepali citizenship (2006 Act s.10)",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "No page read states it: nitipartners and Imidaily (fetched 2026-12) do not address property; globalpropertyguide.com Nepal page returned 403. Foreigners cannot own land or buildings in their own name, general knowledge",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -22521,12 +24474,126 @@
      "tier": "A",
      "data_year": 2016
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ne",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.2,
+       "official": false
+      },
+      {
+       "code": "mai",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 15,
+     "date": "2026-12",
+     "source": "Wikipedia 'Nepali nationality law' and Imidaily 'Nepal retiree residence' (fetched 2026-12): at least 15 consecutive years of residence, Nepali language, good character; foreigners are rarely granted it and must give up their other citizenship, so a weak path, but the law has one",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 57.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Imidaily 'Nepal retiree residence' (fetched 2026-12): Nepal does not offer traditional permanent residency for foreigners, longer stays are renewable one-year residence visas. Nitipartners (fetched 2026-12) says nothing on PR for the investor visa",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Imidaily 'Nepal retiree residence' (fetched 2026-12): Nepal does not offer traditional permanent residency for foreigners, longer stays are renewable one-year residence visas. Nitipartners (fetched 2026-12) says nothing on PR for the investor visa",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "hindu": 0.81,
+      "buddhist": 0.08,
+      "muslim": 0.05,
+      "other": 0.04,
+      "christian": 0.02
+     },
+     "date": "2026-12",
+     "source": "Nepal 2021 census (Hindu 81.2%, Buddhist 8.2%, Muslim 5.1%, Kirat 3.2%, Christian 1.8%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1667,
+       "min_funds_usd": 20000,
+       "min_investment_usd": null,
+       "min_age": 60,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 100000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Imidaily 'Nepal retiree residence' (fetched 2026-12): age 60+, USD 20,000 bank balance, regular income at least USD 20,000 a year (USD 1,667 a month), 1 year renewable with USD 20,000 local spending, no PR. Nitipartners 'Foreign investor visa Nepal 2026' (fetched 2026-12): residential visa for investors who bring in at least USD 100,000, USD 1,200 a year; wider FDI approval minimum NPR 20 million. Work permit (Department of Labour) and study visas exist (general knowledge, no thresholds read). Absent: digital_nomad (none), self_employed (covered by investor visa), passive_income (the retiree income test is the nearest), job_seeker (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.3,
@@ -22535,12 +24602,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 13.9,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2023
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 10.5,
@@ -22562,6 +24641,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "many",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "NPL"
@@ -23400,6 +25491,38 @@
     "lon": 73.0369
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Imidaily Pakistan investor visa page (fetched 2026-12) cites the Foreign Investment Protection Act, which allows 100% foreign ownership in most sectors, but no page read states it directly. invest.gov.pk 403",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Dawn 'July deadliest month of 2026: PICSS' https://www.dawn.com/news/2019937 (fetched 2026-12): 2,786 deaths from terrorist violence and counter-terrorism in the first 7 months of 2026 (1,857 militants, 463 civilians, 434 security personnel, 32 peace committee members), Balochistan 372 and Khyber Pakhtunkhwa 233 in July alone. Dawn via search excerpt: first six months 2,166 deaths; 2025 total 3,387 (PICSS). Pakistan-Afghanistan strikes and border clashes in 2026-02 and 2026-06 add more. Counted on Pakistani territory only, the last 12 months exceed 1,000. Active war",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 582,
      "date": "2026-12",
@@ -23414,12 +25537,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -42.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Pakistani nationality law' (fetched 2026-12): dual nationality only with a list of 22 countries by agreement (Australia, Bahrain, Belgium, Canada, Denmark, Egypt, Finland, France, Germany, Iceland, Ireland, Italy, Jordan, Luxembourg, the Netherlands, New Zealand, Norway, Sweden, Switzerland, Syria, the UK, the US); the list covers Pakistanis naturalising abroad, so for a foreign naturaliser the rule is discretionary at best",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Khaleej Times 'Pakistan to offer permanent residency scheme to attract foreign investment' (fetched 2026-12, dated 2022-01) calls property purchase by foreigners a first, so before the scheme it was barred; current rule not read. invest.gov.pk fetch 403, dgip.gov.pk does not cover it. Foreigners need government permission or a company, general knowledge",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -23442,12 +25591,125 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ur",
+       "share": 0.85,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": true
+      },
+      {
+       "code": "pa",
+       "share": 0.4,
+       "official": false
+      },
+      {
+       "code": "ps",
+       "share": 0.15,
+       "official": false
+      },
+      {
+       "code": "sd",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Pakistani nationality law' (fetched 2026-12): at least 4 years in a 7-year period plus 1 year immediately before applying, about 5 years, plus a Pakistani language and good character. dgip.gov.pk citizenship page (fetched 2026-12) states the general years not at all, only 5 years for foreign women married to Pakistanis",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 31.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Imidaily 'Pakistan long term business investor visa' (fetched 2026-12): the 5-year investor visa is 'Temporary Residency', renewals 2 years, no PR route stated. invest.gov.pk LTR FAQ fetch returned 403; a search excerpt of it says the Long Term Residency Order 2025 gives a renewable residence of 5, 7 or 10 years and not citizenship. A fixed-term permit that needs the investment kept, so not PR under the rubric",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Imidaily 'Pakistan long term business investor visa' (fetched 2026-12): the 5-year investor visa is 'Temporary Residency', renewals 2 years, no PR route stated. invest.gov.pk LTR FAQ fetch returned 403; a search excerpt of it says the Long Term Residency Order 2025 gives a renewable residence of 5, 7 or 10 years and not citizenship. A fixed-term permit that needs the investment kept, so not PR under the rubric",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.96,
+      "hindu": 0.02,
+      "christian": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pakistan 2017 census (Muslim 96.5%, Hindu 2.1%, Christian 1.3%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 50000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Imidaily 'Pakistan long term business investor visa' (fetched 2026-12): USD 50,000 in a business or bank deposit or USD 100,000 in real estate, 5-year visa, lowest 50000. invest.gov.pk search excerpt (fetch 403) agrees: Foreigners (Long Term Residency) Order 2025, minimum USD 50,000 within one year. leads_to_pr False. Work visas and study visas exist (general knowledge, sponsor-bound, no thresholds read). Absent: digital_nomad, self_employed (investor route covers business), retirement, passive_income, job_seeker (none found on pages read). Pakistan Origin Card is for people of Pakistani origin only, not stored",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 1.3,
@@ -23456,12 +25718,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 12.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.4,
@@ -23483,6 +25757,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "some",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PAK"
@@ -28736,6 +31022,39 @@
     "lon": 68.7864
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Gratanet 'Foreign ownership restrictions in Tajikistan' (fetched 2026-12): foreign persons may own 100% of LLC and JSC shares; Antimonopoly approval only for stakes in existing companies",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot",
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Search results of Dawn, SCMP and RFE/RL (excerpts read 2026-12): late November 2025 cross-border attacks from Afghanistan killed 3 then 2 more Chinese workers in Tajikistan (5 dead, 5 injured in a week); one worker killed in 2024. Fergana Agency (fetched 2026-12): Kyrgyz-Tajik border treaty in force since 2025-03, no clashes. Far under 1,000 deaths in 12 months, so not active_war; serious open Afghan border insecurity gives tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 798,
      "date": "2026-12",
@@ -28750,12 +31069,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "caucasus_central_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 3.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Imidaily Central Asia guide (fetched 2026-12): dual citizenship barred except under a bilateral treaty with Russia. Dualcitizenship.com 'Tajikistan' (fetched 2026-12) says not recognised and mentions no exception, so restricted, only for Russian nationals",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Homesoverseas.ru 'Tajikistan will allow foreigners to own property but not everywhere' (fetched 2026-12, dated 2026-06): foreigners were barred from owning housing; amendments approved by parliament would allow apartments and houses only in territories the government will designate later, not yet listed or in force. Gratanet Tajikistan page (fetched 2026-12): foreign legal entities cannot own real estate. Stored no until the territories are published",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -28778,12 +31123,106 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "tg",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "uz",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Dualcitizenship.com 'Tajikistan' (fetched 2026-12): 5 years of continuous legal residence, Tajik or Russian language, good character, renounce previous nationality; 5 years of marriage for spouses. old.consular.tj fetch failed (timeout); Wikipedia pages returned 404",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 60.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "ECOI and consular.tj search excerpts (not fetched) describe a permanent residence status of a foreigner under a 1999 decree; old.consular.tj citizenship page fetch failed (timeout) and the Rivermate page (fetched 2026-12) does not cover permanent residence. Years unknown, 5 assumed from the long-term legal residence of 5 years mentioned in the excerpt",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "ECOI and consular.tj search excerpts (not fetched) describe a permanent residence status of a foreigner under a 1999 decree; old.consular.tj citizenship page fetch failed (timeout) and the Rivermate page (fetched 2026-12) does not cover permanent residence. Years unknown, 5 assumed from the long-term legal residence of 5 years mentioned in the excerpt",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.96,
+      "christian": 0.02,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rivermate 'Tajikistan work permits and visas' (fetched 2026-12): work permit up to 1 year from the Ministry of Labor plus a Category M work visa, employer needs a general licence. Imidaily Central Asia guide (fetched 2026-12): Tajikistan has no investor route at all. An investor category of up to 3 years appears in a search excerpt only, not stored. Study permits exist (not read). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker, investor (no page read lists them). Tier C because the migration-service pages were not read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.0,
@@ -28792,12 +31231,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 10.7,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.9,
@@ -28819,6 +31270,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "one",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TJK"
@@ -28926,12 +31389,71 @@
     "lon": 58.3833
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Gratanet Turkmenistan page (fetched 2026-12): foreign capital may reach 100%, minimum founder share 10%, no maximum",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot",
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No armed conflict on territory: UCDP lists none for Turkmenistan; Afghan border incidents are minor (general knowledge, not re-fetched); no deaths in the last 12 months known",
+     "tier": "B"
+    },
     "cpi": {
      "value": 17,
      "date": "2026-12",
      "source": "Transparency International CPI 2024 (CC BY-ND 4.0) via Our World in Data",
      "tier": "A",
      "data_year": 2024
+    },
+    "culture_regions": {
+     "value": [
+      "caucasus_central_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Turkmenistani nationality law' (fetched 2026-12): dual citizenship not recognised, citizen must give up one",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Gratanet 'Foreign ownership restrictions in Turkmenistan' (fetched 2026-12): land owned only by citizens, foreign entities lease land by presidential decision, buildings and structures can be acquired; foreign individual home purchase not addressed",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -28947,12 +31469,112 @@
      "tier": "A",
      "data_year": 2015
     },
+    "languages": {
+     "value": [
+      {
+       "code": "tk",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Turkmenistani nationality law' (fetched 2026-12): 7 years of permanent residence, language, lawful livelihood, oath; Imidaily agrees (7 consecutive years of permanent residence)",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 69.7,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Imidaily 'Turkmenistan residence permit for investors' (fetched 2026-12): permanent residence after 2 years of continuous residence. Visa Atlas (fetched 2026-12) says the standard 5-year permit does not lead to permanent residence, and the two pages conflict; Wikipedia (fetched 2026-12) confirms a permanent residence status exists (naturalisation after 7 years of it). Tier C because of the conflict and no official page",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Imidaily 'Turkmenistan residence permit for investors' (fetched 2026-12): permanent residence after 2 years of continuous residence. Visa Atlas (fetched 2026-12) says the standard 5-year permit does not lead to permanent residence, and the two pages conflict; Wikipedia (fetched 2026-12) confirms a permanent residence status exists (naturalisation after 7 years of it). Tier C because of the conflict and no official page",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.93,
+      "christian": 0.06
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 500000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Visa Atlas 'Turkmenistan residence permit' (reviewed 2026-12, fetched) and Imidaily 'Turkmenistan residence permit for investors' (fetched 2026-12). Investor: USD 500,000 into a new or existing business (no passive investment), permit up to 5 years by presidential decision after normally 2 years of prior residence, PR after 2 years per Imidaily so leads_to_pr True. Work permits exist under the Law on Migration (employer-sponsored, not read). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker, study (no such permits on the pages read; Turkmenistan is among the most closed countries and admits few). Tier C, no official page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.3,
@@ -28974,6 +31596,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TKM"
@@ -30716,6 +33350,39 @@
     "lon": 69.2797
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Gratanet 'Foreign ownership restrictions in Uzbekistan' (fetched 2026-12): foreigners may own 100% of an LLC or JSC without a local partner",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot",
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No armed conflict on territory: UCDP lists none for Uzbekistan (general knowledge, not re-fetched); the Kyrgyz-Tajik-Uzbek tripoint treaty signed 2025-03-31 and ratified by Kyrgyzstan in 2025-07 (Kun.uz title seen in search, not fetched); no deaths in the last 12 months known",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 710,
      "date": "2026-12",
@@ -30730,12 +33397,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "caucasus_central_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -20.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Uzbekistan nationality law' and SEAP Nationality for All (fetched 2026-12): multiple citizenship not recognised, applicants must renounce",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Armenian-lawyer.com Uzbekistan page and Gratanet 'Foreign ownership restrictions in Uzbekistan' (fetched 2026-12): foreigners may buy non-land real estate, mainly new-build residential on the primary market under decree UP-101 (2022); land only by lease up to 25 years; Tashkent has extra rules (decree 726)",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -30758,12 +33451,114 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "uz",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "tg",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Uzbekistan nationality law' and SEAP Nationality for All (fetched 2026-12): 5 years of continuous legal residence on a residence permit, lawful income, Uzbek language; spouses of citizens simplified. Law No. ZRU-610 of 2020, no later amendment found. No official page fetched (gov.uz not opened)",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 67.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Armenian-lawyer.com 'Residency by investment or entrepreneurship in Uzbekistan' and Imidaily Central Asia guide (fetched 2026-12): buying new residential property worth USD 100,000 to 300,000 (by region) gives a permanent residence permit directly, limited to citizens of designated countries (decree UP-5611, 111 countries). Renewal conditions not stated, so tier B and treated as granted directly",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Armenian-lawyer.com 'Residency by investment or entrepreneurship in Uzbekistan' and Imidaily Central Asia guide (fetched 2026-12): buying new residential property worth USD 100,000 to 300,000 (by region) gives a permanent residence permit directly, limited to citizens of designated countries (decree UP-5611, 111 countries). Renewal conditions not stated, so tier B and treated as granted directly",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.96,
+      "christian": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national estimates, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 100000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Armenian-lawyer.com 'Residency by investment or entrepreneurship in Uzbekistan', Fragomen 'Uzbekistan new golden visa pathway' and Imidaily (fetched 2026-12). Investor: property from USD 100,000 (regions) to USD 200,000 (several regions) and USD 300,000 (Tashkent) gives permanent residence, lowest 100000; golden visa USD 250,000 for 5 years (plus USD 150,000 per family member); 3-year permit about USD 280,000 charter capital; 10-year permit USD 3,000,000. Armenian-lawyer says golden visa applications were not yet processed as of May 2026 and has inconsistent nationality limits, so excluded_nationalities left empty. Work permit and study exist as ordinary permits (not read in detail, no thresholds). Absent: digital_nomad, self_employed (investor LLC route only), retirement, passive_income, job_seeker (no such permit on any page read). Tier B, no official page fetched",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.8,
@@ -30772,12 +33567,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 9.7,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2023
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.6,
@@ -30799,6 +33606,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "UZB"

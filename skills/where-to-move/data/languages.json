@@ -71,6 +71,18 @@
   "branch": "germanic",
   "script": "latin"
  },
+ "dv": {
+  "name": "Dhivehi",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "thaana"
+ },
+ "dz": {
+  "name": "Dzongkha",
+  "family": "sino_tibetan",
+  "branch": "tibetic",
+  "script": "tibetan"
+ },
  "el": {
   "name": "Greek",
   "family": "indo_european",
@@ -263,6 +275,12 @@
   "branch": "baltic",
   "script": "latin"
  },
+ "mai": {
+  "name": "Maithili",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "devanagari"
+ },
  "mg": {
   "name": "Malagasy",
   "family": "austronesian",
@@ -365,6 +383,12 @@
   "branch": "slavic",
   "script": "cyrillic"
  },
+ "sd": {
+  "name": "Sindhi",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "arabic"
+ },
  "si": {
   "name": "Sinhala",
   "family": "indo_european",
@@ -425,11 +449,23 @@
   "branch": "dravidian",
   "script": "telugu"
  },
+ "tg": {
+  "name": "Tajik",
+  "family": "indo_european",
+  "branch": "iranian",
+  "script": "cyrillic"
+ },
  "th": {
   "name": "Thai",
   "family": "kra_dai",
   "branch": "tai",
   "script": "thai"
+ },
+ "tk": {
+  "name": "Turkmen",
+  "family": "turkic",
+  "branch": "oghuz",
+  "script": "latin"
  },
  "tl": {
   "name": "Filipino",
@@ -442,6 +478,12 @@
   "family": "turkic",
   "branch": "oghuz",
   "script": "latin"
+ },
+ "tsj": {
+  "name": "Tshangla",
+  "family": "sino_tibetan",
+  "branch": "tibetic",
+  "script": "tibetan"
  },
  "uk": {
   "name": "Ukrainian",
