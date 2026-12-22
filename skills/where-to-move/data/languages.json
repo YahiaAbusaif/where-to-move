@@ -29,10 +29,22 @@
   "branch": "indo_aryan",
   "script": "bengali"
  },
+ "bs": {
+  "name": "Bosnian",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "latin"
+ },
  "ca": {
   "name": "Catalan",
   "family": "indo_european",
   "branch": "romance",
+  "script": "latin"
+ },
+ "cnr": {
+  "name": "Montenegrin",
+  "family": "indo_european",
+  "branch": "slavic",
   "script": "latin"
  },
  "cs": {
@@ -77,6 +89,12 @@
   "branch": "finnic",
   "script": "latin"
  },
+ "eu": {
+  "name": "Basque",
+  "family": "basque",
+  "branch": "basque",
+  "script": "latin"
+ },
  "fa": {
   "name": "Persian",
   "family": "indo_european",
@@ -99,6 +117,12 @@
   "name": "Irish",
   "family": "indo_european",
   "branch": "celtic",
+  "script": "latin"
+ },
+ "gl": {
+  "name": "Galician",
+  "family": "indo_european",
+  "branch": "romance",
   "script": "latin"
  },
  "ha": {
@@ -203,6 +227,12 @@
   "branch": "kipchak",
   "script": "cyrillic"
  },
+ "la": {
+  "name": "Latin",
+  "family": "indo_european",
+  "branch": "italic",
+  "script": "latin"
+ },
  "lb": {
   "name": "Luxembourgish",
   "family": "indo_european",
@@ -233,6 +263,12 @@
   "branch": "barito",
   "script": "latin"
  },
+ "mk": {
+  "name": "Macedonian",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "cyrillic"
+ },
  "ml": {
   "name": "Malayalam",
   "family": "dravidian",
@@ -249,6 +285,12 @@
   "name": "Malay",
   "family": "austronesian",
   "branch": "malayic",
+  "script": "latin"
+ },
+ "mt": {
+  "name": "Maltese",
+  "family": "afro_asiatic",
+  "branch": "semitic",
   "script": "latin"
  },
  "my": {
