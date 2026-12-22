@@ -44,7 +44,7 @@ python3 -c "import sys; sys.path.insert(0, 'skills/where-to-move/scripts'); from
 
 Run from the repo root, in this order. Importers write only importer-owned facts. Research batches write only researched facts.
 
-1. `python -m tools.importers.wikidata` for new countries only (names, capitals, codes). Wikidata is CC0.
+1. `python -m tools.importers.wikidata` sets `iso3` on every country in `countries.json` from Wikidata (CC0). It exits 1 and writes nothing if a code has no ISO3. It does not add countries. Add a new country by hand first (name and capital), then run it.
 2. `python -m tools.importers.worldbank`: rule of law and stability (WGI), inflation, unemployment, currency change, healthcare (UHC service coverage index `SH_UHC_SCI`), schools, utilities, forests, cost, and tax revenue as the fallback.
 3. `python -m tools.bands`: print the percentile cut points. If they moved, update `WGI_RL_BANDS` and `STABILITY_BANDS` in `wtm/constants.py` and the date in the comment above them.
 4. `python -m tools.importers.owid`: homicide rate (UNODC) and CPI (Transparency International, scores verbatim with attribution).
