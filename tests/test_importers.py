@@ -114,6 +114,39 @@ class WorldBankTests(unittest.TestCase):
         _, _, problems = common.merge(doc, langs, batch, "import")
         self.assertEqual(problems, [])
 
+    def test_paging_merges_pages(self):
+        pages = {
+            "u": [{"pages": 2}, [{"countryiso3code": "AAA", "date": "2023", "value": 1.0}]],
+            "u&page=2": [{"pages": 2}, [{"countryiso3code": "BBB", "date": "2023", "value": 2.0}]],
+        }
+        seen = []
+
+        def fake(url):
+            seen.append(url)
+            return pages[url]
+
+        out = wb.fetch_pages("u", get=fake)
+        self.assertEqual(seen, ["u", "u&page=2"])
+        self.assertEqual(wb.parse_wb(out), {"AAA": {2023: 1.0}, "BBB": {2023: 2.0}})
+
+    def test_chunked_fetch_builds_country_lists(self):
+        urls = []
+
+        def fake(url):
+            urls.append(url)
+            return [{"pages": 1}, []]
+
+        original = wb._get
+        wb._get = fake
+        try:
+            wb.fetch_indicator("SH_UHC_SCI", 2, [f"C{i:02d}" for i in range(45)])
+        finally:
+            wb._get = original
+        self.assertEqual(len(urls), 2)
+        self.assertIn("/country/C00;C01;", urls[0])
+        self.assertIn("&source=2", urls[0])
+        self.assertNotIn("/country/all/", urls[1])
+
     def test_block_page_raises(self):
         with self.assertRaises(RuntimeError) as ctx:
             wb.decode_wb(b"<!DOCTYPE html><html><title>5xx Error Page</title>")

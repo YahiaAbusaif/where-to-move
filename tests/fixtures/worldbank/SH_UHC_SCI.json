@@ -8,7 +8,7 @@
  [
   {
    "indicator": {
-    "id": "SH.UHC.SRVS.CV.XD",
+    "id": "SH_UHC_SCI",
     "value": "fixture"
    },
    "country": {
@@ -21,7 +21,7 @@
   },
   {
    "indicator": {
-    "id": "SH.UHC.SRVS.CV.XD",
+    "id": "SH_UHC_SCI",
     "value": "fixture"
    },
    "country": {
@@ -34,7 +34,7 @@
   },
   {
    "indicator": {
-    "id": "SH.UHC.SRVS.CV.XD",
+    "id": "SH_UHC_SCI",
     "value": "fixture"
    },
    "country": {

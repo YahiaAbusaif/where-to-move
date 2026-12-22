@@ -6,15 +6,16 @@ import urllib.request
 from tools import common
 
 URL = ("https://api.worldbank.org/v2/country/all/indicator/{code}"
-       "?format=json&per_page=20000&date=2010:2026")
+       "?format=json&per_page=1000&date=2010:2026")
 USER_AGENT = "where-to-move-data-tools"
 US_REFERENCE_USD = 2500
 WGI_PV = "GOV_WGI_PV.SC"
 WGI_RL = "GOV_WGI_RL.SC"
 
+SOURCES = {"SH_UHC_SCI": 2}
 INDICATORS = [
     "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS", "PA.NUS.FCRF", "PA.NUS.PRVT.PP",
-    "SH.UHC.SRVS.CV.XD", "HD.HCI.HLOS", "EG.ELC.ACCS.ZS", "SH.H2O.SMDW.ZS",
+    "SH_UHC_SCI", "HD.HCI.HLOS", "EG.ELC.ACCS.ZS", "SH.H2O.SMDW.ZS",
     "IT.NET.USER.ZS", "AG.LND.FRST.ZS", "GC.TAX.TOTL.GD.ZS", WGI_PV, WGI_RL,
 ]
 
@@ -58,15 +59,37 @@ def _get(url):
         return decode_wb(resp.read())
 
 
-def fetch_indicator(code):
-    url = URL.format(code=code)
-    payload = _get(url)
+def fetch_pages(url, get=None):
+    get = get or _get
+    payload = get(url)
     pages = int(payload[0].get("pages", 1)) if payload and isinstance(payload[0], dict) else 1
     rows = list(payload[1] or []) if len(payload) > 1 else []
     for page in range(2, pages + 1):
-        more = _get(url + f"&page={page}")
-        rows.extend(more[1] or [])
+        more = get(url + f"&page={page}")
+        rows.extend(more[1] or [] if len(more) > 1 else [])
     return [payload[0], rows]
+
+
+CHUNK = 40
+
+
+def fetch_indicator(code, source=None, countries=None):
+    """All countries in one request, or (countries given) in chunks of CHUNK
+    codes, for indicators whose all-country request times out."""
+    url = URL.format(code=code)
+    if source is not None:
+        url += f"&source={source}"
+    if not countries:
+        return fetch_pages(url)
+    rows = []
+    meta = None
+    codes = sorted(countries)
+    for i in range(0, len(codes), CHUNK):
+        part = ";".join(codes[i:i + CHUNK])
+        got = fetch_pages(url.replace("/country/all/", f"/country/{part}/"))
+        meta = meta or got[0]
+        rows.extend(got[1])
+    return [meta, rows]
 
 
 def _source(indicator, year, extra=""):
@@ -96,7 +119,7 @@ def _country_facts(get, run_month):
 
     simple("inflation_pct", "FP.CPI.TOTL.ZG", lambda v: round(v, 1))
     simple("unemployment_pct", "SL.UEM.TOTL.ZS", lambda v: round(v, 1))
-    simple("healthcare_index", "SH.UHC.SRVS.CV.XD", lambda v: round(v / 10, 1))
+    simple("healthcare_index", "SH_UHC_SCI", lambda v: round(v / 10, 1))
     simple("schools_index", "HD.HCI.HLOS",
            lambda v: round(_clamp((v - 300) / 30, 0, 10), 1))
     simple("forests", "AG.LND.FRST.ZS", lambda v: v >= 25)
@@ -159,7 +182,7 @@ def main():
     import datetime
     doc, languages = common.load_data(common.DATA_DIR)
     index = common.iso3_index(doc["countries"])
-    series = {code: parse_wb(fetch_indicator(code)) for code in INDICATORS}
+    series = {code: parse_wb(fetch_indicator(code, SOURCES.get(code), index if code in SOURCES else None)) for code in INDICATORS}
     batch = build_wb_facts(series, index, datetime.date.today().strftime("%Y-%m"))
     new_doc, new_langs, problems = common.merge(doc, languages, batch, "import")
     if problems:
