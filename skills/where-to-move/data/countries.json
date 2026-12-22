@@ -34033,10 +34033,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 16,
+     "value": 10,
      "date": "2026-12",
-     "source": "Total from arrival: 6 years to PR plus about 10 years as PR (both tier C). Search excerpt only (secondary source, not the law): about 10 years of permanent residence, Portuguese or Tetum, character and self-sufficiency. No page fetched, tier C",
-     "tier": "C"
+     "source": "Wikipedia 'East Timorese nationality law' (fetched 2026-12) and search excerpt of Law No. 9/2002: 10 years as a usual and regular resident, counted after 2002-05-20. The 10 years of usual residence run from arrival with no permanent residence prerequisite shown in the statute, so no PR wait is added. Also needs Portuguese or Tetum and good character. Wikipedia not the law itself",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 76.9,
