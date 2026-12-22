@@ -4603,7 +4603,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Globalization Partners 'Burkina Faso visa permits' (fetched 2026-12): work permit is a Worker Card obtained by the sponsoring employer, long-stay visa for up to the contract (maximum 3 years), extension from the national police. No fee or income threshold published. Search excerpts say investment or buying property does not give a residence permit. visaburkina.bf 'Conditions of stay' (fetched 2026-12): stays over 90 days need a long-stay visa or residence permit, ECOWAS nationals are exempt from the permit (they need a consular identity card; not stored as a route since it depends on nationality). work_permit leads_to_pr true only if the unconfirmed PR path exists. study: presumed (rule), leads_to_pr false. Absent: digital_nomad, self_employed, retirement, passive_income, investor, job_seeker (no page shows them)",
+     "source": "Globalization Partners 'Burkina Faso visa permits' (fetched 2026-12): work permit is a Worker Card obtained by the sponsoring employer, long-stay visa for up to the contract (maximum 3 years), extension from the national police. No fee or income threshold published. Search excerpts say investment or buying property does not give a residence permit. visaburkina.bf 'Conditions of stay' (fetched 2026-12): stays over 90 days need a long-stay visa or residence permit, ECOWAS nationals are exempt from the permit (they need a consular identity card; not stored as a route since it depends on nationality). work_permit leads_to_pr true only if the unconfirmed PR path exists. study: presumed (rule), leads_to_pr false. Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker (no page shows them), investor (search excerpts of openshores.co describe an investor card with figures from XOF 1,000,000 to 50,000,000 or none, but its pages returned 403 and playroll.com returned 403, and another excerpt says investment is not a basis for a residence permit, so no fetched page names the route)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -8361,9 +8361,9 @@
      "tier": "B"
     },
     "collapsed_services": {
-     "value": true,
+     "value": false,
      "date": "2026-12",
-     "source": "RFI via AllAfrica 2026-01-23 (fetched 2026-12): Bangui more than a week without electricity and drinking water after Boali plant failures, the main generating unit out for six months awaiting parts from China, relay generators give limited supply; RFI via AllAfrica 2026-02-09 (fetched 2026-12): the capital's only traumatology department at the community hospital operates by phone flashlight with no backup generator. Legs: power, water and hospitals in the capital over months",
+     "source": "Capital judged over the three months before the research date (September to December 2026). AFP via connaissancedesenergies.org (2026-08-12, fetched 2026-12): the Sakaï 2 solar plant (60 MW) raised power available to Bangui from about 28 MW to about 101 MW, regular scheduled load shedding remains, no schedule given. RFI via AllAfrica 2026-02-12 (fetched 2026-12): a government generator restored the community hospital, including the trauma service, and central hospitals are prioritized. No page for September to December 2026 reports a power, water or hospital failure in Bangui (searches found none), so false; leg: power, with scheduled cuts but not a failure. The January to February 2026 outage of over a week is outside the window",
      "tier": "B"
     },
     "conflict_risk": {
@@ -8464,10 +8464,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 35,
+     "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Central African nationality law' (fetched 2026-12): general provisions require thirty-five years of residence (with real estate or agricultural investment and a national honour), shorter periods only for spouses (2 years) and people born in the country (2 years). The figure looks extreme and no official text (Loi 1961.212) was reachable; stored as written, in practice close to unreachable",
-     "tier": "C"
+     "source": "Loi 1961-212 Code de la nationalité centrafricaine, consolidated version as amended in 1984, hosted by citizenshiprightsafrica.org (PDF fetched 2026-12): article 27 requires habitual residence in the five years before the application, and the 1966 text (Ordonnance 1966/64) is marked as repealed by Ordonnance 84-022 of 12 April 1984 with the original version restored; 2 years for people born in the country or married to a Central African. No PR step, so 5 total. Wikipedia (fetched 2026-12) still shows 35 years citing Manby 2010, which the consolidated code supersedes",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 35.9,
@@ -11329,13 +11329,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "wheretoemigrate.io 'Cape Verde retirement' (fetched 2026-12) lists 'Permanent Residence, retired foreign national' under living on own income, no thresholds or years; desinri.com 'Cabo Verde residence visa' (fetched 2026-12) says long-term lawful residence may support permanent residence but gives no years. Official e-portaldef.gov.cv and the Official Bulletin acts (boe.incv.cv) were not read. A retirement permanent residence title is stored, years 0 because the retiree route is listed as permanent directly; no legal text read",
+     "source": "wheretoemigrate.io 'Cape Verde retirement' (fetched 2026-12) lists 'Permanent Residence, retired foreign national' under living on own income, no thresholds or years; desinri.com 'Cabo Verde residence visa' (fetched 2026-12) says long-term lawful residence may support permanent residence but gives no years. Official e-portaldef.gov.cv and the Official Bulletin acts (boe.incv.cv) were not read. Search excerpts of two commercial guides (veles-club.com, another blog) say permanent residence follows 5 years of continuous legal stay with a clean record and financial stability; the veles-club page timed out twice on fetch, and visitworld.today and capeverde.com (fetched 2026-12) state no number of years (permanent permits are rarely issued, renewed every 5 years). Stored 5; retirement time counts toward it; no legal text read",
      "tier": "C"
     },
     "pr_years": {
-     "value": 0,
+     "value": 5,
      "date": "2026-12",
-     "source": "wheretoemigrate.io 'Cape Verde retirement' (fetched 2026-12) lists 'Permanent Residence, retired foreign national' under living on own income, no thresholds or years; desinri.com 'Cabo Verde residence visa' (fetched 2026-12) says long-term lawful residence may support permanent residence but gives no years. Official e-portaldef.gov.cv and the Official Bulletin acts (boe.incv.cv) were not read. A retirement permanent residence title is stored, years 0 because the retiree route is listed as permanent directly; no legal text read",
+     "source": "wheretoemigrate.io 'Cape Verde retirement' (fetched 2026-12) lists 'Permanent Residence, retired foreign national' under living on own income, no thresholds or years; desinri.com 'Cabo Verde residence visa' (fetched 2026-12) says long-term lawful residence may support permanent residence but gives no years. Official e-portaldef.gov.cv and the Official Bulletin acts (boe.incv.cv) were not read. Search excerpts of two commercial guides (veles-club.com, another blog) say permanent residence follows 5 years of continuous legal stay with a clean record and financial stability; the veles-club page timed out twice on fetch, and visitworld.today and capeverde.com (fetched 2026-12) state no number of years (permanent permits are rarely issued, renewed every 5 years). Stored 5; retirement time counts toward it; no legal text read",
      "tier": "C"
     },
     "religion_shares": {
@@ -18074,6 +18074,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -18084,7 +18093,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search excerpts (openshores.co, 1994 stay law): employee route is Ministry of Labour work permit then a police residence card, about GNF 100,000 to 200,000 for one year renewable; the 2015 Investment Code gives investor status with proof of capital and a business plan but no amount. work_permit: leads_to_pr false (no PR path). study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, investor (no amount published), job_seeker",
+     "source": "Search excerpts (openshores.co, 1994 stay law): employee route is Ministry of Labour work permit then a police residence card, about GNF 100,000 to 200,000 for one year renewable; the 2015 Investment Code gives investor status with proof of capital and a business plan but no amount. investor: no amount published, thresholds null (tier C), leads_to_pr false. work_permit: leads_to_pr false (no PR path). study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -28192,6 +28201,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 500000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -28202,7 +28220,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search result (rp.lis.gov.lr, Liberia Immigration Service): all foreigners staying over 90 days must apply for a Resident Permit online; no income or investor threshold found on the pages seen, no investor or retirement category found. work_permit: leads_to_pr false (no PR path). study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, investor, job_seeker. The LIS pages were not fetched",
+     "source": "Search result (rp.lis.gov.lr, Liberia Immigration Service): all foreigners staying over 90 days must apply for a Resident Permit online; no income threshold found on the pages seen. desinri.com 'Liberia investor business residence visa' (fetched 2026-12) describes an investor route assembled from the entry visa, resident permit and investment approvals with no published amount; a search excerpt gives the Investment Act 2010 minimum of USD 500,000 for wholly foreign owned enterprises (a company capital rule, not a residence rule). investor: min_investment 500,000 USD (the only stated figure), leads_to_pr false, tier C. work_permit: leads_to_pr false (no PR path). study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker. The LIS pages were not fetched",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -31385,7 +31403,7 @@
     "collapsed_services": {
      "value": false,
      "date": "2026-12",
-     "source": "RFI via AllAfrica 2026-09-03 (fetched 2026-12): after the JNIM fuel blockade declared in September 2025 (power cuts of about 15 hours, sometimes three days, in Bamako) more than 900 tankers reached Bamako under military escort on 30 August 2026, fuel is available and residents have had power most of the day for two to three weeks; outside the capital Mopti has about five hours a day. Search excerpt: MSF said blockade fuel shortages limited hospital generators in late 2025. Leg: power, restored in Bamako by the research date but fragile (JNIM could tighten the blockade); so false, a close call",
+     "source": "Capital judged over the three months before the research date (September to December 2026). RFI via AllAfrica 2026-09-03 (fetched 2026-12): after the JNIM fuel embargo (declared September 2025; March 2026 RFI via AllAfrica, fetched, reported diesel shortage, 3 to 7 hours of power a day and water outages in Bamako) more than 900 tankers reached Bamako under military escort on 30 August 2026, fuel is available and residents have had power most of the day for two to three weeks. No page for October to December 2026 was found and none reports a new failure or hospital closure in Bamako. Leg: power and water, restored in the window but fragile, so false; close call",
      "tier": "B"
     },
     "conflict_risk": {
@@ -31544,6 +31562,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 163115,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -31554,7 +31581,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search summaries (openshores.co, africarrieres.com, remotepeople, none fetched): work permit from the Ministry of Labour only if no qualified Malian is available, then a police residence card, both about annual; an investor card exists for people creating or managing a business (a blog suggests above XOF 100 million, unconfirmed, so no amount). work_permit: leads_to_pr false. study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, investor (no amount), job_seeker",
+     "source": "Search summaries (openshores.co, africarrieres.com, remotepeople, none fetched): work permit from the Ministry of Labour only if no qualified Malian is available, then a police residence card, both about annual; an investor card exists for people creating or managing a business (a blog suggests it applies above XOF 100 million, unconfirmed, no official page). investor: min_investment XOF 100,000,000 at 613.072635 per USD (USD 163,115), the only figure stated, leads_to_pr false (no PR path), tier C. work_permit: leads_to_pr false. study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -32579,6 +32606,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -32589,7 +32625,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search excerpts (africarrieres.com, expat.com forum, Rivermate): a work permit is required before a residence card from the Directorate of State Security, both valid at once; an expat forum says foreigners can be resident only as investors or workers; the investment code has an investment certificate (no amount). work_permit: leads_to_pr false. study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, investor (no amount), job_seeker. No page fetched",
+     "source": "Search excerpts (africarrieres.com, expat.com forum, Rivermate): a work permit is required before a residence card from the Directorate of State Security, both valid at once; an expat forum says foreigners can be resident only as investors or workers; the investment code has an investment certificate with a 20 year regime (no amount), and the forum says investors can reside. investor: no amount published, thresholds null (tier C), leads_to_pr false. work_permit: leads_to_pr false. study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker. No page fetched",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -34276,9 +34312,9 @@
      "tier": "C"
     },
     "conflict_risk": {
-     "value": "active_war",
+     "value": "tension",
      "date": "2026-12",
-     "source": "ACLED via AFP, Africanews 'Nearly 1,300 killed in Niger's Tillaberi' (2026-03-13, fetched 2026-12): 1,939 deaths recorded in Niger in 2025, nearly 1,300 in Tillabéri; EUAA COI Focus Niger of 2026-04-27 (search excerpt, PDF fetch timed out): ACLED 1,597 fatalities in 417 incidents between 2025-06-01 and 2026-02-28 (over 1,000 in 9 months). Our World in Data (UCDP and others) 'Deaths in armed conflicts based on where they occurred', grapher CSV fetched 2026-12 (data to 2026-12-15) (UCDP) is lower: 1,111 in 2025 and 850 in 2026 to mid-December, so the call rests on ACLED. JNIM and ISSP hold territory and displace the state in Tillabéri, rule applied: territory-holding groups. Close call between tension and active_war",
+     "source": "UCDP via Our World in Data (UCDP and others) 'Deaths in armed conflicts based on where they occurred', grapher CSV fetched 2026-12 (data to 2026-12-15): 1,227 conflict deaths in 2024, 1,111 in 2025 and 850 in 2026 to 2026-12-15, so about 900 over the trailing 12 months (mid-December 2025 to mid-December 2026), under 1,000. Note: ACLED via AFP (Africanews 2026-03-13, fetched 2026-12) counted 1,939 deaths in Niger in 2025 and an EUAA excerpt gives 1,597 for 2025-06-01 to 2026-02-28, a higher count that was not used for the rule. JNIM and ISSP hold territory in Tillabéri but the state holds Niamey and the count is under 1,000, so tension",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -34434,6 +34470,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 16311,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -34444,7 +34489,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search summaries (openshores.co, africarrieres.com): the work authorisation comes from the Ministry of Employment, separate from a residence card required beyond 90 days; an investor card is filed at the DST in Niamey (sources disagree on capital, none legal minimum or XOF 10 million). work_permit: leads_to_pr false. study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, investor (no amount), job_seeker. No page fetched",
+     "source": "Search summaries (openshores.co, africarrieres.com): the work authorisation comes from the Ministry of Employment, separate from a residence card required beyond 90 days; an investor card is filed at the DST in Niamey (sources disagree on capital: no legal minimum, or often XOF 10 million). investor: lowest stated figure XOF 10,000,000 at 613.072635 per USD (USD 16,311), leads_to_pr false (no PR path), tier C. work_permit: leads_to_pr false. study: presumed (rule). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker. No page fetched",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -43498,6 +43543,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 163115,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -43508,7 +43562,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Senegal visa residency' (2026, fetched 2026-12): a residence card from the DPETV tied to a purpose of stay (salaried work, family, study or living on own means); no separate retirement or digital nomad visa, proof of means such as pension statements may be asked, no fixed minimum income published; work needs an employer filed contract approved by the labour directorate. passive_income: living on own means card, no amount published, thresholds null (tier C), leads_to_pr false. work_permit: leads_to_pr false (no PR). study: presumed (rule). A search excerpt (Cyril Jarnias) gives an investor permit from about XOF 100 million and a retiree permit near USD 1,200 a month, both unconfirmed by the Rio Times page and not stored. ECOWAS free movement depends on nationality and is not stored. Absent: digital_nomad, self_employed, retirement, investor (unconfirmed), job_seeker",
+     "source": "Rio Times 'Senegal visa residency' (2026, fetched 2026-12): a residence card from the DPETV tied to a purpose of stay (salaried work, family, study or living on own means); no separate retirement or digital nomad visa, proof of means such as pension statements may be asked, no fixed minimum income published; work needs an employer filed contract approved by the labour directorate. passive_income: living on own means card, no amount published, thresholds null (tier C), leads_to_pr false. work_permit: leads_to_pr false (no PR). study: presumed (rule). A search excerpt (Cyril Jarnias) names an investor permit from about XOF 100 million (at 613.072635 per USD, USD 163,115, the only figure) that the Rio Times page does not confirm: investor stored with min_investment 163,115, leads_to_pr false, tier C. The same excerpt gives a retiree permit near USD 1,200 a month, unconfirmed and not stored. ECOWAS free movement depends on nationality and is not stored. Absent: digital_nomad, self_employed, retirement, job_seeker",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -44941,9 +44995,9 @@
      "tier": "B"
     },
     "collapsed_services": {
-     "value": false,
+     "value": true,
      "date": "2026-12",
-     "source": "Benin Web TV (2026-08-20, fetched 2026-12): after the 2026-07-26 fire at the Farcha 1 plant (three generator groups, 18 to 21 MW destroyed) long outages continued in N'Djamena nearly four weeks later, with a 40 MW thermal plant under construction; search excerpt: heatwave outages. The page does not mention hospitals or water, so the leg on power is partial and the capital is otherwise kept running; false, a close call",
+     "source": "Capital judged over the three months before the research date (September to December 2026). Alwihda Info (published 2026-10-25, street survey 2026-10-08, fetched 2026-12): N'Djamena's 6th arrondissement gets power about three times a week, a few hours a day at most. Tchadinfos 2026-10-08 (fetched 2026-12): cuts are no longer brief, some neighbourhoods go days or even weeks without electricity, an outdated network and demand above production; Benin Web TV 2026-08-20 (fetched): Farcha 1 fire of 2026-07-26 destroyed 18 to 21 MW with no restoration timetable. No page covers hospitals or water. Leg: power, in several districts of the capital over months, so true",
      "tier": "B"
     },
     "conflict_risk": {
