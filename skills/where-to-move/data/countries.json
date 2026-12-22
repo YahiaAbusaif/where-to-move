@@ -889,6 +889,38 @@
     "lon": -61.8447
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times Antigua page failed (404), the NDR page does not cover business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2029,
      "date": "2026-12",
@@ -896,12 +928,39 @@
      "tier": "C",
      "data_year": 2025
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Antiguan and Barbudan nationality law' (fetched 2026-12): dual nationality is allowed and expressly provided for by the 1981 Constitution",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page settles it. Fetches of Rio Times 'Moving to Antigua and Barbuda 2026' failed (404) and the Wikipedia law page does not cover property. General knowledge says non-citizens need a landholding licence and pay a transfer fee, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -931,12 +990,87 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Wikipedia 'Antiguan and Barbudan nationality law' (fetched 2026-12): residence of 5 of the 7 years before the last 12 months, plus 12 months continuously before applying, so at least 6 years total from arrival; PR not required first. Discretionary on good character and intent to reside",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 86.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Conflict, no page settles it. Search summaries of Expat Focus, Biz Latin Hub and Immigrant Invest (no page fetched, no official Immigration Department page found) give 4 years and 5 years of lawful continuous residence; the higher 5 is stored. Search of globalcitizensolutions and immigrantinvest pages returned only excerpts. Also a Permanent Residence Certificate by flat tax (USD 20,000 a year, 30 days a year presence, income over USD 100,000), a kept-payment permit that is not counted",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Conflict, no page settles it. Search summaries of Expat Focus, Biz Latin Hub and Immigrant Invest (no page fetched, no official Immigration Department page found) give 4 years and 5 years of lawful continuous residence; the higher 5 is stored. Search of globalcitizensolutions and immigrantinvest pages returned only excerpts. Also a Permanent Residence Certificate by flat tax (USD 20,000 a year, 30 days a year presence, income over USD 100,000), a kept-payment permit that is not counted",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.8,
+      "none": 0.15,
+      "other": 0.05
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and national census, about 80% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 4167,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "High Commission for Antigua and Barbuda UK, Nomad Digital Residence page (antigua-barbuda.com/ova_sev/nomad-digital-residence-visa-programme, fetched 2026-12). digital_nomad: Nomad Digital Residence, expected income of at least USD 50,000 a year for each year of the stay = USD 4,167 a month, valid up to 2 years, fees USD 1,500 single, USD 2,000 couple, USD 3,000 family, no PR, leads_to_pr false. A search summary says one guide claims the programme was discontinued in November, with several 2026 guides still listing it; the fetched official page shows it as offered with no notice. Citizenship by investment (Wikipedia: USD 230,000 as of 2025) grants citizenship, not residence, so no investor route is stored. Absent: retirement, passive_income, self_employed, work_permit, study, job_seeker, because no page read covers them (Rio Times Antigua page failed with 404)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.6,
@@ -945,12 +1079,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 19.8,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 8.6,
@@ -965,6 +1111,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "ATG"
@@ -2804,6 +2962,38 @@
     "lon": -59.6167
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Barbados 2026' (fetched) says entrepreneurs must show company registration and proof of funds transferred under Central Bank rules but gives no ownership cap. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 3297,
      "date": "2026-12",
@@ -2818,12 +3008,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Barbadian nationality law' (fetched 2026-12): the 1966 Constitution recognised dual nationality",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Barbados 2026' (fetched 2026-12) does not cover property. General knowledge says foreigners can buy with exchange control registration, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -2853,6 +3070,30 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Barbadian nationality law' (fetched 2026-12): a minimum of 5 years of residence, 12 months residence before applying, minister decides. The page does not say PR is needed first. Barbados has no ordinary PR path (see pr_path), grants are discretionary and no page shows how often they are made",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 88.0,
      "date": "2026-12",
@@ -2860,12 +3101,93 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Barbados 2026' (2026-09, updated 2026-11-08, fetched 2026-12): permanent residence under section 5 of the Immigration Act is narrow (foreign husbands of Barbadian women and certain children of Barbadian mothers); a draft Immigration Bill with a points test is still at the House of Assembly. The Special Entry and Reside Permit is a permit that needs means kept, not as-of-right PR. No official page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Barbados 2026' (2026-09, updated 2026-11-08, fetched 2026-12): permanent residence under section 5 of the Immigration Act is narrow (foreign husbands of Barbadian women and certain children of Barbadian mothers); a draft Immigration Bill with a points test is still at the House of Assembly. The Special Entry and Reside Permit is a permit that needs means kept, not as-of-right PR. No official page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.75,
+      "none": 0.21,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and Barbados census, about 75% Christian and 21% no religion, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 4167,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 60,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Barbados Welcome Stamp page (visitbarbados.org/barbados-welcome-stamp, fetched 2026-12) and Rio Times 'Moving to Barbados 2026' (fetched). digital_nomad: Welcome Stamp, USD 50,000 over the 12 months = USD 4,167 a month, from outside Barbados, USD 2,000 fee (USD 3,000 family), 12 months, reapply to stay longer, Cabinet approval published only to 2026-12-31, leads_to_pr false. retirement: Special Entry and Reside Permit, over 60, means of support, Invest Barbados targets USD 5,000,000 assets and a USD 2,000,000 investment but that is a target, not a stated rule, so thresholds null, fees quoted USD 3,500 to 5,000, leads_to_pr false. work_permit: short term up to 11 months, long term up to 3 years, employer sponsored, no PR path, leads_to_pr false. Absent: passive_income, investor, self_employed, study, job_seeker, no page read. Tier C because the retirement thresholds are null",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 30.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.5,
@@ -2887,6 +3209,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BRB"
@@ -4839,6 +5173,38 @@
     "lon": -77.3386
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to the Bahamas 2026' (fetched 2026-12) does not address ownership. General knowledge: many retail and small business activities are reserved for Bahamians and foreign businesses need approval, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2724,
      "date": "2026-12",
@@ -4853,12 +5219,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Bahamian nationality law' (fetched 2026-12): dual nationality is not permitted after age 21; the page does not say how this applies to naturalised citizens. No official page read, tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched 2026-12) only says foreign owned owner-occupied homes fall in a separate property tax class from 2026-07-01, not a purchase bar. General knowledge, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -4888,6 +5281,30 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Conflict. Wikipedia 'Bahamian nationality law' (fetched 2026-12): a minimum of 6 years of residence, minister decides on language, character and security. A Henley search excerpt says permanent residents can apply for citizenship after 10 years of PR. No official page read. Stored 6 as the lowest statutory figure, tier C",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 83.5,
      "date": "2026-12",
@@ -4895,12 +5312,93 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Bahamas Department of Immigration 'Permanent Residence' page (immigration.gov.bs/?p=3786, fetched 2026-12): long-term residents with at least 10 but fewer than 20 years of residence on a work permit in scales 5 to 8 qualify, 20 years for others, spouse of a Bahamian after 5 years of marriage. Economic permanent residence needs a USD 1,000,000 real estate or zero coupon bond holding kept for 10 years, which is a kept-investment permit, so the long-term resident route sets the 10. Discretionary, no legal minimum beyond these categories",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Bahamas Department of Immigration 'Permanent Residence' page (immigration.gov.bs/?p=3786, fetched 2026-12): long-term residents with at least 10 but fewer than 20 years of residence on a work permit in scales 5 to 8 qualify, 20 years for others, spouse of a Bahamian after 5 years of marriage. Economic permanent residence needs a USD 1,000,000 real estate or zero coupon bond holding kept for 10 years, which is a kept-investment permit, so the long-term resident route sets the 10. Discretionary, no legal minimum beyond these categories",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.92,
+      "none": 0.06,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center, about 92% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 1000000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched) and Stamped Nomad BEATS page (fetched). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years, grants a permanent residence certificate, leads_to_pr true. retirement: annual residence permit for retirees and the financially independent, renewable yearly, no work, no fee or income threshold given on the page, leads_to_pr false. digital_nomad: BEATS (USD 1,000 permit fee, no income minimum, 12 months, renewable to 3 years, no PR) per Stamped Nomad, but Rio Times says it was not listed on Immigration Department pages as of 2026-12-17, so not stored. work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, stored leads_to_pr true, no threshold. Absent: passive_income, self_employed, study, job_seeker, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 19.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 9.2,
@@ -4922,6 +5420,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BHS"
@@ -5609,6 +6119,38 @@
     "lon": -88.7675
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Buying property in Belize' and 'Retire in Belize' (both fetched 2026-12) do not address foreign business ownership. General knowledge says foreigners may own 100% of ordinary Belizean companies, so tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1360,
      "date": "2026-12",
@@ -5616,12 +6158,39 @@
      "tier": "C",
      "data_year": 2025
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Belizean nationality law' (fetched 2026-12): dual nationality permitted under Section 27 of the Constitution as amended in 2017",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Belize 2026' (2026-09, updated 2026-11, fetched 2026-12): foreigners hold freehold on the same terms as nationals, no alien landholding licence in force, 8% stamp duty; QRP members limited to residential use",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -5651,6 +6220,35 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "es",
+       "share": 0.45,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Belize 2026' (fetched 2026-12): 'Five years holding permanent residency are required', absences under 30 consecutive days or 3 months in 12. Wikipedia 'Belizean nationality law' (fetched) says 5 years in Belize. Total 6 from arrival (1 year to PR plus 5 as PR), the Wikipedia reading would give 5",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 79.8,
      "date": "2026-12",
@@ -5658,12 +6256,75 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Belize 2026' (2026-09, fetched 2026-12): permanent residence needs one continuous year of physical presence before applying, and permanent residents may work. The QRP card does not lead to PR on that page (it says call BTB). Wikipedia 'Belizean nationality law' does not cover PR. No official immigration page fetched. A PR permit has no income conditions, so renewed as of right",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Belize 2026' (2026-09, fetched 2026-12): permanent residence needs one continuous year of physical presence before applying, and permanent residents may work. The QRP card does not lead to PR on that page (it says call BTB). Wikipedia 'Belizean nationality law' does not cover PR. No official immigration page fetched. A PR permit has no income conditions, so renewed as of right",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.78,
+      "none": 0.15,
+      "other": 0.07
+     },
+     "date": "2026-12",
+     "source": "Belize census 2010 and Pew, about 76% Christian and 15% no religion, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 2000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 40,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Belize Tourism Board QRP page (belizetourismboard.org, fetched 2026-12) and Rio Times 'Retire in Belize 2026' (fetched). retirement: Qualified Retired Persons programme, age 40 and over (the 2023 amendment lowered it from 45; one published Act text still says 45), USD 2,000 a month from outside Belize (USD 24,000 a year), 30 days a year in Belize, no local gainful work, fees USD 150 plus USD 1,000, tax exemptions on foreign income, does not lead to PR or citizenship per the Tourism Board page, leads_to_pr false. Absent: passive_income, digital_nomad, investor, self_employed, work_permit, study, job_seeker, because no page read covers them (ordinary work permits and student permits exist but no source was read, so tier C)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 24.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 8.9,
@@ -5685,6 +6346,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BLZ"
@@ -5697,6 +6370,39 @@
     "lon": -75.695
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "ISED 'Investment Canada Act' page (fetched 2026-12) says a non-Canadian setting up a new Canadian business files a notification, with national security review possible at any size; it does not say 100% foreign ownership is allowed in words. Davies guide (search excerpt) says there are generally few restrictions with limits in broadcasting, telecoms and transport. Tier C because the page does not state it",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2254,
      "date": "2026-12",
@@ -5711,12 +6417,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -4.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Canada.ca eligibility page (fetched 2026-12) and Wikipedia 'Canadian nationality law' (fetched 2026-12): neither requires giving up the old citizenship, and renunciation is allowed only if another nationality is held. The pages do not state 'dual citizenship is allowed' in words, so tier B",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "CBC (2024-02), Bennett Jones and McCarthy Tremblay commentary and BLG (2026-07) via search; BLG says the Prohibition on the Purchase of Residential Property by Non-Canadians Act runs to 2027-01-01 and the government has not announced its future. McCarthy page fetch failed (429), so the rule comes from search excerpts of CBC, Bennett Jones and BLG: non-citizens and non-PRs cannot buy residential property in census metropolitan areas and agglomerations, PRs are exempt, rural areas are open. Restricted until it expires. excerpt, fetch failed: McCarthy page (429)",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -5746,12 +6478,104 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.85,
+       "official": true
+      },
+      {
+       "code": "fr",
+       "share": 0.25,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Canada.ca 'Check if you are eligible to apply for citizenship' page (fetched 2026-12): 1,095 days physically in Canada as a PR within the 5 years before applying; time as a temporary resident counts half, capped at 365 days. Total from arrival 3 when the PR is granted on arrival (Express Entry), language CLB 4 and tax filing also needed",
+     "tier": "A"
+    },
     "political_stability_pct": {
      "value": 79.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Canada.ca 'Express Entry' page (fetched 2026-12): Canadian Experience Class, Federal Skilled Worker and Federal Skilled Trades programs; approved applicants 'confirm your permanent resident status', so the programs grant PR directly with no prior residence needed (pr_years 0). Provincial nominee and family routes also exist (not read)",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Canada.ca 'Express Entry' page (fetched 2026-12): Canadian Experience Class, Federal Skilled Worker and Federal Skilled Trades programs; approved applicants 'confirm your permanent resident status', so the programs grant PR directly with no prior residence needed (pr_years 0). Provincial nominee and family routes also exist (not read)",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.53,
+      "none": 0.35,
+      "muslim": 0.05,
+      "hindu": 0.02,
+      "buddhist": 0.01,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Statistics Canada 2021 census (53% Christian, 35% no religion, 5% Muslim, 2% Hindu), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Canada.ca 'Express Entry' and 'Start-up visa' pages (fetched 2026-12). work_permit: Express Entry programs (skilled workers, trades, Canadian Experience Class) grant PR directly, stored as work_permit with leads_to_pr true, no money threshold read (the page names funds in the documents list but gives no amounts). investor and self_employed: the Start-up Visa is closed to all applications except valid 2025 commitment certificates filed by 2026-06-30 (page dated 2026-07-21), so not stored. study: study permit with work after graduation counts toward the Canadian Experience Class (general knowledge, no page read), stored with leads_to_pr true, no threshold. Absent: digital_nomad (visitors may not work; no program), retirement and passive_income (no Canadian visa for retirees or investors without a business), job_seeker (none)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.8,
@@ -5760,12 +6584,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 33.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.9,
@@ -5787,6 +6623,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "many",
+      "hindu": "many",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "CAN"
@@ -7077,6 +7925,39 @@
     "lon": -84.0796
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "AG Legal 'Investment in Costa Rica 2026' (fetched 2026-12): foreigners can own ordinary Costa Rican companies, nationality alone requires no local co-owner; exceptions are regulated sectors and maritime zone concessions (more than 50% foreign owned entities barred)",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1562,
      "date": "2026-12",
@@ -7091,12 +7972,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 16.2,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Rio Times 'Costa Rica permanent residency and citizenship 2026' (fetched 2026-12): dual nationality allowed, you are not required to give up your first nationality; Wikipedia 'Costa Rican nationality law' (fetched) cites Law 7514 of 1995",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Costa Rica 2026' (2026-09, updated 2026-10, fetched 2026-12): foreigners buy in their own name with full title, no residency needed; only the 200 m maritime zone is limited (inner 50 m public, outer 150 m by municipal concession, closed to foreigners with under 5 years of residence and to foreign owned companies). Free for ordinary homes",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -7126,12 +8033,119 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Rio Times 'Costa Rica permanent residency and citizenship 2026' (fetched 2026-12): ordinary foreigners need 7 years of official residence (5 for Central Americans, Spaniards and Ibero-Americans by birth), Spanish and civics exam. Global Citizen Solutions Costa Rica 2026 report (fetched) agrees on 7 and 5. Residence years run from the first temporary permit, so 7 total from arrival",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 87.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Costa Rica permanent residency and citizenship 2026' (2026-09, fetched 2026-12) and Expatden 'Costa Rica permanent residency' (fetched 2026-12): permanent residence after 3 consecutive years as a temporary resident (Article 78, Ley 8764), pensionado, rentista and inversionista time counts, the digital nomad stay does not. Permanent residence carries no income test, so it is renewed as of right. No official DGME page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Rio Times 'Costa Rica permanent residency and citizenship 2026' (2026-09, fetched 2026-12) and Expatden 'Costa Rica permanent residency' (fetched 2026-12): permanent residence after 3 consecutive years as a temporary resident (Article 78, Ley 8764), pensionado, rentista and inversionista time counts, the digital nomad stay does not. Permanent residence carries no income test, so it is renewed as of right. No official DGME page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.86,
+      "none": 0.13,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and national surveys, about 70% Catholic, 14% Protestant, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 2500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 200000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Costa Rica for foreigners 2026' (updated 2026-11-08, fetched 2026-12), Expatden 'Costa Rica permanent residency' (fetched) and Global Citizen Solutions Costa Rica 2026 report (fetched). retirement: pensionado, lifelong pension USD 1,000 a month, no minimum age stated, temporary 2 years renewable then PR after 3, leads_to_pr true. passive_income: rentista, USD 2,500 a month guaranteed for 2 years (advisers suggest a USD 60,000 deposit, not official), leads_to_pr true. investor: inversionista; Law 9996 had cut the minimum to USD 150,000 but that window closed 2026-07-14 and Rio Times says law firms now put new files at USD 200,000 with no official notice, so USD 200,000 stored (Expatden and Global Citizen Solutions still print 150,000, undated), leads_to_pr true. digital_nomad: USD 3,000 a month individual (families USD 4,000 or 5,000 by source) plus USD 50,000 medical insurance, 1 year extendable once, not residence and does not count toward PR, leads_to_pr false. Absent: work_permit, study and self_employed (Costa Rica has work and student temporary permits but no page read on them, so not stored), job_seeker (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.3,
@@ -7140,12 +8154,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 24.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.8,
@@ -7167,6 +8193,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "CRI"
@@ -7179,12 +8217,70 @@
     "lon": -82.3589
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page fetched. Search summaries say the 2014 Foreign Investment Law (Ley 118) allows foreign capital companies with state approval, and temporary residents may not operate a business. An ordinary small business without a local partner or approval is not open, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Cuba. PBS NewsHour 2026-05-14 (fetched 2026-12): grid collapse cut power to all eastern provinces, outages in Havana lasted 24 consecutive hours, hospitals cancelled surgeries, minister calls the situation critical, Cuba makes about 40% of the fuel it needs. Al Jazeera 2026-09-19 and 2026-08-03 (search excerpts, fetch failed): at least the sixth nationwide blackout of 2026 and the 12th since late 2024, three collapses in nine days in July; Reuters via search: daily blackouts of 4 hours or more in Havana. The state cannot keep power running in the capital for long periods",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cpi": {
      "value": 41,
      "date": "2026-12",
      "source": "Transparency International CPI 2024 (CC BY-ND 4.0) via Our World in Data",
      "tier": "A",
      "data_year": 2024
+    },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Cuban nationality law' (fetched 2026-12): the 2019 Constitution (Article 36) provides for dual nationality but says only Cuban law applies inside Cuba; it does not state the rule for naturalised foreigners. Tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page fetched. Search summaries (expat guides, 2026): foreigners need permanent residence to buy homes, with limits of one primary and one holiday home, and US residents face OFAC limits. Tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -7207,6 +8303,30 @@
      "tier": "A",
      "data_year": 2019
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Cuban nationality law' (fetched 2026-12): 1944 Decree 358 requires 5 years of continuous residence and Spanish (2 years if married to a Cuban or with Cuban born children). No page shows how often grants are made, so kept; tier C because it rests on a decree from 1944 and PR is not an ordinary route",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 71.0,
      "date": "2026-12",
@@ -7214,12 +8334,75 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page settles it, tier C. Search summaries (expat guides, 2014 Havana Times) say foreigners historically could get permanent residence only by marrying a Cuban or having Cuban children, and a draft law would extend it to wealthy foreigners; no page fetched. Rio Times 'Cuba visa residency' returned 404. Wikipedia 'Cuban nationality law' (fetched 2026-12) does not discuss PR",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No page settles it, tier C. Search summaries (expat guides, 2014 Havana Times) say foreigners historically could get permanent residence only by marrying a Cuban or having Cuban children, and a draft law would extend it to wealthy foreigners; no page fetched. Rio Times 'Cuba visa residency' returned 404. Wikipedia 'Cuban nationality law' (fetched 2026-12) does not discuss PR",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.6,
+      "none": 0.25,
+      "other": 0.15
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center 2010 estimates (about 59% Christian, 23% unaffiliated, 17% folk religions such as Santeria), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "No page read on routes: Rio Times 'Cuba visa residency' returned 404. A search summary (Havana Times 2014) mentions a one year residence visa for foreigners who buy or lease real estate and a draft law for wealthy foreigners; none read. work_permit stored with null thresholds, leads_to_pr false. Absent: every other type, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Cuba. Bluewin 2026-06-03 and Jamaica Observer 2026-06-03 (both fetched 2026-12): Visa and Mastercard payments suspended from 2026-06-06 after a foreign bank ended its relationship with Fincimex (the financial arm of GAESA) under new US sanctions (Executive Order 14404 per Daily Hive, search excerpt). Cash, national prepaid cards, Russian Mir and Chinese UnionPay still work. The long standing US embargo also bars US issued cards. Ordinary residents are cut off from international card payments, so true. No later update found",
+     "tier": "B"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 22.9,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 1.7,
@@ -7241,6 +8424,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "CUB"
@@ -8626,6 +9821,38 @@
     "lon": -61.3833
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Dominica 2026' (fetched 2026-12) does not address business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1443,
      "date": "2026-12",
@@ -8640,12 +9867,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Dominican nationality law' (fetched 2026-12): dual nationality accepted since independence",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Dominica 2026' (fetched 2026-12) does not state a purchase rule, only an alien fee of 10% of the land value, 1% title assurance and 4% stamp duty, so foreigners can buy but pay a surcharge; tier C because no rule is stated",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -8675,6 +9929,30 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Dominican nationality law' (fetched 2026-12): the minister considers 7 years of residence or government service, 12 months residence before applying, English and civics. Total 7 from arrival, no PR required first. Discretionary. Rio Times Dominica page (fetched) gives no naturalisation timeline",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 82.8,
      "date": "2026-12",
@@ -8682,12 +9960,84 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12): 'Permanent residence requires five years of residence or employment on the island', for workers at least five work permits, approval at the minister's discretion (no fixed legal minimum), fee EC$800. No official page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12): 'Permanent residence requires five years of residence or employment on the island', for workers at least five work permits, approval at the minister's discretion (no fixed legal minimum), fee EC$800. No official page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.9,
+      "none": 0.07,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and national census, about 90% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 4167,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12) and IMI Daily 'Dominica digital nomad visa' (fetched 2026-12). digital_nomad: Work in Nature visa, at least USD 50,000 over the next 12 months = USD 4,167 a month (or means to support yourself), up to 18 months, USD 100 application plus USD 800 single or USD 1,200 family, no PR or citizenship, leads_to_pr false. work_permit: one year, no fixed fee published, 5 work permits lead to permanent residence at the minister's discretion, leads_to_pr true, no threshold. Residence permit without a local job exists (EC$800, no income threshold stated), not stored as a separate type. Citizenship by investment (USD 200,000 donation or real estate per Rio Times) grants citizenship, not residence, so no investor route. Absent: retirement, passive_income, self_employed, study, job_seeker, no page read",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 3.5,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 9.1,
@@ -8702,6 +10052,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "DMA"
@@ -8714,6 +10076,38 @@
     "lon": -69.9361
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times page (fetched 2026-12) does not address business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 960,
      "date": "2026-12",
@@ -8728,12 +10122,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -8.8,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Dominican Republic nationality law' (fetched 2026-12): dual nationality authorised since the 1994 Constitution",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Dominican Republic residency' (fetched 2026-12) does not state a purchase rule, only that a USD 200,000 real estate investment gives residence. General knowledge, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -8763,12 +10183,104 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Conflict. Wikipedia 'Dominican Republic nationality law' (fetched 2026-12): foreigners generally 5 years of temporary residence then 2 years of permanent residence, total 7. Rio Times (fetched) says pensionado and rentista may be eligible after 3 to 5 years from arrival, search summaries say 2 years. No official page read, tier C",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 76.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Conflict, no official DGM page fetched. Rio Times 'Dominican Republic residency' (2026-09, fetched 2026-12): temporary residence 1 year renewable, one section says permanent residence is for 4 years, years of temporary status needed not stated. Search summaries disagree (immediate PR for pensionado, rentista and investor vs conversion after temporary); Wikipedia 'Dominican Republic nationality law' (fetched) implies temporary residence first. Stored 1, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Conflict, no official DGM page fetched. Rio Times 'Dominican Republic residency' (2026-09, fetched 2026-12): temporary residence 1 year renewable, one section says permanent residence is for 4 years, years of temporary status needed not stated. Search summaries disagree (immediate PR for pensionado, rentista and investor vs conversion after temporary); Wikipedia 'Dominican Republic nationality law' (fetched) implies temporary residence first. Stored 1, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "none": 0.12
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center, about 88% Christian and 12% no religion, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 2000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 200000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Dominican Republic residency' (2026-09, updated 2026-09-08, fetched 2026-12). retirement: pensionado, about USD 1,500 a month foreign pension plus extra per dependant, leads_to_pr true (temporary residence renewable, conversion to permanent; timing disputed). passive_income: rentista, about USD 2,000 a month stable foreign passive income, leads_to_pr true. investor: USD 200,000 in real estate or a ProDominicana certified project, residence card stage after 6 months for property owners, leads_to_pr true. digital_nomad: the page does not mention it; search summaries say none exists and remote workers use rentista. Absent: self_employed, work_permit, study, job_seeker, no page read",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 1.5,
@@ -8777,12 +10289,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 14.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -8804,6 +10328,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "DOM"
@@ -11457,6 +12993,38 @@
     "lon": -61.7531
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Grenada 2026' (fetched) says self employment, contract and consultancy work counts as work needing a permit and does not address ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1544,
      "date": "2026-12",
@@ -11471,12 +13039,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Grenadian nationality law' (fetched 2026-12): dual nationality permissible since independence",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Grenada 2026' (fetched 2026-12) gives property only as a citizenship by investment option. General knowledge says non-citizens need an alien landholding licence, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -11506,12 +13101,96 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Grenadian nationality law' (fetched 2026-12): 7 years of residence, the last two as a permanent resident, 12 months residence before applying. Total 7 from arrival (the PR years sit inside the 7)",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 87.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No legal minimum, discretionary. Rio Times 'Moving to Grenada 2026' (2026-10, fetched 2026-12): the minister may grant permanent residence to a person of good character under Section 24 of the Immigration Act, no minimum years, fee EC$5,000. The 5 is inferred: Wikipedia 'Grenadian nationality law' (fetched) requires 7 years for citizenship with the last 2 as a permanent resident. Tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "No legal minimum, discretionary. Rio Times 'Moving to Grenada 2026' (2026-10, fetched 2026-12): the minister may grant permanent residence to a person of good character under Section 24 of the Immigration Act, no minimum years, fee EC$5,000. The 5 is inferred: Wikipedia 'Grenadian nationality law' (fetched) requires 7 years for citizenship with the last 2 as a permanent resident. Tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "none": 0.07,
+      "other": 0.05
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and national census, about 88% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3086,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Global Citizen Solutions 'Grenada immigration 2026' (fetched 2026-12) and Rio Times 'Moving to Grenada 2026' (fetched). digital_nomad: Global Citizen Solutions says a one year remote worker visa needs EC$100,000 (about USD 37,000) a year in foreign income = USD 3,086 a month, health insurance, clean record, but the Rio Times Grenada page lists no such route, so one commercial page only, tier C, leads_to_pr false. work_permit: EC$3,000 a year for US, Canadian, UK and EU citizens plus EC$100 fee, 12 months, one employer, extensions until PR is possible, leads_to_pr true. Citizenship by investment (about USD 235,000 donation, USD 270,000 to 350,000 real estate) grants citizenship, not residence, so no investor route. Absent: retirement (the page lists no retirement visa), passive_income, self_employed, study, job_seeker, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.2,
@@ -11520,12 +13199,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 23.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 8.5,
@@ -11540,6 +13231,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "one",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "GRD"
@@ -12550,6 +14253,39 @@
     "lon": -90.5133
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in Guatemala 2026' (fetched 2026-12) does not address business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Organized crime and gang violence (maras, drug trafficking) where the state holds Guatemala City and runs normally: under the rubric at most tension, and crime is scored by homicide_rate, so none. General knowledge, no page read",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1117,
      "date": "2026-12",
@@ -12564,12 +14300,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Guatemalan nationality law' (fetched 2026-12) says dual nationality is generally accepted if it does not invoke another sovereignty over Guatemala, and names an agreement with Spain; it does not state the rule for naturalised foreigners, no official page read, so tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in Guatemala 2026' (fetched 2026-12) does not address property. General knowledge says foreigners may buy in their own name, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -12599,12 +14361,96 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Guatemalan nationality law' (fetched 2026-12): 5 consecutive years of domicile with no single absence over 6 months, or 10 years. Total from arrival 5 since a pensionado is permanent from the start",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 61.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Guatemala 2026' (2026-09, fetched 2026-12): the pensionado and rentista route 'leads to permanent residence from the start, not a temporary permit that converts later' (Article 33 of Acuerdo IGM-016-2025). Income is re-checked about every 5 years per guides, so permanent status is not an investment or job permit. Search summaries say temporary residents can apply for permanent residence after 5 years. No official IGM page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Guatemala 2026' (2026-09, fetched 2026-12): the pensionado and rentista route 'leads to permanent residence from the start, not a temporary permit that converts later' (Article 33 of Acuerdo IGM-016-2025). Income is re-checked about every 5 years per guides, so permanent status is not an investment or job permit. Search summaries say temporary residents can apply for permanent residence after 5 years. No official IGM page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.95,
+      "none": 0.04,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center, about 95% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1250,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1250,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Guatemala 2026' (published 2026-09-12, fetched 2026-12). retirement and passive_income: the pensionado and rentista category, USD 1,250 a month for the principal applicant plus USD 300 per dependant (Article 33 of Acuerdo IGM-016-2025; the page calls the figure widely reported, not verified with IGM), pension, rental income abroad, dividends and annuities all count, permanent residence from the start, no paid work, leads_to_pr true; both types stored with the same threshold because the page treats them as one category, no minimum age read. Absent: investor (one search excerpt says about USD 100,000, no page fetched), digital_nomad, self_employed, work_permit, study, job_seeker, because no page read covers them. Tier C: official IGM page not read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.5,
@@ -12613,12 +14459,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "ca4",
+     "date": "2026-12",
+     "source": "CA-4 agreement (Guatemala, El Salvador, Honduras, Nicaragua, signed 2006), Wikipedia 'Central America-4 Border Control Agreement' (fetched 2026-12); European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12) confirms Guatemala is not in Schengen. No official CA-4 page found, so tier B",
+     "tier": "B"
+    },
     "tax_revenue_pct_gdp": {
      "value": 14.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.6,
@@ -12640,6 +14498,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "GTM"
@@ -13134,6 +15004,39 @@
     "lon": -87.2047
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in Honduras 2026' (fetched 2026-12) says pensionados and rentistas may not take paid work but may invest, and does not address business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Gang and organized crime violence where the state holds Tegucigalpa and runs normally; under the rubric at most tension and crime is scored by homicide_rate, so none. A state of exception against gangs has run since 2022 (general knowledge, no page read)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1215,
      "date": "2026-12",
@@ -13148,12 +15051,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -5.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Honduran nationality law' (fetched 2026-12): naturalised citizens cannot hold more than one nationality, dual nationality is a ground for losing Honduran nationality; only birthright Hondurans may hold two since 2002, and a 1966 agreement lets Spaniards keep theirs",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Honduras 2026' (fetched 2026-12): the Constitution reserves land within 40 km of the coasts and borders, and on the islands, to Hondurans by birth, with narrow urban exceptions by special law",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -13183,12 +15112,105 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Wikipedia 'Honduran nationality law' (fetched 2026-12): foreigners 3 consecutive years of residence (Spanish and Ibero-Americans 2, Central Americans 1). A search summary also says 3 years. Total from arrival 3",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 58.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search summaries only (Consortium Legal Jan 2026 and others): permanent residence ('inmigrado') after about 5 years, pensionado and rentista cards renewed yearly. Rio Times 'Retire in Honduras 2026' (2026-09, fetched 2026-12) does not state the years and says only settled (inmigrado) and family-tie residents may pay for several years at once. Wikipedia 'Honduran nationality law' (fetched) does not set a PR period. Tier C, no official INM page fetched",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Search summaries only (Consortium Legal Jan 2026 and others): permanent residence ('inmigrado') after about 5 years, pensionado and rentista cards renewed yearly. Rio Times 'Retire in Honduras 2026' (2026-09, fetched 2026-12) does not state the years and says only settled (inmigrado) and family-tie residents may pay for several years at once. Wikipedia 'Honduran nationality law' (fetched) does not set a PR period. Tier C, no official INM page fetched",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.93,
+      "none": 0.06,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center, about 93% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 2500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Honduras 2026' (2026-09, updated 2026-09-23, fetched 2026-12) citing Decree 208-2003. retirement: pensionado, foreign pension of at least USD 1,500 a month (Article 24), no age read, no paid work, cards renewed yearly, leads_to_pr true is not confirmed on a page (search summary says PR after 5 years), stored false. passive_income: rentista, USD 2,500 a month stable income from abroad or inside Honduras (Article 23), stored same way. Ministerial Agreement 374-2025 lets authorities consider applicants meeting half the requirement, discretionary. investor: exists (USD 300 fee) but the investment amount was not stated on the page, so stored with null and the fact is tier C. Absent: digital_nomad (genki.world guide title in search says what exists in 2026, not read), self_employed, work_permit, study, job_seeker, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.3,
@@ -13197,12 +15219,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "ca4",
+     "date": "2026-12",
+     "source": "CA-4 agreement (Guatemala, El Salvador, Honduras, Nicaragua, signed 2006), Wikipedia 'Central America-4 Border Control Agreement' (fetched 2026-12); European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12) confirms Honduras is not in Schengen. No official CA-4 page found, so tier B",
+     "tier": "B"
+    },
     "tax_revenue_pct_gdp": {
      "value": 21.1,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.9,
@@ -13224,6 +15258,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "HND"
@@ -13529,6 +15575,38 @@
     "lon": -72.3403
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Searches found no Haitian ownership rule; trade.gov guide says non-nationals need a work permit from the Ministry of Labor (excerpt). General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Haiti. WHO 'Haiti: WHO Health Emergency Appeal 2026' (fetched 2026-12): many health facilities are no longer functional, particularly in Port-au-Prince, 4.9 million people need health assistance. A PAHO figure of 37 to 38% of inpatient facilities functional in metropolitan Port-au-Prince (search excerpt, December 2026, not fetched) and MSF's closure of its emergency centre in the capital (NPR 2025-10-16, search excerpt). UN News 2026-11-17 (fetched): gangs control large areas of the capital, 1.49 million displaced. The state cannot keep hospitals running in the capital",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Armed gangs that displace the state and hold large areas of the capital (the Viv Ansanm coalition). UN News 'Haiti' 2026-11-17 (fetched 2026-12): OHCHR documented 4,595 people killed and 2,050 injured from January to 31 October 2026, 1,167 killed in July to September alone, 1.49 million displaced, armed groups control large areas of Port-au-Prince and beyond. That is well over 1,000 deaths in 12 months. A search summary reports 85 to 90% of the capital under gang control (Intellinews, not fetched, original source not traced). This is not mere crime, gangs hold the capital, so active_war",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2556,
      "date": "2026-12",
@@ -13543,12 +15621,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -28.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Haitian nationality law' (fetched 2026-12): the 1987 ban on dual nationality was removed by the 2011 amendments, in force since 2012-06-19",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Haitian nationality law' (fetched 2026-12) only gives historical limits on foreign property (1825 bar, 1918 right to own for business or residence); no current rule read, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -13578,6 +15682,35 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ht",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "fr",
+       "share": 0.15,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Haitian nationality law' (fetched 2026-12): naturalisation requires 5 years of continuous residence under the 1987 Constitution; a naturalised citizen cannot hold public office until 5 years after. No page shows how often grants are made",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 41.4,
      "date": "2026-12",
@@ -13585,12 +15718,75 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page found. Rio Times 'Haiti visa residency' pages returned 404 (two URLs), Wikipedia 'Haitian nationality law' (fetched 2026-12) does not cover PR, and searches returned only a 2012 HaitiLibre note on residence permits. No evidence of a permanent residence path for foreigners, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No page found. Rio Times 'Haiti visa residency' pages returned 404 (two URLs), Wikipedia 'Haitian nationality law' (fetched 2026-12) does not cover PR, and searches returned only a 2012 HaitiLibre note on residence permits. No evidence of a permanent residence path for foreigners, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.86,
+      "none": 0.1,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and CIA estimates, about 86% Christian, with Vodou widely practised, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "No page read on routes: Rio Times 'Haiti visa residency' (two URLs, 404). A search summary (HaitiLibre 2012, US embassy archive) describes a residence permit application, and a trade.gov excerpt says non-nationals need a Ministry of Labor work permit. work_permit stored with null thresholds, leads_to_pr false. Absent: every other type, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 1.3,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 14.9,
@@ -13612,6 +15808,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "HTI"
@@ -16291,6 +18499,38 @@
     "lon": -76.7931
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times Jamaica pages (fetched 2026-12) say investors apply for work permits through JAMPRO and do not address ownership caps. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Gang and organized crime violence (very high homicide rate) where the state holds Kingston and runs normally, with local states of emergency; under the rubric at most tension and crime is scored by homicide_rate, so none. General knowledge, no page read",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1544,
      "date": "2026-12",
@@ -16305,12 +18545,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -10.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Conflict, no official page read. Wikipedia 'Jamaican nationality law' (fetched 2026-12): the independence constitution allowed dual nationality only for Commonwealth countries that also allowed it, others forbidden, and the article does not say whether this changed. Rio Times Jamaica page (fetched) does not address it",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Jamaica 2026' and 'Jamaica residency' (fetched 2026-12) do not state a purchase rule (a separate 'Buying property in Jamaica' article exists but was not read). General knowledge says foreigners buy freely, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -16340,12 +18607,105 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Jamaica residency visa requirements' (fetched 2026-12): naturalisation needs 5 years of residence immediately before applying, 4 local references and 2 newspaper notices, about 24 months processing. Wikipedia 'Jamaican nationality law' (fetched) says the minister considers 7 years of residence. Stored 5, the newer page. Total 5, PR not required first",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 75.1,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Jamaica residency visa requirements' (2026-09, updated 2026-11-08, fetched 2026-12): the employment category requires working on the island for more than 3 years, fee about USD 640, 3 to 6 months processing, no income threshold; retirement is listed as a permanent residence category. Discretionary. No official PICA page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Rio Times 'Jamaica residency visa requirements' (2026-09, updated 2026-11-08, fetched 2026-12): the employment category requires working on the island for more than 3 years, fee about USD 640, 3 to 6 months processing, no income threshold; retirement is listed as a permanent residence category. Discretionary. No official PICA page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.7,
+      "none": 0.22,
+      "other": 0.08
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and census 2011, about 70% Christian and 22% no religion, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Jamaica residency visa requirements' (fetched 2026-12), Jamaica Gleaner 2026-03-18 and Observer 2026-03-18 via search. retirement: listed as a permanent residence category, no age, income or savings threshold given, thresholds null (one aggregator says about USD 1,500 a month, not read), leads_to_pr true. work_permit: employer applies, about 10 business days, more than 3 years of work leads to PR, leads_to_pr true. investor: investors apply for work permits through JAMPRO, no amount given, null, leads_to_pr false. digital_nomad: no route in force, a 2026 digital nomad programme is an opposition proposal per the Gleaner. Absent: passive_income, self_employed, study, job_seeker, no page read. Tier C: null thresholds",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.9,
@@ -16354,12 +18714,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 30.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -16381,6 +18753,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "JAM"
@@ -17809,6 +20193,38 @@
     "lon": -62.7342
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times page (fetched) does not address business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1987,
      "date": "2026-12",
@@ -17816,12 +20232,39 @@
      "tier": "C",
      "data_year": 2023
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Saint Kitts and Nevis nationality law' (fetched 2026-12): dual nationality permitted since independence in 1983",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Saint Kitts and Nevis 2026' (fetched 2026-12) covers property only as a citizenship by investment option. General knowledge says non-citizens need an alien landholding licence, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -17851,12 +20294,96 @@
      "tier": "A",
      "data_year": 2023
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 14,
+     "date": "2026-12",
+     "source": "Wikipedia 'Saint Kitts and Nevis nationality law' (fetched 2026-12): ordinary naturalisation generally needs about 14 years of residence plus 12 months before applying; a consultancy excerpt gives 7 years to PR then 7 more. Total 14",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 85.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No official page and no fetched page states it. Search summary of a consultancy (visaatlas and others, excerpt only): 7 years of legal residence before permanent residence, then 7 more before naturalisation; retirees owning a USD 350,000 home for 7 years may qualify. Rio Times 'Moving to Saint Kitts and Nevis 2026' (fetched 2026-12) gives no timeline. Tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "No official page and no fetched page states it. Search summary of a consultancy (visaatlas and others, excerpt only): 7 years of legal residence before permanent residence, then 7 more before naturalisation; retirees owning a USD 350,000 home for 7 years may qualify. Rio Times 'Moving to Saint Kitts and Nevis 2026' (fetched 2026-12) gives no timeline. Tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.85,
+      "none": 0.1,
+      "other": 0.05
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and national census, about 85% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Saint Kitts and Nevis 2026' (2026-11-02, fetched 2026-12). passive_income: Nevis Special Annual Residency Status, EC$2,700 (USD 1,000) a year, extended to a deadline of 2026-10-30 with no further extension published, no income threshold stated, thresholds null, leads_to_pr false. work_permit: requested from outside the country by an employer for a specialised post after a 3 week local advertisement, tied to one employer, no fee given, leads_to_pr false. Citizenship by investment (SISC donation USD 250,000, real estate from USD 325,000) grants citizenship, not residence, so no investor route. Absent: retirement, digital_nomad, self_employed, study, job_seeker, no page read. Tier C: null thresholds",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.6,
@@ -17865,12 +20392,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 15.0,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2020
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 8.8,
@@ -17885,6 +20424,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "KNA"
@@ -19550,6 +22101,38 @@
     "lon": -60.9894
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times Saint Lucia page (fetched) does not address business ownership outside CBI. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1477,
      "date": "2026-12",
@@ -19564,12 +22147,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Saint Lucian nationality law' (fetched 2026-12): ordinary naturalisation generally requires renouncing the former citizenship, except Irish citizens; dual nationality allowed for other citizens since independence",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Moving to Saint Lucia 2026' (fetched 2026-12) says buying property does not grant residence and covers property only as a CBI option. General knowledge says non-citizens need an alien landholding licence, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -19599,12 +22209,87 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Saint Lucian nationality law' (fetched 2026-12): minister considers 7 years of residence or government service, 12 months residence before applying, English. A search excerpt says 7 years including time as a permanent resident. Total 7",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 85.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Conflict, no official page fetched. Search summary of GCS and Pinnacle St Lucia (excerpt only): permanent residence after 5 years of continuous residence, reduced for retirees buying property; other excerpts say 2 years under a valid visa or work permit. Rio Times 'Moving to Saint Lucia 2026' (fetched 2026-12) gives no timeline. Stored 5, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Conflict, no official page fetched. Search summary of GCS and Pinnacle St Lucia (excerpt only): permanent residence after 5 years of continuous residence, reduced for retirees buying property; other excerpts say 2 years under a valid visa or work permit. Rio Times 'Moving to Saint Lucia 2026' (fetched 2026-12) gives no timeline. Stored 5, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.9,
+      "none": 0.06,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and national census, about 90% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Saint Lucia 2026' (2026-10-04, fetched 2026-12) and Stamped Nomad 'Saint Lucia digital nomad visa' (fetched 2026-12). work_permit: needs a job offer and a work permit, no fixed fee or timeline, leads_to_pr false (a work permit is still needed even with PR per a search excerpt). The 'Live It' extended stay promotion is discontinued per Stamped Nomad (no longer listed by the Tourism Authority), so no digital_nomad route. The page says Saint Lucia has no single retirement visa. Citizenship by investment (USD 240,000 National Economic Fund contribution) grants citizenship, not residence, so no investor route. Absent: retirement (confirmed none by Rio Times), digital_nomad (Live It discontinued), passive_income, self_employed, study, job_seeker, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.9,
@@ -19613,12 +22298,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 21.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 9.5,
@@ -19640,6 +22337,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "LCA"
@@ -24904,6 +27613,39 @@
     "lon": -99.1359
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Norton Rose Fulbright 'Global rules on foreign direct investment: Mexico' (2026-06, fetched 2026-12): foreign investors have the same rights as Mexican nationals; CNIE approval above 49% only in listed sectors above about USD 1 million (ports, high seas shipping, airfields, private education, legal services, railways); 49% caps in shipping, broadcasting, air transport and port administration. An ordinary consultancy or cafe can be 100% foreign",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Cartel violence. State holds Mexico City and runs normally; under the rubric organized crime and cartel violence where the state holds the capital is at most tension (crime is scored by homicide_rate). Wikipedia 'Mexican drug war' (fetched 2026-12) describes an ongoing asymmetric armed conflict with cartels splintering into more violent factions; the UCDP country page failed to load, so no UCDP death count was read. Value tension, not active_war",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1470,
      "date": "2026-12",
@@ -24918,12 +27660,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 11.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Mexperience 'Becoming a naturalized Mexican' (fetched 2026-12): Mexico permits dual or multiple nationality; whether the old nationality is lost is up to the home country. A search excerpt notes the SRE asks for a renunciation declaration, which some sources say has no effect in Mexico, so confirm with SRE",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Mexican consulate Toronto 'Acquisition of Real Estate by Foreigners' page (consulmex.sre.gob.mx/toronto, fetched 2026-12) and Rio Times 'Buying property in Mexico 2026' (2026-09, fetched): within 50 km of a coast or 100 km of a border foreigners can hold residential property only through a bank trust (fideicomiso, 50 years renewable); outside that zone direct title is allowed",
+     "tier": "A"
     },
     "forests": {
      "value": true,
@@ -24953,12 +27721,114 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Mexperience 'Becoming a naturalized Mexican' (fetched 2026-12): 5 consecutive years of legal residence, temporary and permanent residence both count, 18 months physical presence in the last 2 years, Spanish and history exam. So 5 total from arrival, no PR step needed first",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 55.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Mexperience 'Residency' pages (mexperience.com/?p=64932 and financial criteria page, fetched 2026-12): temporary residence can optionally lead to permanent residence after 4 consecutive years (2 with a Mexican spouse); retirees who meet the higher pension or savings test can get permanent residence directly at the consulate (stored in routes). Permanent residence has no renewal conditions. SRE temporary resident sheet (consulmex Washington 2026) confirms 'more than 180 days and less than 4 years'",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "Mexperience 'Residency' pages (mexperience.com/?p=64932 and financial criteria page, fetched 2026-12): temporary residence can optionally lead to permanent residence after 4 consecutive years (2 with a Mexican spouse); retirees who meet the higher pension or savings test can get permanent residence directly at the consulate (stored in routes). Permanent residence has no renewal conditions. SRE temporary resident sheet (consulmex Washington 2026) confirms 'more than 180 days and less than 4 years'",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.91,
+      "none": 0.08,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "INEGI 2020 census (about 78% Catholic, 11% Protestant or evangelical, 8% no religion), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 4647,
+       "min_funds_usd": 77444,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 7744,
+       "min_funds_usd": 309778,
+       "min_investment_usd": null,
+       "min_age": 62,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "SRE Embassy of Mexico Washington sheets 'Temporary resident' and 'Permanent resident visa, retiree' (2026, PDFs saved and read 2026-12); Mexperience financial criteria and residency pages (2026-12, fetched); rate 18 MXN per USD (the Mexperience page's rate). passive_income: temporary resident by economic solvency, MXN 83,640 a month after tax over 6 months = USD 4,647, or MXN 1,394,000 average balance over 12 months = USD 77,444 (Washington consulate; other consulates differ by 5 to 10%); remote workers use this route, there is no digital nomad visa. Temporary lasts 1 to 4 years and converts to permanent after 4 years, leads_to_pr true. retirement: permanent resident visa for retired persons or age 62 and over (the sheet says 'officially retired or 62+'), MXN 139,400 a month pension = USD 7,744, or MXN 5,576,000 balance = USD 309,778, age 62 stored, permanent from the start, leads_to_pr true (the 62 age is a Washington sheet condition, retired persons of any age qualify). work_permit: temporary residence with a job offer arranged by the employer through INM, counts toward the 4 years, stored with no threshold, leads_to_pr true. study: temporary student residence, does not count toward permanent residence, no threshold. Absent: self_employed (Mexperience says self employment applications exist but are complex and need a specialist, no threshold read; absent), investor (real estate based residence exists but no amount was read), job_seeker (none). Thresholds are consulate set and vary",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.3,
@@ -24967,12 +27837,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 19.0,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.7,
@@ -24994,6 +27876,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "MEX"
@@ -25704,6 +28598,38 @@
     "lon": -86.2737
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12) does not address business ownership; it says foreigners may not take part in political activity. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "No state based armed conflict or armed group holding territory. Political situation: Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12) reports two co-presidents (Ortega and Murillo) since 2025-02, a September 2026 amendment extending terms to 7 years awaiting a second vote in 2027-01, Freedom House 14/100 Not Free, US State Department Level 3 advisory, expulsions and property seizures. Repression, not armed conflict, so none",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 924,
      "date": "2026-12",
@@ -25718,12 +28644,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -6.2,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Nicaragua 2026' (2026-09, fetched 2026-12): since 2026-01-16 the constitution bars dual nationality in most cases. Wikipedia 'Nicaraguan nationality law' (fetched, 2024-08) predates this and lists dual nationality treaties with Spain, Italy and Central America. One secondary page for the 2026 change",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12): a 2025 Border Territory Law declared land within 15 km of the borders state property, and the US State Department warns authorities may seize property without legal justification",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -25746,12 +28698,96 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Conflict. Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12) says naturalisation needs 7 years as a permanent resident, so total about 10 with 3 years to PR; Wikipedia 'Nicaraguan nationality law' (fetched, last edited 2024-08) says 4 years of continuous residence. Stored 10, tier C, single secondary page for the 7 years",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 65.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in Nicaragua 2026' (2026-09, fetched 2026-12): gives no current number of years to permanent residence and says a 2024 reform removed the route from 3 years of temporary residence to permanent residence for pensioners and rentistas; the old 3 years is stored for other categories, tier C. Wikipedia 'Nicaraguan nationality law' (fetched) does not cover PR",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in Nicaragua 2026' (2026-09, fetched 2026-12): gives no current number of years to permanent residence and says a 2024 reform removed the route from 3 years of temporary residence to permanent residence for pensioners and rentistas; the old 3 years is stored for other categories, tier C. Wikipedia 'Nicaraguan nationality law' (fetched) does not cover PR",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "none": 0.1,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center, about 88% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category. Pew's 2022 index predates reported 2023 to 2025 pressure on churches in Nicaragua; no page on that was read, so the Pew category is kept",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1200,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in Nicaragua 2026' (fetched 2026-12). retirement: pensioner residence, the page gives only a referential USD 1,200 a month from a regional law firm in 2026-01 (the old Law 694 floors of USD 600 and USD 1,000 are no longer the benchmark and no official threshold has replaced them), age not mentioned, one year renewable, no longer leads to permanent residence after the 2024 reform, leads_to_pr false. passive_income: rentista, no current figure given, stored null. Absent: investor (amounts not mentioned), digital_nomad, self_employed, work_permit, study, job_seeker, no page read. Tier C: unofficial and uncertain thresholds",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.1,
@@ -25760,12 +28796,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "ca4",
+     "date": "2026-12",
+     "source": "CA-4 agreement (Guatemala, El Salvador, Honduras, Nicaragua, signed 2006), Wikipedia 'Central America-4 Border Control Agreement' (fetched 2026-12); European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12) confirms Nicaragua is not in Schengen. No official CA-4 page found, so tier B",
+     "tier": "B"
+    },
     "tax_revenue_pct_gdp": {
      "value": 27.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.0,
@@ -25787,6 +28835,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "NIC"
@@ -27115,6 +30175,38 @@
     "lon": -79.5347
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Global Citizen Solutions 'Starting a business in Panama' (2026, fetched 2026-12): foreigners can start a company with no local partner and no residency and keep 100%. Retail trade and some regulated professions are reserved for Panamanians, a consultancy is open, a small shop is not, and 90% of staff must generally be Panamanian",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1242,
      "date": "2026-12",
@@ -27129,12 +30221,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Sources conflict and no official or law firm page settles it. Wikipedia 'Panamanian nationality law' (fetched 2026-12) says naturalised Panamanians may not hold multiple nationalities and must renounce; a search summary of other commercial sites says Article 13 requires renunciation but marriage or investment citizens may keep it; Legal500 (fetched) is silent. Stored as restricted, tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Panama 2026' (2026-09, updated 2026-11, fetched 2026-12): foreigners cannot own land within 10 km of a national border, shoreline strips are public, island land is often only a right of possession; titled land elsewhere is open to foreigners",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -27157,12 +30275,102 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Legal500 'Naturalization process in Panama' (2025-09-26, fetched 2026-12): 5 continuous years after obtaining permanent residence (3 years with a Panamanian spouse or Panama born child). Global Citizen Solutions pensionado page agrees. Total from arrival 5 for a pensionado because PR is immediate (pr_years 0 + 5); other routes with provisional status first take longer",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 69.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Global Citizen Solutions 'Pensionado visa Panama' and Relofirm 'Retire in Panama' (updated 2026-11-11), both fetched 2026-12: the Pensionado visa gives permanent residence immediately, for an indefinite period with no renewal, and the Qualified Investor visa (USD 300,000) also gives immediate permanent residence. The pension must be kept only for the application, so this counts as renewed as of right. No official Migracion page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Global Citizen Solutions 'Pensionado visa Panama' and Relofirm 'Retire in Panama' (updated 2026-11-11), both fetched 2026-12: the Pensionado visa gives permanent residence immediately, for an indefinite period with no renewal, and the Qualified Investor visa (USD 300,000) also gives immediate permanent residence. The pension must be kept only for the application, so this counts as renewed as of right. No official Migracion page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.89,
+      "none": 0.07,
+      "muslim": 0.02,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and Panama census, about 85% Catholic or Protestant, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 18,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 300000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Global Citizen Solutions 'Pensionado visa Panama' and Relofirm 'Retire in Panama' (fetched 2026-12). retirement: Pensionado, lifelong pension USD 1,000 a month (USD 750 with Panama property over USD 100,000), no maximum age, 18 and over, permanent residence from the start, leads_to_pr true. investor: Qualified Investor visa USD 300,000 (Global Citizen Solutions page), immediate PR, leads_to_pr true. Other routes named but amounts not read: Friendly Nations visa, Short-Stay Remote Worker visa and Self-Economic Solvency visa (Relofirm only links them; Expatfocus visa page failed with 403), so digital_nomad, self_employed and work_permit are not stored. Absent: passive_income (no page read), study and job_seeker (none read)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.6,
@@ -27171,12 +30379,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 11.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 8.4,
@@ -27198,6 +30418,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "some",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PAN"
@@ -32719,6 +35951,38 @@
     "lon": -89.1912
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in El Salvador 2026' (fetched 2026-12) does not address business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Gang violence (maras) where the state holds San Salvador and runs normally; under the rubric at most tension and crime is scored by homicide_rate, so none. A state of exception against gangs has run since 2022 (general knowledge, no page read)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1172,
      "date": "2026-12",
@@ -32733,12 +35997,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Salvadoran nationality law' (fetched 2026-12): Article 91 allows multiple nationalities if the other country also permits, Salvadorans by birth may hold two; the page does not state the rule for naturalised foreigners, so restricted, tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times 'Retire in El Salvador 2026' (fetched 2026-12) does not address property. General knowledge says foreigners may buy, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -32761,12 +36051,96 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Salvadoran nationality law' (fetched 2026-12): foreigners from any country need 5 years of residence (1 year for Spaniards and Hispano-Americans, 2 for those married to a Salvadoran). Article is internally inconsistent on the 5-year figure. Total from arrival 5",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 67.6,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in El Salvador 2026' (2026-09, fetched 2026-12): pensioners and rentistas can apply for permanent residence after one year (first fee USD 345 for non Central Americans), most other temporary residents wait 3 years. No official DGME page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in El Salvador 2026' (2026-09, fetched 2026-12): pensioners and rentistas can apply for permanent residence after one year (first fee USD 345 for non Central Americans), most other temporary residents wait 3 years. No official DGME page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.9,
+      "none": 0.09,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center, about 91% Christian, 8% unaffiliated, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1226,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1635,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Retire in El Salvador 2026' (2026-09, fetched 2026-12), minimum wage USD 408.80 since 2025-06-01. retirement: pensionado, foreign pension of at least 3 minimum wages = USD 1,226 a month (Article 144), no paid work, 90 days a year in the country, leads_to_pr true (PR after 1 year). passive_income: rentista, 4 minimum wages = USD 1,635 a month (USD 2,453 for two or more family members, Article 145), leads_to_pr true. Figures move with the minimum wage. Absent: investor (a USD 1,000,000 bitcoin Freedom Visa appears only in a search summary, no page fetched), digital_nomad (Teleworker visa not on the fetched page), self_employed, work_permit, study, job_seeker, no page read",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.5,
@@ -32775,12 +36149,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "ca4",
+     "date": "2026-12",
+     "source": "CA-4 agreement (Guatemala, El Salvador, Honduras, Nicaragua, signed 2006), Wikipedia 'Central America-4 Border Control Agreement' (fetched 2026-12); European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12) confirms El Salvador is not in Schengen. No official CA-4 page found, so tier B",
+     "tier": "B"
+    },
     "tax_revenue_pct_gdp": {
      "value": 23.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -32802,6 +36188,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "SLV"
@@ -35079,6 +38477,38 @@
     "lon": -61.5167
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times page (fetched 2026-12) does not cover ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Gang violence and organized crime (high homicide rate, states of emergency in 2024 to 2025) where the state holds Port of Spain and runs normally; under the rubric at most tension and crime is scored by homicide_rate, so none. General knowledge, no page read",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1423,
      "date": "2026-12",
@@ -35093,12 +38523,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Not covered by the Rio Times page (fetched 2026-12) and no Wikipedia page fetched (nationality law URL returned 404). General knowledge says Trinidad and Tobago allows dual citizenship, tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times Trinidad and Tobago page (fetched 2026-12) does not cover property. General knowledge, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -35121,12 +38578,89 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Trinidad and Tobago residency' (fetched 2026-12): other foreigners need 12 months continuous residence before applying and residence totalling at least 5 years in the 7 years before that; Commonwealth and Irish citizens 5 years immediately before. Total 5, PR not required first",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 73.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Trinidad and Tobago residency' (2026-09, updated 2026-12-12, fetched 2026-12): the Immigration Division lists continuous residence, 5 consecutive years on work permits or a CSME certificate, sponsorship and marriage. The page flags that the continuous residence link says 5 years but the checklist says 1 year; the minister decides each case. Stored 5, tier C because of the conflict, no official page fetched",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Trinidad and Tobago residency' (2026-09, updated 2026-12-12, fetched 2026-12): the Immigration Division lists continuous residence, 5 consecutive years on work permits or a CSME certificate, sponsorship and marriage. The page flags that the continuous residence link says 5 years but the checklist says 1 year; the minister decides each case. Stored 5, tier C because of the conflict, no official page fetched",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.63,
+      "hindu": 0.18,
+      "muslim": 0.05,
+      "none": 0.06,
+      "other": 0.08
+     },
+     "date": "2026-12",
+     "source": "Trinidad and Tobago census 2011 (about 63% Christian, 18% Hindu, 5% Muslim), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Trinidad and Tobago residency' (fetched 2026-12). work_permit: 5 consecutive years on work permits or a CSME certificate leads to permanent residence, no threshold, leads_to_pr true. The country runs no residence by investment programme per a search summary. Absent: retirement (a search summary cites a Mexican consulate checklist, not a Trinidad route), digital_nomad (nothing found), passive_income, investor, self_employed, study, job_seeker, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.3,
@@ -35135,12 +38669,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 24.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -35162,6 +38708,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "many",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TTO"
@@ -35946,6 +39504,40 @@
     "lon": -77.0367
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Fetches of trade.gov 'establishing-business-us' (404) and Harris Sliwoski real estate guide (did not address it) gave nothing. A foreigner can form a US LLC or corporation alone is general knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2500,
      "date": "2026-12",
@@ -35960,12 +39552,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'United States nationality law' (fetched 2026-12): the Supreme Court recognised dual nationality (Kawakita 1952, Schneider v. Rusk 1964), the State Department has allowed multiple nationality since 1990, no renunciation of the old citizenship is required. A 2025 bill (S.3283) to force renunciation is only in committee. travel.state.gov dual nationality page failed to fetch (403)",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Harris Sliwoski 'Foreign investment in US real estate' (fetched 2026-12): no federal bar on a foreign buyer of a home, only CFIUS review near military sites and state limits (Texas SB 17 from 2025-09-01 and Florida target buyers tied to countries named as national security threats, and farmland). Ordinary buyers of other nationalities are free",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -35988,12 +39606,111 @@
      "tier": "A",
      "data_year": 2024
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": false
+      },
+      {
+       "code": "es",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "USCIS 'Path to U.S. citizenship' page (uscis.gov/us-citizenship/citizenship-through-naturalization/path-us-citizenship, fetched 2026-12): at least 5 years as a lawful permanent resident, 30 months physical presence, 3 months in the state. Total from arrival 5 when the green card is granted on arrival (EB-5); longer if the person first lives on a temporary visa",
+     "tier": "A"
+    },
     "political_stability_pct": {
      "value": 60.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "USCIS 'Permanent Workers' page (uscis.gov/working-in-the-united-states/permanent-workers, fetched 2026-12): employment based immigrant categories EB-1 to EB-5, about 140,000 a year, some need no job offer (EB-1, EB-5, EB-2 national interest waiver), none states a minimum prior residence. EB-5 (USCIS EB-5 page fetched 2026-12) lets the investor and family apply for lawful permanent residence. pr_years 0 because EB-5 and employer petitions grant the green card directly with no prior residence; quotas make waits long for some categories. The green card does not need the investment or job kept as of right after conditions are removed",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "USCIS 'Permanent Workers' page (uscis.gov/working-in-the-united-states/permanent-workers, fetched 2026-12): employment based immigrant categories EB-1 to EB-5, about 140,000 a year, some need no job offer (EB-1, EB-5, EB-2 national interest waiver), none states a minimum prior residence. EB-5 (USCIS EB-5 page fetched 2026-12) lets the investor and family apply for lawful permanent residence. pr_years 0 because EB-5 and employer petitions grant the green card directly with no prior residence; quotas make waits long for some categories. The green card does not need the investment or job kept as of right after conditions are removed",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.62,
+      "none": 0.29,
+      "jewish": 0.02,
+      "other": 0.07
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center Religious Landscape Study 2023-24 (about 62% Christian, 29% unaffiliated, 2% Jewish), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 800000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "USCIS EB-5 and 'Permanent Workers' pages and E-2 page (all fetched 2026-12); Fragomen 'EB-5 reauthorization' (2022-03-11, fetched 2026-12); Fredrikson 'Gold Card' alert (fetched 2026-12). investor: EB-5 USD 800,000 in a targeted employment area (USD 1,050,000 otherwise), must create 10 jobs, gives a green card (leads_to_pr true). A USD 1,000,000 'Gold Card' (I-140G, USD 15,000 fee, Executive Order 14351) opened 2025-12 but a tracker marks it in litigation and its PR status was not confirmed on a page, so not stored. E-2 treaty investor is a 2 year renewable visa open only to nationals of treaty countries (so it depends on nationality), no PR route, not stored as a separate route. work_permit: employer petitions (H-1B and employment green cards) lead to PR via EB-2 and EB-3 but need a sponsoring employer and DOL certification, stored with no threshold, leads_to_pr true. study: F-1 student visa, no threshold, no PR (general knowledge, no page read). Absent: digital_nomad, retirement, passive_income (no US visa exists for these, B1/B2 visitors may not work and cannot stay long), self_employed (no freelance visa; O-1 and E-2 need specific status), job_seeker (none). USCIS EB page lists no such types",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.1,
@@ -36002,12 +39719,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 26.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.2,
@@ -36029,6 +39758,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "many",
+      "hindu": "many",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "USA"
@@ -36772,6 +40513,38 @@
     "lon": -61.2274
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page settles it. Rio Times Saint Vincent page (fetched) does not address business ownership. General knowledge, tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1554,
      "date": "2026-12",
@@ -36786,12 +40559,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Conflict. Wikipedia 'Vincentian nationality law' (fetched 2026-12) says Vincentians have had dual nationality since independence but also that naturalising foreigners may have to renounce their previous citizenship. No official page read, tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Saint Vincent and the Grenadines 2026' (fetched 2026-12): foreigners buy land or a house with an Alien's Land-Holding Licence applied for through a local lawyer, EC$2,500 fee, and the licence makes the holder eligible for PR",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -36814,12 +40614,88 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "Wikipedia 'Vincentian nationality law' (fetched 2026-12): naturalisation needs 12 months residence before applying and 9 years of residence or government service in total; Commonwealth citizens may register after 7 years. Total 9 from arrival, no separate PR step; may require renouncing the previous citizenship",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 87.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Saint Vincent and the Grenadines 2026' (2026-10-07, fetched 2026-12): permanent residence after seven or more consecutive years of temporary residence, or for holders of an Alien's Land-Holding Licence, fee EC$3,200. Discretionary by the Office of the Prime Minister. No official page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Saint Vincent and the Grenadines 2026' (2026-10-07, fetched 2026-12): permanent residence after seven or more consecutive years of temporary residence, or for holders of an Alien's Land-Holding Licence, fee EC$3,200. Discretionary by the Office of the Prime Minister. No official page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.84,
+      "none": 0.08,
+      "hindu": 0.02,
+      "other": 0.06
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and national census, about 84% Christian, general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Moving to Saint Vincent and the Grenadines 2026' (2026-10-07, fetched 2026-12) and search summary of Wheretoemigrate and others on nomad visas. work_permit: non-CARICOM EC$2,400 for 12 months, 6 to 8 weeks processing, leads_to_pr true because 7 consecutive years of temporary residence lead to PR (stored with no threshold). Temporary residence permit (EC$2,400 a year) is the same route. No digital nomad visa found (search summaries say none exists). Citizenship by investment is 'coming soon' with nothing published. Absent: digital_nomad (none exists per summaries), retirement, passive_income, investor, self_employed, study, job_seeker, no page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.0,
@@ -36828,12 +40704,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): none of the Schengen members; not in Schengen",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 23.8,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2017, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2017
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 18.0,
@@ -36855,6 +40743,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "one",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "VCT"

@@ -173,6 +173,12 @@
   "branch": "slavic",
   "script": "latin"
  },
+ "ht": {
+  "name": "Haitian Creole",
+  "family": "indo_european",
+  "branch": "romance",
+  "script": "latin"
+ },
  "hu": {
   "name": "Hungarian",
   "family": "uralic",
