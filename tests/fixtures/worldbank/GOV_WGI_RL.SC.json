@@ -1,0 +1,49 @@
+[
+ {
+  "page": 1,
+  "pages": 1,
+  "per_page": 20000,
+  "total": 3
+ },
+ [
+  {
+   "indicator": {
+    "id": "GOV_WGI_RL.SC",
+    "value": "fixture"
+   },
+   "country": {
+    "id": "AA",
+    "value": "Alphaland"
+   },
+   "countryiso3code": "AAA",
+   "date": "2023",
+   "value": 70.12
+  },
+  {
+   "indicator": {
+    "id": "GOV_WGI_RL.SC",
+    "value": "fixture"
+   },
+   "country": {
+    "id": "BB",
+    "value": "Betaland"
+   },
+   "countryiso3code": "BBB",
+   "date": "2023",
+   "value": null
+  },
+  {
+   "indicator": {
+    "id": "GOV_WGI_RL.SC",
+    "value": "fixture"
+   },
+   "country": {
+    "id": "ZZ",
+    "value": "No code"
+   },
+   "countryiso3code": "",
+   "date": "2025",
+   "value": 1.0
+  }
+ ]
+]

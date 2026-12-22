@@ -3,7 +3,7 @@ import pathlib
 import unittest
 
 from tools import common
-from tools.importers import wikidata
+from tools.importers import wikidata, worldbank as wb
 
 FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
 
@@ -20,6 +20,105 @@ class Iso3Tests(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             wikidata.parse_iso3(payload)
         self.assertIn("PT", str(ctx.exception))
+
+
+WB = FIXTURES / "worldbank"
+INDEX = {"AAA": "AA", "BBB": "BB", "CCC": "CC", "DDD": "DD"}
+
+
+def wb_fixture_series():
+    out = {}
+    for path in WB.glob("*.json"):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        out[path.stem] = wb.parse_wb(payload)
+    return out
+
+
+def wb_facts(series):
+    return wb.build_wb_facts(series, INDEX, "2026-12")["countries"]
+
+
+class WorldBankTests(unittest.TestCase):
+    def test_parse_skips_nulls_and_empty_codes(self):
+        s = wb_fixture_series()["FP.CPI.TOTL.ZG"]
+        self.assertEqual(s["AAA"], {2024: 4.44, 2025: 3.94})
+        self.assertEqual(s["BBB"], {2024: 1.2})
+        self.assertNotIn("", s)
+        self.assertEqual(wb.latest({2020: 1.0, 2024: 2.0}), (2024, 2.0))
+        self.assertIsNone(wb.latest({}))
+
+    def test_aggregates_skipped(self):
+        facts = wb_facts(wb_fixture_series())
+        self.assertEqual(set(facts), {"AA", "BB"})
+
+    def test_fixture_values_and_metadata(self):
+        f = wb_facts(wb_fixture_series())["AA"]["facts"]
+        self.assertEqual(f["inflation_pct"]["value"], 3.9)
+        self.assertEqual(f["inflation_pct"]["data_year"], 2025)
+        self.assertEqual(f["inflation_pct"]["date"], "2026-12")
+        self.assertEqual(f["inflation_pct"]["tier"], "A")
+        self.assertEqual(f["inflation_pct"]["source"],
+                         "World Bank FP.CPI.TOTL.ZG, data year 2025, "
+                         "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG")
+        self.assertEqual(f["healthcare_index"]["value"], 7.8)
+        self.assertIn("excludes social contributions", f["tax_revenue_pct_gdp"]["source"])
+        self.assertEqual(f["cost_single_usd"]["tier"], "C")
+        self.assertEqual(f["wgi_rule_of_law"]["value"], 70.1)
+
+    def one(self, series, key):
+        return wb.build_wb_facts(series, INDEX, "2026-12")["countries"].get("AA", {}) \
+            .get("facts", {}).get(key)
+
+    def test_currency_change(self):
+        f = self.one({"PA.NUS.FCRF": {"AAA": {2020: 3.0939, 2025: 2.5857}}},
+                     "currency_change_5y_pct")
+        self.assertEqual(f["value"], 19.7)
+        self.assertEqual(f["data_year"], 2025)
+
+    def test_currency_change_needs_both_years(self):
+        self.assertIsNone(self.one({"PA.NUS.FCRF": {"AAA": {2021: 3.0, 2025: 2.5}}},
+                                   "currency_change_5y_pct"))
+
+    def test_cost_model(self):
+        f = self.one({"PA.NUS.PRVT.PP": {"AAA": {2025: 1.0}},
+                      "PA.NUS.FCRF": {"AAA": {2025: 2.5}}}, "cost_single_usd")
+        self.assertEqual(f["value"], 1000)
+        self.assertIn("data year 2025", f["source"])
+        self.assertIsNone(self.one({"PA.NUS.PRVT.PP": {"AAA": {2025: 1.0}}}, "cost_single_usd"))
+
+    def test_schools_clamp(self):
+        for raw, want in ((620, 10.0), (280, 0.0), (450, 5.0)):
+            f = self.one({"HD.HCI.HLOS": {"AAA": {2020: raw}}}, "schools_index")
+            self.assertEqual(f["value"], want)
+
+    def test_utilities_needs_two(self):
+        self.assertIsNone(self.one({"EG.ELC.ACCS.ZS": {"AAA": {2023: 100.0}}},
+                                   "utilities_index"))
+        f = self.one({"EG.ELC.ACCS.ZS": {"AAA": {2023: 100.0}},
+                      "IT.NET.USER.ZS": {"AAA": {2019: 80.0}}}, "utilities_index")
+        self.assertEqual(f["value"], 9.0)
+        self.assertEqual(f["data_year"], 2019)
+
+    def test_forests_threshold(self):
+        self.assertIs(self.one({"AG.LND.FRST.ZS": {"AAA": {2022: 25.0}}}, "forests")["value"], True)
+        self.assertIs(self.one({"AG.LND.FRST.ZS": {"AAA": {2022: 24.9}}}, "forests")["value"], False)
+
+    def test_null_only_country_writes_nothing(self):
+        facts = wb_facts(wb_fixture_series())
+        self.assertNotIn("wgi_rule_of_law", facts["BB"]["facts"])
+
+    def test_built_batch_merges_clean(self):
+        doc, langs = common.load_data(FIXTURES)
+        batch = wb.build_wb_facts(wb_fixture_series(), common.iso3_index(doc["countries"]),
+                                  "2026-12")
+        _, _, problems = common.merge(doc, langs, batch, "import")
+        self.assertEqual(problems, [])
+
+    def test_block_page_raises(self):
+        with self.assertRaises(RuntimeError) as ctx:
+            wb.decode_wb(b"<!DOCTYPE html><html><title>5xx Error Page</title>")
+        self.assertIn("did not return data", str(ctx.exception))
+        self.assertEqual(wb.decode_wb(b'[{"page":1},[]]'), [{"page": 1}, []])
 
 
 class RealDataTests(unittest.TestCase):
