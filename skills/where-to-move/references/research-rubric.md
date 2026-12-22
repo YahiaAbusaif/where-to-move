@@ -1,0 +1,101 @@
+# Research rubric
+
+For the maintainer. Every research batch and every deep dive uses these definitions. One entry per researched key. Imported keys (`cpi`, `homicide_rate`, `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `political_stability_pct`, `wgi_rule_of_law`, `tax_revenue_pct_gdp`, `cost_single_usd`, `healthcare_index`, `schools_index`, `utilities_index`, `forests`) come from importers. A batch never carries them.
+
+## Rules for every fact
+
+- A fact is `{"value", "date", "source", "tier"}`. `date` is the current month (`YYYY-MM`). Add `"data_year"` when a census or index describes an earlier year.
+- Tiers: A official, B law firms and reputable research or news, C guides, blogs and agents. See `source-rules.md`.
+- Legal facts (`pr_path`, `pr_years`, `naturalization_years`, `dual_citizenship`, `residence_routes`, `foreign_property`, `business_without_partner`) need at least one page read in that session, named in `source`. Check the opposite of every "easy" claim.
+- Other facts may come from general knowledge. Then the tier is C and `source` is `General knowledge, to verify`, unless the entry below names a source.
+- Use the allowed values exactly. The merge tool rejects anything else and lists every problem.
+
+## Legal facts
+
+- `pr_path`: true (bool) when a foreigner can get permanent or indefinite residence by living there, after a period or directly through a route. Renewable fixed-term permits (for example a 10-year golden visa) do not count.
+- `pr_years`: whole years of legal residence before applying. 0 when a route grants it directly. Null when `pr_path` is false.
+- `naturalization_years`: whole years of residence for ordinary naturalization, not by marriage, descent or investment. Null when ordinary residents cannot naturalize or are practically never granted it.
+- `dual_citizenship`: can someone who naturalizes keep their old citizenship? `yes` generally. `restricted` only for some nationalities, by exemption or at discretion. `no` must renounce.
+- `residence_routes`: a list with one object per route a foreigner can apply for. Leave out types that do not exist. Allowed `type` values (8): `digital_nomad`, `self_employed`, `retirement`, `passive_income`, `investor`, `job_seeker`, `work_permit`, `study`. Each object has `type`, `min_income_usd_month`, `min_funds_usd`, `min_investment_usd`, `min_age`, `leads_to_pr` (bool) and `excluded_nationalities` (list, may be empty).
+  - Thresholds are in USD at the research date. Put the original amount, currency and rate in `source`.
+  - Monthly income is for a single applicant. Funds are one sum.
+  - `min_age` is a whole number or null. `leads_to_pr` is true when time on this route counts toward permanent residence.
+  - `excluded_nationalities` are ISO2 codes named on the official page.
+  - An unknown threshold is null, and then the fact's tier is C.
+- `foreign_property`: `free` means a foreigner can buy a home in their own name. `restricted` means some types or areas only, a permit, or only through a company or leasehold. `no` means not allowed.
+- `business_without_partner`: true (bool) when a foreigner can own 100% of an ordinary small business (a consultancy, a café) without a local partner or sponsor.
+
+## Judgment facts
+
+- `foreign_job_openness`: whole number.
+  - 2: skilled foreigners get work permits routinely and English or another major international language is common at work.
+  - 1: possible, but with sponsorship hurdles or the local language required.
+  - 0: largely closed (quotas, nationals first, or a very weak formal market).
+- `conflict_risk`: tier B (UCDP, ACLED or reputable news).
+  - `active_war`: armed conflict with over 1,000 deaths in the last 12 months on its territory.
+  - `tension`: a smaller armed conflict, a war that ended within 3 years, or a serious open border or territorial conflict.
+  - `none`: otherwise.
+- `sanctions_daily_life`: true (bool) when sanctions cut ordinary residents off from international card payments or banking.
+- `collapsed_services`: true (bool) when the state cannot keep power, water or hospitals running in the capital for long periods.
+- `transport_index`: number 0 to 10. Tier C.
+  - 9 to 10: metro or rail in major cities plus intercity rail.
+  - 6 to 8: good buses and some rail or metro in the capital.
+  - 3 to 5: buses and minibuses, little rail.
+  - 0 to 2: little public transport outside the capital.
+
+## Culture, religion and language
+
+- `culture_regions`: a non-empty list from the 10 regions, primary first: `western`, `eastern_european`, `middle_eastern_arab`, `east_asian`, `southeast_asian`, `south_asian`, `latin_american`, `african`, `caucasus_central_asian`, `oceanian`. The primary is the region most residents would name. Add a second only when much of daily life comes from it.
+- `religion_shares`: an object of faith to share (0 to 1), rounded to 0.01. Faiths: `muslim`, `christian`, `jewish`, `hindu`, `buddhist`, `none`, `other`. List a faith only when above 0.01. Use the latest census (tier A) or Pew Research estimates (tier B).
+- `worship_access`: an object with one entry for each of `muslim`, `christian`, `jewish`, `hindu`, `buddhist`. Values:
+  - `many`: places of worship in every major city.
+  - `some`: the capital and a few cities.
+  - `one`: one or two in the country.
+  - `none`: no public place, or the practice is banned.
+- `religious_restrictions`: from the Pew Government Restrictions Index category. Low gives `none`, moderate gives `some`, high or very high gives `high`. Tier B.
+- `languages`: a list of `{"code", "share", "official"}`. `official` is true or false.
+  - List every official language, plus any language at least 10% of residents speak well enough for daily life.
+  - `share` is rounded to 0.05. English and French are always listed when their share is 0.10 or more.
+  - Codes are ISO 639-1, or ISO 639-3 when there is no 639-1 code.
+  - Every new code is added to `languages.json` (batch key `languages`) with family, branch and script from Glottolog.
+
+## Geography and zones
+
+- `climate`: a non-empty list of every type present in a city of over 100,000 people: `cold`, `mild`, `warm_hot`. Tier B (Köppen classification).
+  - `cold`: coldest month average below 0 °C.
+  - `mild`: coldest month 0 to 18 °C and warmest below 25 °C.
+  - `warm_hot`: warmest month 25 °C or above, or tropical.
+- `coast`: true (bool) when the country has a sea coast. Tier B.
+- `mountains`: true (bool) when it has mountains with peaks over 1,500 m. Tier B.
+- `short_stay_zone`: `schengen` for countries applying the Schengen rules in full, `ca4` for Guatemala, El Salvador, Honduras and Nicaragua, null otherwise. Tier A.
+
+## Batch procedure
+
+Batches are defined in `tools/batches.json`. A batch file lives in `research/<B>.json` (git-ignored).
+
+1. Run `python -m tools.coverage --batch <B>`. It lists the countries and the researched keys each lacks.
+2. For each country, research the legal facts first on official immigration and nationality pages, checking the opposite, then the rest. Aim for 3 to 6 searches per country. Seed facts from plan 1 are replaced. A tier A or B seed source may be reused after reading it again.
+3. Write `research/<B>.json` with every researched key for every country, and `date` the current month. Shape:
+
+   ```json
+   {
+    "countries": {
+     "PT": {
+      "facts": {
+       "pr_path": {"value": true, "date": "2026-12", "source": "AIMA permanent residence page, read 2026-12", "tier": "A"},
+       "short_stay_zone": {"value": "schengen", "date": "2026-12", "source": "EU Schengen page", "tier": "A"}
+      }
+     }
+    },
+    "languages": {}
+   }
+   ```
+
+   The top-level `languages` object is only for new codes, in the shape of `languages.json`. Leave it out or empty otherwise.
+4. Run `python -m tools.merge_facts research/<B>.json` until it exits 0. On a problem it writes nothing and lists every one.
+5. Run `python -m tools.coverage --batch <B>` until it prints `0 countries missing researched facts`.
+6. Report, per country, the tier of `residence_routes` and `naturalization_years`, and anything uncertain.
+
+## Supplements
+
+For a country an importer has no data for, take the figure from the national statistics office (tier A), put it in a batch under the imported key, and merge it with `python -m tools.merge_facts research/<B>.json --supplement`. A supplement only fills a fact that is missing. It never overwrites one.

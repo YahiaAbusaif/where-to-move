@@ -10,7 +10,7 @@ Record the choice in `STATUS.md` with the list of countries still to do.
 
 ## One file per country
 
-File: `relocation-plan/deep-dives/NN-<country>.md`, NN = its rank when the dive started (`03-portugal.md`). Follow `source-rules.md`: tier and date on every key fact.
+File: `relocation-plan/deep-dives/NN-<country>.md`, NN = its rank when the dive started (`03-portugal.md`). Follow `source-rules.md`: tier and date on every key fact. Verified facts are scored with the same definitions as the dataset, in `research-rubric.md`.
 
 ```markdown
 # <Country>: deep dive (<date>)

@@ -2,6 +2,7 @@ import re
 import unittest
 
 from tests import helpers
+from tools.common import RESEARCHED_KEYS
 from wtm.constants import CATEGORY_KEYS
 
 SKILL = helpers.SKILL_DIR / "SKILL.md"
@@ -95,6 +96,28 @@ class DocsTest(unittest.TestCase):
     def test_skill_md_names_new_flags(self):
         for flag in ("old-data", "shared-90-180"):
             self.assertIn(flag, SKILL.read_text(encoding="utf-8"))
+
+    def test_rubric_documents_every_researched_key_and_the_tools(self):
+        text = (REFS / "research-rubric.md").read_text(encoding="utf-8")
+        for key in sorted(RESEARCHED_KEYS):
+            self.assertIn(f"`{key}`", text, key)
+        self.assertIn("tools.merge_facts", text)
+        self.assertIn("tools.coverage", text)
+
+    def test_maintaining_data_names_every_refresh_module(self):
+        text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
+        for module in ("wikidata", "worldbank", "oecd", "owid"):
+            self.assertIn(f"tools.importers.{module}", text)
+        self.assertIn("tools.bands", text)
+
+    def test_maintaining_data_is_accurate_about_old_data_and_data_year(self):
+        text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
+        self.assertNotIn("can list both", text)
+        self.assertNotIn("Put the data year in the source", text)
+
+    def test_deep_dive_template_uses_the_rubric(self):
+        text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
+        self.assertIn("research-rubric.md", text)
 
 
 if __name__ == "__main__":
