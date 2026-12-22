@@ -44995,9 +44995,9 @@
      "tier": "B"
     },
     "collapsed_services": {
-     "value": true,
+     "value": false,
      "date": "2026-12",
-     "source": "Capital judged over the three months before the research date (September to December 2026). Alwihda Info (published 2026-10-25, street survey 2026-10-08, fetched 2026-12): N'Djamena's 6th arrondissement gets power about three times a week, a few hours a day at most. Tchadinfos 2026-10-08 (fetched 2026-12): cuts are no longer brief, some neighbourhoods go days or even weeks without electricity, an outdated network and demand above production; Benin Web TV 2026-08-20 (fetched): Farcha 1 fire of 2026-07-26 destroyed 18 to 21 MW with no restoration timetable. No page covers hospitals or water. Leg: power, in several districts of the capital over months, so true",
+     "source": "Capital judged over the three months before the research date (September to December 2026). Evidence is district level rationing, not a capital wide failure: Alwihda Info (published 2026-10-25, street survey 2026-10-08, fetched 2026-12) says the 6th arrondissement gets power about three times a week, a few hours a day, while affluent areas keep 24 hour supply; Alwihda Info (fetched) reports Mardjandafak in the 2nd arrondissement gets power mainly from 2 to 6 a.m. Other districts keep supply. No hospital or water failure in N'Djamena is evidenced for September to December 2026. Leg: power, rationing only, so false",
      "tier": "B"
     },
     "conflict_risk": {
