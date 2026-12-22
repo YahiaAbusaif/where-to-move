@@ -648,7 +648,7 @@
     "conflict_risk": {
      "value": "active_war",
      "date": "2026-12",
-     "source": "Search results of Al Jazeera, NPR, Arab News and KSAT (read 2026-12, page fetches mostly failed): 2026-02 Pakistani strikes on Nangarhar and Paktika, Pakistan claimed 70 fighters then more than 300 Afghan forces killed, UN reported at least 372 Afghan civilians killed in cross-border fighting in the first 3 months of 2026, more Pakistani strikes 2026-06 (13 to 26 killed). With ISKP and internal violence the total on Afghan territory in 12 months is likely above 1,000 but this is the least certain figure, claims come from the warring governments. Tier B, uncertain",
+     "source": "Arab News Pakistan 'UN says nearly 500 Afghan civilians killed in Pakistan-Afghanistan clashes since October' (fetched 2026-12, reports UNAMA paper of 2026-07-28): 499 civilians killed and 1,216 wounded in cross-border fighting from 2025-10 to 2026-06, including 22 killed in a Paktia strike on 2026-06-28; UNAMA quarterly items in search: 372 killed in 2026-01 to 03 and 57 in 2026-04 to 06. KSAT/AP (fetched 2026-12): Pakistan claimed more than 300 Afghan forces killed in the 2026-02 strikes (the coordinator cites more than 400 claimed, not seen on a fetched page). Within 12 months from 2025-12: about 430 UNAMA civilian deaths plus 300 to 400 claimed security forces, plus about 70 militants claimed and Taliban, ISKP and other fighting. Near or above 1,000, the least certain value; claims are from the warring government. Tier B on fetched UNAMA-based news; UNAMA pages themselves were not fetched",
      "tier": "B"
     },
     "cpi": {
@@ -11383,7 +11383,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 233,
+       "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -11428,8 +11428,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12) and IMI Daily 'Georgia to hike property-based investor visa' (fetched 2026-12). Rate assumed 2.7 GEL per USD. Remote work: Special Labour Activity Permit needed from 2026-03-01 for freelancers and remote workers, income 5 times the subsistence minimum (about GEL 630 a month, USD 233) or GEL 50,000 turnover a year, so digital_nomad income 233; visa-free stay up to 365 days for about 94 nationalities is not a permit. Self-employed: register an individual entrepreneur or LLC, turnover at least GEL 50,000 a year (USD 18,500, USD 1,540 a month). Investor: property of USD 150,000 (raised from USD 100,000 on 2026-03-01) gives a renewable 1-year permit, or USD 300,000 gives a 5-year permit, lowest stored 150000. Work permit: employer turnover over GEL 50,000 per foreign employee. Study: D3 visa then permit renewed yearly up to 5 years. IT residency permit (since 2025-09) is a work variant. Whether the property and study time counts toward the 6 years is not stated; leads_to_pr True for employment, business and investor (temporary permits), False for study. Absent: retirement, passive_income and job_seeker (no such permit on the Libertymundo page, which lists retirees only as a profile). Tier B secondary page, sda.gov.ge fetch failed",
-     "tier": "B"
+     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12) and IMI Daily 'Georgia to hike property-based investor visa' (fetched 2026-12). Rate assumed 2.7 GEL per USD. Remote work: Libertymundo (fetched 2026-12) reported a Special Labour Activity Permit from 2026-03-01 (income 5 times the subsistence minimum, about GEL 630 a month, or GEL 50,000 turnover), but EY alert 2026-1369 of 2026-06-25 (fetched, summary only) says Georgia then created a new remote-worker visa category and let people work for non-resident employers without work authorisation, and Investor.ge (fetched 2026-12) describes it as a C5 visa, multiple entry up to 5 years, stays up to 1 year, USD 300 fee, income level not specified, date in force not stated. Fragomen 2020 (fetched) shows the older Remotely from Georgia programme at USD 2,000 a month, now outdated. So digital_nomad income is null and the routes are tier C; visa-free stay up to 365 days for about 94 nationalities is not a permit. Self-employed: register an individual entrepreneur or LLC, turnover at least GEL 50,000 a year (USD 18,500, USD 1,540 a month). Investor: property of USD 150,000 (raised from USD 100,000 on 2026-03-01) gives a renewable 1-year permit, or USD 300,000 gives a 5-year permit, lowest stored 150000. Work permit: employer turnover over GEL 50,000 per foreign employee. Study: D3 visa then permit renewed yearly up to 5 years. IT residency permit (since 2025-09) is a work variant. Whether the property and study time counts toward the 6 years is not stated; leads_to_pr True for employment, business and investor (temporary permits), False for study. Absent: retirement, passive_income and job_seeker (no such permit on the Libertymundo page, which lists retirees only as a profile). Tier B secondary page, sda.gov.ge fetch failed",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -16459,14 +16459,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Imidaily 'Kyrgyzstan investment visa' (fetched 2026-12): an approved investor (at least KGS 10 million, about USD 114,000, in the past 3 years) is granted permanent residency after a one-month check. The expatexchange.com guide (fetch returned 403) and a search excerpt say a permanent permit follows about 5 years on temporary permits. Renewal terms not read, tier B",
-     "tier": "B"
+     "source": "24.kg 'Cabinet simplifies issuance of residence permits to foreign citizens' (fetched 2026-12) says an investment of more than KGS 10 million is only a ground for a TEMPORARY residence permit, no permanent residence mentioned, which contradicts Imidaily 'Kyrgyzstan investment visa' (fetched 2026-12, investor gets permanent residency after a one-month check). No law or government page on permanent residence could be fetched (expatexchange.com 403; a 2026-04 draft amending the External Migration law is only reported by 24.kg in search results). Unconfirmed, so stored as about 5 years on temporary permits then a 5-year renewable permanent permit (expatexchange excerpt), tier C, treated as renewed as of right",
+     "tier": "C"
     },
     "pr_years": {
-     "value": 0,
+     "value": 5,
      "date": "2026-12",
-     "source": "Imidaily 'Kyrgyzstan investment visa' (fetched 2026-12): an approved investor (at least KGS 10 million, about USD 114,000, in the past 3 years) is granted permanent residency after a one-month check. The expatexchange.com guide (fetch returned 403) and a search excerpt say a permanent permit follows about 5 years on temporary permits. Renewal terms not read, tier B",
-     "tier": "B"
+     "source": "24.kg 'Cabinet simplifies issuance of residence permits to foreign citizens' (fetched 2026-12) says an investment of more than KGS 10 million is only a ground for a TEMPORARY residence permit, no permanent residence mentioned, which contradicts Imidaily 'Kyrgyzstan investment visa' (fetched 2026-12, investor gets permanent residency after a one-month check). No law or government page on permanent residence could be fetched (expatexchange.com 403; a 2026-04 draft amending the External Migration law is only reported by 24.kg in search results). Unconfirmed, so stored as about 5 years on temporary permits then a 5-year renewable permanent permit (expatexchange excerpt), tier C, treated as renewed as of right",
+     "tier": "C"
     },
     "religion_shares": {
      "value": {
@@ -16493,7 +16493,7 @@
        "min_funds_usd": null,
        "min_investment_usd": 114000,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -16516,7 +16516,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Imidaily 'Kyrgyzstan investment visa' and 'Central Asia golden visa guide' (fetched 2026-12). Rate about KGS 87.7 per USD (page: KGS 10 million is about USD 114,000). Investor: KGS 10 million into industry, farming, banking, education, ICT and similar sectors within 3 years, no passive investment, leads to permanent residency. Ordinary work permit and study permits exist (not read, no thresholds). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker (Imidaily states no other routes; expatexchange fetch failed with 403). Tier B on one secondary source",
+     "source": "Imidaily 'Kyrgyzstan investment visa' and 'Central Asia golden visa guide' (fetched 2026-12). Rate about KGS 87.7 per USD (page: KGS 10 million is about USD 114,000). Investor: KGS 10 million into industry, farming, banking, education, ICT and similar sectors within 3 years, no passive investment, leads to permanent residency (24.kg says temporary permit, so leads_to_pr False). Ordinary work permit and study permits exist (not read, no thresholds). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker (Imidaily states no other routes; expatexchange fetch failed with 403). 24.kg (fetched 2026-12) confirms the KGS 10 million investment ground, for a temporary permit. Tier B on secondary sources",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -17551,14 +17551,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Imidaily 'What Central Asia's New Golden Visas Actually Deliver', Uppersetup 'Kazakhstan residence permits in 2026' and gov.kz 'Who can obtain residence permit' (all fetched 2026-12): permanent residence authorisation then a residence card valid 10 years (Tengrinews, fetched 2026-12), held while the holder spends 183 days a year in the country, no re-test of the original ground, counted as renewed as of right. Permanent residence comes about 2 years after the 10-year A6 investor visa; the 2026 points pilot (14 Feb to 31 Dec 2026) and the Astana Hub digital nomad residence grant it directly. No official page lists the years, so tier B",
-     "tier": "B"
+     "source": "Contested. gov.kz MFA press item 'Kazakhstan Introduces New Investor Visa' (fetched 2026-12): A6 needs USD 300,000 and gives a residence permit up to 10 years, nothing on permanent residence. Imidaily (fetched 2026-12) says PR after about 2 years on it, wheretoemigrate (search excerpt) says the A6 is temporary and does not lead to PR. Tengrinews and gov.kz (fetched 2026-12): the residence permit card is a 10-year document of permanent residence, requires solvency and a clean record and 183 days a year, treated as renewed as of right; the points pilot (2026-02-14 to 2026-12-31) grants it without prior years. Years 2 is unconfirmed, tier C",
+     "tier": "C"
     },
     "pr_years": {
      "value": 2,
      "date": "2026-12",
-     "source": "Imidaily 'What Central Asia's New Golden Visas Actually Deliver', Uppersetup 'Kazakhstan residence permits in 2026' and gov.kz 'Who can obtain residence permit' (all fetched 2026-12): permanent residence authorisation then a residence card valid 10 years (Tengrinews, fetched 2026-12), held while the holder spends 183 days a year in the country, no re-test of the original ground, counted as renewed as of right. Permanent residence comes about 2 years after the 10-year A6 investor visa; the 2026 points pilot (14 Feb to 31 Dec 2026) and the Astana Hub digital nomad residence grant it directly. No official page lists the years, so tier B",
-     "tier": "B"
+     "source": "Contested. gov.kz MFA press item 'Kazakhstan Introduces New Investor Visa' (fetched 2026-12): A6 needs USD 300,000 and gives a residence permit up to 10 years, nothing on permanent residence. Imidaily (fetched 2026-12) says PR after about 2 years on it, wheretoemigrate (search excerpt) says the A6 is temporary and does not lead to PR. Tengrinews and gov.kz (fetched 2026-12): the residence permit card is a 10-year document of permanent residence, requires solvency and a clean record and 183 days a year, treated as renewed as of right; the points pilot (2026-02-14 to 2026-12-31) grants it without prior years. Years 2 is unconfirmed, tier C",
+     "tier": "C"
     },
     "religion_shares": {
      "value": {
@@ -22706,9 +22706,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 12,
+     "value": null,
      "date": "2026-12",
-     "source": "Wikipedia 'Maldivian nationality law' (fetched 2026-12): 12 years of continuous residence, and the applicant must be Muslim (the constitution: a non-Muslim may not become a citizen), so only Muslims can naturalise. Page last edited 2026-03",
+     "source": "Null by the rule that the law bars most residents by religion. Wikipedia 'Maldivian nationality law' (fetched 2026-12): 12 years of continuous residence for naturalisation but the applicant must be Muslim (the constitution: a non-Muslim may not become a citizen), so most foreign residents cannot qualify; Muslims only after 12 years. Page last edited 2026-03",
      "tier": "B"
     },
     "political_stability_pct": {
