@@ -7759,8 +7759,8 @@
     "pr_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Same pages: stored for someone moving now (applications from 27 Jan 2027 for Skilled Workers, later for other routes). Exceptions 5 (above GBP 50,271, some public service) and 3 (highest earners). Old value 5 until 26 Jan 2027",
-     "tier": "A"
+     "source": "davidsonmorris.com 'UK earned settlement update: new rules from January 2027' (read, 10 Dec 2026) and clydeco.com (Dec 2026, read): 10-year default from 27 Jan 2027 for Skilled Workers under HC 791, applications before that decided under old rules; other routes undated. Exceptions 5 (above GBP 50,271, some public service workers) and 3 (highest earners) per gov.uk 2 Nov 2026 news story. Old value 5",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -13257,7 +13257,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 2200,
+       "min_income_usd_month": 3048,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -13275,7 +13275,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Arendt / Vialto (search): EU Blue Card EUR 65,652 a year from 3 Mar 2026; ordinary salaried permit has no stated floor so null. guichet.public.lu private reasons permit page (read): resources at least the REVIS, about EUR 24,000 a year (imidaily.com), used as EUR 2,000 a month = USD 2,200; work only as ancillary with permit. imidaily.com: Luxembourg has no investor residence permit ('no investment requirement'), so investor is absent. Self-employed authorisation from guichet.public.lu SARL / business permit pages. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935. Absent: digital_nomad, retirement (private reasons covers it), job_seeker (only after studies).",
+     "source": "Arendt / Vialto (search): EU Blue Card EUR 65,652 a year from 3 Mar 2026; ordinary salaried permit has no stated floor so null. guichet.public.lu private reasons permit page (read): own resources assessed against the monthly social minimum wage for an unskilled worker, EUR 2,771.33 gross since 1 Jun 2026 (Pixie, FEDIL June 2026 parameters and PwC Luxembourg social parameters, via search) = USD 3,048; work only as ancillary with permit. imidaily.com: Luxembourg has no investor residence permit ('no investment requirement'), so investor is absent. Self-employed authorisation from guichet.public.lu SARL / business permit pages. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935. Absent: digital_nomad, retirement (private reasons covers it), job_seeker (only after studies).",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -19277,13 +19277,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "migrationsverket.se news 12 Jul 2026 (read): permanent residence permits are as a general rule no longer granted from 12 July 2026; long-term resident status still exists (EU long-term residence after 5 years, Directive 2003/109/EC, European Commission page). Tier B, inferred",
+     "source": "Migrationsverket special requirements for permanent residence permits (search excerpt, 2026): employees can be granted a permanent permit after 4 years of the last 7; Fragomen (June 2026): most work permit holders still need 4. Note: the 12 Jul 2026 changes (migrationsverket.se news and sulf.se / ki.se) concern long-term resident status and protection grounds, not ordinary work permit holders",
      "tier": "B"
     },
     "pr_years": {
-     "value": 5,
+     "value": 4,
      "date": "2026-12",
-     "source": "Same: EU long-term resident status after 5 years; the old permanent permit needed 3 years (migrationsverket.se search excerpt) and is no longer granted",
+     "source": "Same: 4 years with a work permit within the last 7 (Aliens Act ch. 5 s. 5); 3 for researchers, doctoral students and EU Blue Card. The 12 Jul 2026 change does not apply to ordinary work permit holders",
      "tier": "B"
     },
     "religion_shares": {
