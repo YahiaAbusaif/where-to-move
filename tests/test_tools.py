@@ -147,5 +147,13 @@ class ToolsTests(unittest.TestCase):
             self.assertIn("AA", r.stdout)
 
 
+class BandsTests(unittest.TestCase):
+    def test_percentile_nearest_rank(self):
+        from tools.bands import percentile
+        self.assertEqual(percentile([1, 2, 3, 4, 5], 60), 3)
+        self.assertEqual(percentile([10.0], 80), 10.0)
+        self.assertEqual(percentile([5, 1, 3], 0), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

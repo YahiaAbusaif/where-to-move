@@ -55,7 +55,7 @@ def decode_wb(body):
 
 def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as resp:
+    with urllib.request.urlopen(req, timeout=300) as resp:
         return decode_wb(resp.read())
 
 
@@ -111,8 +111,11 @@ def _country_facts(get, run_month):
     """get(indicator) -> {year: value} for one country."""
     facts = {}
 
-    def simple(key, ind, convert, extra=""):
-        got = latest(get(ind))
+    def simple(key, ind, convert, extra="", valid=None):
+        series = get(ind)
+        if valid:
+            series = {y: v for y, v in series.items() if valid(v)}
+        got = latest(series)
         if got:
             year, v = got
             facts[key] = _fact(convert(v), year, _source(ind, year, extra), "A", run_month)
@@ -124,7 +127,8 @@ def _country_facts(get, run_month):
            lambda v: round(_clamp((v - 300) / 30, 0, 10), 1))
     simple("forests", "AG.LND.FRST.ZS", lambda v: v >= 25)
     simple("tax_revenue_pct_gdp", "GC.TAX.TOTL.GD.ZS", lambda v: round(v, 1),
-           "central government taxes only, excludes social contributions")
+           "central government taxes only, excludes social contributions",
+           valid=lambda v: 0 <= v <= 100)
     simple("political_stability_pct", WGI_PV, lambda v: round(v, 1))
     simple("wgi_rule_of_law", WGI_RL, lambda v: round(v, 1))
 

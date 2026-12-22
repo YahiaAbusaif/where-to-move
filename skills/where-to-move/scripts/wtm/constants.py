@@ -47,9 +47,9 @@ ROUTE_TYPES = (
 
 TIERS = ("A", "B", "C")
 
-# Provisional until the plan 2 recalibration.
-WGI_RL_BANDS = (75.0, 65.0, 55.0, 45.0)
-STABILITY_BANDS = (60.0, 30.0)
+# Calibrated 2026-12 on World Bank WGI scores (python -m tools.bands): rule of law p80, p60, p40, p20; stability p60, p30.
+WGI_RL_BANDS = (72.7, 61.9, 51.1, 41.3)
+STABILITY_BANDS = (71.6, 57.9)
 
 # Each spec: kind, plus optional "nullable", "min", "max", "values".
 FACT_SPECS = {

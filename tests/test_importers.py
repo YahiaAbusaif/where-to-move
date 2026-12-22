@@ -69,6 +69,11 @@ class WorldBankTests(unittest.TestCase):
         return wb.build_wb_facts(series, INDEX, "2026-12")["countries"].get("AA", {}) \
             .get("facts", {}).get(key)
 
+    def test_tax_value_over_100_falls_back_to_earlier_year(self):
+        f = self.one({"GC.TAX.TOTL.GD.ZS": {"AAA": {2019: 8.5, 2022: 61004.9}}},
+                     "tax_revenue_pct_gdp")
+        self.assertEqual((f["value"], f["data_year"]), (8.5, 2019))
+
     def test_currency_change(self):
         f = self.one({"PA.NUS.FCRF": {"AAA": {2020: 3.0939, 2025: 2.5857}}},
                      "currency_change_5y_pct")

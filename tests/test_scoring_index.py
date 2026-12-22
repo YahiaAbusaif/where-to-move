@@ -71,7 +71,7 @@ class IndexScoringTest(unittest.TestCase):
         self.assertEqual(sc("rule_of_law", low), 5)
 
     def test_safety(self):
-        c = country(homicide_rate=1.5, conflict_risk="tension", political_stability_pct=45)
+        c = country(homicide_rate=1.5, conflict_risk="tension", political_stability_pct=STABILITY_BANDS[1])
         self.assertEqual(sc("safety", c), 6)
 
     def test_stability_bands_from_constants(self):
