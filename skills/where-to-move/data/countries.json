@@ -534,6 +534,13 @@
      "tier": "A",
      "data_year": 2020
     },
+    "tax_revenue_pct_gdp": {
+     "value": 19.8,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
+    },
     "utilities_index": {
      "value": 8.6,
      "date": "2026-12",
@@ -725,11 +732,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 22.9,
+     "value": 22.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 12.9,
@@ -827,11 +834,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 7.6,
+     "value": 6.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 14.1,
@@ -929,9 +936,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 10.4,
+     "value": 27.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -1031,11 +1038,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 25.5,
+     "value": 43.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.6,
@@ -1133,11 +1140,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.5,
+     "value": 30.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2022, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2022
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 4.1,
@@ -1235,9 +1242,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 17.3,
+     "value": 22.9,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -1432,11 +1439,11 @@
      "data_year": 2025
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.4,
+     "value": 30.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2016, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2016
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 6.5,
@@ -1534,11 +1541,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 7.6,
+     "value": 6.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2021, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2021
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 3.8,
@@ -1636,11 +1643,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.0,
+     "value": 41.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.9,
@@ -1731,11 +1738,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.7,
+     "value": 0.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.5,
@@ -1833,11 +1840,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 20.6,
+     "value": 30.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.5,
@@ -2314,6 +2321,13 @@
      "tier": "A",
      "data_year": 2025
     },
+    "tax_revenue_pct_gdp": {
+     "value": 23.6,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
+    },
     "unemployment_pct": {
      "value": 3.0,
      "date": "2026-12",
@@ -2410,11 +2424,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 15.6,
+     "value": 33.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 6.0,
@@ -2505,9 +2519,9 @@
      "data_year": 2025
     },
     "tax_revenue_pct_gdp": {
-     "value": 17.1,
+     "value": 19.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -2607,11 +2621,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.3,
+     "value": 13.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2020
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 3.2,
@@ -2709,11 +2723,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 22.4,
+     "value": 11.9,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 24.5,
@@ -2899,11 +2913,11 @@
      "data_year": 2025
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.3,
+     "value": 24.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2017, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2017
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 8.9,
@@ -3001,9 +3015,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 13.7,
+     "value": 33.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -3098,9 +3112,9 @@
     "tax_revenue_pct_gdp": {
      "value": 10.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2022, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2022
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 4.4,
@@ -3286,11 +3300,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 6.5,
+     "value": 12.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2021, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2021
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 19.9,
@@ -3388,9 +3402,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 9.6,
+     "value": 27.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -3483,11 +3497,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 13.0,
+     "value": 15.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.3,
@@ -3585,11 +3599,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.3,
+     "value": 20.8,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 9.0,
@@ -3687,11 +3701,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 11.3,
+     "value": 13.9,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2021, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2021
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.6,
@@ -3789,9 +3803,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 7.0,
+     "value": 19.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -3891,11 +3905,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 15.2,
+     "value": 20.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 8.3,
@@ -3993,11 +4007,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 13.5,
+     "value": 24.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 6.8,
@@ -4065,6 +4079,13 @@
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 22.9,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 1.7,
@@ -4155,11 +4176,11 @@
      "data_year": 2025
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.4,
+     "value": 21.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2020
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 11.9,
@@ -4359,11 +4380,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.6,
+     "value": 34.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.8,
@@ -4461,11 +4482,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 10.7,
+     "value": 38.9,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.7,
@@ -4644,11 +4665,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 32.7,
+     "value": 43.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.5,
@@ -4834,11 +4855,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 14.6,
+     "value": 14.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -5031,11 +5052,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 13.1,
+     "value": 21.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2022, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2022
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -5133,11 +5154,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 22.6,
+     "value": 36.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 8.3,
@@ -5235,11 +5256,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.5,
+     "value": 13.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2015, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2015
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 6.8,
@@ -5418,11 +5439,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 14.9,
+     "value": 37.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 10.4,
@@ -5622,11 +5643,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 25.3,
+     "value": 42.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 9.5,
@@ -5724,9 +5745,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.8,
+     "value": 24.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -5914,11 +5935,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 22.7,
+     "value": 44.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 7.5,
@@ -6009,11 +6030,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 9.5,
+     "value": 13.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2021, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2021
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 20.2,
@@ -6111,9 +6132,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 27.1,
+     "value": 34.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -6211,6 +6232,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 23.5,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
     },
     "utilities_index": {
      "value": 8.5,
@@ -6476,11 +6504,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 22.6,
+     "value": 25.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "transport_index": {
      "value": 4,
@@ -6594,11 +6622,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.4,
+     "value": 13.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.0,
@@ -6688,6 +6716,13 @@
      "tier": "A",
      "data_year": 2020
     },
+    "tax_revenue_pct_gdp": {
+     "value": 12.8,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
+    },
     "unemployment_pct": {
      "value": 6.5,
      "date": "2026-12",
@@ -6768,6 +6803,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 18.3,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.2,
@@ -6851,11 +6893,11 @@
      "data_year": 2025
     },
     "tax_revenue_pct_gdp": {
-     "value": 6.6,
+     "value": 6.8,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2022, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2022
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 8.3,
@@ -6953,11 +6995,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 27.4,
+     "value": 40.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 8.5,
@@ -7055,9 +7097,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 11.6,
+     "value": 14.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -7251,6 +7293,13 @@
      "tier": "A",
      "data_year": 2020
     },
+    "tax_revenue_pct_gdp": {
+     "value": 9.2,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
+    },
     "unemployment_pct": {
      "value": 12.0,
      "date": "2026-12",
@@ -7331,6 +7380,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 13.3,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 2.8,
@@ -7428,11 +7484,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 15.1,
+     "value": 21.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2020
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 4.9,
@@ -7530,11 +7586,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.0,
+     "value": 35.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.0,
@@ -7727,11 +7783,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 22.7,
+     "value": 34.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 4.5,
@@ -7827,6 +7883,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 11.8,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 3.2,
@@ -7924,11 +7987,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.0,
+     "value": 22.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 4.6,
@@ -8026,11 +8089,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.2,
+     "value": 33.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.5,
@@ -8427,11 +8490,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.2,
+     "value": 36.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.6,
@@ -8529,11 +8592,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 25.5,
+     "value": 43.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 6.4,
@@ -8631,11 +8694,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.7,
+     "value": 30.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2020
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -8995,10 +9058,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 33.7,
-     "date": "2026-01",
-     "source": "Heritage Foundation 2026 Index of Economic Freedom, Japan (tax burden, data compiled Jan 2026)",
-     "tier": "B"
+     "value": 32.4,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
     },
     "transport_index": {
      "value": 10,
@@ -9114,11 +9178,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 14.1,
+     "value": 15.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.4,
@@ -9209,9 +9273,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 19.6,
+     "value": 21.9,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -9311,11 +9375,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.2,
+     "value": 12.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 0.3,
@@ -9406,11 +9470,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 17.7,
+     "value": 17.8,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "utilities_index": {
      "value": 6.7,
@@ -9730,11 +9794,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 13.3,
+     "value": 26.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.7,
@@ -9927,11 +9991,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 11.9,
+     "value": 17.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 4.8,
@@ -10022,11 +10086,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.1,
+     "value": 12.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2022, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2022
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 1.2,
@@ -10226,11 +10290,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.2,
+     "value": 21.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2017, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2017
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 9.5,
@@ -10289,6 +10353,13 @@
      "value": 92.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
+     "tier": "A",
+     "data_year": 2025
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 22.5,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -10381,11 +10452,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 9.9,
+     "value": 12.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 4.0,
@@ -10474,6 +10545,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 13.3,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.9,
@@ -10571,11 +10649,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 35.4,
+     "value": 21.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 16.3,
@@ -10673,11 +10751,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.7,
+     "value": 33.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 6.7,
@@ -10775,11 +10853,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 28.6,
+     "value": 40.8,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 6.3,
@@ -10877,11 +10955,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 17.5,
+     "value": 34.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 6.6,
@@ -11242,9 +11320,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 24.4,
+     "value": 31.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -11420,11 +11498,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.8,
+     "value": 32.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 1.5,
@@ -11603,11 +11681,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 10.9,
+     "value": 10.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.0,
@@ -11691,11 +11769,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 17.2,
+     "value": 30.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2020
+     "data_year": 2024
     },
     "utilities_index": {
      "value": 8.2,
@@ -11881,11 +11959,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.0,
+     "value": 17.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2020
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.8,
@@ -12071,9 +12149,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 16.9,
+     "value": 29.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -12246,6 +12324,13 @@
      "tier": "A",
      "data_year": 2020
     },
+    "tax_revenue_pct_gdp": {
+     "value": 14.9,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
+    },
     "unemployment_pct": {
      "value": 10.3,
      "date": "2026-12",
@@ -12342,11 +12427,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 24.1,
+     "value": 29.8,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.9,
@@ -12437,9 +12522,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 20.3,
+     "value": 24.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -12532,11 +12617,11 @@
      "data_year": 2025
     },
     "tax_revenue_pct_gdp": {
-     "value": 19.5,
+     "value": 26.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2021, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2021
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 4.5,
@@ -12627,11 +12712,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 15.6,
+     "value": 15.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -12729,11 +12814,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 14.8,
+     "value": 19.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.7,
@@ -12848,12 +12933,6 @@
      "source": "World Bank AG.LND.FRST.ZS, data year 2024, https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
      "tier": "A",
      "data_year": 2024
-    },
-    "healthcare_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "homicide_rate": {
      "value": 0.73,
@@ -13001,9 +13080,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.4,
+     "value": 13.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -13116,7 +13195,7 @@
     "tax_revenue_pct_gdp": {
      "value": 21.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -13209,11 +13288,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 33.9,
+     "value": 21.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 19.3,
@@ -13303,6 +13382,13 @@
      "tier": "A",
      "data_year": 2020
     },
+    "tax_revenue_pct_gdp": {
+     "value": 9.4,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
+    },
     "unemployment_pct": {
      "value": 0.4,
      "date": "2026-12",
@@ -13390,6 +13476,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 9.7,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.1,
@@ -13480,9 +13573,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 20.1,
+     "value": 27.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -13597,12 +13690,6 @@
      "source": "World Bank AG.LND.FRST.ZS, data year 2024, https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
      "tier": "A",
      "data_year": 2024
-    },
-    "healthcare_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "homicide_rate": {
      "value": 0.69,
@@ -13740,11 +13827,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 25.4,
+     "value": 38.9,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "transport_index": {
      "value": 9,
@@ -13853,11 +13940,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 24.5,
+     "value": 38.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 4.6,
@@ -14022,9 +14109,9 @@
      "data_year": 2025
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.4,
+     "value": 15.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -14110,9 +14197,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 28.7,
+     "value": 32.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -14293,11 +14380,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 7.7,
+     "value": 11.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 8.4,
@@ -14388,11 +14475,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 15.9,
+     "value": 16.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2021, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2021
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -14483,11 +14570,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 14.6,
+     "value": 15.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 2.6,
@@ -14578,11 +14665,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 14.6,
+     "value": 18.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 2.2,
@@ -14671,6 +14758,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 12.3,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 5.4,
@@ -14761,11 +14855,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 17.3,
+     "value": 36.8,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.0,
@@ -14947,12 +15041,6 @@
      "tier": "A",
      "data_year": 2024
     },
-    "healthcare_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
     "homicide_rate": {
      "value": 0.72,
      "date": "2026-12",
@@ -15125,11 +15213,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 22.2,
+     "value": 35.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "transport_index": {
      "value": 7,
@@ -15319,11 +15407,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 11.2,
+     "value": 15.8,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 4.8,
@@ -15502,11 +15590,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 16.1,
+     "value": 28.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 6.0,
@@ -15787,11 +15875,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.7,
+     "value": 15.7,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 11.4,
@@ -15977,9 +16065,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 23.3,
+     "value": 24.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -16070,6 +16158,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 31.1,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
     },
     "utilities_index": {
      "value": 8.4,
@@ -16241,11 +16336,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 27.0,
+     "value": 40.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 8.7,
@@ -16336,9 +16431,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 13.6,
+     "value": 13.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -16431,11 +16526,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.0,
+     "value": 38.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.2,
@@ -16526,11 +16621,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 19.1,
+     "value": 36.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.4,
@@ -16619,6 +16714,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 9.2,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 3.1,
@@ -16776,11 +16878,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 17.1,
+     "value": 19.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 2.7,
@@ -16839,6 +16941,13 @@
      "value": 27.6,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
+     "tier": "A",
+     "data_year": 2025
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 3.1,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -16922,6 +17031,13 @@
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 19.8,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 7.8,
@@ -17181,9 +17297,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.8,
+     "value": 23.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -17350,11 +17466,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 30.9,
+     "value": 17.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 34.2,
@@ -17436,6 +17552,13 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 10.1,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "tier": "A",
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 1.1,
@@ -17519,11 +17642,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 13.9,
+     "value": 17.4,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 2.0,
@@ -17614,9 +17737,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 15.2,
+     "value": 17.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -17804,11 +17927,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.6,
+     "value": 10.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2022, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2022
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 1.6,
@@ -17959,11 +18082,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 20.1,
+     "value": 34.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2012, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2012
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 15.1,
@@ -18047,11 +18170,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 20.3,
+     "value": 18.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 2.0,
@@ -18142,9 +18265,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 19.4,
+     "value": 24.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -18237,11 +18360,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 16.8,
+     "value": 24.6,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2019, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2019
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -18519,11 +18642,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 21.0,
+     "value": 35.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 9.8,
@@ -18614,11 +18737,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 12.6,
+     "value": 13.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 2.7,
@@ -18709,9 +18832,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 11.7,
+     "value": 26.2,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
     },
@@ -18827,12 +18950,6 @@
      "source": "World Bank AG.LND.FRST.ZS, data year 2024, https://data.worldbank.org/indicator/AG.LND.FRST.ZS",
      "tier": "A",
      "data_year": 2024
-    },
-    "healthcare_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "homicide_rate": {
      "value": 11.25,
@@ -18982,11 +19099,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.3,
+     "value": 27.3,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2025, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "transport_index": {
      "value": 5,
@@ -19375,6 +19492,13 @@
      "tier": "A",
      "data_year": 2020
     },
+    "tax_revenue_pct_gdp": {
+     "value": 17.2,
+     "date": "2026-12",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
+     "tier": "A",
+     "data_year": 2024
+    },
     "unemployment_pct": {
      "value": 1.5,
      "date": "2026-12",
@@ -19464,11 +19588,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 16.5,
+     "value": 15.5,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -19552,11 +19676,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 24.0,
+     "value": 22.0,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2023
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 5.0,
@@ -19788,9 +19912,9 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 24.7,
+     "value": 27.1,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
     },
@@ -19890,11 +20014,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 18.8,
+     "value": 19.9,
      "date": "2026-12",
-     "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
-     "data_year": 2024
+     "data_year": 2025
     },
     "unemployment_pct": {
      "value": 5.9,

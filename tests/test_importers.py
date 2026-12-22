@@ -3,7 +3,7 @@ import pathlib
 import unittest
 
 from tools import common
-from tools.importers import owid, wikidata, worldbank as wb
+from tools.importers import oecd, owid, wikidata, worldbank as wb
 
 FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
 
@@ -226,6 +226,45 @@ class OwidTests(unittest.TestCase):
                      "Entity,Code,Year,v\n"):
             with self.assertRaises(ValueError):
                 owid.parse_owid_csv(text)
+
+
+OECD = pathlib.Path(__file__).parent / "fixtures" / "oecd"
+OECD_INDEX = {"FIN": "FI", "JPN": "JP", "NOR": "NO"}
+
+
+def oecd_text():
+    return (OECD / "rsglobal.csv").read_text(encoding="utf-8")
+
+
+class OecdTests(unittest.TestCase):
+    def test_parse_sdmx(self):
+        got = oecd.parse_sdmx_csv(oecd_text())
+        self.assertEqual(got["JPN"], {2023: 32.281904, 2024: 32.37479331})
+        self.assertEqual(sorted(got["FIN"]), [2022, 2023])
+
+    def test_tax_latest_year(self):
+        got = oecd.parse_sdmx_csv(oecd_text())
+        batch = oecd.build_tax_facts(got, OECD_INDEX, "2026-12")
+        fact = batch["countries"]["NO"]["facts"]["tax_revenue_pct_gdp"]
+        self.assertEqual(fact, {
+            "value": 38.6, "date": "2026-12", "tier": "A", "data_year": 2025,
+            "source": "OECD Global Revenue Statistics, total tax revenue "
+                      "including social contributions, % of GDP, data year 2025"})
+        jp = batch["countries"]["JP"]["facts"]["tax_revenue_pct_gdp"]
+        self.assertEqual((jp["value"], jp["data_year"]), (32.4, 2024))
+
+    def test_oecd_aggregates_skipped(self):
+        got = oecd.parse_sdmx_csv(oecd_text())
+        self.assertIn("OECD", got)
+        self.assertIn("LAC", got)
+        batch = oecd.build_tax_facts(got, OECD_INDEX, "2026-12")
+        self.assertEqual(sorted(batch["countries"]), ["FI", "JP", "NO"])
+
+    def test_block_page_raises(self):
+        for text in ("<!DOCTYPE html><html>Blocked</html>", "", "a,b\n1,2\n",
+                     "REF_AREA,TIME_PERIOD,OBS_VALUE\n"):
+            with self.assertRaises(ValueError):
+                oecd.parse_sdmx_csv(text)
 
 
 class RealDataTests(unittest.TestCase):
