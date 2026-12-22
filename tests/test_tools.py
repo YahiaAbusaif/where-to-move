@@ -1,0 +1,151 @@
+import copy
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from tests.helpers import FIXTURES, REPO
+from tools.common import (
+    BATCHES_PATH, DATA_DIR, IMPORTED_KEYS, RESEARCHED_KEYS, drop_facts,
+    iso3_index, load_data, merge, write_data,
+)
+from wtm.constants import FACT_SPECS
+
+
+def fact(value, source="test"):
+    return {"value": value, "date": "2026-12", "source": source, "tier": "B"}
+
+
+class ToolsTests(unittest.TestCase):
+    def setUp(self):
+        self.doc, self.langs = load_data(FIXTURES)
+
+    def test_key_sets_partition_fact_specs(self):
+        self.assertEqual(IMPORTED_KEYS | RESEARCHED_KEYS, set(FACT_SPECS))
+        self.assertFalse(IMPORTED_KEYS & RESEARCHED_KEYS)
+
+    def test_batches_partition_real_countries(self):
+        batches = json.loads(BATCHES_PATH.read_text(encoding="utf-8"))
+        real, _ = load_data(DATA_DIR)
+        codes = [c for b in batches.values() for c in b["codes"]]
+        self.assertEqual(len(codes), len(set(codes)))
+        self.assertEqual(set(codes), set(real["countries"]))
+
+    def test_research_merge_replaces_only_listed(self):
+        batch = {"countries": {"AA": {"facts": {"pr_years": fact(6)}}}}
+        new, _, problems = merge(self.doc, self.langs, batch, "research")
+        self.assertEqual(problems, [])
+        self.assertEqual(new["countries"]["AA"]["facts"]["pr_years"]["value"], 6)
+        self.assertEqual(new["countries"]["AA"]["facts"]["cpi"],
+                         self.doc["countries"]["AA"]["facts"]["cpi"])
+
+    def test_research_merge_rejects_imported_key(self):
+        batch = {"countries": {"AA": {"facts": {"cpi": fact(50)}}}}
+        new, _, problems = merge(self.doc, self.langs, batch, "research")
+        self.assertEqual(len(problems), 1)
+        self.assertEqual(new, self.doc)
+
+    def test_import_merge_rejects_researched_key(self):
+        batch = {"countries": {"AA": {"facts": {"residence_routes": fact([])}}}}
+        new, _, problems = merge(self.doc, self.langs, batch, "import")
+        self.assertEqual(len(problems), 1)
+        self.assertEqual(new, self.doc)
+
+    def test_supplement_only_fills_gaps(self):
+        ok = {"countries": {"DD": {"facts": {"cpi": fact(50)}}}}
+        new, _, problems = merge(self.doc, self.langs, ok, "supplement")
+        self.assertEqual(problems, [])
+        self.assertEqual(new["countries"]["DD"]["facts"]["cpi"]["value"], 50)
+        bad = {"countries": {"AA": {"facts": {"cpi": fact(50)}}}}
+        _, _, problems = merge(self.doc, self.langs, bad, "supplement")
+        self.assertEqual(len(problems), 1)
+        res = {"countries": {"DD": {"facts": {"pr_years": fact(3)}}}}
+        _, _, problems = merge(self.doc, self.langs, res, "supplement")
+        self.assertEqual(len(problems), 1)
+
+    def test_bad_batch_writes_nothing(self):
+        batch = {"countries": {"AA": {"facts": {"pr_years": fact("six")}},
+                               "ZZ": {"facts": {"pr_years": fact(3)}}}}
+        before = copy.deepcopy(self.doc)
+        new_doc, new_langs, problems = merge(self.doc, self.langs, batch, "research")
+        self.assertEqual(len(problems), 2)
+        self.assertEqual(new_doc, before)
+        self.assertEqual(new_langs, self.langs)
+
+    def test_import_without_country_keeps_its_fact(self):
+        batch = {"countries": {"BB": {"facts": {"cpi": fact(40)}}}}
+        new, _, problems = merge(self.doc, self.langs, batch, "import")
+        self.assertEqual(problems, [])
+        self.assertEqual(new["countries"]["AA"]["facts"]["cpi"],
+                         self.doc["countries"]["AA"]["facts"]["cpi"])
+
+    def test_new_language_added(self):
+        lang = {"name": "Xish", "family": "F", "branch": "B", "script": "Latn"}
+        batch = {"languages": {"xx": lang}}
+        _, new_langs, problems = merge(self.doc, self.langs, batch, "research")
+        self.assertEqual(problems, [])
+        self.assertEqual(new_langs["xx"], lang)
+        self.assertNotIn("xx", self.langs)
+
+    def test_write_data_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            write_data(tmp, self.doc, self.langs)
+            first = (tmp / "countries.json").read_bytes()
+            first_l = (tmp / "languages.json").read_bytes()
+            doc, langs = load_data(tmp)
+            write_data(tmp, doc, langs)
+            self.assertEqual(first, (tmp / "countries.json").read_bytes())
+            self.assertEqual(first_l, (tmp / "languages.json").read_bytes())
+            self.assertTrue(first.endswith(b"}\n"))
+
+    def test_iso3_index_aliases(self):
+        c = {"XK": {"iso3": "XKX"}, "PT": {"iso3": "PRT"}}
+        idx = iso3_index(c)
+        self.assertEqual(idx["XKX"], "XK")
+        self.assertEqual(idx["OWID_KOS"], "XK")
+        self.assertEqual(idx["KSV"], "XK")
+        self.assertEqual(idx["PRT"], "PT")
+        self.assertNotIn("OWID_KOS", iso3_index({"PT": {"iso3": "PRT"}}))
+
+    def test_drop_facts(self):
+        doc = copy.deepcopy(self.doc)
+        doc["countries"]["AA"]["facts"]["cpi"]["source"] = "Heritage x"
+        changed = drop_facts(doc, "cpi", "Heritage")
+        self.assertEqual(changed, ["AA"])
+        self.assertNotIn("cpi", doc["countries"]["AA"]["facts"])
+        self.assertIn("cpi", doc["countries"]["BB"]["facts"])
+
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, "-m", *args], cwd=REPO,
+                              capture_output=True, text=True, encoding="utf-8")
+
+    def test_merge_cli_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = pathlib.Path(tmp)
+            data = tmp / "data"
+            shutil.copytree(FIXTURES, data)
+            good = tmp / "good.json"
+            good.write_text(json.dumps({"countries": {"AA": {"facts": {"pr_years": fact(6)}}}}))
+            bad = tmp / "bad.json"
+            bad.write_text(json.dumps({"countries": {"ZZ": {"facts": {}}}}))
+            r = self.run_cli("tools.merge_facts", str(good), "--data-dir", str(data))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("merged 1 countries, 1 facts", r.stdout)
+            after_good = (data / "countries.json").read_bytes()
+            r = self.run_cli("tools.merge_facts", str(bad), "--data-dir", str(data))
+            self.assertEqual(r.returncode, 1)
+            self.assertEqual(after_good, (data / "countries.json").read_bytes())
+            r = self.run_cli("tools.coverage", "--data-dir", str(data))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("countries missing researched facts", r.stdout)
+            r = self.run_cli("tools.drop_facts", "cpi", "fixture", "--data-dir", str(data))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("AA", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
