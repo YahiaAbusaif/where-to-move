@@ -8442,7 +8442,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IMI Daily (read 2026-12): residence by investment, real estate USD 200,000 for 5 years, USD 100,000 for 3 years, USD 50,000 for 1 year (registered properties only), or a state-bank deposit of USD 100,000 (3 years) or USD 50,000 (1 year), renewable while the investment is held, no presence needed, no PR. Lowest amount USD 50,000. Egypt Independent and Asharq Al-Awsat summaries: Law 173/2018 deposit residency of EGP 7 million. Rio Times 'Retire in Egypt 2026' (summary): no retirement visa. EY digital nomad guide 07-2026 and visaprocessinfos (summaries): no digital nomad or freelance visa, so self_employed only through an OPC or LLC with company permit (no amount). Work permit (employer, Ministry of Manpower) and study exist. Absent: digital nomad, retirement, passive income, job seeker (none found)",
+     "source": "IMI Daily (read 2026-12): residence by investment, real estate USD 200,000 for 5 years, USD 100,000 for 3 years, USD 50,000 for 1 year (registered properties only), or a state-bank deposit of USD 100,000 (3 years) or USD 50,000 (1 year), renewable while the investment is held, no presence needed, no PR. Lowest amount USD 50,000. Egypt Independent and Asharq Al-Awsat summaries: Law 173/2018 deposit residency of EGP 7 million. Rio Times 'Retire in Egypt 2026' (summary): no retirement visa. EY digital nomad guide 07-2026 and visaprocessinfos (summaries): no digital nomad or freelance visa, so self_employed only through an OPC or LLC with company permit (no amount). Work permit (employer, Ministry of Manpower) and study exist. Absent: digital nomad, retirement, passive income, job seeker (none found) | Fetched 2026-12: imidaily.com 'Egypt residence by investment' page read in full: property USD 200,000 (5 years), 100,000 (3), 50,000 (1), state-bank deposit USD 100,000 (3 years) or 50,000 (1), 'renewable indefinitely as long as the investment is maintained'; the page covers no retirement, work or study route, so the absent types rest on the search summaries named above",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -14640,13 +14640,13 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent | PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. visaatlas page (fetched) says the 5-year residence does not lead to PR, so false",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent | PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. visaatlas page (fetched) says the 5-year residence does not lead to PR, so false | Fetched 2026-12: middleeastbriefing.com (see pr_years)",
      "tier": "B"
     },
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent | Fetched 2026-12: middleeastbriefing.com 'Jordan's residency rules' page says the model 'stops short of granting permanent status' (property permits renewed only while the property is held), so pr_path false and pr_years null. Refworld Law 24 of 1973 (403) and ecoi.net copy (no text) failed; search excerpt of art. 22: 1-year renewable permits, 5-year discretionary after 10 lawful years",
      "tier": "B"
     },
     "religion_shares": {
@@ -23795,8 +23795,8 @@
     "collapsed_services": {
      "value": false,
      "date": "2026-12",
-     "source": "OCHA 'Humanitarian situation report 26 November 2026' (fetched 2026-12): West Bank power and water problems are local, for example Al Mas'udiya (Nablus) without electricity over 2 months after settler damage and a well in Bidya (Salfit) disabled, with no Ramallah or West Bank wide outage, hospital closure or grid failure reported; the rubric tests the capital, Ramallah (administrative seat), so false. Gaza is collapsed: OCHA Gaza Reported Impact Snapshot 2026-12-16 (search excerpt) and the same report: 20 of 47 hospital generators past maintenance (43%), 76% of medical imaging equipment lost, water trucks cut from 500 to 150, 90% of energy infrastructure destroyed. No page states Ramallah hospital status, so the false rests on absence of reports",
-     "tier": "B"
+     "source": "Tier C: judgment from the absence of West Bank outage reports. OCHA 'Humanitarian situation report 26 November 2026' (fetched 2026-12): West Bank power and water problems are local, for example Al Mas'udiya (Nablus) without electricity over 2 months after settler damage and a well in Bidya (Salfit) disabled, with no Ramallah or West Bank wide outage, hospital closure or grid failure reported; the rubric tests the capital, Ramallah (administrative seat), so false. Gaza is collapsed: OCHA Gaza Reported Impact Snapshot 2026-12-16 (search excerpt) and the same report: 20 of 47 hospital generators past maintenance (43%), 76% of medical imaging equipment lost, water trucks cut from 500 to 150, 90% of energy infrastructure destroyed. No page states Ramallah hospital status, so the false rests on absence of reports",
+     "tier": "C"
     },
     "conflict_risk": {
      "value": "active_war",
@@ -24632,14 +24632,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit | Fragomen alert 2019-04-17 and Wego 'Qatar permanent residency' (fetched 2026-12): permanent residence card after 20 years (10 if born in Qatar), 100 a year, committee and Interior Minister decide; neither page states card validity or renewal, so the as-of-right test could not be confirmed, kept true because the card is defined as permanent and is not tied to a job or investment. PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. ",
-     "tier": "B"
+     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit | Fragomen alert 2019-04-17 and Wego 'Qatar permanent residency' (fetched 2026-12): permanent residence card after 20 years (10 if born in Qatar), 100 a year, committee and Interior Minister decide; neither page states card validity or renewal, so the as-of-right test could not be confirmed, kept true because the card is defined as permanent and is not tied to a job or investment. PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it.  | Tier C after round 2: Law 10 of 2018 (gulfmigration.grc.net page fetched) gives arts. 1, 4, 5 but not arts. 10 and 11 on validity and revocation; gulf-times 'MoI highlights terms' (ECONNRESET), peninsula handbook (ECONNRESET). Search excerpts say the card is valid 5 years and renewable, revocable if art. 1 conditions are lost (20 years residence, income, clean record, Arabic), so renewal may need the income kept; as-of-right test not confirmed. Value true kept as the law names it permanent residence",
+     "tier": "C"
     },
     "pr_years": {
      "value": 20,
      "date": "2026-12",
-     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit",
-     "tier": "B"
+     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit | Tier C, same reason as pr_path; the 20 years (10 if born in Qatar) is from the fetched law page",
+     "tier": "C"
     },
     "religion_shares": {
      "value": {
@@ -25867,13 +25867,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers | Rule check: Unlimited Duration is permanent after one SAR 800,000 fee, no continuing condition (Centuro, fetched), so true; limited duration and 5-year talent permits do not count. PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. ",
+     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers | Rule check: Unlimited Duration is permanent after one SAR 800,000 fee, no continuing condition (Centuro, fetched), so true; limited duration and 5-year talent permits do not count. PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it.  | Fetched 2026-12: globalcitizensolutions.com 'Saudi Arabia premium residency': Unlimited Duration gives 'permanent residence', one-time SAR 800,000, no renewal mentioned, only the general cancellation rules, financial solvency shown at application; the page warns terms were awaiting Saudi confirmation. Official premium residency centre page not found (search excerpts only)",
      "tier": "B"
     },
     "pr_years": {
      "value": 0,
      "date": "2026-12",
-     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers",
+     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers | Fetched 2026-12: globalcitizensolutions.com premium residency page (permanent on one-time fee, so 0 years)",
      "tier": "B"
     },
     "religion_shares": {
