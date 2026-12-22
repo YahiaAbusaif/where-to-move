@@ -203,6 +203,12 @@
   "branch": "kipchak",
   "script": "cyrillic"
  },
+ "lb": {
+  "name": "Luxembourgish",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
  "lo": {
   "name": "Lao",
   "family": "kra_dai",
@@ -289,6 +295,12 @@
  },
  "pt": {
   "name": "Portuguese",
+  "family": "indo_european",
+  "branch": "romance",
+  "script": "latin"
+ },
+ "rm": {
+  "name": "Romansh",
   "family": "indo_european",
   "branch": "romance",
   "script": "latin"
