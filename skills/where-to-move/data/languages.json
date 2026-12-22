@@ -35,6 +35,12 @@
   "branch": "slavic",
   "script": "cyrillic"
  },
+ "bi": {
+  "name": "Bislama",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
  "bn": {
   "name": "Bengali",
   "family": "indo_european",
@@ -57,6 +63,12 @@
   "name": "Cebuano",
   "family": "austronesian",
   "branch": "philippine",
+  "script": "latin"
+ },
+ "chk": {
+  "name": "Chuukese",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
   "script": "latin"
  },
  "cnr": {
@@ -137,6 +149,12 @@
   "branch": "finnic",
   "script": "latin"
  },
+ "fj": {
+  "name": "Fijian",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
  "fr": {
   "name": "French",
   "family": "indo_european",
@@ -147,6 +165,12 @@
   "name": "Irish",
   "family": "indo_european",
   "branch": "celtic",
+  "script": "latin"
+ },
+ "gil": {
+  "name": "Gilbertese",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
   "script": "latin"
  },
  "gl": {
@@ -185,10 +209,22 @@
   "branch": "indo_aryan",
   "script": "devanagari"
  },
+ "hif": {
+  "name": "Fiji Hindi",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "latin"
+ },
  "hns": {
   "name": "Sarnami Hindustani",
   "family": "indo_european",
   "branch": "indo_aryan",
+  "script": "latin"
+ },
+ "ho": {
+  "name": "Hiri Motu",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
   "script": "latin"
  },
  "hr": {
@@ -281,6 +317,12 @@
   "branch": "koreanic",
   "script": "hangul"
  },
+ "kos": {
+  "name": "Kosraean",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
  "ku": {
   "name": "Kurdish",
   "family": "indo_european",
@@ -335,6 +377,18 @@
   "branch": "barito",
   "script": "latin"
  },
+ "mh": {
+  "name": "Marshallese",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
+ "mi": {
+  "name": "Maori",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
  "mk": {
   "name": "Macedonian",
   "family": "indo_european",
@@ -371,6 +425,12 @@
   "branch": "lolo_burmese",
   "script": "burmese"
  },
+ "na": {
+  "name": "Nauruan",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
  "ne": {
   "name": "Nepali",
   "family": "indo_european",
@@ -395,10 +455,28 @@
   "branch": "indo_aryan",
   "script": "gurmukhi"
  },
+ "pau": {
+  "name": "Palauan",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
+ "pis": {
+  "name": "Pijin",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
  "pl": {
   "name": "Polish",
   "family": "indo_european",
   "branch": "slavic",
+  "script": "latin"
+ },
+ "pon": {
+  "name": "Pohnpeian",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
   "script": "latin"
  },
  "ps": {
@@ -459,6 +537,12 @@
   "name": "Slovenian",
   "family": "indo_european",
   "branch": "slavic",
+  "script": "latin"
+ },
+ "sm": {
+  "name": "Samoan",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
   "script": "latin"
  },
  "so": {
@@ -539,6 +623,18 @@
   "branch": "philippine",
   "script": "latin"
  },
+ "to": {
+  "name": "Tongan",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
+ "tpi": {
+  "name": "Tok Pisin",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
  "tr": {
   "name": "Turkish",
   "family": "turkic",
@@ -550,6 +646,12 @@
   "family": "sino_tibetan",
   "branch": "tibetic",
   "script": "tibetan"
+ },
+ "tvl": {
+  "name": "Tuvaluan",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
  },
  "uk": {
   "name": "Ukrainian",
@@ -573,6 +675,12 @@
   "name": "Vietnamese",
   "family": "austroasiatic",
   "branch": "vietic",
+  "script": "latin"
+ },
+ "yap": {
+  "name": "Yapese",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
   "script": "latin"
  },
  "yo": {

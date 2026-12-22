@@ -2488,6 +2488,39 @@
     "lon": 149.1269
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge, to verify: foreigners can own 100% of an Australian company, FIRB approval is needed only above value thresholds or for sensitive sectors. business.gov.au page returned 404 and the ATO FIRB page 403, so no page read",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Australia; no armed group holds territory",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2359,
      "date": "2026-12",
@@ -2502,12 +2535,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -6.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Expatica 'How to get Australian citizenship' (updated 2026-04-30, fetched 2026-12): Australia allows dual citizenship; the other country's rules decide. Home Affairs page returned 403",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Allens 'Recent developments in foreign investment (FIRB) regulation' (2025-03, fetched 2026-12): from 1 April 2025 to 31 March 2027 foreign persons, including temporary residents, cannot buy established dwellings (exceptions: redevelopment adding 20+ dwellings, commercial scale housing, build to rent). New dwellings and vacant land still need FIRB approval. A search excerpt of the ATO page says the ban was extended to 30 June 2029 (not read, ATO fetch returned 403). Permanent residents, NZ citizens and their spouses are exempt (ATO excerpt)",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -2537,12 +2596,99 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "Expatica 'How to get Australian citizenship' (last updated 2026-04-30, fetched 2026-12): 4 years on a valid visa immediately before applying, of which the last 12 months as a permanent resident, at most 12 months absent in the 4 years. The 4 years include the PR year, so 4 total from arrival (a 189 holder reaches it 4 years after arrival). Home Affairs citizenship page returned 403",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 79.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Work Visa Lawyers '189 Visa Comprehensive Guide' (published 2023-03, fetched 2026-12): subclass 189 Skilled Independent 'gives a direct PR grant', no employer or state sponsor, under 45, 65 points minimum, invitation based. Australian Visa Online 'Australian immigration changes 2025 2026' (fetched 2026-12): all three streams of the Skills in Demand 482 include a pathway to PR. Home Affairs pages (immi.homeaffairs.gov.au 189, 482) returned 403. Grant is permanent residence directly, so 0 years",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Work Visa Lawyers '189 Visa Comprehensive Guide' (published 2023-03, fetched 2026-12): subclass 189 Skilled Independent 'gives a direct PR grant', no employer or state sponsor, under 45, 65 points minimum, invitation based. Australian Visa Online 'Australian immigration changes 2025 2026' (fetched 2026-12): all three streams of the Skills in Demand 482 include a pathway to PR. Home Affairs pages (immi.homeaffairs.gov.au 189, 482) returned 403. Grant is permanent residence directly, so 0 years",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.44,
+      "none": 0.39,
+      "muslim": 0.03,
+      "hindu": 0.03,
+      "buddhist": 0.02,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Australian Visa Online 'Australian immigration changes 2025 2026' (updated 2026, fetched 2026-12), Work Visa Lawyers 189 guide (2023, fetched), WIDEN 'Retire to Australia visa options' (current as of 2026-10, fetched), NSW Government subclass 405 page (fetched), search excerpt of Home Affairs BIIP closure page (immi.homeaffairs.gov.au returned 403). Amounts: no threshold applies to the stored routes, so no FX. work_permit: Skills in Demand 482 (Core Skills, Specialist Skills, Labour Agreement streams, PR pathway) and Skilled Independent 189 (PR on grant); salary floors are employer wage rules (AUD 79,423 core, 146,576 specialist) not applicant means tests, left null; min_age null (189 is under 45, 482 has none); leads_to_pr true (page). study: student visa, presumed (rule), leads_to_pr false. Absent: investor (the Business Innovation and Investment Programme incl. Significant Investor closed to new applications 31 July 2024; the invitation only National Innovation Visa 858 has no investment threshold, WIDEN says no replacement for investors), retirement (subclass 405 and 410 closed to new applicants, NSW and WIDEN pages), digital_nomad, passive_income, self_employed, job_seeker (none found on the pages read)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.2,
@@ -2551,12 +2697,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 30.1,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.1,
@@ -2578,6 +2736,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "many",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "AUS"
@@ -13464,6 +13634,38 @@
     "lon": 178.44
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search excerpt, fetch failed: investmentfiji.org.fj/investment-opportunities/faqs (404) and tradeclub.standardbank.com (DNS error). Excerpt of the Investment Fiji FAQ lists a 'Foreign Company (100% owned by parent company)' structure; the Investment Regulations 2022 set a minimum investment of FJD 300,000 (waivable), a Foreign Investment Registration Certificate is required, and fisheries need 30% local equity. No local partner is required in general",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Fiji",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 967,
      "date": "2026-12",
@@ -13478,12 +13680,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "oceanian",
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -5.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "nomad.watch 'Fiji assured income residence' (updated 2026-10, fetched 2026-12): dual citizenship allowed. Single commercial page, the pending 2026 amendment text was not read",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "OneRoof 'What Kiwi buyers need to know before snapping up a Fiji getaway' (2026-10-18, fetched 2026-12): foreigners can buy freehold outside town boundaries and strata units in integrated resorts, cannot buy iTaukei (87%) or state land (lease only), over 1 acre needs Land Sales Act consent, bare land needs a build of at least FJD 250,000 within 5 years",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -13513,12 +13742,125 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "fj",
+       "share": 0.55,
+       "official": true
+      },
+      {
+       "code": "hif",
+       "share": 0.35,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.45,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Fiji 2026 citizenship reform' and 'Fiji permanent residence' (fetched 2026-12) and nomad.watch (fetched 2026-12): naturalisation applications have been suspended since October 2025 pending the Citizenship of Fiji (Amendment) Act 2026, which is assented but has no commencement date (it would require 8 of the last 10 years and, from 2035, a permanent residence permit). Grants are nil now, so null; before the pause the figure on these pages was 5 of the last 10 years. Commercial pages only, official pages unreachable",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 82.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Fiji permanent residence' (reviewed 2026-07, updated 2026-12-08, fetched 2026-12) says regulation 51 allows PR after 5 years but the Ministry has no current filing checklist; nomad.watch 'Fiji assured income residence' (updated 2026-10, fetched 2026-12) says no permanent residence permit is currently in force; Munro Leys (search excerpt, page returned 403) calls PR 'unavailable in practice'. Conflicting commercial pages, official immigration.gov.fj did not resolve (DNS error), so stored as no PR, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Fiji permanent residence' (reviewed 2026-07, updated 2026-12-08, fetched 2026-12) says regulation 51 allows PR after 5 years but the Ministry has no current filing checklist; nomad.watch 'Fiji assured income residence' (updated 2026-10, fetched 2026-12) says no permanent residence permit is currently in force; Munro Leys (search excerpt, page returned 403) calls PR 'unavailable in practice'. Conflicting commercial pages, official immigration.gov.fj did not resolve (DNS error), so stored as no PR, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.64,
+      "hindu": 0.28,
+      "muslim": 0.06,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 42995,
+       "min_investment_usd": null,
+       "min_age": 45,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 128984,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "nomad.watch 'Fiji assured income residence' (updated 2026-10, fetched 2026-12), OneRoof (2026-10-18, fetched), search excerpt of Investment Fiji FAQ and Investment Regulations 2022 (fetch failed: investmentfiji.org.fj 404, standardbank DNS error); immigration.gov.fj and foreignaffairs.gov.fj did not load (DNS error). FX FJD per USD 2.325878 (open.er-api.com, 2026-12-22). retirement: Residence on Assured Income, age 45+, FJD 100,000 bank deposit or Fiji property (USD 42995), no income floor published, 36 month permit renewable, no work or business allowed, leads_to_pr false (no PR route in force). investor: investor permit with approved project, general minimum FJD 300,000 (USD 128984, waivable, higher for retail and hotels), leads_to_pr false (PR not in force). work_permit and study: presumed (rule), leads_to_pr false. Absent: digital_nomad, passive_income (assured income is stored as retirement, age 45), self_employed, job_seeker (none found on the pages read). Tier C: amounts come from commercial pages and an excerpt",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.8,
@@ -13527,12 +13869,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 24.0,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.3,
@@ -13554,6 +13908,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "many",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "FJI"
@@ -13566,6 +13932,38 @@
     "lon": 158.185
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "FSM Code Title 32 chapter 2 (fsmlaw.org, fetched 2026-12): a non citizen needs an FSM Foreign Investment Permit to do business; only arms, currency and nuclear sectors are prohibited, banking and insurance restricted; the text sets no minimum local ownership percentage (an entity with any non citizen interest is a 'noncitizen' needing a permit). State rules may add limits",
+     "tier": "A"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in the Federated States of Micronesia",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2317,
      "date": "2026-12",
@@ -13573,12 +13971,38 @@
      "tier": "C",
      "data_year": 2022
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Micronesian nationality law' (fetched 2026-12): dual citizenship generally prohibited (7 FSMC 201, Constitution art. III s.3); a 2004 reform failed in the 2005 referendum",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search excerpt (page not read; the FSMC Title 32 page fetched has no land rules): the Constitution bars non citizens from owning land, leases are set by each state, leasing is the route for investors. Leasehold only, so restricted",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -13608,12 +14032,124 @@
      "tier": "A",
      "data_year": 2022
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.7,
+       "official": true
+      },
+      {
+       "code": "chk",
+       "share": 0.45,
+       "official": false
+      },
+      {
+       "code": "pon",
+       "share": 0.25,
+       "official": false
+      },
+      {
+       "code": "kos",
+       "share": 0.05,
+       "official": false
+      },
+      {
+       "code": "yap",
+       "share": 0.05,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Micronesian nationality law' (fetched 2026-12): the President can confer citizenship only after Congress passes a bill recommending it; naturalisation is 'quite difficult', used rarely since 1998, so practically no grants to ordinary residents. No residence period stated",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 92.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Wikipedia 'Micronesian nationality law' (fetched 2026-12), rmiimmigration.org and fsmlaw.org Title 32 (fetched) describe no permanent residence status for foreigners; no FSM immigration page found or read. US, Palau and RMI citizens have Compact of Free Association entry and work rights (not a route for everyone). Tier C, absence only",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Micronesian nationality law' (fetched 2026-12), rmiimmigration.org and fsmlaw.org Title 32 (fetched) describe no permanent residence status for foreigners; no FSM immigration page found or read. US, Palau and RMI citizens have Compact of Free Association entry and work rights (not a route for everyone). Tier C, absence only",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.95,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "FSM Code Title 32 chapter 2 (fsmlaw.org, fetched 2026-12), Wikipedia 'Micronesian nationality law' (fetched). No FSM immigration page found. investor: Foreign Investment Permit, no minimum capital in the text read, leads_to_pr false. work_permit and study: presumed (rule), leads_to_pr false. The Compact of Free Association lets US citizens (and FSM citizens in the US) live and work without a visa; it applies only to those citizens and is not stored as a route. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (no route found; no page read on FSM long stay visas). Tier C: investor amount unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.7,
@@ -13622,12 +14158,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 7.0,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2020
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 6.4,
@@ -13642,6 +14190,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "FSM"
@@ -21615,6 +22175,38 @@
     "lon": 172.9667
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search excerpt of the Foreign Investment Act 2018 registration certificate template (UNCTAD and kiribati.tradeportal.org, not read): a foreign investment certificate is required and the enterprise must employ more locals than foreigners; no local partner requirement seen",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Kiribati",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1561,
      "date": "2026-12",
@@ -21622,12 +22214,38 @@
      "tier": "C",
      "data_year": 2025
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -6.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'I-Kiribati nationality law' (fetched 2026-12): naturalised persons with no I-Kiribati heritage must give up other nationality; only people of I-Kiribati descent can hold another",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "General knowledge, to verify: land is largely customary and foreigners can only lease; no land page was read (search results gave none)",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -21657,12 +22275,109 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "gil",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'I-Kiribati nationality law' (fetched 2026-12, sources about 2020): naturalisation needs a minimum of 7 years of residence, good character, language and customs, self sufficiency, intent to live in Kiribati. No PR step shown",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 87.5,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Kiribati' (updated 2026-09-12, fetched 2026-12) covers only work and investment routes and describes no permanent residence; Wikipedia 'I-Kiribati nationality law' (fetched) describes none. Kiribati Immigration pages (mfa.gov.ki) were not read. Tier C, absence only",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Kiribati' (updated 2026-09-12, fetched 2026-12) covers only work and investment routes and describes no permanent residence; Wikipedia 'I-Kiribati nationality law' (fetched) describes none. Kiribati Immigration pages (mfa.gov.ki) were not read. Tier C, absence only",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.96,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org 'Kiribati' (updated 2026-09-12, fetched 2026-12): work permit route (foreign hiring for technical roles not readily available locally, employer sponsor) and an investment route (company approval separate from the personal visa; the MFA investment visa form was only seen in search results). No amounts or FX needed. work_permit: leads_to_pr false. investor: no amount found, leads_to_pr false. study: presumed (rule), leads_to_pr false. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (page says nothing on them; Kiribati is a small atoll state with a tiny formal economy). Tier C: investor amount unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.7,
@@ -21671,12 +22386,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 17.8,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 6.7,
@@ -21691,6 +22418,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "KIR"
@@ -27110,6 +27849,38 @@
     "lon": 171.3802
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "rmiimmigration.org (fetched 2026-12) shows Foreign Investment Business License (FIBL) holders can get work permits and B-1 visas; a search excerpt says a FIBL is needed for any non citizen equity. 100% ownership is not shown to be barred but the Act's reserved list was not read (pacliirms fetch failed, connection refused)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in the Marshall Islands",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2380,
      "date": "2026-12",
@@ -27117,12 +27888,38 @@
      "tier": "C",
      "data_year": 2021
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Marshallese nationality law' (fetched 2026-12): naturalisation requires renouncing other nationality; the Constitution does not expressly ban dual citizenship but denaturalisation can follow unregistered dual nationality",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search excerpt (page not read; pacliirms FIBL Act PDF fetch failed, connection refused): foreigners cannot buy land, no public land exists, businesses lease from private landowners, 50 year leases are typical. Leasehold only, so restricted",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -27145,12 +27942,110 @@
      "tier": "A",
      "data_year": 1994
     },
+    "languages": {
+     "value": [
+      {
+       "code": "mh",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.6,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Wikipedia 'Marshallese nationality law' (fetched 2026-12): naturalisation needs 10 years of residence, good character, language and customs, civics exam, self support, loyalty oath. Cabinet minister decides. No PR step shown",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 92.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "rmiimmigration.org 'Live & Work in the RMI' (fetched 2026-12, official): routes are work permit with E-1 visa, B-1 business visa (2 years), S-1 student (12 months), G-1 dependants and R-1 residence visa up to 5 years for certain long term residents; the page describes no retirement or permanent residence route. Wikipedia 'Marshallese nationality law' (fetched) shows naturalisation exists but no PR status. Tier C, absence only",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "rmiimmigration.org 'Live & Work in the RMI' (fetched 2026-12, official): routes are work permit with E-1 visa, B-1 business visa (2 years), S-1 student (12 months), G-1 dependants and R-1 residence visa up to 5 years for certain long term residents; the page describes no retirement or permanent residence route. Wikipedia 'Marshallese nationality law' (fetched) shows naturalisation exists but no PR status. Tier C, absence only",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.93,
+      "other": 0.05,
+      "none": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "rmiimmigration.org 'Live & Work in the Republic of the Marshall Islands' (official, fetched 2026-12). work_permit: Labor Division work permit plus E-1 employment visa (OSL professional needs a bond), leads_to_pr false. investor: Foreign Investor work permit and B-1 business visa up to 2 years with an approved FIBL, no amount stated, leads_to_pr false. study: S-1 student visa up to 12 months, no work, leads_to_pr false. Compact of Free Association: US, FSM and Palau citizens need no work permit (page); it applies only to those nationals and is not stored as a route. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (not on the page; R-1 residence visa is for certain existing long term residents only). Tier C: investor amount unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.5,
@@ -27159,12 +28054,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 30.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 8.2,
@@ -27179,6 +28086,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "MHL"
@@ -31372,6 +32291,38 @@
     "lon": 166.9209
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge, to verify: foreigners can establish a business on a business visa; no ownership rule read. visaatlas (fetched) notes foreign owned entities cannot sponsor the Local Business (Employment) visa",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Nauru",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2147,
      "date": "2026-12",
@@ -31379,12 +32330,38 @@
      "tier": "C",
      "data_year": 2021
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -6.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Nauruan nationality law' (fetched 2026-12): since 2005 all Nauruans can hold multiple nationalities",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "General knowledge, to verify: land in Nauru is held by customary owners and can only be leased to foreigners. Search results gave no land page; not read",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -31400,6 +32377,35 @@
      "tier": "A",
      "data_year": 2012
     },
+    "languages": {
+     "value": [
+      {
+       "code": "na",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.6,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Nauruan nationality law' (fetched 2026-12): naturalisation is only through a relationship with a Nauruan national (spouse after 7 years of marriage and residence); 'no amount of time living in Nauru will, by itself, make one eligible'. Citizenship by investment (about USD 105,000) is a separate programme, not stored. So null for ordinary residents",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 86.9,
      "date": "2026-12",
@@ -31407,12 +32413,84 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Nauru' (checked 2026-09-12, fetched 2026-12): the page warns against assuming a general self funded residence route; the Residence Visa form is for dependants of a Nauruan citizen. No permanent residence status found on any page read. Tier C, absence only",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Nauru' (checked 2026-09-12, fetched 2026-12): the page warns against assuming a general self funded residence route; the Residence Visa form is for dependants of a Nauruan citizen. No permanent residence status found on any page read. Tier C, absence only",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "other": 0.08,
+      "none": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org 'Nauru' (checked 2026-09-12, fetched 2026-12); search results for Nauru gazette notices (not read). work_permit: Local Business (Employment) visa, tied to a named Nauruan citizen or wholly Nauruan owned business, extendable while the job lasts, leads_to_pr false. study: presumed (rule), leads_to_pr false. Absent: investor (a guide mentions a Nauru Business Visa, eligibility not found on a page read; citizenship by investment is not a residence route), retirement, passive_income, digital_nomad, self_employed, job_seeker (none found; Nauru is a tiny state with a small formal economy and no published long stay routes). Regional Processing Centre visas are not ordinary routes",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 15.1,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 6.7,
@@ -31427,6 +32505,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "NRU"
@@ -31439,6 +32529,38 @@
     "lon": 174.7772
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge, to verify: overseas persons can start and fully own a New Zealand business, Overseas Investment Office consent is needed only for sensitive land or large acquisitions. LINZ OIO page returned 403 and business.govt.nz returned 404, so no page read",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in New Zealand",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2222,
      "date": "2026-12",
@@ -31453,12 +32575,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -10.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Remitly 'How to become a NZ citizen' (modified 2026-10-29, fetched 2026-12): New Zealand allows dual citizenship; the other country's rules decide",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "MinterEllison 'Targeted exception announced to foreign buyer ban' (2025-09-01, fetched 2026-12) and Lane Neave 'NZ opens doors' (fetched 2026-12): the Overseas Investment Act bars overseas persons from residential land; Active Investor Plus, Investor 1 and Investor 2 visa holders may buy or build one home of NZD 5 million or more, other overseas persons may use the 'one home to live in' consent pathway. The law passed in December 2025 and starts in early 2026 (start date not read). LINZ pages returned 403. Resident visa holders are not overseas persons under the Act (general knowledge, not read)",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -31481,12 +32630,122 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "mi",
+       "share": 0.05,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Remitly 'How to become a NZ citizen' (published 2026-04, modified 2026-10, fetched 2026-12) and Community Law Manual 'Citizenship by grant, applicants 16 and over' (fetched 2026-12): 5 years on a resident class visa immediately before applying (1,350 days present, 240 in each year); time on temporary visas does not count. A skilled migrant who arrives on a resident visa reaches this 5 years from arrival; someone who first holds a work visa adds that time, so 5 is the minimum total. A citizenship test for grant applicants is announced for late 2027 (Community Law page), not yet law",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 86.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Immigration New Zealand 'Skilled Migrant Category Resident Visa' (immigration.govt.nz, fetched 2026-12, official) and its '2026 changes' page (fetched 2026-12): the SMC Resident Visa lets holders 'live, work and study in New Zealand indefinitely', applied by expression of interest and invitation, so residence is granted directly (0 years). Residence class visa holders can later hold a Permanent Resident Visa. Residence is indefinite, not tied to keeping the job or investment",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Immigration New Zealand 'Skilled Migrant Category Resident Visa' (immigration.govt.nz, fetched 2026-12, official) and its '2026 changes' page (fetched 2026-12): the SMC Resident Visa lets holders 'live, work and study in New Zealand indefinitely', applied by expression of interest and invitation, so residence is granted directly (0 years). Residence class visa holders can later hold a Permanent Resident Visa. Residence is indefinite, not tied to keeping the job or investment",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.51,
+      "christian": 0.32,
+      "hindu": 0.03,
+      "muslim": 0.02,
+      "buddhist": 0.01,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 2684539,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 2685,
+       "min_funds_usd": 268454,
+       "min_investment_usd": 402681,
+       "min_age": 66,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "immigration.govt.nz (official, fetched 2026-12): Skilled Migrant Category Resident Visa page and 2026 changes page; Temporary Retirement Visitor Visa page (immigration.govt.nz/visas/temporary-retirement-visitor-visa); news centre 'Investor category' page for Active Investor Plus; Parent Boost news page; 'Working remotely on a visitor visa' page. FX NZD per USD 1.862517 (open.er-api.com, 2026-12-22). work_permit: SMC resident visa (skilled job, accredited employer, three pathways, residence indefinitely) and AEWV work route; no money threshold, min_age null (one INZ page says 55 or younger, the 2026 changes page sets no age limit for the main applicant, left null), leads_to_pr true. investor: Active Investor Plus resident visa since the 1 April 2025 changes, Growth NZD 5,000,000 (3 years) or Balanced NZD 10,000,000 (5 years), English requirement removed, stored at the lowest, NZD 5,000,000 = USD 2684539, leads_to_pr true (resident visa). retirement: Temporary Retirement Visitor Visa, age 66+, NZD 750,000 invested for 2 years, income NZD 60,000 a year (USD 2685 a month), NZD 500,000 maintenance funds (USD 268454), up to 2 years, no residence pathway on the page, leads_to_pr false. study: student visa, presumed (rule), leads_to_pr false. Not stored: Parent Boost Visitor Visa (5 year visitor visa for parents of NZ citizens or residents, NZD 160,000 funds, 'not a pathway to residence', needs an adult child sponsor, so not an independent route); remote work on a visitor visa (since 27 Jan 2025, any visitor visa, no limit, but it is a visitor rule and grants no residence). Absent: digital_nomad (see visitor rule), passive_income, self_employed, job_seeker (none found on the pages read)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.3,
@@ -31495,12 +32754,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 32.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -31522,6 +32793,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "many",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "NZL"
@@ -32402,6 +33685,38 @@
     "lon": 147.1494
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search excerpt of the PNG Investment Promotion Authority material (page not read): foreign enterprises need an IPA certificate and cannot carry on activities on the Reserved Activities List; 100% foreign ownership outside reserved and restricted lists is not confirmed on any page read. Tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "NBC PNG 'Port Moresby grid hit by 75% power drop' (2026-08-05, fetched 2026-12): PNG Power generating about 25% of Port Moresby grid demand (Edevu hydro 14 MW of 54 MW) with continuous load shedding in a dry season; NBC PNG water rationing notice (14 to 16 August 2026, 48 hours of zoned cuts); The PNG Bulletin (2026-01-14, fetched): PMGH had 10 blackouts in one day, 3 of 4 sterilisers damaged, hospital still operating. Services are degraded and rationed but the state keeps them running, so not collapsed. Judgment call, see report",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists 'Ethnic violence in Papua New Guinea' (since 1988) in the 100 to 999 deaths tier: 142 deaths in 2025 and 235 in 2026, well under 1,000. Highlands tribal fighting (Enga, Hela) is clan and crime violence, the state holds Port Moresby and runs normally, and no armed group holds territory or displaces the state; no Bougainville violence listed. Rule applied: at most tension (the rubric's smaller armed conflict)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1675,
      "date": "2026-12",
@@ -32416,12 +33731,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -16.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Papua New Guinean nationality law' (fetched 2026-12): since 2014 dual nationality is allowed only with specific countries (Australia, Fiji, Germany, New Zealand, Samoa, United Kingdom, United States, Vanuatu, list introduced with 'such as'); naturalisation applicants must renounce unless seeking dual status. Sources about 2016, no later change read",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Business Advantage PNG 'Land ownership in Papua New Guinea explained' (2020-02-26, fetched 2026-12, old): non citizens cannot own freehold, State leases up to 99 years need Ministerial approval, 97% of land is customary and cannot be bought or leased by foreigners directly",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -32444,12 +33785,115 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "tpi",
+       "share": 0.7,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": true
+      },
+      {
+       "code": "ho",
+       "share": 0.05,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "Wikipedia 'Papua New Guinean nationality law' (fetched 2026-12, sources about 2016): naturalisation needs 8 years of residence, good character, language and customs, self sufficiency. No PR step shown, so 8 total. Official ICSA pages not readable",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 56.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Papua New Guinea permanent residence' (reviewed 2026-07-31, updated 2026-12-13, fetched 2026-12): about 5 years of lawful continuous residence plus an eligible class (chief executives, property or business investors, skilled professionals, missionaries, retirees over 55 with 5 years of PNG work and PGK 50,000 a year, long term spouses). A search excerpt of the ICA FAQ and application form says the same 5 years. Class based and approved by the Chief Migration Officer and Minister, so effectively discretionary. ICSA site (icsa.gov.pg, ica.gov.pg redirects) returned 403",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Papua New Guinea permanent residence' (reviewed 2026-07-31, updated 2026-12-13, fetched 2026-12): about 5 years of lawful continuous residence plus an eligible class (chief executives, property or business investors, skilled professionals, missionaries, retirees over 55 with 5 years of PNG work and PGK 50,000 a year, long term spouses). A search excerpt of the ICA FAQ and application form says the same 5 years. Class based and approved by the Chief Migration Officer and Minister, so effectively discretionary. ICSA site (icsa.gov.pg, ica.gov.pg redirects) returned 403",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.96,
+      "other": 0.03,
+      "none": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org 'PNG permanent residence' (updated 2026-12-13, fetched 2026-12), wheretoemigrate.io 'PNG permanent settlement' (updated 2026-12-21, fetched; names Employment residence permit, Student, and 'Working Resident, business person or investor' classes). FX PGK per USD 4.551651 (open.er-api.com, 2026-12-22). work_permit: Employment residence permit (qualifying long term sponsored work), no money threshold, leads_to_pr true (visaatlas: PR needs 5 years of lawful residence). investor: business person or investor class, no official amount (a third party site says USD 500,000, unconfirmed so left null), leads_to_pr true (investor PR class). study: Student visa listed, leads_to_pr false. Absent: retirement (the retiree PR class needs 5 years of PNG work, not an entry route; a retiree threshold of PGK 50,000 a year is USD 10985 a year and is not stored), digital_nomad, passive_income, self_employed, job_seeker (none found on the pages read). Tier C: investor amount unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.1,
@@ -32458,12 +33902,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 15.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.6,
@@ -32485,6 +33941,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PNG"
@@ -33897,6 +35365,38 @@
     "lon": 134.6242
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Palau investor visa' (fetched 2026-12): needs a Foreign Investment Approval Certificate and Foreign Investment Board certification of at least 25% equity; no local partner requirement mentioned, no universal minimum capital; the Foreign Investment Act (28 PNCA) reserved list was not read (faolex PDF 403)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Palau",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2408,
      "date": "2026-12",
@@ -33904,12 +35404,38 @@
      "tier": "C",
      "data_year": 2025
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Palauan nationality law' (fetched 2026-12): dual nationality allowed since a 2008 constitutional amendment. Naturalisation is only for people with Palauan ancestry, so for ordinary foreigners the question does not arise",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search excerpt (page not read): foreign land ownership is restricted to citizens, investors lease. Attempted: faolex Palau Foreign Investment Act PDF (403). Leasehold only, so restricted",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -33932,12 +35458,119 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "pau",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.75,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Palauan nationality law' (fetched 2026-12): naturalisation is open only to people with Palauan ancestry or family ties; there is no residence based route and foreign spouses cannot acquire nationality, so null",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 88.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Palau resident visa' and 'Palau investor visa' (reviewed 2026-11-15, fetched 2026-12): the resident visa is discretionary for up to 2 years and 'not automatic permanent residence'; the investor visa 'does not lead to permanent residency'. Wikipedia 'Palauan nationality law' (fetched) shows no PR status. Palau digital residency is an online ID, not residence. Official BCBP pages not read",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Palau resident visa' and 'Palau investor visa' (reviewed 2026-11-15, fetched 2026-12): the resident visa is discretionary for up to 2 years and 'not automatic permanent residence'; the investor visa 'does not lead to permanent residency'. Wikipedia 'Palauan nationality law' (fetched) shows no PR status. Palau digital residency is an online ID, not residence. Official BCBP pages not read",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.8,
+      "other": 0.15,
+      "none": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org 'Palau resident visa' and 'Palau investor visa' (reviewed 2026-11-15, fetched 2026-12). passive_income: Resident Visa, discretionary, up to 2 years, needs proof of ability to support oneself, no numeric income threshold, USD 200 fee, leads_to_pr false. investor: Investor Visa with a Foreign Investment Approval Certificate, up to 5 years, no universal minimum capital, USD 50 fee, leads_to_pr false. work_permit and study: presumed (rule), leads_to_pr false. Compact of Free Association: US, FSM and RMI citizens are exempt from the resident visa; it applies only to those nationals and is not stored. Palau digital residency is an ID, not residence, not stored. Absent: digital_nomad, retirement (the page does not address retirement; search excerpts of aggregators claim a retirement visa at 50 or 60 plus, unconfirmed), self_employed, job_seeker. Tier C: amounts unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.4,
@@ -33946,12 +35579,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 18.1,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2020
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 9.2,
@@ -33966,6 +35611,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PLW"
@@ -35801,6 +37458,38 @@
     "lon": 159.95
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge, to verify, with Cyril Jarnias (2026-01-28, fetched 2026-12): foreign investors register under the Foreign Investment Act 2005 and incorporate locally, no local partner requirement mentioned, the Act's reserved list was not read",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in the Solomon Islands. The 2021 to 2022 Honiara unrest (riots) has ended and was not a state based armed conflict, no armed group holds territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2296,
      "date": "2026-12",
@@ -35815,12 +37504,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -1.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Solomon Islands nationality law' (fetched 2026-12): dual nationality permitted since 2018 under a constitutional amendment; sources 2020 to 2021",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Cyril Jarnias 'Investing in overseas real estate: the Solomon Islands' (2026-01-28, fetched 2026-12): about 95% of land is customary, usually leased (up to 75 years), freehold is not the usual route for an expatriate; a Foreign Investment Registration Certificate (Foreign Investment Act 2005) is needed, often a local company for leases",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -35843,12 +37558,109 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "pis",
+       "share": 0.9,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.05,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Solomon Islands nationality law' (fetched 2026-12, sources 2020 to 2021): naturalisation needs a cumulative 5 years of residence within the previous 10 years, good character, civics, language and customs. No PR step shown on any page, so 5 total",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 78.7,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Ministry of Commerce 'Long-Term visas' page (commerce.gov.sb, official, fetched 2026-12): long term visas are valid for a maximum of two years (employment 2, family 3) and the page does not mention permanent residence. A search excerpt of a commercial guide mentions a 5 year permanent resident visa after 5 years, unconfirmed on any page read, so stored as no PR, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Ministry of Commerce 'Long-Term visas' page (commerce.gov.sb, official, fetched 2026-12): long term visas are valid for a maximum of two years (employment 2, family 3) and the page does not mention permanent residence. A search excerpt of a commercial guide mentions a 5 year permanent resident visa after 5 years, unconfirmed on any page read, so stored as no PR, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.97,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Ministry of Commerce 'Long-Term visas' (commerce.gov.sb, official, fetched 2026-12): categories Student, Employment (2 years), Family Relationship (3 years), Special Purpose (volunteer, research, other), Foreign National Dependant; qualifying purposes include business, investment, employment and study. No amounts in SBD are given (FX would be SBD 8.212538 per USD, open.er-api.com 2026-12-22). work_permit: Employment visa, leads_to_pr false; study: Student visa, leads_to_pr false; investor: investment purpose listed, no amount found, leads_to_pr false. Absent: digital_nomad, retirement (a guide says no published retirement category), passive_income, self_employed, job_seeker (none found on the pages read). Tier C: investor amount unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 1.7,
@@ -35857,12 +37669,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 24.0,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 1.4,
@@ -35884,6 +37708,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "SLB"
@@ -40359,6 +42195,38 @@
     "lon": -175.2018
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search excerpt of the Foreign Investment Act 2020 (page not read, pacliirms.austlii.edu.au connection refused): an overseas person may carry on any business subject to a foreign investment registration certificate, except prohibited and reserved activities. 100% ownership is not barred, no partner requirement seen",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Tonga",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1947,
      "date": "2026-12",
@@ -40366,12 +42234,38 @@
      "tier": "C",
      "data_year": 2025
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -4.6,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Tongan nationality law' (fetched 2026-12): dual nationality allowed since 2007; the article does not say whether naturalised persons must renounce",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search excerpt (fetch not read): the Constitution allows leases to foreigners of up to 99 years with Cabinet consent, while the Land Act 1927 has an 'Alien not to occupy land' heading; foreigners generally cannot own land. Attempted: pacliirms Foreign Investment Act page (connection refused). No page on land read, tier C",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -40394,12 +42288,127 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "to",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.4,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Tongan nationality law' (fetched 2026-12): naturalisation needs 5 years of residence plus intent to stay, good character and Tongan language, decided solely at the discretion of the monarch. Discretionary but open, so the number stays. Source not an official page",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 88.6,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "wheretoemigrate.io 'Tonga' country guide (updated 2026-12-21, fetched 2026-12): lists employment, student, business and assured income visas and describes no permanent residence pathway; the Tonga embassy Assured Income Visa page (fetched) shows 2 year renewable visas only. No official Tonga immigration page found, so absence is from commercial pages, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "wheretoemigrate.io 'Tonga' country guide (updated 2026-12-21, fetched 2026-12): lists employment, student, business and assured income visas and describes no permanent residence pathway; the Tonga embassy Assured Income Visa page (fetched) shows 2 year renewable visas only. No official Tonga immigration page found, so absence is from commercial pages, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.97,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 343,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 343,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Tonga embassy China 'Assured Income Visa' page (tongaembassycn.gov.to, official, fetched 2026-12), wheretoemigrate.io 'Tonga' (updated 2026-12-21, fetched). FX TOP per USD 2.428115 (open.er-api.com, 2026-12-22). retirement and passive_income: Assured Income Visa for non-Tongan passport holders with a regular overseas pension or fund income of at least TOP 10,000 a year (USD 343 a month), valid 2 years or more and renewable, no age stated, the visa does not allow work, study or starting a business, leads_to_pr false. investor: Business Visa listed as a residence permit (wheretoemigrate), no amount found, leads_to_pr false. work_permit: Employment Visa listed (wheretoemigrate), study: Temporary Student visa listed, both leads_to_pr false. Absent: digital_nomad, self_employed (assured income bars business), job_seeker (none found on the pages read). Tier C: investor amount unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.9,
@@ -40408,12 +42417,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 18.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.0,
@@ -40435,6 +42456,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TON"
@@ -41020,6 +43053,38 @@
     "lon": 179.1174
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Cyril Jarnias (2026-04-29, fetched 2026-12) and visaatlas.org (fetched): a business permit needs a business description, proof of funds and foreign investment approval (Act 13 of 2025); no ownership percentage limit is detailed on either page. Tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Tuvalu",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2431,
      "date": "2026-12",
@@ -41027,12 +43092,38 @@
      "tier": "C",
      "data_year": 2021
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -6.4,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Tuvaluan nationality law' (fetched 2026-12) and Cyril Jarnias (fetched): dual nationality allowed since 2009; whether naturalised persons must renounce is not stated",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Cyril Jarnias 'The administrative steps to live in Tuvalu' (2026-04-29, fetched 2026-12): foreigners cannot practically own land, they can take long leases, often up to 99 years, approved and registered",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -41055,6 +43146,35 @@
      "tier": "A",
      "data_year": 2011
     },
+    "languages": {
+     "value": [
+      {
+       "code": "tvl",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Tuvaluan nationality law' (fetched 2026-12) and Cyril Jarnias (2026-04-29, fetched): standard naturalisation needs 7 years of residence, good character, self sufficiency, intent to stay, oath. No PR step shown",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 90.5,
      "date": "2026-12",
@@ -41062,12 +43182,92 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Cyril Jarnias 'The administrative steps to live in Tuvalu' (2026-04-29, fetched 2026-12) describes no permanent residence status; visaatlas.org 'Tuvalu business permit to enter and reside' (reviewed 2026-11-15, fetched): 'not an automatic permanent residence pathway', permits up to 1 year, no more than 3 extensions in 5 years. The Falepili Union gives up to 280 Tuvaluans a year permanent residence in Australia (Wikipedia 'Falepili Union', fetched), for Tuvaluans only, not a Tuvalu route",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Cyril Jarnias 'The administrative steps to live in Tuvalu' (2026-04-29, fetched 2026-12) describes no permanent residence status; visaatlas.org 'Tuvalu business permit to enter and reside' (reviewed 2026-11-15, fetched): 'not an automatic permanent residence pathway', permits up to 1 year, no more than 3 extensions in 5 years. The Falepili Union gives up to 280 Tuvaluans a year permanent residence in Australia (Wikipedia 'Falepili Union', fetched), for Tuvaluans only, not a Tuvalu route",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.97,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org 'Tuvalu business permit to enter and reside' (reviewed 2026-11-15, fetched 2026-12), Cyril Jarnias (2026-04-29, fetched). Amounts are in AUD or USD on the pages (fees AUD 600 to 1,200), no FX needed. investor: business permit to enter and reside, up to 1 year, proof of financial resources, no minimum amount, leads_to_pr false. work_permit: work permit tied to a residence permit, employer must show no local worker, leads_to_pr false. study: presumed (rule), leads_to_pr false. Absent: digital_nomad, retirement, passive_income, self_employed (business permit stored as investor), job_seeker (none found; Tuvalu has about 11,000 people and a tiny formal economy). The Falepili Union applies only to Tuvaluans going to Australia and is not stored. Tier C: investor amount unknown",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 1.5,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "utilities_index": {
      "value": 4.8,
@@ -41082,6 +43282,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TUV"
@@ -43621,6 +45833,38 @@
     "lon": 168.3167
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "immigration.gov.vu 'Conduct business' page (fetched 2026-12) lists investor visas that require a VIPA Foreign Investment Approval Certificate, VFSC registration and a business licence, and mentions no local partner or ownership requirement, but says to check VIPA; the Foreign Investment Act 2019 Reserved List was not read. Single page that is silent, so tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Vanuatu",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2540,
      "date": "2026-12",
@@ -43635,12 +45879,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -4.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Vanuatu nationality law' (fetched 2026-12): dual nationality allowed since 2013 only for those who register with the Citizenship Commission, while the same article says approved naturalisation applicants must renounce other nationality. Treated as restricted. Sources about 2021, official citizenship office not read",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Cyril Jarnias 'Foreign ownership regulations in Vanuatu' (published 2025-09-30, fetched 2026-12): foreigners can own built property but vacant land only through long-term leases, typically 75 years renewable; land is customary. A search excerpt says the Constitution reserves land ownership to indigenous citizens, with foreigners holding leases only (UNHCR shelter cluster and law firm guides disagree on urban land)",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -43663,12 +45933,133 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "bi",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.45,
+       "official": true
+      },
+      {
+       "code": "fr",
+       "share": 0.35,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Wikipedia 'Vanuatu nationality law' (fetched 2026-12, sources about 2021): naturalisation needs a minimum of 10 years of residence (former nationals 5, spouses 2). Vanuatu citizenship by investment (about USD 130,000) is not ordinary naturalisation and is not stored. The Vanuatu citizenship office pages were not read. PR years are not added: the page shows no PR step before citizenship",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 82.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Vanuatu Department of Immigration 'Live' page (immigration.gov.vu/live, fetched 2026-12, official): Permanent Residency Visa subclass 131 (Part A) is for Ni-Vanuatu nationals, people of Ni-Vanuatu descent, or those who have lived in Vanuatu at least 12 months; subclasses 132 to 135 (Part B) are for serious investors. Global Citizen Solutions 'Vanuatu immigration' (updated 2026-09-29, fetched) says 'some residents of at least 12 months'. PR is not tied to keeping a job. Approval criteria beyond the 12 months are not shown",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Vanuatu Department of Immigration 'Live' page (immigration.gov.vu/live, fetched 2026-12, official): Permanent Residency Visa subclass 131 (Part A) is for Ni-Vanuatu nationals, people of Ni-Vanuatu descent, or those who have lived in Vanuatu at least 12 months; subclasses 132 to 135 (Part B) are for serious investors. Global Citizen Solutions 'Vanuatu immigration' (updated 2026-09-29, fetched) says 'some residents of at least 12 months'. PR is not tied to keeping a job. Approval criteria beyond the 12 months are not shown",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.9,
+      "other": 0.07,
+      "none": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 2025,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 50,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 2025,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 80997,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Vanuatu Department of Immigration 'Live' and 'Conduct business' pages (immigration.gov.vu, official, fetched 2026-12), Global Citizen Solutions 'How to immigrate to Vanuatu' (updated 2026-09-29, fetched). FX VUV per USD 123.461566 (open.er-api.com, 2026-12-22). retirement: 'Self-funded Resident', certified income VUV 250,000 a month (USD 2025), VUV 500,000 with a partner, no dependants; the official page states no age, Global Citizen Solutions says over 50 (other pages say 55), min_age 50, leads_to_pr false. passive_income: same Self-funded Resident route stored with no age, USD 2025 a month, leads_to_pr false. investor: Provisional Investor Visa (1 year, proof of funds VUV 10,000,000 = USD 80997), Direct Investor needs assets over VUV 20,000,000, Permanent Investor after 10 years of residence and assets over VUV 50,000,000; stored at the lowest, leads_to_pr true (Permanent Investor visa after 10 years, Global Citizen Solutions). work_permit: Employee residence visa, employment with a Vanuatu business for 12 months, no money threshold, leads_to_pr false (no page says employment time counts toward PR). study: presumed (rule), leads_to_pr false. Not stored: Vanuatu citizenship by investment (a citizenship programme, not a residence route). Absent: digital_nomad, self_employed (investors and employees only), job_seeker (none found on the pages read)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 1.6,
@@ -43677,12 +46068,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 15.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -43704,6 +46107,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "VUT"
@@ -43716,6 +46131,38 @@
     "lon": -171.8333
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge, to verify: foreigners can set up a company in Samoa with a Samoa Investment Authority registration; some activities are reserved for citizens. No page read on ownership limits (the Ministry of Commerce brochure pages were not read)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no conflict located in Samoa",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1685,
      "date": "2026-12",
@@ -43723,12 +46170,38 @@
      "tier": "C",
      "data_year": 2025
     },
+    "culture_regions": {
+     "value": [
+      "oceanian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -4.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Samoan nationality law' (fetched 2026-12): dual nationality allowed since 2004, when the Citizenship Act removed the restrictions",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search excerpt (fetch failed: regulator.gov.ws Alienation of Freehold Land Act 1972 PDF unreadable, no second page): the Act controls sales and long leases of freehold land to non resident citizens and overseas corporations (consent needed), customary land can only be leased (Alienation of Customary Land Act 1965). Leasehold only for customary land, so restricted",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -43751,12 +46224,100 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "sm",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.5,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Samoa permanent residence permit' (fetched 2026-12): the ordinary citizenship route needs 5 years of continuously valid permanent residence, a search excerpt of the Citizenship Act says the same; Wikipedia 'Samoan nationality law' (fetched) says 5 years of residence. The PR step is required first, so total = PR years (5 estimated) + 5 = 10. The investment route (citizenship by investment, tala 4 million) is not ordinary naturalisation and is not stored",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 89.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Samoa permanent residence permit' (reviewed 2026-10-23, updated 2026-12-14, fetched 2026-12): permanent residence is assessed on residence history, age, employment, skills, Samoan language, health, character and links to Samoa, no sponsor or job offer needed, subject to a quota; no number of years is stated. A search excerpt of the Immigration Act 2004 public notice lists 'period of residence' among the criteria. No legal minimum, discretionary; the 5 is an estimate (the 5 years of continuous PR the citizenship step needs), not a stated wait. Commercial page, official Samoa immigration page not read",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Samoa permanent residence permit' (reviewed 2026-10-23, updated 2026-12-14, fetched 2026-12): permanent residence is assessed on residence history, age, employment, skills, Samoan language, health, character and links to Samoa, no sponsor or job offer needed, subject to a quota; no number of years is stated. A search excerpt of the Immigration Act 2004 public notice lists 'period of residence' among the criteria. No legal minimum, discretionary; the 5 is an estimate (the 5 years of continuous PR the citizenship step needs), not a stated wait. Commercial page, official Samoa immigration page not read",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.97,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org 'Samoa permanent residence permit' (updated 2026-12-14, fetched 2026-12), Wikipedia 'Samoan nationality law' (fetched). No official Samoa immigration page read. work_permit and study: presumed (rule), leads_to_pr false (no page says employment or study time counts toward the PR criteria). Not stored: Samoa citizenship by investment (tala 4 million investment, 3 year temporary then permanent permit, a citizenship programme, not a residence route). Absent: digital_nomad, retirement, passive_income, investor, self_employed, job_seeker (none found on the pages read)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.3,
@@ -43765,12 +46326,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no Oceanian country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 22.0,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.0,
@@ -43792,6 +46365,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "none",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "WSM"
