@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 import datetime
 
+from .constants import STABILITY_BANDS, WGI_RL_BANDS
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
@@ -146,11 +147,11 @@ def _score_rule_of_law(code, country, answers, ctx):
         [(lambda x: x >= 80, 6), (lambda x: x >= 70, 5), (lambda x: x >= 60, 4), (lambda x: x >= 50, 3), (lambda x: x >= 40, 2), (lambda x: x >= 31, 1)],
         0,
     )
-    w = fact(country, "wjp_rule_of_law")
+    w = fact(country, "wgi_rule_of_law")
     if w is None:
         return cpi_part * 10 / 6
-    wjp_part = _band(w, [(lambda x: x >= 0.75, 4), (lambda x: x >= 0.65, 3), (lambda x: x >= 0.55, 2), (lambda x: x >= 0.45, 1)], 0)
-    return cpi_part + wjp_part
+    wgi_part = next((points for points, floor in zip((4, 3, 2, 1), WGI_RL_BANDS) if w >= floor), 0)
+    return cpi_part + wgi_part
 
 
 def _score_safety(code, country, answers, ctx):
@@ -160,7 +161,7 @@ def _score_safety(code, country, answers, ctx):
     h, conflict, s = got
     h_part = _band(h, [(lambda x: x < 1, 5), (lambda x: x < 2, 4), (lambda x: x < 4, 3), (lambda x: x < 8, 2), (lambda x: x < 20, 1)], 0)
     conflict_part = {"none": 3, "tension": 1, "active_war": 0}[conflict]
-    s_part = 2 if s >= 60 else 1 if s >= 30 else 0
+    s_part = 2 if s >= STABILITY_BANDS[0] else 1 if s >= STABILITY_BANDS[1] else 0
     return h_part + conflict_part + s_part
 
 

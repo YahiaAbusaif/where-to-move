@@ -47,6 +47,10 @@ ROUTE_TYPES = (
 
 TIERS = ("A", "B", "C")
 
+# Provisional until the plan 2 recalibration.
+WGI_RL_BANDS = (75.0, 65.0, 55.0, 45.0)
+STABILITY_BANDS = (60.0, 30.0)
+
 # Each spec: kind, plus optional "nullable", "min", "max", "values".
 FACT_SPECS = {
     "pr_path": {"kind": "bool"},
@@ -60,7 +64,7 @@ FACT_SPECS = {
     "unemployment_pct": {"kind": "number", "min": 0, "max": 100},
     "foreign_job_openness": {"kind": "int", "min": 0, "max": 2},
     "cpi": {"kind": "int", "min": 0, "max": 100},
-    "wjp_rule_of_law": {"kind": "number", "nullable": True, "min": 0, "max": 1},
+    "wgi_rule_of_law": {"kind": "number", "nullable": True, "min": 0, "max": 100},
     "homicide_rate": {"kind": "number", "min": 0},
     "conflict_risk": {"kind": "enum", "values": ("none", "tension", "active_war")},
     "political_stability_pct": {"kind": "number", "min": 0, "max": 100},
@@ -94,7 +98,7 @@ CATEGORY_FACTS = {
     "taxes": ("tax_revenue_pct_gdp",),
     "economy": ("currency_change_5y_pct", "inflation_pct"),
     "jobs": ("foreign_job_openness", "unemployment_pct"),
-    "rule_of_law": ("cpi", "wjp_rule_of_law"),
+    "rule_of_law": ("cpi", "wgi_rule_of_law"),
     "safety": ("homicide_rate", "conflict_risk", "political_stability_pct"),
     "culture": ("culture_regions",),
     "religion": ("religion_shares", "worship_access", "religious_restrictions"),

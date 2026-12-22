@@ -264,4 +264,6 @@ def proposed_exclusions(countries):
             out.append((code, "active war"))
         elif fact(c, "sanctions_daily_life"):
             out.append((code, "sanctions that affect daily life"))
+        elif fact(c, "collapsed_services"):
+            out.append((code, "state services have collapsed"))
     return out

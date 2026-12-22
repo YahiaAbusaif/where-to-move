@@ -4,9 +4,9 @@ from dataclasses import asdict, dataclass, field
 import json
 
 from .constants import CATEGORY_FACTS, CATEGORY_KEYS
-from .data import fact_date, months_between, write_text
+from .data import fact, fact_date, months_between, old_facts, write_text
 from .knockouts import must_fail, proposed_exclusions, residence_gate
-from .scoring import entry_for, score_category
+from .scoring import SERVICE_FACTS, entry_for, score_category
 
 START = "<!-- rank.py start -->"
 END = "<!-- rank.py end -->"
@@ -39,6 +39,13 @@ class RankResult:
     no_data: list
 
 
+def facts_used(key, answers):
+    if key == "services":
+        chosen = answers.get("preferences", {}).get("services") or list(SERVICE_FACTS)
+        return tuple(SERVICE_FACTS[s] for s in chosen if s in SERVICE_FACTS)
+    return CATEGORY_FACTS[key]
+
+
 def _first_date(country, keys, fallback):
     for key in keys:
         for f in CATEGORY_FACTS.get(key, ()):
@@ -64,14 +71,20 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
             value = custom.get(key.split(":", 1)[1], {}).get(code)
         else:
             value = score_category(key, code, country, answers, ctx)
-            for f in CATEGORY_FACTS[key]:
+            used = facts_used(key, answers)
+            for f in used:
                 if _is_stale(fact_date(country, f), ctx.today):
                     flags.append(f"stale:{f}")
+            old = {k for _c, k, _y in old_facts({code: country}, ctx.today)}
+            flags.extend(f"old-data:{f}" for f in used if f in old)
         if value is None:
             scores[key] = 5.0
             flags.append(f"missing:{key}")
         else:
             scores[key] = round(float(value), 2)
+    zone = fact(country, "short_stay_zone")
+    if answers.get("stay") == "short_visits" and zone:
+        flags.append(f"shared-90-180:{zone}")
     total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
     return Row(code, country["name"], total, scores, flags)
 
@@ -129,14 +142,13 @@ def rank(answers, weights, ctx, verified=None, custom=None):
 
         reasons, failed = [], []
         for key in must_keys:
-            if score_category(key, code, country, answers, ctx) is None:
-                flags.append(f"unknown-must:{key}")
-                continue
             reason = must_fail(key, code, country, answers, ctx)
             if reason:
                 reasons.append(f"{key}: {reason}")
                 failed.append(key)
                 counts[key] = counts.get(key, 0) + 1
+            elif score_category(key, code, country, answers, ctx) is None:
+                flags.append(f"unknown-must:{key}")
         for c in customs:
             if c.get("importance") == "must":
                 est = custom.get(c["key"], {}).get(code)
@@ -162,10 +174,12 @@ def _ranking_md(result, ctx):
     if not result.ranked:
         lines += [NO_COUNTRY, ""]
     stale = {f for r in result.ranked for f in r.flags if f.startswith("stale:")}
+    old = {f for r in result.ranked for f in r.flags if f.startswith("old-data:")}
     lines += [
         f"Run date: {result.run_date}",
         f"Visa data date: {ctx.matrix_date or 'unknown'}",
         f"Stale facts used (older than 18 months): {len(stale)} kinds, flagged per country as stale:<fact>",
+        f"Old data used (data year more than 5 years back): {len(old)} kinds, flagged per country as old-data:<fact>",
         f"Ranked: {len(result.ranked)} · Removed: {len(result.removed)} · Not enough data yet: {len(result.no_data)}",
         "",
         "## Filters that removed countries",

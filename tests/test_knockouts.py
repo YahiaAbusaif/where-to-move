@@ -98,6 +98,17 @@ class ExclusionsTest(unittest.TestCase):
         self.assertEqual([c for c, _ in excluded], ["CC"])
         self.assertIn("war", excluded[0][1])
 
+    def test_collapsed_services_proposed(self):
+        countries = context().countries
+        countries["BB"]["facts"]["collapsed_services"] = {"value": True, "date": "2026-02", "source": "test", "tier": "A"}
+        self.assertIn(("BB", "state services have collapsed"), proposed_exclusions(countries))
+
+    def test_war_reason_wins_over_collapsed_services(self):
+        countries = context().countries
+        countries["CC"]["facts"]["collapsed_services"] = {"value": True, "date": "2026-02", "source": "test", "tier": "A"}
+        self.assertIn(("CC", "active war"), proposed_exclusions(countries))
+        self.assertNotIn(("CC", "state services have collapsed"), proposed_exclusions(countries))
+
 
 if __name__ == "__main__":
     unittest.main()

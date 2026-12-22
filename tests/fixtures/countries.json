@@ -75,7 +75,7 @@
      "source": "fixture",
      "tier": "A"
     },
-    "wjp_rule_of_law": {
+    "wgi_rule_of_law": {
      "value": null,
      "date": "2026-02",
      "source": "fixture",
@@ -317,8 +317,8 @@
      "tier": "A",
      "data_year": 2025
     },
-    "wjp_rule_of_law": {
-     "value": 0.68,
+    "wgi_rule_of_law": {
+     "value": 68,
      "date": "2026-02",
      "source": "fixture",
      "tier": "A"
@@ -565,8 +565,8 @@
      "source": "fixture",
      "tier": "A"
     },
-    "wjp_rule_of_law": {
-     "value": 0.79,
+    "wgi_rule_of_law": {
+     "value": 79,
      "date": "2026-02",
      "source": "fixture",
      "tier": "A"

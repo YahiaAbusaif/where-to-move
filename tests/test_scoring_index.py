@@ -1,6 +1,7 @@
 import unittest
 
 from tests.scoring_helpers import answers, context, country
+from wtm.constants import STABILITY_BANDS, WGI_RL_BANDS
 from wtm.scoring import household_multiplier, score_category
 
 
@@ -55,17 +56,31 @@ class IndexScoringTest(unittest.TestCase):
         c = country(foreign_job_openness=2, unemployment_pct=6.5)
         self.assertEqual(sc("jobs", c), 9)
 
-    def test_rule_of_law_without_wjp(self):
-        c = country(cpi=72, wjp_rule_of_law=None)
+    def test_rule_of_law_cpi_only_without_wgi(self):
+        c = country(cpi=75, wgi_rule_of_law=None)
         self.assertAlmostEqual(sc("rule_of_law", c), 8.33, places=2)
 
-    def test_rule_of_law_with_wjp(self):
-        c = country(cpi=72, wjp_rule_of_law=0.7)
+    def test_rule_of_law_uses_wgi_bands(self):
+        c = country(cpi=75, wgi_rule_of_law=WGI_RL_BANDS[1])
         self.assertEqual(sc("rule_of_law", c), 8)
+
+    def test_rule_of_law_wgi_top_and_bottom(self):
+        top = country(cpi=75, wgi_rule_of_law=WGI_RL_BANDS[0])
+        low = country(cpi=75, wgi_rule_of_law=WGI_RL_BANDS[3] - 1)
+        self.assertEqual(sc("rule_of_law", top), 9)
+        self.assertEqual(sc("rule_of_law", low), 5)
 
     def test_safety(self):
         c = country(homicide_rate=1.5, conflict_risk="tension", political_stability_pct=45)
         self.assertEqual(sc("safety", c), 6)
+
+    def test_stability_bands_from_constants(self):
+        full = country(homicide_rate=0.5, conflict_risk="none", political_stability_pct=STABILITY_BANDS[0])
+        half = country(homicide_rate=0.5, conflict_risk="none", political_stability_pct=STABILITY_BANDS[1])
+        none = country(homicide_rate=0.5, conflict_risk="none", political_stability_pct=STABILITY_BANDS[1] - 1)
+        self.assertEqual(sc("safety", full), 10)
+        self.assertEqual(sc("safety", half), 9)
+        self.assertEqual(sc("safety", none), 8)
 
     def test_services_chosen_mean(self):
         c = country(healthcare_index=8, schools_index=6, utilities_index=9, transport_index=3)

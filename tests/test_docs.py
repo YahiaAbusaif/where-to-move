@@ -92,6 +92,10 @@ class DocsTest(unittest.TestCase):
         self.assertIn("no weights yet", text)
         self.assertIn("re-apply", text)
 
+    def test_skill_md_names_new_flags(self):
+        for flag in ("old-data", "shared-90-180"):
+            self.assertIn(flag, SKILL.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

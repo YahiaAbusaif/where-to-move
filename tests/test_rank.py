@@ -5,7 +5,7 @@ import unittest
 
 from tests.scoring_helpers import answers, context
 from wtm.constants import CATEGORY_KEYS
-from wtm.rank import rank, write_outputs
+from wtm.rank import facts_used, rank, write_outputs
 from wtm.weights import propose_weights
 
 
@@ -65,6 +65,60 @@ class RankTest(unittest.TestCase):
 
     def test_stale_fact_flagged_on_row(self):
         self.assertIn("stale:cpi", by_code(self.result, "CC").flags)
+
+    def test_must_fail_beats_missing_fact(self):
+        ctx = context()
+        ff = copy.deepcopy(ctx.countries["BB"])
+        ff["facts"]["homicide_rate"]["value"] = 9
+        del ff["facts"]["political_stability_pct"]
+        ctx.countries["FF"] = ff
+        importance = {k: "nice" for k in CATEGORY_KEYS}
+        importance["safety"] = "must"
+        a = answers(nationalities=["ZZ"], current_country="AA", importance=importance, stay="over_5y")
+        weights, _ = propose_weights(a)
+        result = rank(a, weights, ctx)
+        self.assertIn("FF", [r.code for r in result.removed])
+        self.assertEqual(result.knockout_counts["safety"], 1)
+
+    def test_old_data_flag(self):
+        a, w, ctx = build(current_country="DD", blacklist=[], auto_exclusions_kept=[])
+        a["importance"]["safety"] = "very"
+        w, _ = propose_weights(a)
+        result = rank(a, w, ctx, verified={})
+        self.assertIn("old-data:homicide_rate", by_code(result, "AA").flags)
+        self.assertNotIn("old-data:homicide_rate", by_code(result, "BB").flags)
+        write_outputs(result, self._tmp(), ctx)
+        text = (self._tmp() / "ranking.md").read_text(encoding="utf-8")
+        self.assertIn("Old data used (data year more than 5 years back): 1 kinds", text)
+
+    def _tmp(self):
+        if not hasattr(self, "_dir"):
+            self._dir = pathlib.Path(tempfile.mkdtemp())
+        return self._dir
+
+    def test_unchosen_service_not_flagged(self):
+        ctx = context()
+        ctx.countries["BB"]["facts"]["schools_index"] = {"value": 7, "date": "2020-01", "source": "t", "tier": "A"}
+        ctx.countries["BB"]["facts"]["healthcare_index"] = {"value": 7, "date": "2026-02", "source": "t", "tier": "A"}
+        importance = {k: "none" for k in CATEGORY_KEYS}
+        importance["services"] = "very"
+        a = answers(nationalities=["ZZ"], current_country="AA", importance=importance, services=["healthcare"])
+        weights, _ = propose_weights(a)
+        row = by_code(rank(a, weights, ctx), "BB")
+        self.assertNotIn("stale:schools_index", row.flags)
+
+    def test_facts_used_services(self):
+        a = answers(services=["healthcare"])
+        self.assertEqual(facts_used("services", a), ("healthcare_index",))
+        self.assertEqual(len(facts_used("services", answers())), 4)
+        self.assertEqual(facts_used("safety", a), ("homicide_rate", "conflict_risk", "political_stability_pct"))
+
+    def test_shared_zone_flag(self):
+        a, w, ctx = build(stay="short_visits")
+        result = rank(a, w, ctx)
+        self.assertIn("shared-90-180:schengen", by_code(result, "CC").flags)
+        a2, w2, ctx2 = build()
+        self.assertFalse([f for f in by_code(rank(a2, w2, ctx2), "CC").flags if f.startswith("shared")])
 
     def test_verified_overrides(self):
         result = rank(self.a, self.w, self.ctx, verified={"CC": {"safety": 9.0}})

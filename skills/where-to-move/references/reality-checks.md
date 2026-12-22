@@ -23,3 +23,5 @@ If `ranking.md` says no country passed all the "must have" filters, read the "Fi
 3. Update `answers.json`. Turning "must have" into "very important" keeps the same shares, so `weights.json` stays as it is. For any other importance change, re-run `weights`, then re-apply the numbers the person changed earlier (show them the new split and ask). Re-run `rank`.
 
 Do the same when fewer than 3 countries pass: name the biggest filter and offer to relax it.
+
+Repeated short visits in a shared zone: Schengen allows 90 days in any 180 across all members, CA-4 (Guatemala, El Salvador, Honduras, Nicaragua) 90 days across the four. Run when `stay` is `short_visits` and the top 10 has a `shared-90-180` flag.

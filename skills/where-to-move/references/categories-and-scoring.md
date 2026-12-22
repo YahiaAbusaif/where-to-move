@@ -25,8 +25,8 @@ The person may change any number; keep the total at 100. One category may get mo
 | `taxes` | tax revenue as % of GDP, t (income tax, social contributions, VAT) | low: 10 - (t - 10) / 3; balanced: 10 when t is 15 to 30, else 10 - distance to that range / 2; high is fine: 10. Clamped to 0 to 10 | low: t above 25; balanced: t above 35; high is fine: never |
 | `economy` | currency change against the US dollar over 5 years c, inflation i | 2 x the worse of: currency (c from -5 up 5, from -15 4, from -30 3, from -50 1, else 0) and inflation (under 5 5, under 10 4, under 20 3, else 0) | score 0 (currency collapse or inflation of 20% or more) |
 | `jobs` | openness of the local market to foreigners o (0 to 2), unemployment u | 3o + (u under 5 4, under 8 3, under 12 2, under 20 1, else 0) | o = 0 (market closed to foreigners) |
-| `rule_of_law` | corruption index p (CPI), WJP rule of law w | CPI part of 6 (80+ 6, 70+ 5, 60+ 4, 50+ 3, 40+ 2, 31+ 1) + WJP part of 4 (0.75+ 4, 0.65+ 3, 0.55+ 2, 0.45+ 1). Without WJP: CPI part x 10 / 6 | p of 33 or lower |
-| `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (60+ 2, 30+ 1) | h of 8 or more, or active war |
+| `rule_of_law` | corruption index p (CPI), World Bank rule of law score w (0 to 100) | CPI part of 6 (80+ 6, 70+ 5, 60+ 4, 50+ 3, 40+ 2, 31+ 1) + World Bank rule of law score part of 4 (bands in `WGI_RL_BANDS`). No score: CPI part x 10 / 6 | p of 33 or lower |
+| `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (bands in `STABILITY_BANDS`) | h of 8 or more, or active war |
 | `culture` | the country's cultural regions (main one first), their chosen cultures | main region chosen 10, another listed region chosen 6, else 0 | score 0 |
 | `religion` | religion shares, places of worship by faith, restrictions | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 | majority wanted and share under 0.5; or practise freely and no place of worship or high restrictions |
 | `language` | the country's languages and shares, their languages, their choice | speak, close, learn any: the language score below. A named language or family: 10 when it is official or spoken by half, 6 when it is in the same branch, else 0 | speak: under 8; close: under 6; learn any: never; named: under 10 |
@@ -70,6 +70,10 @@ A route closed to every passport they hold does not fit. A missing minimum passe
 
 A country whose passport they hold gets entry `own`, residence 10 and citizenship 10, passes the route gate, and never fails the entry, residence or citizenship "must have" filters.
 
+## Automatic exclusions
+
+Proposed by `exclusions`, in this order: active war, sanctions that affect daily life, collapsed state services. The person may keep any of them.
+
 ## Brought back by the person
 
 Codes in `kept_countries` skip the automatic exclusions, the no admission rule, the route gate and every "must have" filter. They are scored as usual and flagged `kept-by-you`. The blacklist and the current country still remove them.
@@ -79,4 +83,6 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 - A fact the dataset lacks scores 5 with the flag `missing:<category>`.
 - A "must have" that cannot be checked never removes the country; it gets `unknown-must:<category>`.
 - A fact older than 18 months adds `stale:<fact>`.
+- A used fact whose `data_year` is more than 5 years before the run year adds `old-data:<fact>`.
+- `stay` of `short_visits` in a country with a shared short-stay zone adds `shared-90-180:<zone>`.
 - Scores in `verified-scores.json` replace computed ones; extra categories come from `custom-scores.json`.
