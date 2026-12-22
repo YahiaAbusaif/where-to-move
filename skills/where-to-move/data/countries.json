@@ -1738,11 +1738,11 @@
      "data_year": 2020
     },
     "tax_revenue_pct_gdp": {
-     "value": 0.0,
+     "value": 19.1,
      "date": "2026-12",
-     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
+     "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
-     "data_year": 2025
+     "data_year": 2024
     },
     "unemployment_pct": {
      "value": 3.5,

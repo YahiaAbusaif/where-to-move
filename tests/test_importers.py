@@ -260,6 +260,15 @@ class OecdTests(unittest.TestCase):
         batch = oecd.build_tax_facts(got, OECD_INDEX, "2026-12")
         self.assertEqual(sorted(batch["countries"]), ["FI", "JP", "NO"])
 
+    def test_zero_observation_ignored(self):
+        text = ("REF_AREA,TIME_PERIOD,OBS_VALUE\n"
+                "FIN,2025,0\nFIN,2024,15.0\nNOR,2025,0\n")
+        got = oecd.parse_sdmx_csv(text)
+        batch = oecd.build_tax_facts(got, OECD_INDEX, "2026-12")
+        fact = batch["countries"]["FI"]["facts"]["tax_revenue_pct_gdp"]
+        self.assertEqual((fact["value"], fact["data_year"]), (15.0, 2024))
+        self.assertNotIn("NO", batch["countries"])
+
     def test_block_page_raises(self):
         for text in ("<!DOCTYPE html><html>Blocked</html>", "", "a,b\n1,2\n",
                      "REF_AREA,TIME_PERIOD,OBS_VALUE\n"):

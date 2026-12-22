@@ -49,6 +49,8 @@ def parse_sdmx_csv(text):
             value = float(row[value_i])
         except ValueError:
             continue
+        if not value > 0:  # OECD reports 0 for "not yet available"
+            continue
         out.setdefault(area, {})[year] = value
     if not seen:
         raise ValueError("OECD CSV has no data rows")
