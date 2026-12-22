@@ -4119,9 +4119,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 7,
+     "value": 14,
      "date": "2026-12",
-     "source": "Search summary of visitworld.today and atozserwisplus.com (read 2026-12): 7 years of permanent residence (5 for investors), Belarusian or Russian language, legal income. No official page read",
+     "source": "imidaily.com 'Belarus investor residence' and visitworld.today via search (read 2026-12): citizenship needs 7 years of permanent residence, Belarusian or Russian, legal income, renunciation; permanent residence itself needs 7 years on temporary permits (vlolawfirm), so about 14 from arrival; investors and special contributors may be faster",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -4134,14 +4134,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summary of atozserwisplus.com and expatexchange Belarus guides (read 2026-12): permanent residence commonly after about 5 years of temporary residence; one source says 7. No official page read, so tier C",
-     "tier": "C"
+     "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): permanent residence after 7 consecutive years on a temporary permit (earlier for spouses and ethnic Belarusians); permanent permits last 5 years, renewable",
+     "tier": "B"
     },
     "pr_years": {
-     "value": 5,
+     "value": 7,
      "date": "2026-12",
-     "source": "Search summary of atozserwisplus.com and expatexchange Belarus guides (read 2026-12): permanent residence commonly after about 5 years of temporary residence; one source says 7. No official page read, so tier C",
-     "tier": "C"
+     "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): permanent residence after 7 consecutive years on a temporary permit (earlier for spouses and ethnic Belarusians); permanent permits last 5 years, renewable",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -4165,7 +4165,16 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 220000,
+       "min_investment_usd": 235000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -4176,7 +4185,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -4190,7 +4199,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search summary of imidaily.com 'Belarus investor residence' and Fragomen Belarus (read 2026-12): investor residence for about EUR 200,000 (USD 220,000 at 1 EUR = 1.10), or 15,000 base units (BYN 675,000). Work and study permits exist. Digital nomad, retirement, job seeker not found. Pages were commercial and inconsistent",
+     "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): temporary permits 1 to 2 years for employment (work permit), business (founder, shareholder or registered individual entrepreneur with real activity, no fixed amount, income judged against the subsistence minimum), education (full-time), family; permanent residence after 7 consecutive years on a temporary permit. imidaily.com 'Belarus investor residence' (read 2026-12): 15,000 basic units, BYN 675,000, listed as USD 235,000, 183 days a year in country. Absent: digital nomad, retirement, passive income and job seeker (the vlolawfirm guide does not list them, none found). No official page read, so tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -6324,9 +6333,18 @@
     "residence_routes": {
      "value": [
       {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3160,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 5500,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -6352,7 +6370,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "mzv.gov.cz long-stay visa for entrepreneurship page (read 2026-12): trade licence (zivnostensky list) or company register extract, accommodation and financial means required but the page gives no amount, so funds are null. Search summary of Czech zivno guides: 1 year visa then 2 year permit, used by freelancers and nomads (no official digital nomad visa). Employee card, EU Blue Card and study permits exist (not read in detail). No retirement, passive income or investor permit found",
+     "source": "CzechInvest Digital Nomad Programme page (read 2026-12): fast track for remote IT and marketing specialists of 12 nationalities only (Australia, Brazil, Canada, Israel, Japan, Mexico, New Zealand, Singapore, South Korea, Taiwan, UK, US), as a foreign employee (long-term visa 'other') or freelancer with a trade licence (visa for business); excluded_nationalities cannot express an allow list, so it is empty. Fragomen (read 2026-12): income at least 1.5 times average annual gross pay, employer with 50+ employees, 3 years IT experience or STEM degree, 1 year visa then 2 year permit. citizenremote.com 2026-03-05 (read 2026-12): about CZK 69,000/month (USD 3,160 at about 24 CZK/EUR and 1 EUR = 1.10). imidaily.com Czechia page July 2026 (read 2026-12): freelancers on the zivno route should show savings of about EUR 5,000 to 6,000 (USD 5,500), PR after 5 years. mzv.gov.cz business page (read 2026-12): trade licence or company extract, funds required, no amount; ipc.gov.cz proof of funds page timed out. Employee card, Blue Card and study permits exist (amounts not read). Absent: retirement, passive income, investor, job seeker (not in the mzv, CzechInvest or imidaily pages read; no such permit found)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -15599,6 +15617,24 @@
     "residence_routes": {
      "value": [
       {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 15400,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -15618,7 +15654,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "EU Immigration Portal Lithuania self-employed and employed worker pages dated 2025-04-01 (read 2026-12): self-employed permits only for named groups (sportspeople, performers, journalists, religious members), work permits up to 2 years, no amounts, no Blue Card figure. LRT 2026-11-03: since 2026-11-01 work and undergraduate permit applications cannot be made inside Lithuania for most people. Study funds 577 EUR/month in 2026 (TRP checklist via search). Business, startup or investor permit and digital nomad rules were not found, so those types may be missing",
+     "source": "Deloitte Lithuania 'TRP for business and work purposes' dated 2020-03-03 (read 2026-12, salary figures outdated): Start-up Visa has no capital requirement, 1 year extendable twice (remoteworkeurope.eu 2026 says 2 years plus 3, fee EUR 220), needs Startup Lithuania/Versli Lietuva approval; shareholder/CEO permit needs company equity EUR 28,000 with the applicant investing at least EUR 14,000 (USD 15,400 at 1 EUR = 1.10), a third of the capital, full-time staff, 2 years. EU Immigration Portal Lithuania pages dated 2025-04-01 (read 2026-12): work permits up to 2 years, PR after 5 years, no amounts. LRT 2026-11-03: inside-Lithuania applications limited since 2026-11-01. Study funds EUR 577/month 2026. Absent: digital nomad (remoteworkeurope.eu 'Lithuania non-EU remote workers', read 2026-12: no official digital nomad visa in 2026, the EUR 5,460 figure is an extrapolation); retirement, passive income and job seeker: the remoteworkeurope and Deloitte pages do not list them, none found. Business thresholds come from a 2020 page, so tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -17112,7 +17148,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 2970,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -17123,7 +17159,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 28200,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -17148,7 +17184,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "invest.gov.md remote work page (read 2026-12): remote work residence for workers or owners of foreign firms, income 3 average Moldovan salaries a month for 6 months, up to 2 years, effective 2025-09-20 (Law 144/2025). The average salary figure was not found, so the amount is null. Fragomen note (read 2026-12): fee EUR 80 to 100, no local work. Investor, work, study routes exist (temporary permit tied to investment, 2 years max) but igm.gov.md and invest.gov.md pages gave no amounts. No retirement or job seeker permit found",
+     "source": "igm.gov.md digital nomad page (read 2026-12): income of 18 times the forecast average salary over 6 months (3 salaries a month), no MDL amount on the page. incorpore.md 'Digital nomad in Moldova' (read 2026-12): MDL 52,200/month in 2026, about EUR 2,700 (USD 2,970 at 1 EUR = 1.10), up to 2 years, effective 2025-09-20 (Law 144/2025); Global Citizen Solutions says the time counts toward PR. incorpore.md 'Moldova investor residence' updated 2026-12-02 (read 2026-12): investor permit needs shares worth at least 30 forecast average salaries, about MDL 522,000 (USD 28,200 at 18.5 MDL/USD per logos-pres.md), or 1 created job; 2 years, longer for more investment, PR link not stated. invest.gov.md remote work page: no local work. Work permit (D/AM visa) and study exist, amounts not found. Absent: self-employed (business goes through the investor shareholder route), retirement, passive income, job seeker (no such permit found in igm.gov.md, invest.gov.md or incorpore.md pages read). Tier C because PR link and the average-salary base were not read officially",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -21531,7 +21567,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12): business-activity temporary permit, up to 3 years, income at least PLN 776 net/month for a single person, about USD 210 at 1 PLN = 0.27 USD, company conditions; temporary permits count toward the 5 years for long-term residence. Search summary of EU portal and Chambers/Legal500 guides: work permit and EU Blue Card (150% of average wage, amount not read so min_income null), study permit. No digital nomad, retirement, passive income, investor or job seeker permit found in the pages read",
+     "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12): business-activity temporary permit, up to 3 years, income at least PLN 776 net/month for a single person, about USD 210 at 1 PLN = 0.27 USD, company conditions; temporary permits count toward the 5 years for long-term residence. remoteworkeurope.eu 'Poland remote worker visa options' (read 2026-12): Poland has no digital nomad visa, Poland Business Harbour is suspended per gov.pl, business permit (art. 142) needs a business with income 12 times the voivodeship average wage or 2 full-time staff, and non-EU people can register a sole proprietorship only in listed statuses (PR, EU long-term, CEIDG continuation). Search summary of EU portal and Chambers/Legal500 guides: work permit and EU Blue Card (150% of average wage, amount not read so min_income null), study permit. Absent: digital nomad (above), retirement, passive income, investor and job seeker (not covered by the pages read, no such permit found); startup permit not covered by the page read",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -22427,7 +22463,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3997,
+       "min_income_usd_month": 6040,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -22472,8 +22508,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Wise 'Romania digital nomad visa' published 2025-12-05 (read 2026-12): digital nomad needs RON 18,500/month (about EUR 3,634, USD 3,997 at 1 EUR = 1.10) for 6 months, permit 6 months renewable up to 3 years, counts toward PR after qualifying time (not stated firmly). imidaily.com self-employed page (read 2026-12): professional activity about EUR 1,600/month (USD 1,760); commercial route EUR 50,000 to 70,000 capital (USD 55,000) with 10 to 15 jobs and EUR 500 to 700/month (USD 550). Work permit and Blue Card, study not read in detail. expatfocus.com returned 403. No retirement, passive income or job seeker permit found",
-     "tier": "C"
+     "source": "imidaily.com 'Romania digital nomad visa' updated 2026-11-27 and living-abroad.org (verified 2026-06-22) (read 2026-12): digital nomad income is 3 times the INS average gross monthly salary for each of the last 6 months. INS October 2026 average gross salary RON 9,594 (economica.net, published 2026-12-11), so 3x = RON 28,782, about EUR 5,490 at 5.24 RON/EUR (rate from living-abroad.org June 2026), USD 6,040 at 1 EUR = 1.10; renewal needs only 1x. Time counts toward long-term residence under art. 71 OUG 194/2002 (5 years), IGI practice unconfirmed; A2 Romanian needed from 2027-01-01. imidaily.com self-employed page (read 2026-12): professional activity about EUR 1,600/month (USD 1,760); commercial route EUR 50,000 to 70,000 capital (USD 55,000) with 10 to 15 jobs and EUR 500 to 700/month (USD 550). Work permit, Blue Card and study exist (amounts not read). expatfocus.com returned 403. No retirement, passive income or job seeker permit found in the pages read",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -22862,7 +22898,7 @@
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Novaya Gazeta Europe 2026-02-13 (read 2026-12): Conflict Intelligence Team counted 273 civilians killed on Russian territory in 2025 (Belgorod 134, Kursk 61); Moscow Times 2025-11-12: Russian MFA says 392 killed by drones in 2025. Ukrainian incursion into Kursk 2024 to early 2025. Under 1,000 deaths on its own territory in 12 months, so tension. Russia is a party to the war in Ukraine, which sits on the Ukraine row",
+     "source": "Novaya Gazeta Europe 2026-09-02 (read 2026-12): at least 560 civilians killed in Russia and Crimea January to August 2026 (341 in summer), 1,797 since 2022, a minimum count; Istories as cited by the coordinator: almost 600 in the first 10 months of 2026. Novaya Gazeta Europe 2026-02-13: CIT counted 273 civilians killed in 2025. Moscow Times 2026-08-06: Kursk incursion (2024 to early 2025) killed 640 or more civilians and at least 77 conscripts per IStories and Vyorstka, which is before the last 12 months. ACLED weekly updates 2026 (search summary) list incidents, not totals, and no UCDP or ACLED total of military deaths on Russian soil was found. Documented civilian deaths in the last 12 months are about 600 to 650, so under the 1,000 line, but unreported military deaths could push it near the line, so this is borderline",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -22972,14 +23008,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Lidings and Fragomen Russia migration notes (read 2026-12): temporary residence permit (RVP) under a quota (3,802 permits in 2026), permanent residence (VNZh) after 1 year of RVP; the 1 year figure is from memory, no page stated it, so tier C. Simplified route from 2026-04-15 gives 3 year TRP or direct PRP for valued specialists",
-     "tier": "C"
+     "source": "gw2ru.com 'Temporary residence permit Russia 2026' (read 2026-12): PR (VNZh) can be applied for after 8 months to 1 year on a 3 year RVP; RVP needs a quota place (3,802 in 2026) or a non-quota ground; from 2026-04-15 a simplified route gives a 3 year TRP or direct PRP for valued specialists (Business Today 2025-12-09)",
+     "tier": "B"
     },
     "pr_years": {
      "value": 1,
      "date": "2026-12",
-     "source": "Lidings and Fragomen Russia migration notes (read 2026-12): temporary residence permit (RVP) under a quota (3,802 permits in 2026), permanent residence (VNZh) after 1 year of RVP; the 1 year figure is from memory, no page stated it, so tier C. Simplified route from 2026-04-15 gives 3 year TRP or direct PRP for valued specialists",
-     "tier": "C"
+     "source": "gw2ru.com 'Temporary residence permit Russia 2026' (read 2026-12): PR (VNZh) can be applied for after 8 months to 1 year on a 3 year RVP; RVP needs a quota place (3,802 in 2026) or a non-quota ground; from 2026-04-15 a simplified route gives a 3 year TRP or direct PRP for valued specialists (Business Today 2025-12-09)",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -23000,6 +23036,15 @@
     },
     "residence_routes": {
      "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
       {
        "type": "investor",
        "min_income_usd_month": null,
@@ -23029,7 +23074,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Fragomen 2023-01-18 (read 2026-12): investor permanent residence permit from RUB 30,000,000 into a three-year-old company or RUB 15,000,000 in socially significant projects (about USD 187,500 at 1 USD = 80 RUB, rate assumed); IT specialist PRP. Business Today 2025-12-09 (read 2026-12): simplified route from 2026-04-15 for valued specialists, no quota, no exams. Lidings 2026-06-30: duties up to RUB 30,000 for residence permits. Work (HQS) and study permits exist. Digital nomad visa, retirement and job seeker not found",
+     "source": "gw2ru.com 'Temporary residence permit Russia 2026' (read 2026-12): quota RVP (3,802 permits in 2026, 500 Moscow, Russian exams), non-quota grounds (Decree 702 traditional values, Decree 883 scientists and athletes from 2026-04, compatriots, marriage of 3 years, military service, education RVPO); RVP valid 3 years, PR can be sought after about 8 to 12 months on it. Stamped Nomad (read 2026-12): 'Time to live in Russia' service opened 2026-04-15 for highly qualified specialists, remote workers with real credentials may be considered, no income threshold, 1 year pre-approval then business visa and TRP or PRP; used here as the digital_nomad type with null thresholds. Fragomen 2023-01-18 (read 2026-12): investor PRP from RUB 30,000,000 into a company or RUB 15,000,000 in socially significant projects (about USD 187,500 at 1 USD = 80 RUB, rate assumed). Work (HQS) and study permits exist. Absent: self-employed, retirement, passive income and job seeker (no such permit in any page read; Russian digital nomad visa sites conflict and are unofficial)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -24425,7 +24470,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 3247,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -24451,7 +24496,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search summary of Slovak Interior Ministry, EU Immigration Portal and expat guides (read 2026-12): temporary residence purposes business (up to 3 years), employment, EU Blue Card, study, special activity. No amounts, Blue Card salary, digital nomad, investor or retirement permit found, so thresholds are null and absent types are unverified. expatfocus.com visas page returned 403",
+     "source": "EU Immigration Portal 'Self-employed worker Slovakia' (read 2026-12): temporary residence for business up to 3 years, renewable; first application needs proof of funds for living costs and a separate business bank balance, no amount; if not yet authorised to do business, renewal needs 10 times the statutory life minimum in the business account. Life minimum EUR 295.22 from 2026-07-01 (employment.gov.sk, Measure 155/2026, search summary), so EUR 2,952, USD 3,247 at 1 EUR = 1.10. Economy ministry page (read 2026-12): since 2025-07-01 business residence applications only at embassies abroad, business plan required, ministry judges economic benefit; trade licence EUR 7 to 22. PR after 5 years of continuous residence. EU portal 'Employed worker Slovakia' (read 2026-12): single permit after vacancy test, 60 day protective period after job loss, no Blue Card figure, so work_permit has no amount. Study permit exists. Absent: digital nomad and remote work (not on the EU portal or Interior pages), investor, retirement, passive income (no such permit in the pages read), job seeker (only the 60-day protective period after losing a job, not a visa)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -26677,7 +26722,7 @@
     "collapsed_services": {
      "value": true,
      "date": "2026-12",
-     "source": "NBC News 2026-01-23 (read 2026-12): after the 2026-01-09 attack Kyiv had unscheduled outages of up to 31 hours at a time, some residents several days without power, about 1,940 residential buildings without heating (mayor Klitschko). Euromaidan Press 2026-10-08 (read 2026-12): emergency outages again, water pressure loss on the right bank. Hospitals not covered by the pages and Kyiv recovers each time, so this is a judgment call at tier B",
+     "source": "Power: UA News 2026-12-17 (search summary, page fetch returned 403): DTEK Kyiv schedule of 60 outage periods, 10.5 to 15.5 hours a day without power; NBC 2026-01-23 (read): up to 31 hours at a time, some residents several days, 1,940 buildings without heating. Water: Meduza 2026-12-18 (read): citywide water stop in early Nov 2026 for almost a day, Darnytskyi district without cold and hot water after 2026-12-11, only partly restored by 12-18; Kyivvodokanal says generators cannot fully cover the system. Hospitals: Reuters via The Star 2026-11-30 (read): a 700-bed Kyiv hospital keeps working on generators, solar and a well, urgent surgeries continue, one strike cut power mid-surgery with a generator failing. Rubric needs power OR water OR hospitals down for long periods in the capital: power is down 10.5 to 15.5 hours a day on schedule and water fails for a day or more after strikes, while hospitals hold up, so true by the power and water limbs, judgment call",
      "tier": "B"
     },
     "conflict_risk": {
@@ -26827,6 +26872,15 @@
     "residence_routes": {
      "value": [
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 100000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -26855,7 +26909,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search summary of Pravda Dop, VKP and BDO Ukraine guides (read 2026-12): work permit then residence permit, director-of-own-business route, Diia City gig contract route, study. Highly skilled workers get an immigration permit and a permanent permit for 10 years. Draft law 14211 on employment of foreigners submitted 2025-11-14, not confirmed passed. No amounts found. No digital nomad, retirement, investor or job seeker permit found",
+     "source": "Search summary of Ukraine Law On Immigration, Prikhodko, accountor and imidaily pages (read 2026-12): foreign investor who invested at least USD 100,000 in convertible currency gets an immigration permit and then permanent residence (sources disagree whether inside the quota); official text not read and the Primerus memo PDF was unreadable. sud.ua search summary: founders or beneficial owners of a Ukrainian company get a 2-year temporary permit; work permits give a permit for the work period; students for the study period (sud.ua page returned 403). Fragomen Ukraine (read 2026-12): work or temporary permit 1 to 3 years via a Ukrainian host. Pravdop and VKP via search: director-of-own-business route, Diia City gig contract route; draft law 14211 on employment of foreigners (2025-11-14) not confirmed passed. Absent: digital nomad, retirement, passive income and job seeker (not found in any page read; martial law also limits intake)",
      "tier": "C"
     },
     "sanctions_daily_life": {
