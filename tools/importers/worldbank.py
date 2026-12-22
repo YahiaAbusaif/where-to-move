@@ -71,6 +71,7 @@ def fetch_pages(url, get=None):
 
 
 CHUNK = 40
+MIN_COST_USD = 100
 
 
 def fetch_indicator(code, source=None, countries=None):
@@ -149,7 +150,8 @@ def _country_facts(get, run_month):
                       "mid-sized city, 1-bedroom rent outside the centre plus living costs) "
                       "× World Bank private consumption price level "
                       f"(PA.NUS.PRVT.PP / PA.NUS.FCRF), data year {year}")
-            facts["cost_single_usd"] = _fact(cost, year, source, "C", run_month)
+            if cost >= MIN_COST_USD and year >= int(run_month[:4]) - 5:
+                facts["cost_single_usd"] = _fact(cost, year, source, "C", run_month)
 
     parts = []
     for ind in ("EG.ELC.ACCS.ZS", "SH.H2O.SMDW.ZS", "IT.NET.USER.ZS"):

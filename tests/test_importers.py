@@ -84,6 +84,18 @@ class WorldBankTests(unittest.TestCase):
         self.assertIsNone(self.one({"PA.NUS.FCRF": {"AAA": {2021: 3.0, 2025: 2.5}}},
                                    "currency_change_5y_pct"))
 
+    def test_cost_below_100_is_skipped(self):
+        series = {"PA.NUS.PRVT.PP": {"AAA": {2025: 0.00001}}, "PA.NUS.FCRF": {"AAA": {2025: 2.5}}}
+        self.assertIsNone(self.one(series, "cost_single_usd"))
+        series["PA.NUS.PRVT.PP"]["AAA"][2025] = 0.1
+        self.assertEqual(self.one(series, "cost_single_usd")["value"], 100)
+
+    def test_cost_with_old_data_year_is_skipped(self):
+        old = {"PA.NUS.PRVT.PP": {"AAA": {2020: 1.0}}, "PA.NUS.FCRF": {"AAA": {2020: 2.5}}}
+        self.assertIsNone(self.one(old, "cost_single_usd"))
+        ok = {"PA.NUS.PRVT.PP": {"AAA": {2021: 1.0}}, "PA.NUS.FCRF": {"AAA": {2021: 2.5}}}
+        self.assertEqual(self.one(ok, "cost_single_usd")["value"], 1000)
+
     def test_cost_model(self):
         f = self.one({"PA.NUS.PRVT.PP": {"AAA": {2025: 1.0}},
                       "PA.NUS.FCRF": {"AAA": {2025: 2.5}}}, "cost_single_usd")

@@ -374,13 +374,6 @@
     "lon": 69.1658
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 514,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2020",
-     "tier": "C",
-     "data_year": 2020
-    },
     "currency_change_5y_pct": {
      "value": -20.4,
      "date": "2026-12",
@@ -5932,13 +5925,6 @@
     "lon": -13.7122
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 807,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2020",
-     "tier": "C",
-     "data_year": 2020
-    },
     "currency_change_5y_pct": {
      "value": -21.7,
      "date": "2026-12",
@@ -9195,13 +9181,6 @@
     "lon": -10.8047
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2024",
-     "tier": "C",
-     "data_year": 2024
-    },
     "currency_change_5y_pct": {
      "value": -2.5,
      "date": "2026-12",
@@ -10553,13 +10532,6 @@
     "lon": 96.115
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 788,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2020",
-     "tier": "C",
-     "data_year": 2020
-    },
     "currency_change_5y_pct": {
      "value": -15.9,
      "date": "2026-12",
@@ -14889,13 +14861,6 @@
     "lon": 45.3419
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 0,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2017",
-     "tier": "C",
-     "data_year": 2017
-    },
     "currency_change_5y_pct": {
      "value": -2.5,
      "date": "2026-12",
@@ -15238,13 +15203,6 @@
     "lon": 36.292
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 10,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021",
-     "tier": "C",
-     "data_year": 2021
-    },
     "currency_change_5y_pct": {
      "value": -80.3,
      "date": "2026-12",
@@ -17015,13 +16973,6 @@
     "lon": -66.9144
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 0,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2011",
-     "tier": "C",
-     "data_year": 2011
-    },
     "currency_change_5y_pct": {
      "value": -100.0,
      "date": "2026-12",
@@ -17364,13 +17315,6 @@
     "lon": 44.2
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 1051,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2013",
-     "tier": "C",
-     "data_year": 2013
-    },
     "currency_change_5y_pct": {
      "value": -84.1,
      "date": "2026-12",
@@ -17607,13 +17551,6 @@
     "lon": 31.0522
    },
    "facts": {
-    "cost_single_usd": {
-     "value": 1,
-     "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021",
-     "tier": "C",
-     "data_year": 2021
-    },
     "currency_change_5y_pct": {
      "value": 93.0,
      "date": "2026-12",
