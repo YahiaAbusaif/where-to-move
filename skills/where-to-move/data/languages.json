@@ -47,6 +47,12 @@
   "branch": "romance",
   "script": "latin"
  },
+ "ceb": {
+  "name": "Cebuano",
+  "family": "austronesian",
+  "branch": "philippine",
+  "script": "latin"
+ },
  "cnr": {
   "name": "Montenegrin",
   "family": "indo_european",
@@ -208,6 +214,12 @@
   "family": "japonic",
   "branch": "japonic",
   "script": "japanese"
+ },
+ "jv": {
+  "name": "Javanese",
+  "family": "austronesian",
+  "branch": "javanese",
+  "script": "latin"
  },
  "ka": {
   "name": "Georgian",
@@ -449,6 +461,12 @@
   "branch": "dravidian",
   "script": "telugu"
  },
+ "tet": {
+  "name": "Tetum",
+  "family": "austronesian",
+  "branch": "malayo_polynesian",
+  "script": "latin"
+ },
  "tg": {
   "name": "Tajik",
   "family": "indo_european",
@@ -514,6 +532,12 @@
   "family": "niger_congo",
   "branch": "volta_niger",
   "script": "latin"
+ },
+ "yue": {
+  "name": "Cantonese",
+  "family": "sino_tibetan",
+  "branch": "sinitic",
+  "script": "han"
  },
  "zgh": {
   "name": "Tamazight",

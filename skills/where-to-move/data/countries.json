@@ -4379,6 +4379,38 @@
     "lon": 114.9167
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read. Foreigners may own 100% of a company, one local director needed (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1008,
      "date": "2026-12",
@@ -4393,12 +4425,38 @@
      "tier": "A",
      "data_year": 2020
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 5.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Bruneian nationality law' (fetched 2026-12): Brunei does not recognise dual citizenship, a citizen who takes foreign citizenship loses Bruneian citizenship",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page read. Foreigners may buy strata units and some land only with approval, most land is reserved (general knowledge, to verify)",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -4428,6 +4486,40 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ms",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.5,
+       "official": false
+      },
+      {
+       "code": "zh",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Bruneian nationality law' and Pebbles 'Brunei citizenship' (both fetched 2026-12): 20 of the last 25 years of residence plus 2 continuous years, a Malay language, customs and poetry test that ethnic Malays reportedly struggle to pass; citizenship was created for listed indigenous Malay groups (1962 law). Grants to ordinary foreigners practically nil, null per rule",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 91.9,
      "date": "2026-12",
@@ -4435,12 +4527,76 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Pebbles guide to Brunei citizenship (fetched 2026-12) mentions 'permanent-resident RP/EP' status and an RP/EP permit held 20 years as one citizenship basis; expatfocus.com Brunei residency and citizenship pages returned 403, visafalcon.com 404. Years to PR are not stated on any fetched page, 10 assumed from search excerpts (general knowledge, to verify). Tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Pebbles guide to Brunei citizenship (fetched 2026-12) mentions 'permanent-resident RP/EP' status and an RP/EP permit held 20 years as one citizenship basis; expatfocus.com Brunei residency and citizenship pages returned 403, visafalcon.com 404. Years to PR are not stated on any fetched page, 10 assumed from search excerpts (general knowledge, to verify). Tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.8,
+      "christian": 0.08,
+      "buddhist": 0.07,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Brunei 2021 census and Pew estimates (Muslim about 80%, Christian about 8%, Buddhist about 7%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Pebbles 'Brunei citizenship' (fetched 2026-12) shows only the RP/EP (resident permit and entry permit) system. expatfocus.com Brunei residency (403) and visafalcon.com (404) failed, no immigration page was read. work_permit: employment pass sponsored by an employer, thresholds unknown (null), PR possible long term (tier C). Absent: digital_nomad, retirement, passive_income, self_employed, investor, job_seeker, study (no page read on any of them, so absence is unconfirmed)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 4.6,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.3,
@@ -4462,6 +4618,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "some",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BRN"
@@ -6521,6 +6689,40 @@
     "lon": 116.4075
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read. Foreign-invested wholly owned enterprises (WFOE) are allowed outside the negative list (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "PRC territorial claims over Taiwan and the South China Sea and India border. PBS, Al Jazeera and USNI (search excerpts) report the Justice Mission 2025 drills around Taiwan on 2025-12-29, with no deaths; no confirmed deaths from China's own territorial disputes in the last 12 months found (a search for India border clashes returned only the 2020 Galwan clash). Not active_war; open serious territorial conflicts, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1203,
      "date": "2026-12",
@@ -6535,12 +6737,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "east_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -4.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Chinese nationality law' (fetched 2026-12): China does not recognise multiple nationality, naturalising foreigners must give up other nationality",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page read. Foreign individuals may buy one home for own use after working or studying a year (general knowledge, to verify), land is state owned and leasehold only; tier C",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -6570,12 +6798,112 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "zh",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Chinese nationality law' (fetched 2026-12): foreigners may naturalise with a Chinese close relative, PR, or 'legitimate reasons', no years stated, other nationality renounced. The 2010 census counted only 1,448 naturalised persons in 1.34 billion people, so grants to ordinary foreigners are practically nil: null per rule",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 66.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "National Immigration Administration 'Guidelines for Approval of Foreign Nationals' Eligibility for Permanent Residence' https://en.nia.gov.cn (official, fetched 2026-12): categories are investors (3 years of tax record), employees at deputy GM or associate senior title or equivalent pay for 4 consecutive years (3 years of residence), special contribution, spouses of Chinese or PR holders (5 years married and resident), over-60 relatives. Card renewal costs CNY 300; PR can be cancelled if resident under 3 months a year. Only about 12,000 foreigners hold it (search excerpt, not fetched), so extremely selective but the route exists",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "National Immigration Administration 'Guidelines for Approval of Foreign Nationals' Eligibility for Permanent Residence' https://en.nia.gov.cn (official, fetched 2026-12): categories are investors (3 years of tax record), employees at deputy GM or associate senior title or equivalent pay for 4 consecutive years (3 years of residence), special contribution, spouses of Chinese or PR holders (5 years married and resident), over-60 relatives. Card renewal costs CNY 300; PR can be cancelled if resident under 3 months a year. Only about 12,000 foreigners hold it (search excerpt, not fetched), so extremely selective but the route exists",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.52,
+      "other": 0.22,
+      "buddhist": 0.18,
+      "christian": 0.05,
+      "muslim": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center 2010 to 2020 estimates (unaffiliated about 52%, folk religion about 22%, Buddhist about 18%, Christian about 5%, Muslim about 2%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "job_seeker",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Beijing municipal government 'China to launch new type of visa for young science and technology professionals' https://english.beijing.gov.cn (official, fetched 2026-12) and NIA PR guidelines (fetched 2026-12); rate 6.706 CNY per USD (x-rates 2026-12-22). job_seeker: K visa from 2025-10-01 for young STEM talent, bachelor's or higher from a prestigious institution, no employer invitation needed, age and experience thresholds not published on the page, not immigration, no PR; thresholds null. work_permit: employment (Z visa and work permit), PR after 4 consecutive years only at senior grade, leads_to_pr True. investor: direct stable investment with 3 years of tax record leads to PR, no RMB figure on the NIA page, null. Absent: digital_nomad, retirement, passive_income, self_employed (no such visa found on the pages read), study (X visa exists, not read). Tier C: thresholds unknown and no work visa page read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.7,
@@ -6584,12 +6912,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 19.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.6,
@@ -6611,6 +6951,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "CHN"
@@ -12497,6 +12849,38 @@
     "lon": 114.1747
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read. Hong Kong has no foreign ownership limit for ordinary companies (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1849,
      "date": "2026-12",
@@ -12511,12 +12895,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "east_asian",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -0.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Chinese nationality law' (fetched 2026-12): China does not recognise multiple nationality, naturalising foreigners must give up other nationality",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "IRD 'Demand-side management measures' https://www.ird.gov.hk/eng/faq/dsmm.htm (official, fetched 2026-12): Buyer's Stamp Duty and Special Stamp Duty for non-permanent residents were abolished on 2024-02-28; non-HKPR buyers pay ordinary ad valorem stamp duty. The page does not address purchase limits, none known (general knowledge)",
+     "tier": "B"
     },
     "homicide_rate": {
      "value": 0.38,
@@ -12532,12 +12943,126 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "yue",
+       "share": 0.9,
+       "official": false
+      },
+      {
+       "code": "zh",
+       "share": 0.5,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.5,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Chinese nationality law' (fetched 2026-12): in Hong Kong naturalisation is as a Chinese national, handled by ImmD, requires permanent residency or family or 'legitimate reasons', no years stated, with renunciation of other nationality. Practically it follows ethnicity and Chinese nationality law, so ordinary foreign residents are not expected to naturalise: null per rule (about 1,500 applications a year, mostly people of Chinese descent)",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 79.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "ImmD 'General Employment Policy' https://www.immd.gov.hk/eng/services/visas/GEP.html, 'Top Talent Pass Scheme' and 'New CIES FAQ' (official, fetched 2026-12): right of abode (permanent resident status) may be applied for after 7 years of continuous ordinary residence, which applies to GEP and TTPS entrants; CIES investors must separately meet the 7 years, financial requirements do not count as residence. Permanent resident status has no time limit",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "ImmD 'General Employment Policy' https://www.immd.gov.hk/eng/services/visas/GEP.html, 'Top Talent Pass Scheme' and 'New CIES FAQ' (official, fetched 2026-12): right of abode (permanent resident status) may be applied for after 7 years of continuous ordinary residence, which applies to GEP and TTPS entrants; CIES investors must separately meet the 7 years, financial requirements do not count as residence. Permanent resident status has no time limit",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.56,
+      "buddhist": 0.14,
+      "christian": 0.12,
+      "muslim": 0.04,
+      "other": 0.13
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center 2010 to 2020 estimates (folk religion and unaffiliated about 56%, Buddhist about 14%, Christian about 12%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": 26596,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "job_seeker",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 3829000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "ImmD GEP page, TTPS page and New CIES FAQ (official, all fetched 2026-12); rate 7.8341 HKD per USD (x-rates 2026-12-22). work_permit: General Employment Policy, job offer, no quota, 36 months initial stay, counts toward the 7 years. self_employed: Top Talent Pass Category A, income at least HK$2.5 million in the year before (from employment or own company, not investments) = USD 319,150 a year = USD 26,596 a month, 36 months. job_seeker: TTPS Categories B and C, degree from an eligible top university (B plus 3 years of experience, C graduates within 5 years, quota), no job offer, 24 months, stay can be extended and counts toward the 7 years (TTPS entrants may apply for right of abode after 7 years, page says). investor: New CIES, HK$30 million net assets for 6 months and HK$30 million in permissible assets = USD 3,829,000, 24 months then 3-year extensions; the FAQ says meeting the financial requirement for 7 years does not itself give permanent residence, so leads_to_pr False. Absent: retirement, passive_income, digital_nomad (no such scheme on the ImmD pages), study (student visa exists, not read)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 8.3,
@@ -12546,12 +13071,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 13.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.8,
@@ -12573,6 +13110,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "HKG"
@@ -13376,6 +13925,38 @@
     "lon": 106.8269
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "ASEAN Briefing 'Indonesia's minimum investment requirements' and DFDL (both fetched 2026-12): a PT PMA needs an investment plan above IDR 10 billion (about USD 542,000) per business line (KBLI) and paid-up capital about IDR 2.5 billion; neither page says whether 100% foreign ownership is allowed. From the positive investment list (general knowledge) most service sectors are open to 100% foreign equity, so True, but unconfirmed by a fetched page and the capital hurdle is high, so tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "West Papua conflict (TPNPB against state forces): Indonesia's National Commission on Human Rights via National Indigenous Times (fetched 2026-12) counts 119 deaths in 2025 and 59 deaths in Jan to Jun 2026, so about 120 in the last 12 months; ACLED (search excerpt, May 2026) says conflict deaths rose month on month in 2026. Below the 1,000 threshold, but a continuing armed conflict, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 769,
      "date": "2026-12",
@@ -13390,12 +13971,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -11.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Indonesian nationality law' (fetched 2026-12): dual nationality generally not allowed, naturalised applicants must give up the other nationality (children keep two until 18 to 21). A 2024 official remark on dual citizenship for people of Indonesian descent is not law",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "DFDL 'Foreign investment in Indonesia real estate, a 2026 guide' (fetched 2026-12): foreign individuals cannot hold freehold (Hak Milik); only Hak Pakai (30+20+30 years) subject to a stay permit and a minimum price, or Hak Sewa leasehold; nominee holdings unenforceable",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -13425,12 +14032,142 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "id",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "jv",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Indonesian nationality law' (fetched 2026-12): five years of residence or 10 years cumulative, President's discretion, language and civics tests; must give up the other nationality. No official page read",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 52.7,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "imidaily.com 'Indonesia retirement visa KITAS' (fetched 2026-12): KITAP permanent stay permit after 5 consecutive years of KITAS renewals, valid 5 years and renewable indefinitely (renewed as of right). visafoto.com 'Indonesia Second Home e-Visa' (fetched 2026-12) says second home holders can apply for ITAP after 3 years. Pages disagree on years (3 or 5), 5 stored. No official page fetched (imigrasi.go.id 404)",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "imidaily.com 'Indonesia retirement visa KITAS' (fetched 2026-12): KITAP permanent stay permit after 5 consecutive years of KITAS renewals, valid 5 years and renewable indefinitely (renewed as of right). visafoto.com 'Indonesia Second Home e-Visa' (fetched 2026-12) says second home holders can apply for ITAP after 3 years. Pages disagree on years (3 or 5), 5 stored. No official page fetched (imigrasi.go.id 404)",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.87,
+      "christian": 0.1,
+      "hindu": 0.02
+     },
+     "date": "2026-12",
+     "source": "Indonesia 2010 census and Pew 2020 estimates (Muslim about 87%, Christian about 10%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 5000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": 108500,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 55,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 350000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Fragomen 'Indonesia remote worker visa implemented', ASEAN Briefing 'Indonesia launches golden visa', ASEAN Briefing 'second home visa', visafoto.com 'Second Home e-Visa' and imidaily.com 'retirement KITAS' (all fetched 2026-12); rate 18,432.7 IDR per USD (x-rates 2026-12-22). digital_nomad: E33G remote worker visa, USD 60,000 a year = USD 5,000 a month, USD 2,000 bank balance, 1 year renewable once, not PR. passive_income: second home visa, IDR 2 billion deposit in a state bank = USD 108,500, 5 or 10 years, no local work, visafoto says ITAP after 3 years so leads_to_pr True (single page). retirement: E33F KITAS, age 55, USD 1,500 a month or USD 18,000 a year, housing proof, KITAP after 5 years. investor: golden visa, USD 350,000 in government bonds or listed shares for 5 years (USD 700,000 for 10, USD 2.5 million with a company), no PR stated. work_permit and study (KITAS for employment or study) exist but their pages were not read, thresholds null. Absent: self_employed (no freelance visa, remote workers use E33G), job_seeker (none found). imigrasi.go.id golden visa page 404, so no tier A page",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.2,
@@ -13439,12 +14176,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 11.8,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.2,
@@ -13466,6 +14215,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "IDN"
@@ -15935,30 +16696,36 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "housingjapan.com 'How to set up a business in Japan as a foreigner' (fetched 2026-12): foreigners may own 100% of a KK or GK with no nationality limits on founders. Note the Business Manager visa now needs JPY 30 million capital, a full-time employee and N2 Japanese",
+     "tier": "B"
     },
     "climate": {
      "value": [
-      "mild",
       "cold",
+      "mild",
       "warm_hot"
      ],
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
      "tier": "B"
     },
     "coast": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "No armed conflict on territory. Territorial disputes (Senkaku, Kurils, Takeshima) and China to Japan tension exist but no deaths; UCDP lists none for Japan (general knowledge, to verify)",
+     "tier": "B"
     },
     "cost_single_usd": {
      "value": 1726,
@@ -15979,7 +16746,7 @@
       "east_asian"
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "currency_change_5y_pct": {
@@ -15992,20 +16759,20 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Nationality Act: dual nationality not allowed for naturalised citizens",
-     "tier": "C"
+     "source": "english.visajapan.jp 'Japan Naturalization Requirements 2026' (fetched 2026-12): in principle the applicant loses the previous nationality on naturalising; no exception found. Ministry of Justice page not fetched",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "housingjapan.com 'Can foreigners buy property in Japan' (fetched 2026-12, brokerage page): no visa, residency or permission needed for houses, apartments and freehold land, only farmland needs permission; FEFTA report within 20 days for non-residents since 2026-04; a bill for prior permission in sensitive areas was before the Diet in Nov 2026 but not law",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -16049,20 +16816,20 @@
       }
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "mountains": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": 10,
      "date": "2026-12",
-     "source": "Nationality Act article 5: 5 years of residence",
-     "tier": "C"
+     "source": "english.visajapan.jp 'Japan Naturalization Requirements 2026' and japan-visa.com 'Policy changes' (both fetched 2026-12): the Nationality Act art. 5 still says 5 years, but since 2026-04-01 screening generally expects about 10 years or more of residence, plus Japanese ability and tax and social insurance records, applying to pending cases. Stored 10 as the practical figure; the legal minimum is 5",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 87.7,
@@ -16074,36 +16841,38 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Immigration Services Agency: permanent residence generally after 10 years, 1 to 3 for highly skilled professionals; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "english.visajapan.jp 'Japan Permanent Residency Guide 2026' and japan-visa.com 'Policy changes' (both fetched 2026-12): general rule 10 consecutive years including 5 on a work or status visa; Highly Skilled Professional 70 points 3 years, 80 points 1 year; Long-Term Resident 5 years; spouses 3 years of marriage plus 1 year (rising to 5 and 3 from 2027-04-01). PR status is indefinite and not tied to keeping the job (renewed as of right, only the card is renewed). Fee rose to JPY 200,000 on 2026-10-01. Law firm and consultancy pages, ISA page not fetched",
+     "tier": "B"
     },
     "pr_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Immigration Services Agency general rule (10 years)",
-     "tier": "C"
+     "source": "english.visajapan.jp 'Japan Permanent Residency Guide 2026' and japan-visa.com 'Policy changes' (both fetched 2026-12): general rule 10 consecutive years including 5 on a work or status visa; Highly Skilled Professional 70 points 3 years, 80 points 1 year; Long-Term Resident 5 years; spouses 3 years of marriage plus 1 year (rising to 5 and 3 from 2027-04-01). PR status is indefinite and not tied to keeping the job (renewed as of right, only the card is renewed). Fee rose to JPY 200,000 on 2026-10-01. Law firm and consultancy pages, ISA page not fetched",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
       "none": 0.57,
       "buddhist": 0.36,
+      "other": 0.03,
       "christian": 0.02
      },
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
-     "tier": "B"
+     "source": "Pew Research Center 2010 to 2020 estimates (unaffiliated about 57%, Buddhist about 36%, Christian about 2%), general knowledge, to verify",
+     "tier": "C"
     },
     "religious_restrictions": {
      "value": "none",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
     },
     "residence_routes": {
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 5170,
+       "min_income_usd_month": 5160,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -16113,7 +16882,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 186000,
+       "min_funds_usd": 185740,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -16134,18 +16903,18 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Digital nomad visa JPY 10 million a year, 6 months, only for visa-exempt treaty nationals; business manager capital JPY 30 million since 16 Oct 2025 (Baker McKenzie, Morgan Lewis); converted at 161.3 JPY/USD; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "english.visajapan.jp PR guide, japan-visa.com 'Policy changes', housingjapan.com business guide and RSM Shiodome 'Japan digital nomad visa application guide' (all fetched 2026-12); MOJ and MOFA pages returned 403; rate 161.52 JPY per USD (x-rates 2026-12-22). digital_nomad: Designated Activities visa, annual income JPY 10 million = USD 61,915 = USD 5,160 a month, nationals of visa-exempt tax-treaty countries only (over 50), max 6 months, not renewable, no residence card, no PR. self_employed: Business Manager visa since 2025-10-16, capital JPY 30 million = USD 185,740, one full-time employee, 3 years management experience, N2 Japanese; counts toward the 10 year PR clock (Startup Visa gives 2 years to prepare with no capital). work_permit: engineer, specialist and Highly Skilled Professional statuses, PR in 1 to 10 years. study: student status (not read). Absent: retirement and passive_income (no such visa in the pages read), investor (Business Manager is the only investment route), job_seeker (J-Find exists only for graduates of top-ranked universities, mentioned by RSM, stored as absent because it needs a specific degree)",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "schools_index": {
@@ -16154,6 +16923,12 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
     },
     "tax_revenue_pct_gdp": {
      "value": 32.4,
@@ -16165,7 +16940,7 @@
     "transport_index": {
      "value": 10,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "unemployment_pct": {
@@ -16191,14 +16966,14 @@
     },
     "worship_access": {
      "value": {
-      "buddhist": "many",
-      "christian": "some",
       "muslim": "some",
-      "hindu": "one",
-      "jewish": "one"
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
      },
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     }
    },
@@ -16595,6 +17370,38 @@
     "lon": 104.921
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read on company ownership. Foreigners may own 100% of most companies; only land is barred (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Thailand-Cambodia border war: ASEAN News Network 'One year after renewed Cambodia-Thailand fighting' (fetched 2026-12) says the ceasefire of 2025-12-27 holds but is fragile, Thai forces still occupy parts of Cambodian territory, about 20,000 Cambodians remain displaced, and reports no deaths in 2026 (one Cambodian soldier shot and injured 2025-12-29). Al Jazeera (search excerpt) put the Dec 2025 round at over 100 killed, mostly before 2025-12-22, so under 1,000 in the last 12 months. Not active_war; serious open border conflict, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 917,
      "date": "2026-12",
@@ -16609,12 +17416,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 2.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Cambodian nationality law' (fetched 2026-12): dual nationality is permitted (since 2021 the prime minister and heads of state bodies may not hold another)",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "DFDL 'Cambodia Pointer: Foreign ownership and condominiums' (law firm, fetched 2026-12, summary from 2014): foreigners cannot own land; may own condo units above the ground floor up to 70% of a building's private area, not within 30 km of a land border",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -16644,12 +17477,91 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "km",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Cambodian nationality law' (fetched 2026-12): Article 8 needs a residence certificate showing at least 7 years of residence, Khmer language and history, discretionary; citizenship also possible by investment or donation and marriage of 3 years. Official page not read",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 71.5,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page found on a permanent residence route for ordinary foreigners. airasia.com visa guide and Wikipedia 'Cambodian nationality law' (fetched 2026-12) list only E-class visa extensions (one month up to twelve, renewable) and naturalisation after 7 years of residence permit; cambodiaexpatsonline.com visa guide returned 403. Tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No page found on a permanent residence route for ordinary foreigners. airasia.com visa guide and Wikipedia 'Cambodian nationality law' (fetched 2026-12) list only E-class visa extensions (one month up to twelve, renewable) and naturalisation after 7 years of residence permit; cambodiaexpatsonline.com visa guide returned 403. Tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.97,
+      "muslim": 0.02
+     },
+     "date": "2026-12",
+     "source": "Cambodia 2019 census (Buddhist about 97%, Muslim about 2%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "airasia.com 'Cambodia Visa in 2026' (fetched 2026-12): the E-class (ordinary, business) visa starts at 30 days (USD 35 to 42) and can be extended in-country from one month up to twelve, allows living and working; no minimum income, deposit or age is stated on the page. cambodiaexpatsonline.com returned 403 and no official page was read, so thresholds are null. work_permit: E-class business visa with extensions and a work permit, no PR stored. Absent: digital_nomad, retirement, passive_income, self_employed, investor, job_seeker and study (no such visa on the pages read; a retirement visa and study visa may exist but no page was found). Tier C",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.1,
@@ -16658,12 +17570,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 12.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 0.3,
@@ -16685,6 +17609,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "one",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "KHM"
@@ -16961,12 +17897,71 @@
     "lon": 125.7475
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page found. Foreign business only through joint ventures in special economic zones under state control (general knowledge). Tier C, no source page read",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Wikipedia 'Electricity sector in North Korea' (fetched 2026-12): many households get about 2 hours of power a day, 52.6% had electricity access in 2021 (World Bank); no outage data for Pyongyang. Tier C inference for the capital",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Korean War armistice only. AP via Al Jazeera and Korea Times (search excerpts, Sept 2026): 3 South Korean officers wounded 2026-09-21 by mines blamed on North Korea; North Korean troops crossing the MDL, warning shots Aug 2026. No battle deaths found for the last 12 months; Pyongyang has sent troops to Russia but not fought on its own territory. Not active_war, serious open conflict so tension",
+     "tier": "B"
+    },
     "cpi": {
      "value": 15,
      "date": "2026-12",
      "source": "Transparency International CPI 2024 (CC BY-ND 4.0) via Our World in Data",
      "tier": "A",
      "data_year": 2024
+    },
+    "culture_regions": {
+     "value": [
+      "east_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'North Korean nationality law' (fetched 2026-12): law reportedly permits multiple citizenship (tagged citation needed). Moot because naturalisation is practically unavailable. Tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "No page found. Foreigners cannot own property in North Korea (state land ownership, general knowledge). Tier C, no source page read",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -16975,12 +17970,89 @@
      "tier": "A",
      "data_year": 2024
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ko",
+       "share": 0.99,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'North Korean nationality law' (fetched 2026-12): foreigners may petition the Supreme People's Assembly but no residence years, a rubber-stamp body, grants practically nil; null per rule. Tier C: no official page",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 67.1,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page on foreigners' residence in North Korea exists. UK FCDO 'North Korea travel advice' (fetched 2026-12): borders closed to general entry since 2020, some limited tourism, embassy closed, advises against all but essential travel. Wikipedia 'North Korean nationality law' (fetched 2026-12) mentions no residence years. Tier C: no immigration page to read",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No page on foreigners' residence in North Korea exists. UK FCDO 'North Korea travel advice' (fetched 2026-12): borders closed to general entry since 2020, some limited tourism, embassy closed, advises against all but essential travel. Wikipedia 'North Korean nationality law' (fetched 2026-12) mentions no residence years. Tier C: no immigration page to read",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.73,
+      "other": 0.25,
+      "buddhist": 0.02
+     },
+     "date": "2026-12",
+     "source": "Wikipedia 'Religion in North Korea' (fetched 2026-12): US State Dept 2020 estimate agnostic 58%, atheist 15%, Chondoist 13%, shamanist 12%, Buddhist 1.5%; no official statistics",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category ; North Korea is not scored by Pew, which describes it as among the most repressive",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [],
+     "date": "2026-12",
+     "source": "UK FCDO 'North Korea travel advice' (fetched 2026-12): borders closed to general entry since 2020, only limited tourism, no embassy support. No visa for residence, work, study, retirement or investment open to foreigners was found, so all 8 types are absent. Tier C because no immigration page exists to read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Wikipedia 'International sanctions against North Korea' (fetched 2026-12): UN Resolutions 1718 and 2094 aim to shut North Korea out of the international financial system, EU, Japan, Australia and US freeze or cut correspondent banking with its banks; foreign cards and banks cannot operate. No page states card use directly, so inference",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.5,
@@ -17002,6 +18074,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PRK"
@@ -17014,6 +18098,39 @@
     "lon": 126.99
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Invest Korea page (fetched 2026-12) says foreign-invested companies register after a foreign investment notification but does not state ownership caps. Foreign direct investment is open in most sectors with 100% ownership (general knowledge), not confirmed by a fetched page, so tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Korean War armistice only, no peace treaty. AP and Korea Times (search excerpts, Sept 2026): 3 South Korean officers wounded on 2026-09-21 by blasts in the DMZ blamed on North Korean mines, warning shots fired in Aug 2026 after North Korean troops crossed the MDL. No deaths found in the last 12 months, so not active_war; unresolved serious border conflict, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1547,
      "date": "2026-12",
@@ -17028,12 +18145,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "east_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -17.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'South Korean nationality law' (fetched 2026-12): naturalised persons must normally give up their previous nationality within 1 year (not for marriage migrants); people granted nationality for exceptional ability or contribution may keep it but must declare they will not exercise it in Korea",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Invest Korea 'Foreign real estate acquisition' (official, fetched 2026-12): foreigners acquire real estate by reporting within 60 days, except certain land needing permission. Korea JoongAng Daily 2025-08-28 (fetched 2026-12): since Aug 2025 foreigners need approval to buy a home in greater Seoul, and military protection zones need approval. So free in most of the country, permit in greater Seoul",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -17063,12 +18206,123 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ko",
+       "share": 0.99,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'South Korean nationality law' (fetched 2026-12): more than 5 years of residence as a permanent resident over 20, Korean language; shorter for spouses of Koreans. Naturalisation was very rare before 2000 but 200,000 had naturalised by 2019, so grants are not nil",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 81.7,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "visaskorea.com 'F-5 Permanent Residency in Korea' and migaku.com 'F-5 Permanent Residency in Korea' (both fetched 2026-12): F-5-1 general route needs 5 years of legal stay (mostly D-2, D-8, D-9, E-1 to E-7, F-2), income at least 2x GNI per capita (or 1.5x average net assets), basic Korean (KIIP level 5); points route 3 years on F-2-7; D-8 investors 3 years. The F-5 card is valid 10 years and is reissued as of right (fee KRW 35,000). Commercial guides, HiKorea not fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "visaskorea.com 'F-5 Permanent Residency in Korea' and migaku.com 'F-5 Permanent Residency in Korea' (both fetched 2026-12): F-5-1 general route needs 5 years of legal stay (mostly D-2, D-8, D-9, E-1 to E-7, F-2), income at least 2x GNI per capita (or 1.5x average net assets), basic Korean (KIIP level 5); points route 3 years on F-2-7; D-8 investors 3 years. The F-5 card is valid 10 years and is reissued as of right (fee KRW 35,000). Commercial guides, HiKorea not fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.56,
+      "christian": 0.28,
+      "buddhist": 0.16
+     },
+     "date": "2026-12",
+     "source": "Korea 2015 census (no religion 56.1%, Christian 27.6%, Buddhist 15.5%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 6520,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 18,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 373270,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "job_seeker",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "MOFA Korea (Seattle consulate) 'F-1-D Workation' page, visaskorea.com F-5 page, migaku.com F-5 guide and kowork.kr D-10 page (all fetched 2026-12); rate 1,339.49 KRW per USD (x-rates 2026-12-22). digital_nomad: F-1-D workation visa, income above 2x previous-year GNI per capita (GNI KRW 52.42 million, threshold KRW 104.84 million after tax) = USD 78,270 a year = USD 6,520 a month, age 18+, 1 year plus 1 year extension, foreign income only, no PR (secondary sites mention a 1x tier for ages 18 to 34 outside the capital region, not on the MOFA page). investor: D-8 investor KRW 500 million = USD 373,270 (migaku), 3 years on D-8 then F-5 (visaskorea gives USD 500,000 for F-5-5 under the Foreign Investment Promotion Act), leads_to_pr True. job_seeker: D-10-1, needs a bachelor's degree and 60 of 190 points, 6 months extendable 4 times, no funds figure, no PR. work_permit: E-visas, 5 years to F-5, True. study: D-2 counts toward the 5 years, True. Absent: retirement and passive_income (the retirement investment immigration scheme was abolished 2023-06-29 per search excerpts; F-5-23 only covers old holders; no other retiree visa found), self_employed (only D-8 start-up and investor founder routes, stored under investor). Official HiKorea pages were not fetched",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.9,
@@ -17077,12 +18331,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 26.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.7,
@@ -17104,6 +18370,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "KOR"
@@ -17705,6 +18983,38 @@
     "lon": 102.63
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page read. Foreign-owned companies need an investment licence and many sectors need a Lao partner (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 718,
      "date": "2026-12",
@@ -17719,12 +19029,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -55.8,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "SEAP Nationality for All 'Laos' (fetched 2026-12): foreign applicants must renounce their other nationality, only ethnic Lao may keep it; The Star 2026-12-15 (fetched) says a certificate of renunciation is required",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Tilleke & Gibbins 'Laos opens real estate investment opportunities to foreigners' (law firm, fetched 2026-12, dated 2020): foreigners may own condominium apartments in approved buildings (Decree 352 in force 2024-02-01 per search excerpt) but not land, permanent land use rights prohibited; leases 30 to 50 years",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -17747,12 +19083,123 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "lo",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "SEAP Nationality for All 'Laos' https://seap.nationalityforall.org and JCLao (law firm, 2015 article), both fetched 2026-12: at least 10 continuous years of residence, fluent Lao, financial independence, renounce prior nationality (dual only for ethnic Lao after 5 years). JCLao says 19 foreigners were granted nationality in 2014 and 317 in 2009; The Star 2026-12-15 (fetched) reports a new instruction needing 22 documents, Lao tests and interview across 8 bodies. Open but rarely granted, not practically nil, so number kept",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 75.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "asialongstay.com 'Laos long-stay visa options (2026)' (fetched 2026-12): a P-B3 permanent visa exists on paper but 'no public application route was identified'; laosinsider.com (excerpt, not fetched) says PR is exceptionally difficult. Single commercial page, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "asialongstay.com 'Laos long-stay visa options (2026)' (fetched 2026-12): a P-B3 permanent visa exists on paper but 'no public application route was identified'; laosinsider.com (excerpt, not fetched) says PR is exceptionally difficult. Single commercial page, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.65,
+      "other": 0.31,
+      "christian": 0.02
+     },
+     "date": "2026-12",
+     "source": "Laos 2015 census and Pew estimates (Buddhist about 65%, folk or animist about 31%, Christian about 2%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 20000,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": 20000,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "asialongstay.com 'Laos long-stay visa options (2026)' (fetched 2026-07 content, read 2026-12); USD amounts as stated. retirement and passive_income: the I-B3 general long-stay category needs USD 20,000 in a Lao bank for 6 months (USD 40,000 for 1 year), no work rights, page says Laos has no dedicated retirement visa but retirees may use I-B3; no PR. work_permit: LA-B2 needs a registered Lao employer, foreign labour quota and work permit, 3 to 12 months renewable. investor: NI-B2 or I-B2 for an approved investment, up to 12 months renewable, no USD threshold on the page, null. study: ST-B2 needs a Lao institution, no threshold. Absent: digital_nomad (page says no remote worker visa), self_employed, job_seeker (none listed). Tier C because the investor threshold is unknown and the page is commercial",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.3,
@@ -17761,12 +19208,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 12.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 1.2,
@@ -17788,6 +19247,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "one",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "LAO"
@@ -21791,6 +23262,39 @@
     "lon": 96.115
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read. Foreign-owned companies need a Myanmar Investment Commission permit, some sectors closed (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Irrawaddy 2026-11-12 'Myanmar faces year of blackouts as regime admits 30% power shortfall' (search excerpt, fetch 403) and Myanmar Now / Eleven Myanmar 2026-04 (excerpts): unpredictable outages in Yangon, reported 8 to 16 hours a day without power at times, DVB 2026-07-23 reports power cuts disrupting Yangon's water supply; hospitals strained by war. 3.7 million displaced",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "ACLED via France 24 (fetched 2026-07-01 report) puts post-coup conflict deaths at 100,114 since 2021, ranks Myanmar the second most conflict-hit country in 2025, and records more than 450 civilian deaths in mass killings alone in Jan to Jun 2026 (Business Recorder / Yahoo, search excerpts); the Irrawaddy (2026-07) reports the toll passing 100,000. Over 3.7 million displaced (UN). The 12-month figure is not published separately but is well above 1,000 given the annual rate since 2021 (about 20,000 a year)",
+     "tier": "B"
+    },
     "cpi": {
      "value": 16,
      "date": "2026-12",
@@ -21798,12 +23302,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -15.9,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2020, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2020
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Myanmar nationality law' (fetched 2026-12): Myanmar law does not recognise dual citizenship",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Tilleke & Gibbins 'Myanmar's Condominium Law 2016' (fetched 2026-12): foreigners may own condominium units only, up to 40% of a building, paid from abroad, and not other real estate (1987 law); buying a condo gives no visa (search excerpt)",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -21833,12 +23363,78 @@
      "tier": "A",
      "data_year": 2019
     },
+    "languages": {
+     "value": [
+      {
+       "code": "my",
+       "share": 0.85,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Myanmar nationality law' (fetched 2026-12): full citizenship rests on belonging to one of 135 recognised 'national races', naturalised status is for people resident before 1948, associate and naturalised citizens have fewer rights, Rohingya are left stateless. Ordinary foreign residents cannot naturalise: null per rule",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 28.5,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No page found on a permanent residence route. Wikipedia 'Myanmar nationality law' and 'Visa policy of Myanmar' (fetched 2026-12) cover only citizenship tiers and short-stay entry (e-Visa 28 or 70 days). Tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No page found on a permanent residence route. Wikipedia 'Myanmar nationality law' and 'Visa policy of Myanmar' (fetched 2026-12) cover only citizenship tiers and short-stay entry (e-Visa 28 or 70 days). Tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.88,
+      "christian": 0.06,
+      "muslim": 0.04,
+      "hindu": 0.01
+     },
+     "date": "2026-12",
+     "source": "Myanmar 2014 census (Buddhist 87.9%, Christian 6.2%, Muslim 4.3%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [],
+     "date": "2026-12",
+     "source": "No page lists a long-stay residence route. Wikipedia 'Visa policy of Myanmar' (fetched 2026-12) covers only tourist and business e-Visas (28 or 70 days) and visa on arrival; Tilleke condominium article (fetched 2026-12) confirms a condo purchase grants no visa. Searches for long-stay, retirement and stay-permit pages returned nothing. Stored empty because the country is in civil war and no route could be confirmed; tier C",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search excerpts (Irrawaddy 2023, Tilleke 2026, Fulcrum): US sanctions on the state banks Myanma Foreign Trade Bank and Myanma Investment and Commercial Bank (the main international transaction banks), UK, EU and other sanctions; junta foreign exchange controls (official rate overvalued about 120%), restrictions on overseas use of mobile payment apps, offshore remittance regulations rewritten 2026-04-28, and foreign condo buyers must pay from abroad. Ordinary international card and bank use is heavily cut but the pages read do not say cards are fully blocked, so tier C",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.2,
@@ -21847,12 +23443,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 6.0,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2019, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2019
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.0,
@@ -21874,6 +23482,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "MMR"
@@ -21886,6 +23506,38 @@
     "lon": 106.9055
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "GRATA 'Doing business in Mongolia 2026' (fetched 2026-12, law firm PDF): foreigners may establish a solely or jointly owned entity; a foreign-invested company needs equity of at least USD 100,000 with at least 25% foreign owned. So no local partner is needed but capital is high",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 833,
      "date": "2026-12",
@@ -21900,12 +23552,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "east_asian",
+      "caucasus_central_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -20.6,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Mongolian nationality law' (fetched 2026-12): Mongolia does not grant dual citizenship, foreign applicants must give up their citizenship (treaty exception)",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page read. Foreigners cannot own land in Mongolia, they may lease it, and may own buildings and apartments (general knowledge, to verify). GRATA 'Doing business in Mongolia 2026' PDF (fetched 2026-12) covers companies, not housing",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -21928,12 +23607,97 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "mn",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Mongolian nationality law' (fetched 2026-12): more than 5 years of permanent residence, income, Mongolian language and Constitution knowledge, no intentional crime; former nationality must be given up. Official page not read",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 75.5,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Mongolia permanent residence' (fetched 2026-12, commercial): G immigrant residence permit after generally 3 consecutive years of lawful residence, needs qualifying education or specialism, income at least 5x the minimum wage (MNT 3,960,000), country quota 0.17% of citizens; the page does not explain conversion to permanent status; another search excerpt says about 5 years. investmongolia.gov.mn pages (fetched 2026-12) give no PR years. Unconfirmed, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Mongolia permanent residence' (fetched 2026-12, commercial): G immigrant residence permit after generally 3 consecutive years of lawful residence, needs qualifying education or specialism, income at least 5x the minimum wage (MNT 3,960,000), country quota 0.17% of citizens; the page does not explain conversion to permanent status; another search excerpt says about 5 years. investmongolia.gov.mn pages (fetched 2026-12) give no PR years. Unconfirmed, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.52,
+      "none": 0.41,
+      "muslim": 0.03,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Mongolia 2020 census (Buddhist 51.7%, no religion 40.6%, Muslim 3.2%, shamanist 2.5%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 100000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Invest Mongolia 'Visas and work permits' guide PDF (official, fetched 2026-12) and GRATA 'Doing business in Mongolia 2026' (fetched 2026-12). investor: B1 investor visa and residence permit for a registered investment company, minimum equity USD 100,000 (GRATA), permit up to 1 year extendable to 3 more years, applied within 21 days of arrival; no PR stored. work_permit: Type C work visa, employer must first try to hire locally for 14 days, workplace fee 2x minimum wage a month (MNT 1,584,000), residence permit as long as the work permit, up to 1 year renewable; G permit PR route is a separate category (tier C), stored True for work. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (none listed), study (student permit exists, not read)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.5,
@@ -21942,12 +23706,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 29.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.2,
@@ -21969,6 +23745,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "MNG"
@@ -21981,6 +23769,38 @@
     "lon": 113.5394
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read. Macao allows 100% foreign-owned companies (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1540,
      "date": "2026-12",
@@ -21988,12 +23808,38 @@
      "tier": "C",
      "data_year": 2025
     },
+    "culture_regions": {
+     "value": [
+      "east_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -0.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Chinese nationality law' (fetched 2026-12): China does not recognise multiple nationality, naturalising foreigners must give up other nationality",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "No page read. Foreigners may buy property in Macao without restriction beyond stamp duty (general knowledge, to verify)",
+     "tier": "C"
     },
     "homicide_rate": {
      "value": 0.56,
@@ -22009,12 +23855,112 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "yue",
+       "share": 0.8,
+       "official": false
+      },
+      {
+       "code": "zh",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "pt",
+       "share": 0.05,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Chinese nationality law' (fetched 2026-12): in Macau naturalisation is as a Chinese national, handled by the Identification Services Bureau, no years stated, other nationality renounced; follows Chinese nationality law, so ordinary foreign residents are practically not naturalised: null per rule",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 84.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Wikipedia 'Immigration to Macau' (fetched 2026-12, flagged as single-source): temporary residency (up to 18 months for investment, up to 3 years others, renewable while conditions met) becomes permanent after 7 years. IPIM major investment page (official, fetched 2026-12) confirms the investment residence route. No official PR page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Immigration to Macau' (fetched 2026-12, flagged as single-source): temporary residency (up to 18 months for investment, up to 3 years others, renewable while conditions met) becomes permanent after 7 years. IPIM major investment page (official, fetched 2026-12) confirms the investment residence route. No official PR page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.59,
+      "buddhist": 0.17,
+      "christian": 0.07,
+      "other": 0.17
+     },
+     "date": "2026-12",
+     "source": "Macao 2021 census and Pew estimates (no religion about 59%, Buddhism about 17%, Christian about 7%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 1859000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "IPIM 'Assessment criteria for temporary residency, major investment' https://www.ipim.gov.mo (official, fetched 2026-12) and Wikipedia 'Immigration to Macau' (fetched 2026-12); MOP pegged to HKD, about 8.07 MOP per USD (1.03 x 7.8341 HKD per USD, x-rates 2026-12-22). investor: major investment project, MOP 15,000,000 or above = USD 1,859,000, assessed on industry fit, technology, local jobs, 18 months renewable, 7 years to PR. work_permit: technical personnel and management talent category (Wikipedia, requirements not given), 3 years renewable, counts toward 7 years. The real estate route was discontinued in 2007 (Wikipedia). Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (none on the pages read), study (student permit exists, not read)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 8.7,
@@ -22023,12 +23969,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 27.5,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.3,
@@ -22050,6 +24008,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "MAC"
@@ -23039,7 +25009,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "MIDA 'Equity policy' page (fetched 2026-12) says the Companies Act 2016 sets no equity conditions on Malaysian companies and 100% foreign equity in manufacturing, but 'specific equity conditions may be imposed' by licensing ministries for some services and gives no blanket services rule. Search excerpts (US Country Commercial Guide, not fetched) say 100% foreign ownership is allowed in many services since 2009 to 2011 (retail, professional, environmental); legal services capped at 51%. Consultancy and cafe judged open, but unconfirmed by a fetched page, so tier C",
      "tier": "C"
     },
     "climate": {
@@ -23047,20 +25017,26 @@
       "warm_hot"
      ],
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
      "tier": "B"
     },
     "coast": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
     },
     "cost_single_usd": {
      "value": 835,
@@ -23078,12 +25054,10 @@
     },
     "culture_regions": {
      "value": [
-      "southeast_asian",
-      "east_asian",
-      "south_asian"
+      "southeast_asian"
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "currency_change_5y_pct": {
@@ -23096,20 +25070,20 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Malaysia does not allow dual nationality",
-     "tier": "C"
+     "source": "Wikipedia 'Malaysian nationality law' (fetched 2026-12): naturalised citizens must renounce previous nationalities and Malaysian citizens over 21 may not hold another; official malaysia.gov.my page returned 403",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Minimum price thresholds and state approval for foreign buyers",
-     "tier": "C"
+     "source": "Legal500 'Strategic guide for foreigners in acquiring residential properties in Malaysia' (fetched 2026-12): state authority consent under National Land Code s433B, state minimum prices (about RM 1 million in KL and Johor, higher in Selangor), no Malay Reserved Land, no low-cost units",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -23136,40 +25110,35 @@
      "value": [
       {
        "code": "ms",
-       "share": 0.9,
+       "share": 0.95,
        "official": true
       },
       {
        "code": "en",
-       "share": 0.6,
+       "share": 0.5,
        "official": false
       },
       {
        "code": "zh",
-       "share": 0.25,
-       "official": false
-      },
-      {
-       "code": "ta",
-       "share": 0.06,
+       "share": 0.2,
        "official": false
       }
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "mountains": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 12,
+     "value": 10,
      "date": "2026-12",
-     "source": "Federal Constitution: 10 of the last 12 years; rarely granted",
-     "tier": "C"
+     "source": "Wikipedia 'Malaysian nationality law' (fetched 2026-12): 10 years of residence (10 of the last 12, last 12 months continuous), Malay proficiency, discretionary with about 45% of applications approved in 2000 to 2009, no appeal. malaysia.gov.my citizenship page returned 403. Whether PR is needed first was not confirmed",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 71.6,
@@ -23179,15 +25148,15 @@
      "data_year": 2025
     },
     "pr_path": {
-     "value": false,
+     "value": true,
      "date": "2026-12",
-     "source": "Permanent residence is discretionary and rarely granted; DE Rantau and MM2H do not lead to it",
+     "source": "Fetches of iproperty.com.my, propertyguru.com.my, visaguide.world and the German-Malaysian chamber (malaysia.ahk.de, 404) PR pages all failed. Search excerpts (not page reads) say expatriates, spouses and investors may apply for an Entry Permit after about 5 years of lawful residence, case by case and very selective, and the MyPR card is permanent. Unconfirmed, so tier C. MM2H and DE Rantau time does not count (imidaily.com DE Rantau page, fetched 2026-12)",
      "tier": "C"
     },
     "pr_years": {
-     "value": null,
+     "value": 5,
      "date": "2026-12",
-     "source": "No regular path",
+     "source": "Fetches of iproperty.com.my, propertyguru.com.my, visaguide.world and the German-Malaysian chamber (malaysia.ahk.de, 404) PR pages all failed. Search excerpts (not page reads) say expatriates, spouses and investors may apply for an Entry Permit after about 5 years of lawful residence, case by case and very selective, and the MyPR card is permanent. Unconfirmed, so tier C. MM2H and DE Rantau time does not count (imidaily.com DE Rantau page, fetched 2026-12)",
      "tier": "C"
     },
     "religion_shares": {
@@ -23195,35 +25164,46 @@
       "muslim": 0.64,
       "buddhist": 0.19,
       "christian": 0.09,
-      "hindu": 0.06
+      "hindu": 0.06,
+      "other": 0.02
      },
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
-     "tier": "B"
+     "source": "Malaysia 2020 census (Islam 63.5%, Buddhism 18.7%, Christianity 9.1%, Hinduism 6.1%), general knowledge, to verify",
+     "tier": "C"
     },
     "religious_restrictions": {
-     "value": "some",
+     "value": "high",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
     },
     "residence_routes": {
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 2000,
+       "min_income_usd_month": 3000,
        "min_funds_usd": null,
        "min_investment_usd": null,
-       "min_age": null,
+       "min_age": 18,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 32000,
+       "min_investment_usd": null,
+       "min_age": 50,
        "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 150000,
+       "min_funds_usd": 65000,
        "min_investment_usd": null,
-       "min_age": null,
+       "min_age": 21,
        "leads_to_pr": false,
        "excluded_nationalities": []
       },
@@ -23233,7 +25213,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -23247,13 +25227,13 @@
       }
      ],
      "date": "2026-12",
-     "source": "DE Rantau USD 24,000 a year for tech (USD 60,000 non-tech); MM2H silver USD 150,000 deposit; from MDEC FAQ and guides; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 4.1767 MYR per USD (x-rates 2026-12-22). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds 32,000 age 50 and passive_income funds 65,000 age 21 (SEZ tiers). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC temporarily paused new applications. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). Absent: self_employed (freelancers use DE Rantau), investor (no investor visa read, MM2H is a residence-by-deposit programme stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "schools_index": {
@@ -23262,6 +25242,12 @@
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
     },
     "tax_revenue_pct_gdp": {
      "value": 13.0,
@@ -23273,7 +25259,7 @@
     "transport_index": {
      "value": 6,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "unemployment_pct": {
@@ -23300,13 +25286,13 @@
     "worship_access": {
      "value": {
       "muslim": "many",
-      "buddhist": "many",
       "christian": "many",
+      "jewish": "one",
       "hindu": "many",
-      "jewish": "none"
+      "buddhist": "many"
      },
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     }
    },
@@ -25396,6 +27382,38 @@
     "lon": 120.9772
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Search excerpts only (aseanbriefing.com timed out twice, PwC 403): 13th Foreign Investment Negative List (EO 113, May 2026) and RA 11595 allow 100% foreign retail only with PHP 25 million paid-up capital, smaller retail enterprises capped at 40% foreign, domestic-market enterprises need a minimum capital. A small cafe or consultancy therefore normally needs a partner or large capital. Tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "BARMM and Mindanao violence: Climate Conflict Action Asia (via Daily Tribune 2026-07-31, search excerpt) counts 611 incidents and 235 deaths Jan to late Jul 2026 in BARMM; ACLED says clan violence (rido) in BARMM is on track to exceed prior years; Dawlah Islamiyah 33 killed Jan 2025 to Aug 2026. NPA and Abu Sayyaf deaths not found. Likely a few hundred deaths a year in total, below 1,000, but several continuing insurgencies and clan conflict, so tension. South China Sea disputes with China add risk",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 893,
      "date": "2026-12",
@@ -25410,12 +27428,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -13.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Philippine nationality law' (fetched 2026-12) does not say whether naturalised foreigners keep their nationality; the naturalisation oath requires renouncing allegiance to other states (general knowledge, to verify), dual citizenship law covers only former Filipinos. Tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search excerpts only (aseanbriefing.com timed out twice, PwC 403): foreigners cannot own land, condominium units allowed while foreign ownership of the project is at most 40%. Tier C",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -25438,12 +27483,133 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "tl",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.6,
+       "official": true
+      },
+      {
+       "code": "ceb",
+       "share": 0.25,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Wikipedia 'Philippine nationality law' (fetched 2026-12): judicial naturalisation needs 10 years of residence (5 for some groups) over age 21; administrative route only for people born in the country. Official page not read",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 51.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Fetches of immigration.gov.ph (404), Wikipedia 'Visa policy of the Philippines' and 'Immigration to the Philippines' (no 13(a) detail) gave no conditions. Wikipedia 'Immigration to the Philippines' (fetched 2026-12) only says Section 13 immigrant visas are for people who wish to become permanent residents. The 13(a) spouse visa starts with a one-year probationary period and quota visas are limited to 50 a year per nationality (general knowledge, to verify). PRA 'SRRV' page (fetched 2026-12) lists permanent residency as a benefit, but the SRRV needs the deposit kept, so it is not counted. Tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Fetches of immigration.gov.ph (404), Wikipedia 'Visa policy of the Philippines' and 'Immigration to the Philippines' (no 13(a) detail) gave no conditions. Wikipedia 'Immigration to the Philippines' (fetched 2026-12) only says Section 13 immigrant visas are for people who wish to become permanent residents. The 13(a) spouse visa starts with a one-year probationary period and quota visas are limited to 50 a year per nationality (general knowledge, to verify). PRA 'SRRV' page (fetched 2026-12) lists permanent residency as a benefit, but the SRRV needs the deposit kept, so it is not counted. Tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.92,
+      "muslim": 0.06,
+      "none": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center and Philippine 2020 census (Christian about 92%, Muslim about 6%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the moderate category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 800,
+       "min_funds_usd": 15000,
+       "min_investment_usd": null,
+       "min_age": 50,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 2000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 18,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 75000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "PRA 'SRRV' page https://www.pra.gov.ph/srrvisa (official, fetched 2026-12) and Gulf News 'Philippines opens Digital Nomad Visa' (fetched 2026-12); rate 64.22 PHP per USD (x-rates 2026-12-22). retirement: SRRV Classic, age 40+, deposit USD 15,000 for age 50+ with a lifetime pension of at least USD 800 a month (USD 25,000 at 40 to 49, USD 30,000 at 50+ without pension, USD 50,000 at 40 to 49 without), indefinite while the deposit stays, not stored as PR. digital_nomad: EO 86 visa, foreign income USD 24,000 a year = USD 2,000 a month, age 18+, 12 months renewable once, no PR; one guide (Nov 2026) says the DFA portal had not yet published the rules, so status disputed. investor: Special Investor's Resident Visa, USD 75,000 (general knowledge, not read). work_permit: 9(g) work visa and study visa exist (not read), thresholds null, no PR. Absent: self_employed (no freelance visa found), passive_income (SRRV non-pensioner deposit stored under retirement tier), job_seeker (none found). Tier C because investor, work and study were not read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.1,
@@ -25452,12 +27618,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 18.1,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.2,
@@ -25479,6 +27657,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PHL"
@@ -28853,6 +31043,38 @@
     "lon": 103.8
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read on company ownership (ACRA page 404). Foreigners may own 100% of a Singapore company with one locally resident director (general knowledge, to verify)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1958,
      "date": "2026-12",
@@ -28867,12 +31089,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "east_asian",
+      "southeast_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 5.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Singaporean nationality law' (fetched 2026-12): citizens over 21 cannot hold another nationality and naturalisation requires giving up prior nationalities; ICA citizenship page (fetched) does not address it",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Singapore Global Network 'Guide for foreigners buying property' https://singaporeglobalnetwork.gov.sg (government, fetched 2026-12, written 2020): foreigners limited to private non-landed homes, landed needs SLA approval except Sentosa Cove, HDB flats not allowed, ABSD 20% (rate may have changed since 2020)",
+     "tier": "A"
     },
     "forests": {
      "value": false,
@@ -28895,12 +31144,123 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.8,
+       "official": true
+      },
+      {
+       "code": "zh",
+       "share": 0.5,
+       "official": true
+      },
+      {
+       "code": "ms",
+       "share": 0.1,
+       "official": true
+      },
+      {
+       "code": "ta",
+       "share": 0.05,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "ICA 'Becoming a Singapore Citizen' https://www.ica.gov.sg/reside/citizenship and EDB residency page (official, both fetched 2026-12): apply after at least 2 years as a PR, age 21+, judged on merits (ICA also weighs family ties, economic contribution and length of residency). The years are as PR, so total residence is PR wait plus 2. Wikipedia 'Singaporean nationality law' (fetched 2026-12) still quotes the older 10 of 12 years constitutional rule",
+     "tier": "A"
+    },
     "political_stability_pct": {
      "value": 89.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "ICA 'Becoming a Permanent Resident' https://www.ica.gov.sg/reside/pr/apply (official, fetched 2026-12): Employment Pass and S Pass holders and foreign investors (Global Investor Programme) may apply with no sponsor, assessed case by case on economic contribution, qualifications, age, family ties and length of residency; the page states no minimum years. A 5-year Re-Entry Permit is needed to keep PR (renewable, so PR itself is indefinite). Discretionary, not a right",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "ICA PR page (fetched 2026-12) gives no minimum number of years; 2 years is an assumption from common practice (general knowledge, to verify), approval is discretionary and often needs longer",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.31,
+      "christian": 0.19,
+      "muslim": 0.16,
+      "none": 0.2,
+      "hindu": 0.05,
+      "other": 0.09
+     },
+     "date": "2026-12",
+     "source": "Singapore Census 2020 (Buddhism 31.1%, no religion 20%, Christianity 18.9%, Islam 15.6%, Taoism 8.8%, Hinduism 5.0%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": 4306,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 7688000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1.3007 SGD per USD (x-rates 2026-12-22). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,306, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR, amounts not on the EDB page fetched; stored S$10 million = USD 7,688,000 from general knowledge, to verify. study: Student's Pass exists, not read. Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), self_employed (EntrePass not read, MOM page does not cover it), job_seeker (none found). Tier C because the investor amount is not from a read page and several types were not read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 9.2,
@@ -28909,12 +31269,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 13.4,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.8,
@@ -28936,6 +31308,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "many",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "SGP"
@@ -30927,6 +33311,38 @@
     "lon": 100.5167
    },
    "facts": {
+    "business_without_partner": {
+     "value": false,
+     "date": "2026-12",
+     "source": "ASEAN Briefing 'Foreign Business License in Thailand' (fetched 2026-12): a company with 50% or more foreign capital is foreign under the Foreign Business Act, and consulting and other List 3 services need a Foreign Business Licence, with nominee shareholders illegal (up to 3 years prison). Exemptions exist only for BOI promotion, Treaty of Amity (US) and similar",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Cambodia border war: Al Jazeera 2025-12-27 and CBS (search, fetch of Al Jazeera failed) report over 100 killed in the Dec 2025 round; ceasefire signed 2025-12-27 and holding with no confirmed 2026 deaths (Al Jazeera 2026-01-06 reports one soldier wounded, ASEAN sec-gen Nov 2026 calls it fragile). Deep South insurgency: Jamestown Foundation (fetched 2026-12) cites Deep South Watch at 7,837 killed since 2004 as of late June 2026, against 7,764 through Sept 2025 (Foreign Policy / RSIS excerpts), so about 70 deaths in 9 months. UCDP-type threshold of 1,000 not reached in the last 12 months, serious open border dispute remains, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 806,
      "date": "2026-12",
@@ -30941,12 +33357,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -4.8,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Thai nationality law' (conflicting: a declaration of intent to renounce is asked, but naturalised persons usually keep both) and Expatica 'Does Thailand allow dual citizenship' (fetched 2026-12, says it depends on Thai practice and the home country); no official or law firm page found, so tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "The Thaiger 'Buying property in Thailand' (fetched 2026-12): foreigners cannot own land; condo units freehold up to 49% of a building's floor area; houses only via lease (30 years max), usufruct or superficies",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -30969,12 +33411,128 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "th",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "The Thaiger 'Thai citizenship: what it actually takes' (fetched 2026-12): standard route is 5 years as a permanent resident, Thai language and interview; so about 8 years from arrival (3 years to PR plus 5). Wikipedia 'Thai nationality law' (fetched 2026-12) also gives 5 years of residence under the 1992 Act. Grants are small but open, so the number stays",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 55.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "The Thaiger 'Permanent Residence' and Expatica 'Thailand permanent residency' (both fetched 2026-12): 3 consecutive years on a non-immigrant visa extension, employment, family, investment (THB 10 million) and other categories, annual quota of 100 per nationality, discretionary Thai language interview; PR is valid for life but needs a yearly red book renewal and re-entry permits, so it is renewed as of right. No official page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "The Thaiger 'Permanent Residence' and Expatica 'Thailand permanent residency' (both fetched 2026-12): 3 consecutive years on a non-immigrant visa extension, employment, family, investment (THB 10 million) and other categories, annual quota of 100 per nationality, discretionary Thai language interview; PR is valid for life but needs a yearly red book renewal and re-entry permits, so it is renewed as of right. No official page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.92,
+      "muslim": 0.05,
+      "none": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research Center 2020 estimates (Buddhist about 92%, Muslim about 5%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": 14659,
+       "min_investment_usd": null,
+       "min_age": 20,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 23454,
+       "min_investment_usd": null,
+       "min_age": 50,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 26386,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "The Thaiger visa pages 'LTR', 'DTV', 'Retirement visa', 'Thailand Privilege' and the 'Visas' index (all fetched 2026-12); rate 34.11 THB per USD (x-rates 2026-12-22). digital_nomad: DTV, THB 500,000 savings = USD 14,659, age 20+, 5 years, remote work only, no PR (income stored null, funds stored for reference; the gate checks income only). retirement: age 50+, THB 800,000 in a Thai bank = USD 23,454, or THB 65,000 a month = USD 1,906 (stored as funds; income alternative is cheaper per month), 1-year extensions, not a PR category (PR categories are employment, family, investment). investor: Thailand Privilege membership, Gold THB 900,000 = USD 26,386 for 5 years (Bronze THB 650,000 closes 2026-12-31), no work rights; also LTR wealthy global citizen USD 1,000,000 assets with USD 500,000 invested, 10-year visa which the Thaiger says is not PR. LTR wealthy pensioner (50+, USD 80,000 a year) and remote professional (USD 80,000 a year) exist but are dearer than DTV or retirement, so not stored separately. work_permit: Non-B visa plus work permit, leads to PR after 3 years. study: ED visa for degrees, Thai or Muay Thai, no threshold, no PR. Absent: self_employed (no separate freelance visa, DTV is the named route), job_seeker (the Thaiger visa index lists none). Official BOI, MFA and immigration pages were not fetched, so tier B",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.2,
@@ -30983,12 +33541,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 17.1,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 0.8,
@@ -31010,6 +33580,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "THA"
@@ -31294,6 +33876,38 @@
     "lon": 125.5783
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge, to verify: foreign-owned companies need an investment registration, 100% ownership allowed. Search excerpts disagree on whether an investment residence route exists. No page read",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1114,
      "date": "2026-12",
@@ -31308,12 +33922,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian",
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "General knowledge, to verify: Timor-Leste law does not bar dual nationality. No page read, tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "General knowledge, to verify: foreigners cannot own land in Timor-Leste (constitution), only lease; no page read",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -31336,12 +33977,95 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "tet",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "pt",
+       "share": 0.25,
+       "official": true
+      },
+      {
+       "code": "id",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Search excerpt only (secondary source, not the law): about 10 years of permanent residence, Portuguese or Tetum, character and self-sufficiency. No page fetched, tier C",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 76.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search excerpts only (nomadaze.com, goldenvisas.com): general rule about 10 years of legal residence or 6 years on a temporary permit; another excerpt says 5 years. Migration Service 'Visa to establish residence' (official, fetched 2026-12) links to a Permanent Resident Permit page that was not read and gives no years. Unconfirmed, tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Search excerpts only (nomadaze.com, goldenvisas.com): general rule about 10 years of legal residence or 6 years on a temporary permit; another excerpt says 5 years. Migration Service 'Visa to establish residence' (official, fetched 2026-12) links to a Permanent Resident Permit page that was not read and gives no years. Unconfirmed, tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.98
+     },
+     "date": "2026-12",
+     "source": "Timor-Leste 2015 census (Catholic about 97%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Migration Service of Timor-Leste 'Visa to establish residence' https://migracao.gov.tl/wp/visa-to-establish-residence/ (official, fetched 2026-12): visa for professional activity or family reunification, intent to settle, sufficient means (no number), accommodation, USD 50 fee, 90 days multiple entry then a temporary residence permit; the government may limit foreign workers and bar sectors. work_permit: stored, no numeric threshold, leads_to_pr True from the 6-year route (tier C). Search excerpts conflict on an investor route (USD 100,000, USD 1.5 million or none); goldenvisas.com and an Armenian law firm say none, so investor is absent. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker, study (no page lists them)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.4,
@@ -31350,12 +34074,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 10.0,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 1.6,
@@ -31377,6 +34113,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TLS"
@@ -32473,12 +35221,212 @@
     "lon": 121.5625
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page found on foreign ownership caps. Foreign investors may own 100% in most sectors outside the MOEA negative list (general knowledge, to verify); Ecovis page (fetched 2026-12) says nothing on company ownership",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "PRC claims Taiwan. PBS, Al Jazeera and USNI (search excerpts) report the Justice Mission 2025 blockade drills of 2025-12-29 and drills in Jan 2026, no deaths; no armed clashes on Taiwan's territory in the last 12 months. Not active_war, serious open territorial conflict, so tension",
+     "tier": "B"
+    },
     "cpi": {
      "value": 67,
      "date": "2026-12",
      "source": "Transparency International CPI 2024 (CC BY-ND 4.0) via Our World in Data",
      "tier": "A",
      "data_year": 2024
+    },
+    "culture_regions": {
+     "value": [
+      "east_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Taiwanese nationality law' (fetched 2026-12): applicants must normally give up their previous nationalities, with an exception for those in a reserved occupational field (high-level professionals)",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Ecovis 'Guide for foreigners buying property in Taiwan' (fetched 2026-12, law firm): only nationals of countries that grant Taiwanese reciprocal rights (MOI list), residential and commercial property allowed, not forest, mining, water source, military or border land; Expat Focus (excerpt) says nationals of Indonesia, Vietnam, Myanmar and Macau are barred",
+     "tier": "B"
+    },
+    "languages": {
+     "value": [
+      {
+       "code": "zh",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Taiwanese nationality law' (fetched 2026-12): more than 5 years of residence over age 20 plus Mandarin proficiency; 3 years with a Taiwanese spouse or parent. No official page read (MOI law database not fetched)",
+     "tier": "B"
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Wikipedia 'Resident certificate' and asiavisaguide.com 'Taiwan Employment Gold Card' (both fetched 2026-12): APRC after 5 years of residence with 183 days a year, a minimum salary or NT$ assets test, criminal record check, fee NT$10,000; the APRC has no expiry (renewed as of right, only the card is updated); Gold Card holders can apply sooner (3 years, 1 year at NT$6 million a year, from 2026-01-01 per the page). CommonWealth article (english.cw.com.tw) returned 403",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Resident certificate' and asiavisaguide.com 'Taiwan Employment Gold Card' (both fetched 2026-12): APRC after 5 years of residence with 183 days a year, a minimum salary or NT$ assets test, criminal record check, fee NT$10,000; the APRC has no expiry (renewed as of right, only the card is updated); Gold Card holders can apply sooner (3 years, 1 year at NT$6 million a year, from 2026-01-01 per the page). CommonWealth article (english.cw.com.tw) returned 403",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "buddhist": 0.35,
+      "none": 0.25,
+      "other": 0.3,
+      "christian": 0.05
+     },
+     "date": "2026-12",
+     "source": "Taiwan Ministry of the Interior and Pew estimates (Buddhism and Taoism folk religion dominant, unaffiliated about 25%, Christian about 5%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 1667,
+       "min_funds_usd": 10000,
+       "min_investment_usd": null,
+       "min_age": 20,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": 4829,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "evisa-card.com 'Taiwan expat guide 2026' and asiavisaguide.com 'Taiwan Gold Card' (both fetched 2026-12); rate 33.13 TWD per USD (x-rates 2026-12-22). digital_nomad: visitor visa 6 months extendable to 2 years since 2026-01, income USD 40,000 a year for age 30+ or USD 20,000 for ages 20 to 29 (stored lowest, USD 1,667 a month), average savings USD 10,000 over 6 months, no ARC, no PR (single commercial page). self_employed: Employment Gold Card, salary NT$160,000 a month gross = USD 4,829 (judged on tax documents), 1 to 3 years, open work permit, can start a company, no age limit, counts toward PR (3 years, or 1 year at NT$6 million a year). work_permit: employer-sponsored permit via the WDA, salary at least NT$47,971 for the job, counts toward the 5 years for APRC. investor: an investment residence exists but its NT$ amount was not found, stored null. study: student visa exists, not read. Absent: retirement and passive_income (evisa-card says there is no retirement visa), job_seeker (none found). Tier C because the investor threshold is unknown and the NDC Gold Card page and NIA pages were not read",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TWN"
@@ -33966,6 +36914,39 @@
     "lon": 105.8412
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page read on company ownership (Legal500 404). Foreign investors may form 100% foreign-owned companies in most sectors outside the conditional list (general knowledge, to verify); asialongstay.com (fetched 2026-12) says investor TRC needs VND 3 billion of paid-in capital",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 741,
      "date": "2026-12",
@@ -33980,12 +36961,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "southeast_asian",
+      "east_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -4.6,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2024, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2024
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Vietnamese nationality law' (fetched 2026-12) says Vietnam does not prohibit citizens holding another nationality, but naturalised foreigners are normally required to renounce theirs unless the President permits (general knowledge, to verify). No page read on the foreigner rule, so tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "VietnamNet 'Key changes in Vietnam's revised housing law' (fetched 2026-12): foreigners may buy apartments only in listed projects, up to 30% of units per building, for up to 50 years extendable once; no land. The revised law takes effect 2027-07-01 and a draft would remove landed houses",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -34008,12 +37016,106 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "vi",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Search excerpt of migrationprotect.com (not fetched) lists 5 years lawful residence plus Vietnamese language and self-sufficiency; Wikipedia 'Vietnamese nationality law' (fetched 2026-12) says nothing on residence years. No official page read, so tier C, and grants to ordinary foreigners may be near nil",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 67.7,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Apolat Legal 'Permanent residence card for foreigners in Vietnam' and asialongstay.com 'Vietnam long-stay visa and TRC options' (both fetched 2026-12): the permanent residence card (10 years) is limited to meritorious persons, scientists and experts nominated by a minister, family members sponsored by a Vietnamese spouse, parent or child, and stateless people resident since 2000, after 3 of the last 4 years in Vietnam. Workers and investors get only a temporary residence card (TRC, 2 to 10 years) which does not lead to PR. So no route for an ordinary worker, investor or retiree; family sponsorship exists. Investor-to-PR claims (VND 100 billion) on migrationprotect.com excerpt contradicted by these pages",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Apolat Legal 'Permanent residence card for foreigners in Vietnam' and asialongstay.com 'Vietnam long-stay visa and TRC options' (both fetched 2026-12): the permanent residence card (10 years) is limited to meritorious persons, scientists and experts nominated by a minister, family members sponsored by a Vietnamese spouse, parent or child, and stateless people resident since 2000, after 3 of the last 4 years in Vietnam. Workers and investors get only a temporary residence card (TRC, 2 to 10 years) which does not lead to PR. So no route for an ordinary worker, investor or retiree; family sponsorship exists. Investor-to-PR claims (VND 100 billion) on migrationprotect.com excerpt contradicted by these pages",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.63,
+      "buddhist": 0.15,
+      "other": 0.13,
+      "christian": 0.08
+     },
+     "date": "2026-12",
+     "source": "Vietnam 2019 census and Pew estimates (most unaffiliated or folk religion, Buddhist about 15%, Christian about 8%), general knowledge, to verify",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the high or very high category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 120000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "asialongstay.com 'Vietnam long-stay visa and TRC options (2026)' and Apolat Legal PR page (fetched 2026-12); rate about 25,000 VND per USD (the page's own conversion, x-rates did not list VND). investor: ĐT3 TRC for VND 3 billion to under 50 billion of paid-in charter capital = USD 120,000, TRC up to 3 years (ĐT2 VND 50 billion, 5 years; ĐT1 VND 100 billion, 10 years); ĐT4 under VND 3 billion gets only a 12-month visa; no PR. work_permit: LĐ TRC up to 2 years with a Vietnamese employer sponsor and work permit, no PR. study: student visa not covered by the page, thresholds null. Absent: digital_nomad and retirement (the page says Vietnam has neither), passive_income, self_employed, job_seeker (none on the page)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.3,
@@ -34022,12 +37124,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 17.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 1.5,
@@ -34049,6 +37163,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "many"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "VNM"
