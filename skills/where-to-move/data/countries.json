@@ -4530,13 +4530,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Pebbles guide to Brunei citizenship (fetched 2026-12) mentions 'permanent-resident RP/EP' status and an RP/EP permit held 20 years as one citizenship basis; expatfocus.com Brunei residency and citizenship pages returned 403, visafalcon.com 404. Years to PR are not stated on any fetched page, 10 assumed from search excerpts (general knowledge, to verify). Tier C",
+     "source": "Pebbles guide to Brunei citizenship (fetched 2026-12) mentions 'permanent-resident RP/EP' status and an RP/EP permit held 20 years as one citizenship basis; expatfocus.com Brunei residency and citizenship pages returned 403, visafalcon.com 404. visaatlas.org 'Brunei permanent residence' https://visaatlas.org/visas/brunei/permanent-residence (fetched 2026-12): PR is discretionary and 'typically takes around fifteen years' (older description), updated guidelines effective 2024-12-31 set qualifying periods of up to 20 years depending on the applicant's tie; the page has no worker category, so 15 is the general-category typical wait, not a legal minimum. Pebbles page cited the 20 of 25 years citizenship rule. Tier C",
      "tier": "C"
     },
     "pr_years": {
-     "value": 10,
+     "value": 15,
      "date": "2026-12",
-     "source": "Pebbles guide to Brunei citizenship (fetched 2026-12) mentions 'permanent-resident RP/EP' status and an RP/EP permit held 20 years as one citizenship basis; expatfocus.com Brunei residency and citizenship pages returned 403, visafalcon.com 404. Years to PR are not stated on any fetched page, 10 assumed from search excerpts (general knowledge, to verify). Tier C",
+     "source": "Pebbles guide to Brunei citizenship (fetched 2026-12) mentions 'permanent-resident RP/EP' status and an RP/EP permit held 20 years as one citizenship basis; expatfocus.com Brunei residency and citizenship pages returned 403, visafalcon.com 404. visaatlas.org 'Brunei permanent residence' https://visaatlas.org/visas/brunei/permanent-residence (fetched 2026-12): PR is discretionary and 'typically takes around fifteen years' (older description), updated guidelines effective 2024-12-31 set qualifying periods of up to 20 years depending on the applicant's tie; the page has no worker category, so 15 is the general-category typical wait, not a legal minimum. Pebbles page cited the 20 of 25 years citizenship rule. Tier C",
      "tier": "C"
     },
     "religion_shares": {
@@ -19104,7 +19104,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "SEAP Nationality for All 'Laos' https://seap.nationalityforall.org and JCLao (law firm, 2015 article), both fetched 2026-12: at least 10 continuous years of residence, fluent Lao, financial independence, renounce prior nationality (dual only for ethnic Lao after 5 years). JCLao says 19 foreigners were granted nationality in 2014 and 317 in 2009; The Star 2026-12-15 (fetched) reports a new instruction needing 22 documents, Lao tests and interview across 8 bodies. Open but rarely granted, not practically nil, so number kept",
+     "source": "SEAP Nationality for All 'Laos' https://seap.nationalityforall.org and JCLao (law firm, 2015 article), both fetched 2026-12: at least 10 continuous years of residence, fluent Lao, financial independence, renounce prior nationality (dual only for ethnic Lao after 5 years). JCLao says 19 foreigners were granted nationality in 2014 and 317 in 2009; The Star 2026-12-15 (fetched) reports a new instruction needing 22 documents, Lao tests and interview across 8 bodies. Open but rarely granted, not practically nil, so number kept. The 10 years are of permanent residence but no PR route exists (pr_path false), so no PR wait can be added to make a total",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -25208,6 +25208,24 @@
        "excluded_nationalities": []
       },
       {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": 119709,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 9577,
+       "min_funds_usd": 239423,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -25227,7 +25245,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 4.1767 MYR per USD (x-rates 2026-12-22). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds 32,000 age 50 and passive_income funds 65,000 age 21 (SEZ tiers). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC temporarily paused new applications. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). Absent: self_employed (freelancers use DE Rantau), investor (no investor visa read, MM2H is a residence-by-deposit programme stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
+     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 4.1767 MYR per USD (x-rates 2026-12-22). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds 32,000 age 50 and passive_income funds 65,000 age 21 (SEZ tiers). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC temporarily paused new applications. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,709 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,423, income RM 40,000 a month = USD 9,577 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,885), up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income) (no investor visa read, MM2H is a residence-by-deposit programme stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -31178,10 +31196,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 2,
+     "value": 5,
      "date": "2026-12",
-     "source": "ICA 'Becoming a Singapore Citizen' https://www.ica.gov.sg/reside/citizenship and EDB residency page (official, both fetched 2026-12): apply after at least 2 years as a PR, age 21+, judged on merits (ICA also weighs family ties, economic contribution and length of residency). The years are as PR, so total residence is PR wait plus 2. Wikipedia 'Singaporean nationality law' (fetched 2026-12) still quotes the older 10 of 12 years constitutional rule",
-     "tier": "A"
+     "source": "Total from arrival: PR wait (3, no legal minimum, discretionary, see pr_years) plus 2 years as PR. ICA 'Becoming a Singapore Citizen' https://www.ica.gov.sg/reside/citizenship and EDB residency page (official, both fetched 2026-12): apply after at least 2 years as a PR, age 21+, judged on merits (ICA also weighs family ties, economic contribution and length of residency). Tier C because the PR wait is an estimate (ICA states 2 years as PR, tier A for that part). Wikipedia 'Singaporean nationality law' (fetched 2026-12) still quotes the older 10 of 12 years constitutional rule",
+     "tier": "C"
     },
     "political_stability_pct": {
      "value": 89.0,
@@ -31197,9 +31215,9 @@
      "tier": "A"
     },
     "pr_years": {
-     "value": 2,
+     "value": 3,
      "date": "2026-12",
-     "source": "ICA PR page (fetched 2026-12) gives no minimum number of years; 2 years is an assumption from common practice (general knowledge, to verify), approval is discretionary and often needs longer",
+     "source": "No legal minimum, discretionary: ICA PR page (fetched 2026-12) states no minimum years (about 6 months of continuous EP or S Pass employment is the practical floor per ASEAN Briefing, fetched 2026-12, which says 12 months is recommended). Typical wait from LeapScholar 'How long does it take to get PR in Singapore' (fetched 2026-12, author estimate, not official): apply after 2 to 3 years, ICA processing 4 to 18 months, total 3 to 5 years from starting work, so 3 stored (low end). Tier C",
      "tier": "C"
     },
     "religion_shares": {
@@ -31234,6 +31252,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -31253,7 +31280,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1.3007 SGD per USD (x-rates 2026-12-22). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,306, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR, amounts not on the EDB page fetched; stored S$10 million = USD 7,688,000 from general knowledge, to verify. study: Student's Pass exists, not read. Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), self_employed (EntrePass not read, MOM page does not cover it), job_seeker (none found). Tier C because the investor amount is not from a read page and several types were not read",
+     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1.3007 SGD per USD (x-rates 2026-12-22). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,306, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR, amounts not on the EDB page fetched; stored S$10 million = USD 7,688,000 from general knowledge, to verify. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,882) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; only the funding option has an amount, so no mandatory threshold is stored (null). The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found). Tier C because the investor amount is not from a read page and several types were not read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -33373,9 +33400,9 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "yes",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Wikipedia 'Thai nationality law' (conflicting: a declaration of intent to renounce is asked, but naturalised persons usually keep both) and Expatica 'Does Thailand allow dual citizenship' (fetched 2026-12, says it depends on Thai practice and the home country); no official or law firm page found, so tier C",
+     "source": "Conflict, no page settles it: Wikipedia 'Thai nationality law' (fetched 2026-12) says a general naturalisation applicant must make a declaration of intent to renounce previous citizenship (Section 10, 1965 Act; UK government pack cited in search excerpts says the same, the gov.uk page fetched did not address it); law-firm and forum excerpts say Thailand tolerates dual nationality in practice. Wikipedia 'Thai nationality law' (conflicting: a declaration of intent to renounce is asked, but naturalised persons usually keep both) and Expatica 'Does Thailand allow dual citizenship' (fetched 2026-12, says it depends on Thai practice and the home country); no official or law firm page found, so tier C",
      "tier": "C"
     },
     "foreign_job_openness": {
@@ -33435,9 +33462,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": 8,
      "date": "2026-12",
-     "source": "The Thaiger 'Thai citizenship: what it actually takes' (fetched 2026-12): standard route is 5 years as a permanent resident, Thai language and interview; so about 8 years from arrival (3 years to PR plus 5). Wikipedia 'Thai nationality law' (fetched 2026-12) also gives 5 years of residence under the 1992 Act. Grants are small but open, so the number stays",
+     "source": "The Thaiger 'Thai citizenship: what it actually takes' (fetched 2026-12): standard route is 5 years as a permanent resident, Thai language and interview; so 8 total from arrival (3 years to PR plus 5 as PR). Wikipedia 'Thai nationality law' (fetched 2026-12) also gives 5 years of residence under the 1992 Act. Grants are small but open, so the number stays",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -34006,9 +34033,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 10,
+     "value": 16,
      "date": "2026-12",
-     "source": "Search excerpt only (secondary source, not the law): about 10 years of permanent residence, Portuguese or Tetum, character and self-sufficiency. No page fetched, tier C",
+     "source": "Total from arrival: 6 years to PR plus about 10 years as PR (both tier C). Search excerpt only (secondary source, not the law): about 10 years of permanent residence, Portuguese or Tetum, character and self-sufficiency. No page fetched, tier C",
      "tier": "C"
     },
     "political_stability_pct": {
