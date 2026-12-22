@@ -3,7 +3,7 @@ import pathlib
 import unittest
 
 from tools import common
-from tools.importers import wikidata, worldbank as wb
+from tools.importers import owid, wikidata, worldbank as wb
 
 FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
 
@@ -169,6 +169,63 @@ class WorldBankTests(unittest.TestCase):
             wb.decode_wb(b"<!DOCTYPE html><html><title>5xx Error Page</title>")
         self.assertIn("did not return data", str(ctx.exception))
         self.assertEqual(wb.decode_wb(b'[{"page":1},[]]'), [{"page": 1}, []])
+
+
+OWID = FIXTURES / "owid"
+OWID_INDEX = {"AAA": "AA", "BBB": "BB", "OWID_KOS": "XK"}
+
+
+def owid_text(name):
+    return (OWID / name).read_text(encoding="utf-8")
+
+
+class OwidTests(unittest.TestCase):
+    def test_parse_owid(self):
+        got = owid.parse_owid_csv(owid_text("homicide.csv"))
+        self.assertEqual(got["AAA"], {2019: 1.234, 2021: 2.345})
+        self.assertEqual(got["BBB"], {2020: 0.5})
+        self.assertNotIn("", got)
+
+    def test_owid_aggregates_skipped(self):
+        got = owid.parse_owid_csv(owid_text("homicide.csv"))
+        self.assertNotIn("OWID_WRL", got)
+        batch = owid.build_owid_facts(
+            {"homicide_rate": got}, OWID_INDEX, "2026-12")
+        self.assertEqual(sorted(batch["countries"]), ["AA", "BB", "XK"])
+
+    def test_owid_kosovo_alias(self):
+        got = owid.parse_owid_csv(owid_text("homicide.csv"))
+        self.assertIn("OWID_KOS", got)
+        batch = owid.build_owid_facts({"homicide_rate": got}, OWID_INDEX, "2026-12")
+        fact = batch["countries"]["XK"]["facts"]["homicide_rate"]
+        self.assertEqual(fact["value"], 2.51)
+        self.assertEqual(fact["data_year"], 2020)
+
+    def test_homicide_fact(self):
+        got = owid.parse_owid_csv(owid_text("homicide.csv"))
+        batch = owid.build_owid_facts({"homicide_rate": got}, OWID_INDEX, "2026-12")
+        fact = batch["countries"]["AA"]["facts"]["homicide_rate"]
+        self.assertEqual(fact, {
+            "value": 2.35, "date": "2026-12", "tier": "A", "data_year": 2021,
+            "source": "UNODC via Our World in Data, data year 2021"})
+
+    def test_cpi_is_int(self):
+        got = owid.parse_owid_csv(owid_text("cpi.csv"))
+        batch = owid.build_owid_facts({"cpi": got}, OWID_INDEX, "2026-12")
+        fact = batch["countries"]["AA"]["facts"]["cpi"]
+        self.assertEqual(fact["value"], 71)
+        self.assertIsInstance(fact["value"], int)
+        self.assertEqual(fact["data_year"], 2024)
+        self.assertEqual(
+            fact["source"],
+            "Transparency International CPI 2024 (CC BY-ND 4.0) via Our World in Data")
+        self.assertEqual(batch["countries"]["BB"]["facts"]["cpi"]["value"], 26)
+
+    def test_block_page_raises(self):
+        for text in ("<!DOCTYPE html><html>Blocked</html>", "", "a,b\n1,2\n",
+                     "Entity,Code,Year,v\n"):
+            with self.assertRaises(ValueError):
+                owid.parse_owid_csv(text)
 
 
 class RealDataTests(unittest.TestCase):

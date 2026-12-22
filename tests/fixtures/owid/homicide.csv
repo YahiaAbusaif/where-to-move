@@ -1,0 +1,9 @@
+Entity,Code,Year,homicide_rate
+World,OWID_WRL,2021,5.6
+Aaland,AAA,2019,1.234
+Aaland,AAA,2021,2.345
+Bland,BBB,2020,0.5
+Kosovo,OWID_KOS,2020,2.51
+Kosovo,OWID_KOS,2018,3
+Nowhere,,2020,9.9
+Zland,ZZZ,2020,1.0
