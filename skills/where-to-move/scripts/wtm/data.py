@@ -6,12 +6,13 @@ import re
 from .constants import FACT_SPECS, ROUTE_TYPES, TIERS
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}$")
+ISO3_RE = re.compile(r"^[A-Z]{3}$")
 LANGUAGE_FIELDS = ("name", "family", "branch", "script")
 ROUTE_NUMBERS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd", "min_age")
 
 
 def load_json(path):
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         return json.load(f)
 
 
@@ -55,6 +56,16 @@ def stale_facts(countries, today, months=18):
             date = record.get("date", "")
             if DATE_RE.match(date) and months_between(date, today) > months:
                 out.append((code, key, date))
+    return out
+
+
+def old_facts(countries, today, years=5):
+    out = []
+    for code, country in countries.items():
+        for key, record in country.get("facts", {}).items():
+            year = record.get("data_year")
+            if isinstance(year, int) and not isinstance(year, bool) and today.year - year > years:
+                out.append((code, key, year))
     return out
 
 
@@ -155,6 +166,8 @@ def validate(countries, languages):
     for code, country in countries.items():
         if not isinstance(country.get("name"), str) or not country["name"]:
             problems.append(f"{code}: missing name")
+        if "iso3" in country and not (isinstance(country["iso3"], str) and ISO3_RE.fullmatch(country["iso3"])):
+            problems.append(f"{code}: iso3 must be three uppercase letters")
         capital = country.get("capital") or {}
         if not (_is_number(capital.get("lat")) and _is_number(capital.get("lon"))):
             problems.append(f"{code}: capital needs numeric lat and lon")
@@ -172,6 +185,10 @@ def validate(countries, languages):
                     problems.append(f"{where}: missing {field}")
             if "date" in record and not DATE_RE.match(str(record["date"])):
                 problems.append(f"{where}: date '{record['date']}' must be YYYY-MM")
+            if "data_year" in record:
+                year = record["data_year"]
+                if not isinstance(year, int) or isinstance(year, bool) or not 1900 <= year <= 2100:
+                    problems.append(f"{where}: data_year must be a whole year from 1900 to 2100")
             if "tier" in record and record["tier"] not in TIERS:
                 problems.append(f"{where}: tier '{record['tier']}' must be A, B or C")
             if "value" in record:

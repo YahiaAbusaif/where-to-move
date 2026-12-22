@@ -85,7 +85,8 @@
      "value": 1.5,
      "date": "2025-05",
      "source": "fixture",
-     "tier": "A"
+     "tier": "A",
+     "data_year": 2019
     },
     "conflict_risk": {
      "value": "tension",
@@ -231,8 +232,15 @@
      "date": "2026-02",
      "source": "fixture",
      "tier": "A"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
     }
-   }
+   },
+   "iso3": "AAA"
   },
   "BB": {
    "name": "Betaland",
@@ -306,7 +314,8 @@
      "value": 57,
      "date": "2025-07",
      "source": "fixture",
-     "tier": "A"
+     "tier": "A",
+     "data_year": 2025
     },
     "wjp_rule_of_law": {
      "value": 0.68,
@@ -485,7 +494,8 @@
      "source": "fixture",
      "tier": "A"
     }
-   }
+   },
+   "iso3": "BBB"
   },
   "CC": {
    "name": "Gammaland",
@@ -691,8 +701,15 @@
      "date": "2026-02",
      "source": "fixture",
      "tier": "A"
+    },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-02",
+     "source": "fixture",
+     "tier": "A"
     }
-   }
+   },
+   "iso3": "CCC"
   },
   "DD": {
    "name": "Côte Test",
@@ -701,7 +718,8 @@
     "lat": 5.32,
     "lon": -4.03
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "DDD"
   }
  }
 }

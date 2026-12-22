@@ -13,6 +13,8 @@ For the maintainer of this repo, not for a person choosing a country.
 
 Every fact is `{"value": ..., "date": "YYYY-MM", "source": "...", "tier": "A" | "B" | "C"}`. The date is the month the value was read from its source (or the source's publication month). Put the data year in the source text when it differs. A fact older than 18 months is stale and flagged on every ranking that uses it.
 
+`date` is the month the value was read. An optional `data_year` (whole year, 1900 to 2100) is the year the statistic describes, for example 2019 for a homicide rate published in 2025. A fact is stale when `date` is more than 18 months before the run. A fact is old data when `data_year` is more than 5 years before the run year. The two are independent, and `check-data` can list both.
+
 ## Refresh the visa matrix
 
 The matrix comes from `imorte/passport-index-data` (the maintained successor of `ilyankou/passport-index-dataset`), tidy ISO2 file.

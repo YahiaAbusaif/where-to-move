@@ -81,6 +81,8 @@ FACT_SPECS = {
     "foreign_property": {"kind": "enum", "values": ("free", "restricted", "no")},
     "business_without_partner": {"kind": "bool"},
     "residence_routes": {"kind": "routes"},
+    "collapsed_services": {"kind": "bool"},
+    "short_stay_zone": {"kind": "enum", "nullable": True, "values": ("schengen", "ca4")},
 }
 
 # Facts each category reads, used to flag stale data on ranked countries.

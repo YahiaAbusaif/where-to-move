@@ -60,6 +60,37 @@ class DataTest(unittest.TestCase):
             data.write_text(p, "Côte d'Ivoire")
             self.assertEqual(p.read_text(encoding="utf-8"), "Côte d'Ivoire")
 
+    def test_data_year_must_be_int(self):
+        c = copy.deepcopy(self.countries)
+        c["AA"]["facts"]["cpi"]["data_year"] = "2025"
+        self.assertTrue(any("data_year" in p for p in data.validate(c, self.languages)))
+
+    def test_old_facts(self):
+        old = data.old_facts(self.countries, datetime.date(2026, 12, 22))
+        self.assertIn(("AA", "homicide_rate", 2019), old)
+        self.assertFalse(any(k == "cpi" for _, k, _ in old))
+
+    def test_bad_iso3_is_reported(self):
+        c = copy.deepcopy(self.countries)
+        c["AA"]["iso3"] = "PRTX"
+        self.assertTrue(any("iso3" in p for p in data.validate(c, self.languages)))
+
+    def test_new_fact_keys_validate(self):
+        c = copy.deepcopy(self.countries)
+        c["CC"]["facts"]["short_stay_zone"]["value"] = "eu"
+        c["AA"]["facts"]["collapsed_services"]["value"] = "yes"
+        problems = data.validate(c, self.languages)
+        self.assertTrue(any("short_stay_zone" in p for p in problems))
+        self.assertTrue(any("collapsed_services" in p for p in problems))
+
+    def test_bom_json_loads(self):
+        import json, tempfile, pathlib
+
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "countries.json"
+            p.write_text(json.dumps({"countries": self.countries}), encoding="utf-8-sig")
+            self.assertIn("AA", data.load_countries(p))
+
 
 if __name__ == "__main__":
     unittest.main()
