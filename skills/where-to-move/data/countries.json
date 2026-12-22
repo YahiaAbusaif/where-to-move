@@ -17107,9 +17107,27 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 124300,
        "min_age": null,
        "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": 15400,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 15400,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -17141,7 +17159,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Residency Malta Agency Nomad eligibility page https://nomad.residencymalta.gov.mt/nomad-eligibility/ (read 2026-12): EUR 42,000 gross/year (EUR 3,500/month), non-EU only, time on the permit does not count to citizenship (search summary). Investor: Malta Permanent Residence Programme (Legal500 read 2026-12), amounts not confirmed, so min_investment is null and the tier is C. identita.gov.mt long-term residence page (search snippet): 5 years. No retirement, passive income or job seeker visa since the Residence and Retirement programmes end 31 Dec 2026 (Individual Tax Programme from 1 Jan 2027 is a tax regime only). Converted at 1 EUR = 1.10 USD. Work permit (single permit), self-employed and study permits exist, thresholds not read.",
+     "source": "Residency Malta Agency Nomad eligibility page https://nomad.residencymalta.gov.mt/nomad-eligibility/ (read 2026-12): EUR 42,000 gross/year (EUR 3,500/month), non-EU only, time on the permit does not count to citizenship (search summary). Investor: Malta Permanent Residence Programme, Legal500 MPRP 2026 article (read 2026-12): administration fee EUR 60,000 + government contribution EUR 37,000 + donation EUR 2,000 = EUR 99,000, plus either property purchase of at least EUR 375,000 or rent of at least EUR 14,000/year; stored min_investment is the cheapest option, 99,000 + 14,000 = EUR 113,000 = USD 124,300. Passive income and retirement: Individual Tax Programme Rules 2026 (Legal Notice 195/2026, in force 1 Jan 2027, so stored as the regime for someone moving now), Forvis Mazars Malta and Deloitte Malta pages (read 2026-12): 15% on foreign income, qualifying property owned at EUR 700,000 or rented at EUR 14,000/year, minimum tax EUR 35,000 (Global Resident, EU/EEA/Swiss) or EUR 15,000 (Retired Pensioner, pension at least 75% of income received in Malta) or EUR 20,000 (UN Pensioner); stored min_funds is the annual rent EUR 14,000 = USD 15,400 (rent is the cheapest qualifying option; tax floors are in this text, no income or age floor is stated so those are null). Old Global Residence, Residence and Malta Retirement programmes close to new applicants 31 Dec 2026, existing status kept to 31 Dec 2031. Rates at 1 EUR = 1.10 USD. identita.gov.mt long-term residence page (search snippet): 5 years. No job seeker visa. Converted at 1 EUR = 1.10 USD. Work permit (single permit), self-employed and study permits exist, thresholds not read.",
      "tier": "C"
     },
     "sanctions_daily_life": {
