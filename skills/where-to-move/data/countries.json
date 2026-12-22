@@ -32719,6 +32719,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 536908,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "retirement",
        "min_income_usd_month": 2685,
        "min_funds_usd": 268454,
@@ -32738,7 +32747,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "immigration.govt.nz (official, fetched 2026-12): Skilled Migrant Category Resident Visa page and 2026 changes page; Temporary Retirement Visitor Visa page (immigration.govt.nz/visas/temporary-retirement-visitor-visa); news centre 'Investor category' page for Active Investor Plus; Parent Boost news page; 'Working remotely on a visitor visa' page. FX NZD per USD 1.862517 (open.er-api.com, 2026-12-22). work_permit: SMC resident visa (skilled job, accredited employer, three pathways, residence indefinitely) and AEWV work route; no money threshold, min_age null (one INZ page says 55 or younger, the 2026 changes page sets no age limit for the main applicant, left null), leads_to_pr true. investor: Active Investor Plus resident visa since the 1 April 2025 changes, Growth NZD 5,000,000 (3 years) or Balanced NZD 10,000,000 (5 years), English requirement removed, stored at the lowest, NZD 5,000,000 = USD 2684539, leads_to_pr true (resident visa). retirement: Temporary Retirement Visitor Visa, age 66+, NZD 750,000 invested for 2 years, income NZD 60,000 a year (USD 2685 a month), NZD 500,000 maintenance funds (USD 268454), up to 2 years, no residence pathway on the page, leads_to_pr false. study: student visa, presumed (rule), leads_to_pr false. Not stored: Parent Boost Visitor Visa (5 year visitor visa for parents of NZ citizens or residents, NZD 160,000 funds, 'not a pathway to residence', needs an adult child sponsor, so not an independent route); remote work on a visitor visa (since 27 Jan 2025, any visitor visa, no limit, but it is a visitor rule and grants no residence). Absent: digital_nomad (see visitor rule), passive_income, self_employed, job_seeker (none found on the pages read)",
+     "source": "immigration.govt.nz (official, fetched 2026-12): Skilled Migrant Category Resident Visa page and 2026 changes page; Temporary Retirement Visitor Visa page (immigration.govt.nz/visas/temporary-retirement-visitor-visa); news centre 'Investor category' page for Active Investor Plus; Parent Boost news page; 'Working remotely on a visitor visa' page. FX NZD per USD 1.862517 (open.er-api.com, 2026-12-22). investor entries: (1) Business Investor Work Visa (immigration.govt.nz/visas/business-investor-work-visa, fetched 2026-12): NZD 1,000,000 in an established business, stored at NZD 1,000,000 = USD 536908, plus NZD 500,000 reserve funds (USD 268454, not stored), 3 years of business experience, applicant aged 55 or younger (age cap, not a minimum, so min_age null), up to 4 years, Business Investor Resident Visa after 3 years (12 months with NZD 2,000,000), leads_to_pr true; (2) Active Investor Plus below, no age cap. work_permit: SMC resident visa (skilled job, accredited employer, three pathways, residence indefinitely) and AEWV work route; no money threshold, min_age null (one INZ page says 55 or younger, the 2026 changes page sets no age limit for the main applicant, left null), leads_to_pr true. investor (second entry, the higher amount): Active Investor Plus resident visa since the 1 April 2025 changes, Growth NZD 5,000,000 (3 years) or Balanced NZD 10,000,000 (5 years), English requirement removed, stored at the lowest, NZD 5,000,000 = USD 2684539, leads_to_pr true (resident visa). retirement: Temporary Retirement Visitor Visa, age 66+, NZD 750,000 invested for 2 years, income NZD 60,000 a year (USD 2685 a month), NZD 500,000 maintenance funds (USD 268454), up to 2 years, no residence pathway on the page, leads_to_pr false. study: student visa, presumed (rule), leads_to_pr false. Not stored: Parent Boost Visitor Visa (5 year visitor visa for parents of NZ citizens or residents, NZD 160,000 funds, 'not a pathway to residence', needs an adult child sponsor, so not an independent route); remote work on a visitor visa (since 27 Jan 2025, any visitor visa, no limit, but it is a visitor rule and grants no residence). Absent: digital_nomad (see visitor rule), passive_income, job_seeker (none found on the pages read), self_employed (Entrepreneur Resident Visa page, fetched 2026-12: needs 6 months of self-employment in NZ on a current Entrepreneur Work Visa, or 2 years running your own NZ business on another visa that allows self-employment; the Entrepreneur Work Visa page says it is closed to new applications, so a new arrival has no open way in)",
      "tier": "B"
     },
     "sanctions_daily_life": {
