@@ -11,6 +11,12 @@
   "branch": "semitic",
   "script": "arabic"
  },
+ "ay": {
+  "name": "Aymara",
+  "family": "aymaran",
+  "branch": "aymaran",
+  "script": "latin"
+ },
  "az": {
   "name": "Azerbaijani",
   "family": "turkic",
@@ -149,6 +155,18 @@
   "branch": "romance",
   "script": "latin"
  },
+ "gn": {
+  "name": "Guarani",
+  "family": "tupian",
+  "branch": "tupi_guarani",
+  "script": "latin"
+ },
+ "gyn": {
+  "name": "Guyanese Creole",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
  "ha": {
   "name": "Hausa",
   "family": "afro_asiatic",
@@ -166,6 +184,12 @@
   "family": "indo_european",
   "branch": "indo_aryan",
   "script": "devanagari"
+ },
+ "hns": {
+  "name": "Sarnami Hindustani",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "latin"
  },
  "hr": {
   "name": "Croatian",
@@ -220,6 +244,12 @@
   "family": "japonic",
   "branch": "japonic",
   "script": "japanese"
+ },
+ "jiv": {
+  "name": "Shuar",
+  "family": "jivaroan",
+  "branch": "jivaroan",
+  "script": "latin"
  },
  "jv": {
   "name": "Javanese",
@@ -383,6 +413,12 @@
   "branch": "romance",
   "script": "latin"
  },
+ "qu": {
+  "name": "Quechua",
+  "family": "quechuan",
+  "branch": "quechuan",
+  "script": "latin"
+ },
  "rm": {
   "name": "Romansh",
   "family": "indo_european",
@@ -442,6 +478,12 @@
   "family": "indo_european",
   "branch": "slavic",
   "script": "cyrillic"
+ },
+ "srn": {
+  "name": "Sranan Tongo",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
  },
  "sv": {
   "name": "Swedish",

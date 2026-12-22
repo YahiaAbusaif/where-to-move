@@ -1877,6 +1877,39 @@
     "lon": -58.3819
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Argentina Visa Law 'Forming SAS SRL company in Argentina foreign founder' (2026-12-17, fetched 2026-12): SAS needs 1 or more shareholders and permits 100% foreign shareholding; one administrator with local standing and a local legal address are needed, not a partner",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1131,
      "date": "2026-12",
@@ -1891,12 +1924,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -94.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Argentina foreign ministry naturalization page esuec.cancilleria.gob.ar/en/node/42378 (fetched 2026-12): naturalization does not entail renunciation or loss of any other citizenship under Argentine law. Older UNHCR/Refworld note (1997 research) says renounce, outdated",
+     "tier": "A"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Argentina for foreigners 2026' (2026-09-12, fetched 2026-12): foreigners buy urban homes freely in their own name; only rural land (Law 26.737, 15% cap, repeal by DNU 70/2023 cleared by Supreme Court 2026-09-29 on standing, Rio Times 2026-09-30) and border zones have limits. Free for ordinary homes",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -1926,12 +1986,137 @@
      "tier": "A",
      "data_year": 2024
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Argentina foreign ministry naturalization page esuec.cancilleria.gob.ar/en/node/42378 (fetched 2026-12) and Rio Times 'Argentina residency for foreigners 2026' (fetched): 2 years of uninterrupted residence (Ley 346, restated by DNU 366/2025, which the Cámara Nacional Electoral declared null on 2026-06-30, appeal pending; the 2 year rule is unchanged either way). Residence counts from arrival, so 2 total, no PR step first",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 68.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Argentina residency for foreigners 2026' (updated 2026-11-08, fetched 2026-12) and Argentina Visa Law 'Decree 366/2025 immigration reform' (fetched 2026-12): temporary residents become eligible for permanent residence after 3 years (2 years for Mercosur nationals), with at least half the term spent in Argentina, no absence of 6+ months and enough income. Permanent residence has no renewal conditions, so it is renewed as of right. No official DNM PR page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Rio Times 'Argentina residency for foreigners 2026' (updated 2026-11-08, fetched 2026-12) and Argentina Visa Law 'Decree 366/2025 immigration reform' (fetched 2026-12): temporary residents become eligible for permanent residence after 3 years (2 years for Mercosur nationals), with at least half the term spent in Argentina, no absence of 6+ months and enough income. Permanent residence has no renewal conditions, so it is renewed as of right. No official DNM PR page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.79,
+      "none": 0.19,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1179,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1179,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 922,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Argentina official procedure pages argentina.gob.ar/node/38331 and /node/152615 (rentista and pensionado, 5 SMVM, 'residencia temporaria hasta 3 años', no date shown), Disposición 1732/2023 (Art 2 and 5, five SMVM, argentina.gob.ar/normativa/nacional/norma-384788), Papelea 'inversionista' procedure page (updated 2025-03-06, fetched), Rio Times 'Argentina residency for foreigners 2026' (updated 2026-11-08, fetched), Argentina Visa Law digital nomad page (fetched). FX: x-rates.com USD table, Dec 22 2026 10:30 UTC, 1 USD = 1,627.46 ARS. retirement: pensionado, pension of 5 SMVM a month, SMVM ARS 383,800 (Rio Times Sep 2026, so ARS 1,919,000) = USD 1,179, leads_to_pr true (temporary residence counts toward PR, Rio Times). passive_income: rentista, same 5 SMVM from assets (USD 1,179), leads_to_pr true. investor: inversionista, ARS 1,500,000 in a productive activity = USD 922 (figure not updated since 2017 per guides, still on the procedure page), leads_to_pr true. digital_nomad: transitory 180 days plus one extension, no fixed income minimum (Argentina Visa Law: 'no fixed dollar minimum'), only nationals visa-exempt for tourism, does not count toward PR, leads_to_pr false. work_permit and study: presumed (rule). Absent: self_employed (no separate route found on pages read, autónomo work sits under the work category), job_seeker (none found). Mercosur residence agreement (nationals of UY BR PY BO CL PE EC CO VE GY SR get 2 year temporary residence with no income test and PR after 2 years) depends on nationality and is not stored as a route",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.6,
@@ -1940,12 +2125,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 27.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 7.1,
@@ -1967,6 +2164,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "ARG"
@@ -5003,6 +5212,39 @@
     "lon": -68.1333
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept 2019 Investment Climate Statement for Bolivia on ecoi.net (fetched 2026-12): foreign and domestic private entities may establish and own businesses, no general cap; limits only for national security matters, broadcasting (25%) and strategic natural resources. Old page (2019), no 2026 law firm page found; Rio Times 'Investing in Bolivia 2026' says foreigners can own companies",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12): no armed conflict on Bolivian territory, only a transit role in the regional drug trade (Brazilian drug war entry, under 100 deaths a year); no state based conflict or armed group holds territory",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 977,
      "date": "2026-12",
@@ -5017,12 +5259,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Bolivian nationality law' (fetched 2026-12): Supreme Decree 27698 of 2004 made dual nationality acceptable in Bolivia; the page does not treat naturalized citizens separately, so the general rule is applied",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Bolivia for foreigners 2026' (2026-09-08, updated 2026-09-16, fetched 2026-12): foreigners buy urban property on the same terms as citizens; Art 262 of the Constitution bars foreigners from the 50 km border strip, and direct purchase of rural land is in principle forbidden. Free for an urban home. The page notes no official page confirms the wording",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -5052,6 +5320,50 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.85,
+       "official": true
+      },
+      {
+       "code": "qu",
+       "share": 0.2,
+       "official": true
+      },
+      {
+       "code": "ay",
+       "share": 0.15,
+       "official": true
+      },
+      {
+       "code": "gn",
+       "share": 0.05,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Ley 370 Art 41 on Lexivox (fetched 2026-12): 3 continuous years of permanence in the country, will to naturalize, lawful activity (2 years with a Bolivian spouse or children, Art 42); Rio Times 'Bolivia visa residency' (2026-09-06, fetched) agrees, 3 years plus history test and Spanish. The 3 years count from legal residence, no PR step first, so 3 total. The Rio Times note of a possible cut to 2 years has no regulation",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 62.7,
      "date": "2026-12",
@@ -5059,12 +5371,102 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Bolivia Ley 370 de Migración, Art 31, text on Lexivox lexivox.org/norms/BO-L-N370.xhtml (fetched 2026-12): permanent residence needs at least 3 years of prior residence and an express request; Rio Times 'Investing in Bolivia 2026' (2026-09-18, fetched) agrees, 3 years of temporary residence. Permanent residence has no income or job condition, so it is renewed as of right. Lexivox shows the original 2013 text (later amended by Laws 997 and 1067), no DIGEMIG page fetched",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Bolivia Ley 370 de Migración, Art 31, text on Lexivox lexivox.org/norms/BO-L-N370.xhtml (fetched 2026-12): permanent residence needs at least 3 years of prior residence and an express request; Rio Times 'Investing in Bolivia 2026' (2026-09-18, fetched) agrees, 3 years of temporary residence. Permanent residence has no income or job condition, so it is renewed as of right. Lexivox shows the original 2013 text (later amended by Laws 997 and 1067), no DIGEMIG page fetched",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.94,
+      "none": 0.04,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 400,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Bolivia Ley 370 Arts 28 to 31, 41 and 48 on Lexivox (temporary residence for study, work, health or family; paid work either self-employed or as employee) and Rio Times 'Bolivia visa residency' (2026-09-06), 'Retire in Bolivia 2026' (2026-11-08), 'Investing in Bolivia 2026' (2026-11-08), all fetched 2026-12. Bolivia sets no FX conversion here, amounts are quoted in USD. passive_income: no rentista or pensioner category exists in law (Rio Times), applicants file a sworn solvency declaration; the Rio Times 'Bolivia visa residency' page quotes USD 400 a month or USD 5,000 in savings from four months of statements, while 'Retire in Bolivia' says no published figure exists and the USD 300 sometimes quoted has no instrument, so USD 400 is stored as unofficial, hence tier C. Time on temporary residence counts toward PR after 3 years, leads_to_pr true. self_employed: independent work temporary residence (Art 48, Rio Times), no threshold published, leads_to_pr true. work_permit: temporary work residence (Ley 370 Art 30), leads_to_pr true. study: temporary study residence up to 3 years, 'does not lead directly to permanent residence' (Rio Times), leads_to_pr false. Absent: investor (no investor visa or published minimum, Rio Times), digital_nomad (no category, Rio Times), job_seeker (none in Ley 370). Mercosur residence agreement (2 year temporary residence, Rio Times) depends on nationality and is not stored",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 23.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.0,
@@ -5086,6 +5488,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BOL"
@@ -5098,6 +5512,39 @@
     "lon": -47.8828
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Doing business in Brazil 2026' (published 2026-05-26, fetched 2026-12): 100% foreign ownership generally allowed for LTDA and SLU, no Brazilian partner required; needs a CPF and a Brazil-resident procurador. Exceptions for rural land, broadcasting, financial services, aviation and some healthcare",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12): Brazilian drug war entry, conflict category 100 to 999 deaths, 130+ in 2025. Rule applied: organized crime and gang violence where the state holds the capital and runs normally is at most tension, and crime is scored by homicide_rate; no armed group displaces the state, so none",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1155,
      "date": "2026-12",
@@ -5112,12 +5559,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -7.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Global Citizen Solutions 'Brazil dual citizenship' (updated 2026-10-14, fetched 2026-12): Brazil allows dual citizenship and naturalizing foreigners are not asked to renounce; Decreto 9.199 Art 249 (planalto.gov.br, fetched) loses Brazilian nationality only in two narrow cases, and Constitutional Amendment 131/2023 (per search results) widened this",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Ribeiro Cavalcante 'Foreigners buying property in Brazil 2026' (published 2026-05-24, updated 2026-12-02, fetched 2026-12): foreigners buy urban homes in their own name with only a CPF, no visa or local partner; rural land has area limits (Law 5.709/1971, 3 modules without authorisation) and property within 150 km of the border needs National Defence Council assent. Free for an ordinary home",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -5147,12 +5620,123 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "pt",
+       "share": 0.99,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Lei 13.445/2017 Art 65 and Decreto 9.199/2017 Arts 233 and 221 (planalto.gov.br, fetched 2026-12): 4 years of residence immediately before applying, Portuguese and no conviction, but Art 221 counts only periods of indefinite-term residence. Total from arrival = about 2 years to indefinite term (Art 142) plus 4 = 6. Migalhas (2026-06-16, fetched) says the TRF-3 is divided on whether Art 221 binds, and Rio Times (2026-12-22) and Global Citizen Solutions (2026-10-14), both fetched, quote 4 years with no PR step, so 4 would apply if the courts strike Art 221",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 58.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Decreto 9.199/2017 on planalto.gov.br (fetched 2026-12, tier A text), Art 142 paras 2 and 3: residence granted on work or similar grounds lasts up to 2 years, then the authority may renew it or change it to indefinite term ('prazo indeterminado'); Art 151 para 5 lets investors get indefinite term; Migalhas 'Residência por prazo indeterminado no Brasil' (2026-06-16, fetched) says the law sets no minimum and grants are discretionary, and Rio Times 'Brazil immigration visa guide 2026' (2026-12-22, fetched) gives no fixed years. No legal minimum, discretionary, so 2 years is the typical first-permit length (tier C for the years); Mercosur nationals get 2 years then permanent. Indefinite-term residence has no income or job test to keep it, so renewed as of right",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "No legal minimum, discretionary: Decreto 9.199/2017 Art 142 paras 2 and 3 (planalto.gov.br, fetched 2026-12) lets the authority change a first residence of up to 2 years to indefinite term; Migalhas (2026-06-16, fetched) says the law fixes no period. 2 years is the typical wait, not a legal minimum",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.86,
+      "none": 0.09,
+      "other": 0.05
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 1500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 2000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 26562,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Brazil immigration visa guide 2026' (published 2026-04-15, modified 2026-12-22, rules as of 2026-12-10, fetched 2026-12), Decreto 9.199/2017 Arts 142, 146 and 151 (planalto.gov.br, fetched), Global Citizen Solutions Brazil guide (fetched). gov.br/mre consular pages returned a captcha and were not read. FX: x-rates.com USD table, Dec 22 2026 10:30 UTC, 1 USD = 5.647066 BRL. digital_nomad: VITEM XIV, USD 1,500 a month foreign income or USD 18,000 in the bank (stored: income 1,500), 1 year renewable once, does not lead to PR, leads_to_pr false. retirement: VITEM XIV retiree, pension USD 2,000 a month (Rio Times, CNIg Resolution 40/2019), first permit up to 2 years, no page says it leads to PR so leads_to_pr false. investor: three tiers, R$150,000 for technology or startup projects = USD 26,562 (stored, lowest), R$500,000 in a company = USD 88,544, R$1,000,000 in urban real estate (30% less in the North and Northeast, R$700,000) = USD 177,088; Decreto Art 151 para 5 allows indefinite term for investors, leads_to_pr true. work_permit: residence on work grounds, Art 142, can change to indefinite term, leads_to_pr true (presumed, no labour ministry page read). study: Art 146, up to 1 year renewable until the course ends, leads_to_pr false (presumed). Absent: passive_income (no rentista route in pages read), self_employed (none found), job_seeker (none found). Mercosur residence agreement (2 years temporary, convertible to permanent, Decree 6.964/2009 per Rio Times) depends on nationality and is not stored as a route",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.8,
@@ -5161,12 +5745,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 33.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.0,
@@ -5188,6 +5784,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "some",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BRA"
@@ -7387,6 +7995,38 @@
     "lon": -70.65
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Expat.cl 'Starting a business in Chile' (updated 2026-12, fetched 2026-12): foreigners can own 100% of a Chilean company, no local partner and no minimum capital for most structures. Single page, Legal 500 and Chambers excerpts agree but were not fetched",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no Chilean conflict; the Macrozona Sur (Araucanía) Mapuche radical group violence under a state of exception is low level and the state holds all territory, so none",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1279,
      "date": "2026-12",
@@ -7401,12 +8041,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -16.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Chilean nationality law' (fetched 2026-12): Chile allows dual nationality, since 2005 acquiring Chilean nationality has not required giving up another one. The page does not treat naturalized citizens separately, so the general rule is applied",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Chile for foreigners' (2026-09-06, updated 2026-11-08, fetched 2026-12): foreigners including non-residents own real estate under the same rules as citizens; Decree Law 1.939 Art 7 bars only nationals of Argentina, Bolivia and Peru in declared border zones. Free for an ordinary home",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -7436,12 +8102,123 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.99,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Chile for foreigners 2026' (fetched 2026-12): age 18+, valid definitive residence and 5 years of living in Chile, counted from the first temporary permit, so 5 total from arrival including the PR step; Wikipedia 'Chilean nationality law' (fetched) agrees, permanent residence plus 5 years continuous residence",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 68.6,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Chile for foreigners 2026' (as of 2026-09-20, fetched 2026-12): residencia definitiva needs at least 24 months of temporary residence for applications filed after 2022-05-14, 12 months in some cases (pension, investment, family), more with absences or low income. Definitive residence has no income or job condition, so it is renewed as of right. No SERMIG definitive residence page fetched, so B",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Chile for foreigners 2026' (as of 2026-09-20, fetched 2026-12): residencia definitiva needs at least 24 months of temporary residence for applications filed after 2022-05-14, 12 months in some cases (pension, investment, family), more with absences or low income. Definitive residence has no income or job condition, so it is renewed as of right. No SERMIG definitive residence page fetched, so B",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.7,
+      "none": 0.27,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 500000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "SERMIG pages for retired and leasers (rentistas) and for investors, serviciomigraciones.cl/en/residencia-temporal-permit/subcategories (fetched 2026-12), and Rio Times 'Residency in Chile for foreigners 2026' (as of 2026-09-20, fetched). Amounts are quoted in USD, no FX needed. retirement and passive_income: subcategory 11, pension or passive income 'sufficient for basic needs', SERMIG publishes no minimum and no age; USD 1,000 a month is the low end of a private guide's practice estimate (USD 1,000 to 1,500, Rio Times), stored as unofficial, hence tier C. Both lead to PR (12 month reduced wait for pensions and investments, Rio Times), leads_to_pr true. investor: subcategory 13, legal representative or senior manager investing at least USD 500,000 (SERMIG), leads_to_pr true. work_permit: subcategory 2, 2 years renewable in 2 year blocks (Rio Times), leads_to_pr true. study: subcategory 3 (Rio Times), leads_to_pr false (no page says it counts). Absent: digital_nomad (Rio Times: no dedicated visa, remote workers enter as tourists), self_employed (no route found), job_seeker (not covered in pages read). Mercosur residence agreement (nationals of member and associated states) depends on nationality and is not stored as a route",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.1,
@@ -7450,12 +8227,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 20.8,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 9.0,
@@ -7477,6 +8266,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "CHL"
@@ -7877,6 +8678,39 @@
     "lon": -74.0817
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "ProColombia 'Legal Guide to Doing Business in Colombia' chapter 3, investincolombia.com.co 2025-07 (fetched 2026-12, text read with a PDF reader): foreign investors do not need a local partner, with few exceptions the entire equity of a legal entity can be foreign-owned, and sole-shareholder vehicles are allowed",
+     "tier": "A"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12): Colombian conflict, 2,293 deaths in 2025 and 1,966 in 2026 so far (band 1,000 to 9,999); CERAC via El Tiempo (2025-04-15, fetched) counts 842 conflict homicides in 2024 and 1,446 cases in the 12 months to March 2025; HRW 'Armed groups' abuses continue in border areas' (2026-11-23, fetched): ELN and FARC dissidents fight for control of Catatumbo, over 100,000 displaced since early 2025. Rule applied: armed groups that hold territory and displace populations count, and the tallies exceed 1,000 deaths in 12 months, although Bogota and the state run normally. Uncertain: the lower CERAC calendar count (about 850) would give tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1027,
      "date": "2026-12",
@@ -7891,12 +8725,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -8.9,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Cancillería 'Nationality' page cancilleria.gov.co/en/nationality (fetched 2026-12): Colombian nationality is not lost on acquiring another and no renunciation is required of the other nationality; Ley 2332 Art 9 (fetched) lists no renunciation among the naturalization requirements. The Cancillería page is about Colombians abroad, so the foreign applicant rule is inferred from the Ley 2332 requirement list",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Investing in Colombia 2026' (published 2026-09-12, updated 2026-12-21, fetched 2026-12): foreigners can generally buy property without a nationality-based restriction; Premier Casa 'Colombia foreign investment law' (fetched) says national treatment and sale proceeds can be repatriated. Foreign real estate purchases must be registered with the central bank",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -7926,12 +8786,141 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.99,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Ley 2332 de 2023 Art 9 (Función Pública Gestor Normativo, fetched 2026-12, official text): 5 continuous years of domicile counted from the issue date of the resident (R) visa, cut to 2 years with a Colombian spouse, partner or children, or reciprocity; a resident visa is required to apply. The R visa itself needs 5 years on an M visa (Rio Times, Colombia Move), so total from arrival = 5 + 5 = 10 (2 + 5 = 7 for Mercosur and Andean M holders). Cancillería nationality page returned 403",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 48.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Colombia for foreigners 2026' (updated 2026-11-08, fetched 2026-12) and Colombia Move 'Colombia visas' (verified 2026-11-23, fetched): only M visa time counts toward the R (resident) visa, 5 years for most categories (pensioners, investors, workers, business owners), 3 years for spouses of Colombians, 2 years for parents of Colombian children and Mercosur/Andean nationals. Nomad and rentista V visas do not count. Both pages are commercial or press, the Cancillería pages returned 403, so B. The pages do not state renewal conditions of the R visa, it is taken as indefinite residence (Ley 2332 Art 9 requires a resident visa for citizenship)",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Colombia for foreigners 2026' (updated 2026-11-08, fetched 2026-12) and Colombia Move 'Colombia visas' (verified 2026-11-23, fetched): only M visa time counts toward the R (resident) visa, 5 years for most categories (pensioners, investors, workers, business owners), 3 years for spouses of Colombians, 2 years for parents of Colombian children and Mercosur/Andean nationals. Nomad and rentista V visas do not count. Both pages are commercial or press, the Cancillería pages returned 403, so B. The pages do not state renewal conditions of the R visa, it is taken as indefinite residence (Ley 2332 Art 9 requires a resident visa for citizenship)",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.92,
+      "none": 0.06,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 1525,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1525,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 5084,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 50836,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Colombia for foreigners 2026' (updated 2026-11-08), Colombia Move 'Colombia visas' (verified 2026-11-23) and search excerpt of Resolución 5477 (all fetched or read 2026-12; Cancillería pages returned 403). FX: x-rates.com USD table, Dec 22 2026 10:30 UTC, 1 USD = 3,444.23 COP; SMMLV 2026 = COP 1,750,905 (Decree 0159 of 2026-02-19, Rio Times) = USD 508. digital_nomad: V visa, 3 SMMLV = COP 5,252,715 = USD 1,525 a month, up to 2 years, does not count toward R, leads_to_pr false. retirement: M pensionado, lifelong pension of 3 SMMLV = USD 1,525 a month, up to 3 years, 5 years to R, leads_to_pr true. passive_income: V rentista, 10 SMMLV = COP 17,509,050 = USD 5,084 a month, up to 2 years, does not count toward R, leads_to_pr false (rentista as an M visa was not found on the pages). investor: tiers, M business owner or partner 100 SMMLV = COP 175,090,500 = USD 50,836 (stored, lowest, Colombia Move only), M real estate 350 SMMLV = COP 612,816,750 = USD 177,926, M foreign direct investment above 650 SMMLV = USD 330,433 (Rio Times); 5 years to R, leads_to_pr true. self_employed: M for independent professionals and business owners, no income test given, 5 years to R, leads_to_pr true. work_permit: M work visa, no income test, 5 years to R, leads_to_pr true. study: presumed (rule), leads_to_pr false. Absent: job_seeker (Rio Times does not cover it, none found). The Council of State lifted its provisional suspension of the SMMLV based thresholds on 2026-07-17, merits ruling pending. Mercosur and Andean nationals get an M visa that reaches R in 2 years, a nationality based route not stored",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.0,
@@ -7940,12 +8929,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 20.4,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 8.3,
@@ -7967,6 +8968,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "COL"
@@ -10748,6 +11761,39 @@
     "lon": -78.5125
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Biz Latin Hub 'Starting a business in Ecuador' (published 2020-11-10, updated 2023-07-28, fetched 2026-12): a business can be 100% foreign-owned by legal entities or individuals, a local legal representative must reside in Ecuador. Chambers Doing Business 2026 (search excerpt: no general foreign investment approval regime) could not be fetched, timeout. Dated page, B",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "ACLED 'Ecuador's Noboa declared war on 22 gangs' (2025-06-03, fetched 2026-12): on 2024-01-09 Noboa declared an 'internal armed conflict' and named 22 gangs terrorist organizations, but the Constitutional Court ruled Ecuador did not meet the criteria for an internal armed conflict; gangs hold neighbourhoods in over 150 of 222 municipalities and ran prisons until the military took them over, but they have not displaced the state. ACLED reports a 2023 homicide rate of 44.5 per 100,000 and over 1,300 gang violence events in January to May 2025. Rule applied: organized crime and gang violence where the state holds the capital and runs normally is at most tension (Quito functions normally); crime itself is scored by homicide_rate",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1104,
      "date": "2026-12",
@@ -10762,12 +11808,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "gob.ec MREMH naturalization procedure (updated 2024-03-06, fetched 2026-12): lists no requirement to renounce the original nationality, status stays valid unless the person asks to renounce Ecuadorian nationality; Constitution Art 8 admits dual nationality (per a UNHCR archive note seen in search results, not fetched). Wikipedia 'Ecuadorian nationality law' (fetched) says dual nationality dates from the 1995 Constitution and does not address naturalized citizens, so B not A",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Ecuador for foreigners 2026' (published 2026-09-09, updated 2026-09-16, fetched 2026-12): foreigners acquire real estate with the same formalities as nationals and in their own name in Quito, Cuenca, Guayaquil and main coastal cities; land within 20 km of the Colombian or Peruvian border needs authorisation. Free for an ordinary home",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -10797,12 +11869,142 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "qu",
+       "share": 0.05,
+       "official": true
+      },
+      {
+       "code": "jiv",
+       "share": 0.05,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "gob.ec MREMH 'Obtención de nacionalidad ecuatoriana por carta de naturalización' (last updated 2024-03-06, fetched 2026-12, official): foreigners with a permanent residence visa and at least 3 years of regular continuous residence with it (Ley Orgánica de Movilidad Humana Arts 70 to 72). Permanent residence follows 21 months of temporary residence (Rio Times), so total from arrival = 21 months + 3 years = 4.75, stored as 5. Wikipedia 'Ecuadorian nationality law' (fetched) says about 5 years total",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 54.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Ecuador for foreigners 2026' (published 2026-09-21, updated 2026-11-08, fetched 2026-12): apply for permanent residence after more than 21 months of temporary residence (stored as 2 whole years); the permanent cédula is valid 10 years with no expiry of the status, no income test. Permanent residence has no renewal condition, renewed as of right. Official gob.ec rentista page (updated 2024-12-31, fetched) does not mention PR, so the 21 months rests on one press page and a search summary, tier B",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Ecuador for foreigners 2026' (published 2026-09-21, updated 2026-11-08, fetched 2026-12): apply for permanent residence after more than 21 months of temporary residence (stored as 2 whole years); the permanent cédula is valid 10 years with no expiry of the status, no income test. Permanent residence has no renewal condition, renewed as of right. Official gob.ec rentista page (updated 2024-12-31, fetched) does not mention PR, so the 21 months rests on one press page and a search summary, tier B",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.91,
+      "none": 0.07,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 1500,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 50000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Residency in Ecuador for foreigners 2026' (updated 2026-11-08) and 'Retire in Ecuador 2026' (updated 2026-09-16), gob.ec MREMH rentista procedure (3 SBU a month, USD 250 more per dependant, 2 year visa, updated 2024-12-31), Extra.ec on Executive Decree 538 (all fetched 2026-12). All amounts are in USD, no FX needed. The basic wage (SBU) is USD 482 in 2026 but Executive Decree 538, signed 2026-11-23, sets it at USD 500 from 2027-01-01, so the thresholds that apply to someone moving now are stored at 500: 3 SBU = USD 1,500 (USD 1,446 at 482), 100 SBU = USD 50,000 (USD 48,200 at 482). retirement: jubilado, pension of 3 SBU a month = USD 1,500, no age stated, temporary visa up to 2 years then PR after more than 21 months, leads_to_pr true. passive_income: rentista, 3 SBU = USD 1,500, leads_to_pr true. digital_nomad: treated as a rentista visa for remote work, 3 SBU for the 3 months before applying = USD 1,500, same 2 year temporary visa, leads_to_pr true (Rio Times: all four routes start with a temporary residence visa and reach PR after 21 months). investor: 100 SBU = USD 50,000 in deposits held 730 days, real estate or company shares, leads_to_pr true. work_permit and study: presumed (rule), no page read, leads_to_pr false. Absent: self_employed (Ecuador has a professional visa, Rio Times does not cover it, not stored), job_seeker (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.0,
@@ -10811,12 +12013,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 21.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -10838,6 +12052,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "ECU"
@@ -14761,6 +15987,38 @@
     "lon": -58.1508
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate Statement for Guyana on ecoi.net (2019 edition, fetched 2026-12): foreign and domestic firms may establish and own businesses, no discrimination under the Investment Act, national treatment except some mining operations. Dated page, no 2026 law firm page fetched (EY Guyana guide returned an image only)",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "France 24/AFP 'Guyana urges Venezuela at UN to respect ICJ's ruling on Essequibo' (2026-09-24, fetched 2026-12): open territorial dispute over Essequibo (more than two thirds of Guyana), ICJ merits heard 2026-05, ruling expected early 2027, Venezuela does not recognize the court's jurisdiction; no military incidents reported and the leaders pledged not to use force. Rule applied: a serious open territorial conflict is tension; no armed conflict on Guyanese territory (Wikipedia 'List of ongoing armed conflicts' lists none for Guyana)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1173,
      "date": "2026-12",
@@ -14775,12 +16033,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "DualCitizenship.com 'Guyana' (fetched 2026-12): Guyana allows dual citizenship; CitizenX (fetched) says dual citizenship is permitted with limits on public office; Wikipedia 'Guyanese nationality law' (fetched) notes Art 46(1) can revoke the citizenship of a Guyanese who voluntarily acquires another nationality, which concerns citizens, not naturalizing foreigners. No official page fetched",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "US Commerce trade.gov 'Guyana real estate' market intelligence (2024-09-25, fetched 2026-12): foreign individuals and companies can own land in Guyana; US State Dept Investment Climate Statement on ecoi.net (fetched) says foreign and domestic investors have the same rights to purchase and lease land under the Status of Aliens Act. About 85% of land is state owned and goes through the Lands and Surveys Commission",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -14810,12 +16095,121 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "en",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "gyn",
+       "share": 0.9,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "CitizenX 'Guyana citizenship investment' (2026-11-30, fetched 2026-12) and Wikipedia 'Guyanese nationality law' (fetched): ordinary residence throughout the 7 years before applying (5 for Commonwealth or Irish nationals registering), Minister of Home Affairs discretion, oath of allegiance; DualCitizenship.com (fetched) agrees on 7. Guyana Times summary of the Home Affairs ministry (search excerpt) also says 7. No PR step first, so 7 total. Discretionary but open, no page shows grants are nil",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 69.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No defined permanent residence route found for foreigners: Wikipedia 'Guyanese nationality law' (fetched 2026-12) says the law does not define a permanent residence programme, Biz Latin Hub 'Guyana investment visa' (fetched) says PR follows unspecified 'standard immigration processes' and the investor visa gives no direct path, CitizenX 'Guyana citizenship investment' (published 2026-11-30, fetched) gives no PR requirements. A UNHCR archive snippet (1993, not fetched) said Guyana has no uniform PR system. No Ministry of Home Affairs page was found or fetched, so tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No defined permanent residence route found for foreigners: Wikipedia 'Guyanese nationality law' (fetched 2026-12) says the law does not define a permanent residence programme, Biz Latin Hub 'Guyana investment visa' (fetched) says PR follows unspecified 'standard immigration processes' and the investor visa gives no direct path, CitizenX 'Guyana citizenship investment' (published 2026-11-30, fetched) gives no PR requirements. A UNHCR archive snippet (1993, not fetched) said Guyana has no uniform PR system. No Ministry of Home Affairs page was found or fetched, so tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.64,
+      "hindu": 0.25,
+      "muslim": 0.07,
+      "none": 0.02,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 2000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Guyana digital nomad visa' (2026-07-06), Biz Latin Hub 'Guyana investment visa' (fetched, undated, (c) 2026), CitizenX (2026-11-30), all fetched 2026-12. No official Guyanese immigration page could be found, the Ministry of Foreign Affairs pages list entry rules only. Amounts are in USD, no FX needed. digital_nomad: launched 2025, proof of income of about USD 2,000 a month (Rio Times, single page, duration not stated), no PR path stated, leads_to_pr false. investor: investor visa valid 1 to 5 years, renewable while the investment continues, no minimum amount published (stored null, so tier C), Biz Latin Hub: 'no direct path' from investor status to citizenship, leads_to_pr false. work_permit: employer sponsored permit up to 3 years, renewable (CitizenX; Fragomen excerpt), leads_to_pr false (no PR path found). study: presumed (rule). Absent: retirement and passive_income (no such visa found, a remigrant scheme exists for returning Guyanese only), self_employed (none found), job_seeker (none found)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 1.5,
@@ -14824,12 +16218,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 9.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 12.0,
@@ -14851,6 +16257,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "many",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "GUY"
@@ -30685,6 +32103,39 @@
     "lon": -77.0375
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Chambers 'Investing In Peru 2026' law and practice (fetched 2026-12): Legislative Decree 662 allows up to 100% foreign ownership, no general FDI screening, nearly all activities open except some security-linked sectors",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12): Peruvian conflict (Shining Path remnants, VRAEM) is a skirmish category, 47 deaths in 2025 and 44 in 2026, far below 1,000; the Brazilian drug war entry names Peru as a transit country only. Organized crime and extortion in Lima are scored by homicide_rate, the state holds the capital, so none",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1351,
      "date": "2026-12",
@@ -30699,12 +32150,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -2.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Peruvian nationality law' (fetched 2026-12): Peru allows people to have multiple citizenships and the page mentions no renunciation requirement; Ley 32421 Art 17 (El Peruano, fetched) lists no renunciation among naturalization requirements. No official page states the rule for naturalized foreigners directly",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Peru for foreigners 2026' (published 2026-09-09, updated 2026-09-16, fetched 2026-12): foreigners buy on the same terms as citizens, no residency needed; only the 50 km border strip is closed (Constitution Art 71), unless a supreme decree declares public necessity. Free for an ordinary home",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -30727,12 +32204,133 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "qu",
+       "share": 0.15,
+       "official": true
+      },
+      {
+       "code": "ay",
+       "share": 0.05,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Ley 32421 Nueva Ley de Nacionalidad, Art 17 (El Peruano, published 2025-08-15, text fetched 2026-12): 5 years of continuous legal migratory residence immediately before applying, plus lawful annual income of 10 UIT, Peruvian presidential grant. Takes effect the day after its reglamento, which was due 2026-05-05 and I found no publication, so the old Ley 26574 rule (2 years of residence, per Rio Times and Migraciones snippets) may still apply; 5 stored as the rule that will bind someone moving now. Wikipedia 'Peruvian nationality law' (fetched) also says 5 years as of 2025. Residence counts from arrival, no PR step first, so 5 total",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 56.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Expat.com 'Cambio de calidad migratoria en Perú' (updated 2026-07-27, fetched 2026-12): permanent residence is requested after 3 consecutive years as a resident worker, investor, researcher or member of a religious community, not automatic, no absence over 183 consecutive days in 365; Biz Latin Hub 'Residencia permanente en Perú' (2019, fetched) also says 3 years on a temporary visa. Two secondary pages agree on 3 years, no official Migraciones page could be fetched (gob.pe returned 418). The permanent carné lasts 5 years against 4 for residents and carries no income or job test, so it is renewed as of right",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "Expat.com 'Cambio de calidad migratoria en Perú' (updated 2026-07-27, fetched 2026-12): permanent residence is requested after 3 consecutive years as a resident worker, investor, researcher or member of a religious community, not automatic, no absence over 183 consecutive days in 365; Biz Latin Hub 'Residencia permanente en Perú' (2019, fetched) also says 3 years on a temporary visa. Two secondary pages agree on 3 years, no official Migraciones page could be fetched (gob.pe returned 418). The permanent carné lasts 5 years against 4 for residents and carries no income or job test, so it is renewed as of right",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.91,
+      "none": 0.07,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Expat.com 'Cambio de calidad migratoria en Perú' (updated 2026-07-27), Rio Times 'Peru visa residency' (published 2026-09-06, updated 2026-09-08) and 'Retire in Peru 2026' (2026-09-11), Biz Latin Hub permanent residence guide (2019), all fetched 2026-12; Migraciones gob.pe pages returned 418 and were not read. USD amounts need no FX; Wise mid-market USD/PEN page, fetched 2026-12-22, 1 USD = 3.4743 PEN for the soles figures. passive_income: rentista residente, net permanent income USD 1,000 a month from abroad via an SBS-supervised bank (Rio Times quoting the Peruvian consulate, Jan 2026; USD 500 per dependant removed by DL 1350), no right to work, permit 'not subject to renewal'. retirement: the same visa, pensions count as permanent income (Expat.com), USD 1,000 a month, no age stated. Both stored leads_to_pr false: the 2026 Expat.com list of PR qualifiers (worker, investor, researcher, religious) leaves out rentista, although Biz Latin Hub 2019 lists rentista PR requirements. investor: resident investor, no minimum published (Expat.com, Rio Times), Biz Latin Hub 2019 quotes up to PEN 500,000 (about USD 143,900); stored null, so tier C. leads_to_pr true. work_permit: trabajador residente, contract over one year, 365 days extendable, leads_to_pr true. study: calidad de formación, leads_to_pr false (presumed). Absent: digital_nomad (a nomad visa was legislated in 2023 but no page read shows it operating), self_employed (Expat.com: Peru has no specific freelancer visa, only temporary worker), job_seeker (none found)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.8,
@@ -30741,12 +32339,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 16.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.1,
@@ -30768,6 +32378,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PER"
@@ -32356,6 +33978,38 @@
     "lon": -57.6344
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate Statement for Paraguay on ecoi.net (undated older edition, fetched 2026-12): foreign businesses are not legally required to partner with Paraguayans, foreign and domestic entities may own businesses, Law 117/91 gives equal treatment; voting board members must hold legal residence. Chambers 2026 guide returned 502 and a 2026 Rio Times page did not address company ownership",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no Paraguayan conflict; the Brazilian drug war entry names Paraguay as a transit country only. The small EPP rebel group in the north is low level and the state holds all territory. Organized crime is scored by homicide_rate, so none",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 952,
      "date": "2026-12",
@@ -32370,12 +34024,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -10.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Rio Times 'Paraguay visa residency' (fetched 2026-12): Paraguay does not require applicants to give up their first nationality. Single secondary page, no official page fetched",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Paraguay for foreigners 2026' (published 2026-09-10, updated 2026-09-13, fetched 2026-12): foreigners hold freehold title in their own names on the same terms as citizens, no residency needed; limits only on rural land in the 50 km border security zone (Ley 2532/2005) and on INDERT land. Free for an ordinary home",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -32398,12 +34078,128 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.8,
+       "official": true
+      },
+      {
+       "code": "gn",
+       "share": 0.9,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Paraguay visa residency' (fetched 2026-12): citizenship comes 3 years after permanent residence (Constitution Art 148), granted by the Supreme Court, no language test published. Permanent residence needs about 2 years of temporary residence first, so total from arrival = 2 + 3 = 5. Constitution text not fetched",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 68.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Rio Times 'Paraguay visa residency' (2026, fetched 2026-12), VisaAtlas 'Paraguay permanent residence' (fetched) and IMI Daily 'Paraguay ties long-term residency to active income' (published 2026-07-12, updated 2026-11-18, fetched): Law 6984/2022 gives a temporary permit of up to 2 years, and permanent residence is a change of category filed in the 3 months before the temporary card expires, so 2 years (none for the Investor Pass, which grants permanent residence directly). DNM Resolution 407/2026 asks for proof of income at that stage. Permanent residence is cancelled only after over 3 years of unjustified absence, so it is renewed as of right. No official DNM page fetched, B",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Rio Times 'Paraguay visa residency' (2026, fetched 2026-12), VisaAtlas 'Paraguay permanent residence' (fetched) and IMI Daily 'Paraguay ties long-term residency to active income' (published 2026-07-12, updated 2026-11-18, fetched): Law 6984/2022 gives a temporary permit of up to 2 years, and permanent residence is a change of category filed in the 3 months before the temporary card expires, so 2 years (none for the Investor Pass, which grants permanent residence directly). DNM Resolution 407/2026 asks for proof of income at that stage. Permanent residence is cancelled only after over 3 years of unjustified absence, so it is renewed as of right. No official DNM page fetched, B",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.96,
+      "none": 0.02,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 70000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Paraguay visa residency' (fetched 2026-12), IMI Daily (published 2026-07-12, updated 2026-11-18), Fragomen 'Paraguay Investor Pass' (2026-05-19) and 'economic solvency requirements' (2026-07-08), VisaAtlas (all fetched). FX: Wise mid-market USD/PYG page, fetched 2026-12-22, 1 USD = 6,213.35 PYG; the investor amount is quoted in USD. Temporary residence under Law 6984/2022 carries no income test, solvency is checked only at the permanent step under DNM Resolution 407/2026 (in force 2026-05-28, files from 2026-07-06) with 12 categories and no published minimum. retirement: pensioner category (no minimum, no age published), temporary then permanent, leads_to_pr true. digital_nomad: remote worker category, work certificate showing foreign income, no minimum published, leads_to_pr true (temporary permit counts toward the permanent change). investor: Investor Pass (Resolution 0283/2026, launched 2026-04-17), permanent residence granted directly for 10 years renewable; USD 70,000 in a productive business with 5 Paraguayan jobs and an approved plan (stored, lowest), USD 150,000 tourism, USD 200,000 real estate or stock market held 2 years (Rio Times notes the director cited USD 150,000 as the floor), leads_to_pr true. work_permit and study: presumed (rule), leads_to_pr false. Absent: passive_income (no rentista visa, real estate owners are only a solvency category at the permanent stage), self_employed (the independent worker solvency category exists at the permanent stage but no separate visa page read), job_seeker (none found). Uruguayan citizens can apply directly for permanent residence under Law 6774/2021 and Mercosur nationals have a nationality based route, not stored",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.9,
@@ -32412,12 +34208,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 15.8,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.8,
@@ -32439,6 +34247,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PRY"
@@ -35937,6 +37757,38 @@
     "lon": -55.1667
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept 2019 Investment Climate Statement for Suriname on ecoi.net (fetched 2026-12): no law limits the percentage of foreign ownership of a private business, no minimum domestic ownership, foreign and domestic entities can own businesses; petroleum is reserved to Staatsolie and FDI approval is screened by ministries and may be discretionary (trade.gov guide, 2024-03-19, fetched). Dated edition",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no Surinamese conflict; the long dormant boundary disputes with Guyana (New River Triangle) and French Guiana are not violent, general knowledge. Organized crime is scored by homicide_rate",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1049,
      "date": "2026-12",
@@ -35951,12 +37803,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american",
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -75.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "EUDO-CIT Report on Citizenship Law: Suriname (2015, fetched 2026-12): dual citizenship is not absolutely precluded, but some naturalization grounds, such as the state-interest decree route, require renouncing the former nationality, and general naturalization requires showing that it does not breach another country's ban on dual nationality (Wikipedia 'Surinamese nationality law', fetched). DualCitizenship.com 'Suriname' (fetched) says 'does not recognize dual citizenship' and that applicants must renounce, so it may be 'no' in practice. Citizens who voluntarily acquire another nationality lose Surinamese nationality (Art 11)",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Rio Times 'Buying property in Suriname for foreigners 2026' (2026-09-27, updated 2026-11-08, fetched 2026-12): a foreigner may buy an existing freehold (eigendom) plot or house in their own name, non-residents may need Foreign Exchange Commission permission, but most land is state land leased (grondhuur) and foreigners generally cannot get new state leases; Jarnias Cyril guide (2026-04-30, fetched) says a non-resident purchase needs ministry approval taking 6 to 12 months. Restricted",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -35979,6 +37858,50 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "nl",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "srn",
+       "share": 0.8,
+       "official": false
+      },
+      {
+       "code": "hns",
+       "share": 0.2,
+       "official": false
+      },
+      {
+       "code": "jv",
+       "share": 0.1,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.25,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Rio Times 'Suriname visa residency' (2026-09-21, updated 2026-11-08, fetched 2026-12) and Wikipedia 'Surinamese nationality law' (fetched): general naturalization needs a five year domicile or main home in Suriname, granted by a legislative Act; the Rio Times page counts 5 years of residence from the start, so 5 total with no PR step first. Discretionary through parliament, EUDO-CIT 2015 report (fetched) says grant statistics are hard to find, so the number of grants is unknown but the route is open",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 76.1,
      "date": "2026-12",
@@ -35986,12 +37909,95 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "VisaAtlas 'Suriname residence permit other foreigners' (fetched 2026-12): Article 15 allows settlement after at least 5 years of lawful principal residence, if conditions are met, through a separate Foreigners Affairs procedure, an initial grant gives no automatic PR; Rio Times 'Moving to Suriname 2026' (2026-10-04, fetched) confirms a separate indefinite residence document list but gives no years. The 5 years rest on one commercial aggregator page and the Minister's discretion applies, so tier C and the years are the typical wait. Indefinite residence carries no renewal test of the earning conditions, so it is renewed as of right (not confirmed on a page)",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "VisaAtlas 'Suriname residence permit other foreigners' (fetched 2026-12): Article 15 allows settlement after at least 5 years of lawful principal residence, if conditions are met, through a separate Foreigners Affairs procedure, an initial grant gives no automatic PR; Rio Times 'Moving to Suriname 2026' (2026-10-04, fetched) confirms a separate indefinite residence document list but gives no years. The 5 years rest on one commercial aggregator page and the Minister's discretion applies, so tier C and the years are the typical wait. Indefinite residence carries no renewal test of the earning conditions, so it is renewed as of right (not confirmed on a page)",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.5,
+      "hindu": 0.22,
+      "muslim": 0.14,
+      "none": 0.06,
+      "other": 0.08
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rio Times 'Suriname visa residency' (2026-09-21) and 'Moving to Suriname 2026' (2026-10-04), VisaAtlas residence permit page, Doing Business Dutch Caribbean (all fetched 2026-12); the Ministry of Justice and Police pages were not found. No fixed income threshold is published for any category (VisaAtlas), so thresholds are null and the tier is C. A general residence permit is granted by the Minister for work, study, family or business, valid up to 2 years renewable, proof of means depends on the basis (employer declaration, business licence, pension statement, bank statements or guarantor, USD 150 fee). work_permit: employer applies for the work permit (USD 100, USD 500 for gold, oil, timber), leads_to_pr true (5 years of lawful residence, VisaAtlas). self_employed: business basis with a business licence, no threshold, leads_to_pr true. study: presumed (rule), leads_to_pr false. Absent: retirement, passive_income, investor and digital_nomad (no such category found on the pages read, a pension statement is only an evidence type), job_seeker (none found). Mercosur and CARICOM favoured status (CARICOM skilled nationals exempt from work permits) depend on nationality and are not stored",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 19.8,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2024",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 7.8,
@@ -36013,6 +38019,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "many",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "SUR"
@@ -40055,28 +42073,35 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Uruguay Ley 16.906 Arts 2 and 3 (text read from the ANCAP copy of the law, fetched 2026-12, official): admission and treatment of foreign investors is the same as for national investors, and investments are admitted without prior authorization or registration. No local partner requirement is mentioned",
+     "tier": "A"
     },
     "climate": {
      "value": [
-      "mild"
+      "mild",
+      "warm_hot"
      ],
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
      "tier": "B"
     },
     "coast": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Wikipedia 'List of ongoing armed conflicts' (fetched 2026-12) lists no Uruguayan conflict, no armed group holds territory; drug related crime is scored by homicide_rate",
+     "tier": "B"
     },
     "cost_single_usd": {
      "value": 1812,
@@ -40098,7 +42123,7 @@
       "western"
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "currency_change_5y_pct": {
@@ -40111,20 +42136,20 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Uruguay allows multiple nationality",
-     "tier": "C"
+     "source": "Global Citizen Solutions 'Uruguay independent means visa' (updated 2026-11-30, fetched 2026-12): acquiring Uruguayan citizenship does not require giving up the original nationality. Single commercial page, no official page fetched",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Pérez del Castillo & Asociados 'Real estate in Uruguay' (2021-04-27, fetched 2026-12): foreign investors can act as natural persons directly and also acquire rural real estate; the page describes no border or coastal limits. Rural land has special rules for foreign state owned buyers (Law 19.283, search excerpt). Dated law firm page. Free for a home",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -40156,30 +42181,30 @@
       },
       {
        "code": "pt",
-       "share": 0.15,
+       "share": 0.1,
        "official": false
       },
       {
        "code": "en",
-       "share": 0.15,
+       "share": 0.1,
        "official": false
       }
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "mountains": {
      "value": false,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
     },
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Uruguay legal citizenship: 5 years single, 3 with family (guides disagree, confirm with DNM)",
-     "tier": "C"
+     "source": "Rio Times 'Uruguay visa residency' (published 2026-09-15, fetched 2026-12) and Global Citizen Solutions (updated 2026-11-30, fetched): legal citizenship after 5 years of continuous legal residence, 3 years with a family constituted in Uruguay, decided by the Corte Electoral, basic Spanish. Residence is permanent from the start, so 5 total from arrival, no PR step to add. The official gub.uy citizenship page returned 404",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 88.4,
@@ -40191,35 +42216,37 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Dirección Nacional de Migración: permanent residence can be requested directly; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "Uruguay gub.uy 'Residencia legal permanente' (last updated 2026-02-19, fetched 2026-12, official): permanent residence is open to any foreigner who intends to settle permanently and shows income sufficient for support (employee, self-employed, business owner, pensioner or retiree proofs), applied for directly with no temporary stage (temporary residence of 6 months to 2 years is the separate route for work, study or Mercosur). Global Citizen Solutions 'Uruguay independent means visa' (updated 2026-11-30, fetched) agrees, permanent residency from day one. The permanent card carries no income re-test, renewed as of right",
+     "tier": "A"
     },
     "pr_years": {
      "value": 0,
      "date": "2026-12",
-     "source": "Permanent residence on application (immigration guides)",
-     "tier": "C"
+     "source": "Uruguay gub.uy 'Residencia legal permanente' (last updated 2026-02-19, fetched 2026-12, official): permanent residence is open to any foreigner who intends to settle permanently and shows income sufficient for support (employee, self-employed, business owner, pensioner or retiree proofs), applied for directly with no temporary stage (temporary residence of 6 months to 2 years is the separate route for work, study or Mercosur). Global Citizen Solutions 'Uruguay independent means visa' (updated 2026-11-30, fetched) agrees, permanent residency from day one. The permanent card carries no income re-test, renewed as of right",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
       "christian": 0.57,
-      "none": 0.41
+      "none": 0.4,
+      "other": 0.03
      },
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
-     "tier": "B"
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
     },
     "religious_restrictions": {
      "value": "none",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
     },
     "residence_routes": {
      "value": [
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": null,
+       "type": "retirement",
+       "min_income_usd_month": 1500,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -40236,8 +42263,8 @@
        "excluded_nationalities": []
       },
       {
-       "type": "retirement",
-       "min_income_usd_month": 1500,
+       "type": "self_employed",
+       "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -40259,18 +42286,18 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "No statutory income minimum; about USD 1,500 a month single in practice; 6-month digital nomad permit, permanent residence requested separately; from immigration guides; cached rough filter, confirmed live in the route screen",
+     "source": "Uruguay gub.uy 'Residencia legal permanente' (updated 2026-02-19), Rio Times 'Uruguay visa residency' (2026-09-15, updated 2026-09-16) and 'Retire in Uruguay 2026' (2026-09-10), Global Citizen Solutions (2026-11-30), all fetched 2026-12. Amounts are in USD, no FX needed. Uruguay publishes no minimum income, 'enough for support' only (gub.uy), so the USD 1,500 a month for one person is a guide estimate (Rio Times, Global Citizen Solutions), not law, hence tier C. retirement: pensionado, permanent residence at once, USD 1,500 a month estimate, no age requirement, leads_to_pr true (it is permanent residence). passive_income: rentista, foreign passive income, same estimate USD 1,500, leads_to_pr true. self_employed and work_permit: the same permanent residence with self-employed or employee income proof (gub.uy), no figure, leads_to_pr true. study: temporary residence 6 months to 2 years (gub.uy), presumed, leads_to_pr false. Absent: investor (the 'investment' thresholds of 3.5 to 45 million UI in Rio Times are tax residency tests, not immigration categories), digital_nomad (none found), job_seeker (none found). Mercosur nationals get temporary residence up to 2 years then permanent with no income proof, and people with a Uruguayan spouse, partner, child or sibling have their own route, both depend on nationality or family and are not stored",
      "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "schools_index": {
@@ -40280,6 +42307,12 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 27.3,
      "date": "2026-12",
@@ -40288,9 +42321,9 @@
      "data_year": 2024
     },
     "transport_index": {
-     "value": 5,
+     "value": 4,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "unemployment_pct": {
@@ -40316,13 +42349,14 @@
     },
     "worship_access": {
      "value": {
+      "muslim": "one",
       "christian": "many",
       "jewish": "some",
-      "muslim": "one",
+      "hindu": "one",
       "buddhist": "one"
      },
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     }
    },
@@ -41046,6 +43080,39 @@
     "lon": -66.9144
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "JETRO 'Venezuela investment regulations' (updated 2026-10-02, fetched 2026-12): many industries have no explicit ownership ratio rules and 100% foreign ownership is possible; limits in hydrocarbons, mining authorization, broadcasting and telecom. Single secondary page, Baker McKenzie snippet (not fetched) also lists equal treatment under the 2017 foreign investment law",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Monitor Ciudad via El Tiempo (2026-09-26, fetched 2026-12): Caracas metro water follows a rationing schedule averaging 56 hours a week, some sectors wait up to 22 days between 8 hour cycles; El Estimulo (2026-12-12, fetched): national rationing up to 12 hours a day in June to October, protests in Caracas, the September deficit equal to blacking out Caracas and seven other areas; Global Voices (2026-10-29, fetched): health services affected, dialysis unit without power. Electricity in Caracas is comparatively more stable (about 1.5 hours a week without service per Monitor Ciudad) and hospital data for Caracas is thin (El Pitazo returned 403), so the call rests on water and the national grid deficit",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "CBS News live updates (to 2026-01-05, fetched 2026-12): Operation Absolute Resolve, 2026-01-03 US strikes on Caracas and La Guaira with 150+ aircraft, capture of Maduro, 32 Cuban personnel killed, no Venezuelan toll given; Delcy Rodriguez is acting president under a US led transition and an 'oil quarantine'. ACLED 'Has Venezuela declared war on Colombian armed groups?' (2026-11-04, fetched): Venezuelan army strike on an ELN camp in Apure on 2026-10-30 killed 19, the ELN is present in at least 34 of 75 border municipalities. France 24 (2026-09-24): Essequibo claim against Guyana still open. Wikipedia 'List of ongoing armed conflicts' (fetched) lists a Venezuelan conflict entry in the 1,000 to 9,999 band with a different mix of events, but I found no tally above 1,000 for the last 12 months in sources read. Rule applied: a short US military action and ELN clashes with deaths in the tens, the state holds Caracas, so tension, not active_war. Uncertain: the Wikipedia band may count crime related deaths",
+     "tier": "B"
+    },
     "cpi": {
      "value": 10,
      "date": "2026-12",
@@ -41053,12 +43120,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "latin_american"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -100.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2021, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2021
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Venezuelan nationality law' (fetched 2026-12): dual nationality is permitted (Constitution Art 34, Nationality and Citizenship Act Art 7), dual nationals must use the Venezuelan passport to enter and exit; the page does not treat naturalized citizens separately",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Baker McKenzie Global Corporate Real Estate Guide, Venezuela (undated, (c) 2026, fetched 2026-12): no restrictions for foreigners to own land, save security zones (a strip beside the sea, lakes and rivers, military and energy corridors) that need written executive authorization; JETRO (2026-10-02, fetched) says foreigners face no special restriction on urban or commercial real estate, agricultural land has extra rules. Free for an ordinary urban home",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -41081,12 +43174,135 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "es",
+       "share": 0.99,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Wikipedia 'Venezuelan nationality law' (fetched 2026-12): 10 continuous years of legal residence, 5 years for natural-born citizens of Spain, Portugal, Italy or a Latin American or Caribbean country and for spouses; IMI Daily (2026-01-03, fetched) agrees on 10 and 5. Residence counts from arrival, no PR step first, so 10 total. No official page fetched",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 39.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "IMI Daily 'Venezuela's residency options as the Maduro era ends' (2026-01-03, fetched 2026-12): investor visa gives Transeúnte status that converts to Residente after 2 consecutive years, 'effectively permanent residency valid for five years'; Rio Times 'Venezuela visa residency' (2026-09-21, fetched): the 2004 Foreigners and Migration Law has permanent migrants who may remain indefinitely, with no years given. VisaAtlas rentista page (fetched) says the rentista route 'does not lead to permanent residency', so the claim is from one commercial page and contradicted in part, tier C. Renewal of Residente status after 5 years is not confirmed as of right",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "IMI Daily 'Venezuela's residency options as the Maduro era ends' (2026-01-03, fetched 2026-12): investor visa gives Transeúnte status that converts to Residente after 2 consecutive years, 'effectively permanent residency valid for five years'; Rio Times 'Venezuela visa residency' (2026-09-21, fetched): the 2004 Foreigners and Migration Law has permanent migrants who may remain indefinitely, with no years given. VisaAtlas rentista page (fetched) says the rentista route 'does not lead to permanent residency', so the claim is from one commercial page and contradicted in part, tier C. Renewal of Residente status after 5 years is not confirmed as of right",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "none": 0.1,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Research Center Government Restrictions Index 2022 Appendix A, published 2024-12 https://pewresearch.org/wp-content/uploads/sites/20/2024/12/PR_2024.12.18_restrictions-on-religion-2022_appendix-a.pdf (fetched 2026-12): country in the low category",
+     "tier": "B",
+     "data_year": 2022
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1200,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1200,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "IMI Daily (2026-01-03), Rio Times 'Venezuela visa residency' (2026-09-21, updated 2026-11-08) and VisaAtlas rentista page (all fetched 2026-12); SAIME pages not found. Wise mid-market USD/VES page, fetched 2026-12-22, 1 USD = 947 VES (all amounts quoted in USD, no conversion needed). passive_income: rentista (TR-RE), foreign income of USD 1,200 a month plus USD 500 per dependant (IMI Daily, VisaAtlas), renewable yearly, VisaAtlas says it does not lead to permanent residency while IMI says it converts to Residente after 2 years, so leads_to_pr false. retirement: pensions count as qualifying income under the rentista visa (IMI Daily), USD 1,200 a month, no age, leads_to_pr false. investor: TR-I, acquire at least 20% of a Venezuelan company, no minimum amount set, authorities decide case by case (stored null, so tier C), 3 years renewable, Residente after 2 years, leads_to_pr true. work_permit (TR-L) and study (TR-E): listed in Gaceta Oficial 5.427 (Rio Times), presumed (rule), leads_to_pr false. Absent: digital_nomad (none found), self_employed (none found), job_seeker (none found)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "FTI Consulting 'The lifeblood of recovery: Venezuela and the global financial system' (2026-03-31, fetched 2026-12): major banks cut correspondent ties with Venezuelan institutions (about 2016 to 2020), Venezuelan banks struggle to process international transactions, and the institutions remain under sanction; Venezuelanalysis (2026-04-15, fetched): OFAC General License 57 (April 2026) eases dollar banking for the central bank and state banks only, SWIFT reconnection may take months, nothing for individuals; domestic debit cards are national only (BCV study, search excerpt). Ordinary residents therefore have no normal international card or banking access, sanctions easing in 2026 has not reached them",
+     "tier": "B"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): lists 25 EU states plus Iceland, Norway, Switzerland and Liechtenstein, no South American country; not in Schengen or CA4",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.3,
@@ -41108,6 +43324,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "VEN"
