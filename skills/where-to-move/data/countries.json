@@ -12,7 +12,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page read",
      "tier": "C"
     },
     "climate": {
@@ -71,7 +71,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Foreign investment law 10/2012 approvals for non-residents; not read",
+     "source": "General knowledge; no page read",
      "tier": "C"
     },
     "forests": {
@@ -149,7 +149,7 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Andorra permanent residence permit after about 7 years (10-year card); commercial guides (expatfocus.com, imidaily.com) only",
+     "source": "Commercial guides only (expatfocus.com, imidaily.com): 7 years then 10-year card; official Law 9/2012 text not reachable via search",
      "tier": "C"
     },
     "pr_years": {
@@ -180,7 +180,16 @@
        "type": "passive_income",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 440000,
+       "min_investment_usd": 1100000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -195,7 +204,7 @@
        "excluded_nationalities": []
       },
       {
-       "type": "self_employed",
+       "type": "digital_nomad",
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
@@ -205,7 +214,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "imidaily.com and passportivity.com 2026 excerpts: passive residency EUR 400,000 via Housing Fund or EUR 1,000,000 other assets, no right to work; sources conflict. Amounts converted at an assumed 1 EUR = 1.10 USD.",
+     "source": "Law 2/2026 (BDO Andorra summary, expatfocus.com, imidaily.com): passive residence EUR 1,000,000 in Andorran assets (USD 1,100,000), or EUR 400,000 via the Housing Fund (one source only), plus EUR 50,000 AFA fee (some say 15,000); quota 200 permits for 2026, no right to work. Active residence (self-employed) quota 200, EUR 50,000 payment. Digital nomad permit exists (expatfocus.com), thresholds not found. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: retirement (passive route), investor (same), job_seeker, study.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -217,7 +226,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: not a member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -1171,7 +1180,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Non-EU nationals may own a GmbH or sole business with the right permit; not read in this session",
+     "source": "General knowledge; no page found stating the rule (searches returned only Grundverkehr majority-foreign rule for real estate)",
      "tier": "C"
     },
     "climate": {
@@ -1245,8 +1254,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Provincial land transaction laws require approval for non-EEA buyers; not read in this session",
-     "tier": "C"
+     "source": "oesterreich.gv.at 'General information on acquiring property as a foreign national' https://www.oesterreich.gv.at/en/themen/bauen_und_wohnen/grundstueckskauf_und_grundbuch/grundstueckskauf/1/Seite.200041 : non-EU/EEA buyers need provincial approval",
+     "tier": "A"
     },
     "forests": {
      "value": true,
@@ -1315,13 +1324,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Daueraufenthalt-EU after 5 years; Austria migration.gv.at Red-White-Red Card plus page",
+     "source": "Austria: settlement permit holders can apply for Daueraufenthalt-EU after 5 years (expatica.com settlement permit page via search, tier B)",
      "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Daueraufenthalt-EU after 5 years; Austria migration.gv.at Red-White-Red Card plus page",
+     "source": "expatica.com Austria settlement permit page and migration.gv.at (read 2026-12)",
      "tier": "B"
     },
     "religion_shares": {
@@ -1344,7 +1353,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 3812,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -1361,7 +1370,16 @@
        "excluded_nationalities": []
       },
       {
-       "type": "study",
+       "type": "passive_income",
+       "min_income_usd_month": 1439,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "job_seeker",
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
@@ -1370,7 +1388,7 @@
        "excluded_nationalities": []
       },
       {
-       "type": "passive_income",
+       "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
@@ -1380,8 +1398,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "migration.gv.at Red-White-Red Card plus page (read 2026-12); Red-White-Red Card, self-employed key worker, student and Niederlassungsbewilligung 'ausgenommen Erwerbstätigkeit' types from general knowledge, thresholds not read",
-     "tier": "C"
+     "source": "migration.gv.at permanent-immigration page (read 2026-12): Red-White-Red Card key workers incl. self-employed key workers, jobseeker visa; other key worker minimum EUR 3,465 gross a month in 2026 (migration.gv.at Other Key Workers, via search); settlement permit without employment needs income at least the equalisation reference rate EUR 1,308.39 single (migration.gv.at, 1 Jan 2026), quota applies. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: digital_nomad (no such visa, per expatica via search), retirement (no separate permit, the same settlement permit covers it), investor (no route found). Self-employed key worker capital EUR 30,000 not confirmed, left null. Student funds not found.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -1399,7 +1417,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -1965,7 +1983,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Professional card lets a foreigner run a business 100% owned; businessportal.pk Belgium guide excerpt",
+     "source": "General knowledge; professional card page not found in search results",
      "tier": "C"
     },
     "climate": {
@@ -2026,8 +2044,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Belgium allows dual nationality; not confirmed on an official page in this session",
-     "tier": "C"
+     "source": "Brussels Times / expat.com citizenship guide (search excerpts): naturalizing residents may keep original nationality",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -2038,8 +2056,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "RSM Belgium 'Direct purchase of real estate' and globalpropertyguide.com (search excerpts): no nationality limits",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -2105,8 +2123,8 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Belgian Nationality Code 5 years (justice.belgium.be naturalisation page listed); 2025 reform added B1 language test and 1000 EUR fee, and the coalition plans longer residence, not confirmed",
-     "tier": "C"
+     "source": "Brussels Times and brussels.be 'acquisition Belgian nationality over 18' (search excerpts): 5 years legal residence, B1 language from 2025/26, EUR 1,000 fee; no 10-year rule found",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 68.6,
@@ -2118,14 +2136,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "EU long-term residence after 5 years; Baker McKenzie Belgium immigration handbook excerpt, details not fully read",
-     "tier": "C"
+     "source": "EU long-term resident status after 5 years, European Commission long-term residents page (search excerpt)",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "EU long-term residence after 5 years; Baker McKenzie Belgium immigration handbook excerpt, details not fully read",
-     "tier": "C"
+     "source": "European Commission long-term residents page (search excerpt)",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -2147,7 +2165,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 4484,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -2174,8 +2192,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Single permit and professional card types from general knowledge and businessportal.pk Belgium guide excerpt; thresholds not read",
-     "tier": "C"
+     "source": "EY / KPMG alerts (search): highly qualified single permit Brussels EUR 48,912 a year (EUR 4,076 a month, 2026), Wallonia EUR 53,220; Flanders not found. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Professional card for self-employed from general knowledge, no threshold found. Absent: digital_nomad, retirement, passive_income, investor, job_seeker (none found in sources read).",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -2193,7 +2211,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -3913,7 +3931,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners may own a Swiss company 100%; permit quotas apply; not read",
+     "source": "General knowledge; no page found on foreign sole ownership of a Swiss company",
      "tier": "C"
     },
     "climate": {
@@ -3986,8 +4004,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Lex Koller, haeusermann.ch and we-net.ch Lex Koller pages: non-EU/EFTA without C permit limited to main residence",
-     "tier": "B"
+     "source": "Federal Office of Justice Lex Koller FAQ https://www.bj.admin.ch/dam/en/sd-web/4c4DJ25jQFCr/faq-lex-koller-e.pdf and Eversheds Sutherland May 2026 note: permit needed for second homes; B permit holders only main residence",
+     "tier": "A"
     },
     "forests": {
      "value": true,
@@ -4071,14 +4089,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "SEM ordinary naturalisation page via ch.ch: C permit after 10 years (5 for some nationalities, not checked)",
-     "tier": "B"
+     "source": "SEM 'C EU/EFTA permit' and ordinary naturalisation pages (search excerpts): C permit generally after 10 years, B held last 5",
+     "tier": "A"
     },
     "pr_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "SEM ordinary naturalisation page via ch.ch: C permit after 10 years (5 for some nationalities, not checked)",
-     "tier": "B"
+     "source": "sem.admin.ch C permit page (search excerpt): general rule 10 years; some EU/EFTA nationalities 5",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -4137,8 +4155,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "haeusermann.ch relocation page (lump-sum taxation) excerpt; permit types from general knowledge, quotas for non-EU, thresholds not read",
-     "tier": "C"
+     "source": "SEM non-EU/EFTA FAQ and ch.ch 'retirement or study' (search excerpts): non-EU self-employment allowed if of economic interest; non-EU pensioners only under strict conditions with substantial funds (amount not stated; age 55 is cantonal practice, tier C). Work permits are quota based, no salary minimum found. Absent: digital_nomad, passive_income, investor (cantonal lump-sum deals not a federal route), job_seeker.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -4156,7 +4174,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -5197,7 +5215,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Freelancer and self-employed permits allow a sole business; not read in detail",
+     "source": "General knowledge; searches did not confirm GmbH sole foreign shareholder",
      "tier": "C"
     },
     "climate": {
@@ -5271,8 +5289,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "Search results across law firms (ecovis, CMS, wfw): no statutory restrictions on foreign buyers",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -5328,8 +5346,8 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Reuters/Khaama (read 2026-12): fast-track 3-year route repealed Oct 2025, 5 years remains; StAG June 2024 reform https://www.khaama.com/germany-scraps-fast-track-citizenship-law-extends-residency-requirement-to-five-years/",
-     "tier": "A"
+     "source": "Reuters via Yahoo and khaama.com: 3-year fast track repealed 30 Oct 2025, 5 years remains",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 69.3,
@@ -5341,7 +5359,7 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Niederlassungserlaubnis general rule 5 years (Blue Card 21 to 27 months), make-it-in-germany.com and service.berlin.de excerpts",
+     "source": "Niederlassungserlaubnis general 5 years, Blue Card 21 to 27 months (service.berlin.de and make-it-in-germany.com excerpts)",
      "tier": "B"
     },
     "pr_years": {
@@ -5406,8 +5424,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Chancenkarte (Section 20a AufenthG, from 1 June 2024) per superprep.pro excerpt, blocked-account about EUR 1,091 x 12 = EUR 13,092. Amounts converted at an assumed 1 EUR = 1.10 USD. Others from general knowledge",
-     "tier": "C"
+     "source": "Blue Card 2026 gross EUR 50,700 a year, shortage EUR 45,934 (anwalt.de / germany.info via search); the ordinary skilled worker permit has no stated floor so income is null. Opportunity Card funds EUR 1,091 x 12 = EUR 13,092 (guide excerpt). Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Freelancer permit and digital nomad (par.19c) not confirmed, thresholds not found; digital_nomad omitted as no formal visa. Absent: retirement, passive_income, investor.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -5425,7 +5443,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -5569,8 +5587,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "legaldesk.dk 'Starting a business in Denmark as a foreign citizen' (search excerpt): 100% foreign ownership allowed, DKK 20,000 capital",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -5630,8 +5648,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Denmark allows dual citizenship since 1 Sep 2015; not confirmed on an official page in this session",
-     "tier": "C"
+     "source": "um.dk dual citizenship page (search excerpt): allowed since 1 Sep 2015",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -5642,8 +5660,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Non-residents need Ministry of Justice permission; residents free; not read",
-     "tier": "C"
+     "source": "um.dk 'Foreign citizens acquisition of property in Denmark' (search excerpt): non-EU buyers need Civil Affairs permission",
+     "tier": "A"
     },
     "forests": {
      "value": false,
@@ -5699,8 +5717,8 @@
     "naturalization_years": {
      "value": 9,
      "date": "2026-12",
-     "source": "Danish naturalisation general rule 9 years (8 with conditions); lwid.dk 'New rules for Danish citizenship' excerpt, not fully read",
-     "tier": "C"
+     "source": "lifeindenmark.borger.dk and um.dk citizenship pages (search excerpts): 9 years continuous residence",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 79.5,
@@ -5741,7 +5759,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 5482,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -5777,8 +5795,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Positive list, Start-up Denmark, Greencard scheme and study permits from general knowledge; thresholds not read",
-     "tier": "C"
+     "source": "nyidanmark.dk and Deloitte (search): supplementary pay limit DKK 446,000 a year in 2026 (DKK 37,167 a month), ordinary DKK 552,000. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Start-up Denmark and Greencard from general knowledge, thresholds not found. Absent: digital_nomad, retirement, passive_income, investor.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -5796,7 +5814,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -6735,8 +6753,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "prh.fi limited liability company page (search excerpt): no nationality requirement for shareholders",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -6796,7 +6814,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Finland allows dual citizenship since 2003; not confirmed on a page this session",
+     "source": "General knowledge (allowed since 2003); search found no page",
      "tier": "C"
     },
     "foreign_job_openness": {
@@ -6806,10 +6824,10 @@
      "tier": "C"
     },
     "foreign_property": {
-     "value": "free",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "Finnish Government and Borenius (search excerpts): non-EU/EEA buyers need Ministry of Defence permit, refusals in 2025",
+     "tier": "A"
     },
     "forests": {
      "value": true,
@@ -6883,14 +6901,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Finnish permanent residence reform in force 8 Jan 2026 (simplegov.eu excerpt); about 5 years continuous residence, details not read",
-     "tier": "C"
+     "source": "valtioneuvosto.fi and migri.fi 'Stricter conditions for permanent residence permits as of 8 January' (search excerpt)",
+     "tier": "A"
     },
     "pr_years": {
-     "value": 5,
+     "value": 6,
      "date": "2026-12",
-     "source": "Finnish permanent residence reform in force 8 Jan 2026 (simplegov.eu excerpt); about 5 years continuous residence, details not read",
-     "tier": "C"
+     "source": "valtioneuvosto.fi / migri.fi, in force 8 Jan 2026: 6 years continuous residence plus Finnish or Swedish and 2 years of work; 4 years if income above EUR 40,000",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -6912,7 +6930,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 1760,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -6939,8 +6957,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Types from general knowledge, thresholds not read",
-     "tier": "C"
+     "source": "migri.fi income requirement page (search): employed person EUR 1,600 gross a month in 2026, specialist EUR 3,937. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Entrepreneur permit and student means not found. Absent: digital_nomad, retirement, passive_income, investor, job_seeker (not found).",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -6958,7 +6976,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -7211,8 +7229,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "entreprendre.service-public.gouv.fr 'Can a foreigner set up a company in France?': nationality does not bar ownership, a non-EU founder needs a suitable residence permit (search excerpt)",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -7284,7 +7302,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; searches did not return a page on property purchase by foreigners",
      "tier": "C"
     },
     "forests": {
@@ -7354,8 +7372,8 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Carte de résident / EU long-term resident after 5 years; not confirmed on an official page this session",
-     "tier": "C"
+     "source": "EU long-term resident after 5 years (European Commission page); carte de résident, service-public.gouv.fr",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
@@ -7402,11 +7420,11 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 1652,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -7420,8 +7438,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Talent passport, profession libérale, visiteur long-stay visa and student visa from general knowledge; thresholds not read",
-     "tier": "C"
+     "source": "expatica.com and connexionfrance.com (search): long-stay visitor visa income about EUR 18,023 a year (EUR 1,502 a month), sources conflict (EUR 1,843 gross cited elsewhere), no work allowed, refine with consulates; used for passive_income (retirement uses same visa). Talent passport and employee permits from general knowledge, thresholds not found. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. digital_nomad: not an official route (sources say consulates tolerate remote workers on the visitor visa), so omitted. Absent: investor (talent economic project not read), job_seeker.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -7439,7 +7457,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -7597,7 +7615,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page read",
      "tier": "C"
     },
     "climate": {
@@ -7670,7 +7688,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page read",
      "tier": "C"
     },
     "forests": {
@@ -7722,7 +7740,7 @@
     "naturalization_years": {
      "value": 6,
      "date": "2026-12",
-     "source": "British citizenship needs 5 years residence plus 12 months holding ILR, so 6 in practice; not read",
+     "source": "General rule 5 years residence then ILR held 12 months; not re-read; main reforms not yet in Rules",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -7735,14 +7753,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "gov.uk 'Settle in the UK' (read 2026-12): 5 years on most work routes; 10-year earned settlement is proposed, not in force per BIC Nov 2025 note",
-     "tier": "A"
+     "source": "gov.uk 'Settle in the UK' and freemovement.org.uk / davidsonmorris.com (search, Dec 2026): ILR after 5 years today; earned settlement (10 default, 5 above GBP 50,271) is being laid in Rules from Dec 2026 with Skilled Worker settlement from 27 Jan 2027",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "gov.uk 'Settle in the UK' (read 2026-12): 5 years on most work routes; 10-year earned settlement is proposed, not in force per BIC Nov 2025 note",
-     "tier": "A"
+     "source": "Same pages: 5 years in force now for applications, 10 default from 2027, so recheck",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -7766,7 +7784,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 3535,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -7802,8 +7820,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Skilled Worker, Innovator Founder, High Potential Individual and Student from general knowledge; thresholds not read",
-     "tier": "C"
+     "source": "gov.uk salary review and davidsonmorris.com (search): Skilled Worker general GBP 41,700, reduced GBP 33,400 for ISL/new entrants (GBP 2,783 a month). Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Innovator Founder and High Potential Individual from general knowledge, funds not found. Absent: digital_nomad, retirement, passive_income, investor (closed).",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -7821,7 +7839,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: not a member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -9637,8 +9655,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "CRO leaflet 17 and Companies Act s137 (search excerpts): no ownership limit, non-EEA director needs EEA resident director or EUR 25,000 bond",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -9710,7 +9728,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; search returned no page on property purchase",
      "tier": "C"
     },
     "forests": {
@@ -9810,7 +9828,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 3355,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -9837,8 +9855,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Critical Skills permit, Stamp 0 for retired persons of independent means (about EUR 50,000 a year, not reckonable for citizenship; not read) and student Stamp 2 from general knowledge. Amounts converted at an assumed 1 EUR = 1.10 USD.",
-     "tier": "C"
+     "source": "enterprise.gov.ie / Pinsent Masons (search): General Employment Permit EUR 36,605 a year from 1 Mar 2026 (EUR 3,050 a month), Critical Skills EUR 40,904. Stamp 0 income EUR 50,000 a year from general knowledge, not confirmed. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: self_employed (Start-up Entrepreneur not confirmed), investor (programme closed 2023, not re-read), digital_nomad, job_seeker.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -9856,7 +9874,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: not a member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -10320,15 +10338,15 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "stjornarradid.is non-resident investment act and hawksford (search excerpts): foreign ownership allowed except fishing, energy; founder residence rules conflict",
+     "tier": "B"
     },
     "climate": {
      "value": [
-      "cold"
+      "mild"
      ],
      "date": "2026-12",
-     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "source": "Wikipedia Reykjavik climate (1991-2020 monthly means, read 2026-12): coldest month Feb 0.5 C, warmest Jul 11.6 C",
      "tier": "B"
     },
     "coast": {
@@ -10393,8 +10411,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Non-EEA buyers need ministry permission for land; not read",
-     "tier": "C"
+     "source": "government.is 'Foreign nationals real property rights' (search excerpt): non-EEA need ministry permission",
+     "tier": "A"
     },
     "forests": {
      "value": false,
@@ -10519,8 +10537,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "island.is long-term visa for remote workers: ISK 1,000,000 a month for one person (about 137 ISK per USD), 90 to 180 days, not leading to PR https://island.is/en/get-long-term-visa-for-remote-workers",
-     "tier": "B"
+     "source": "island.is long-term visa for remote workers: ISK 1,000,000 a month (single), 90 to 180 days, no PR; specialist permit has no fixed salary (collective agreement applies). Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: self_employed, retirement, passive_income, investor, job_seeker.",
+     "tier": "A"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -10538,7 +10556,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -12401,7 +12419,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; llv.li search gave no page on company ownership",
      "tier": "C"
     },
     "climate": {
@@ -12460,8 +12478,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Permit and quota rules for foreigners, not read",
-     "tier": "C"
+     "source": "llv.li land transfer pages and globallawexperts.com (search): non-EEA and non-residents need government approval",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -12503,7 +12521,7 @@
     "naturalization_years": {
      "value": 30,
      "date": "2026-12",
-     "source": "Wikipedia Liechtenstein nationality law (read 2026-12): ordinary route 10 years needs municipal vote, facilitated route 30 years",
+     "source": "Wikipedia Liechtenstein nationality law (read 2026-12): ordinary route 10 years but needs a municipal vote and is rarely granted; the facilitated route needs 30 years",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -12555,8 +12573,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Quota-based work permits, from general knowledge, thresholds not read",
-     "tier": "C"
+     "source": "llv.li 'Residing in Liechtenstein' (search): permits for non-EEA are very restrictive, a cap of at least 16 non-employed permits a year. Absent: all other types, no route found for non-EEA.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -12567,7 +12585,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -13024,7 +13042,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; search covered only sector licences",
      "tier": "C"
     },
     "climate": {
@@ -13097,8 +13115,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "globalpropertyguide.com and luxtoday.lu (search excerpts): no nationality restrictions",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -13182,14 +13200,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "EU long-term residence 5 years; guichet.public.lu page not read directly",
-     "tier": "C"
+     "source": "EU long-term residence after 5 years (European Commission page via search)",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "EU long-term residence 5 years; guichet.public.lu page not read directly",
-     "tier": "C"
+     "source": "European Commission long-term residents page (search excerpt)",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -13239,8 +13257,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "EU Blue Card, self-employed authorisation and student permit from general knowledge, thresholds not read",
-     "tier": "C"
+     "source": "Arendt / Vialto (search): EU Blue Card EUR 65,652 a year from 3 Mar 2026 (EUR 6,018 a month); ordinary salaried permit has no stated floor so null. Self-employed authorisation from general knowledge. Absent: investor (not confirmed), digital_nomad, retirement, passive_income, job_seeker.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -13258,7 +13276,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -13863,7 +13881,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; search results (expatica) say residency is not required to buy or rent",
      "tier": "C"
     },
     "forests": {
@@ -13987,8 +14005,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "expatica.com and montecarlo-realestate.com excerpts (read 2026-12): EUR 500,000 bank deposit or proven income, plus housing. Amounts converted at an assumed 1 EUR = 1.10 USD.",
-     "tier": "C"
+     "source": "expatica.com and montecarlo-realestate.com (search): EUR 500,000 bank deposit or proven income, plus housing; Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: digital_nomad, retirement (covered by passive route), investor, job_seeker, study.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -13999,7 +14017,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: not a member",
      "tier": "A"
     },
     "transport_index": {
@@ -16225,7 +16243,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page found",
      "tier": "C"
     },
     "climate": {
@@ -16298,7 +16316,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page found",
      "tier": "C"
     },
     "forests": {
@@ -16400,7 +16418,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 6540,
+       "min_income_usd_month": 4793,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -16436,7 +16454,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IND 2026 highly skilled migrant threshold EUR 5,942 gross a month for age 30+ (Deloitte NL, IND news); Amounts converted at an assumed 1 EUR = 1.10 USD. Others from general knowledge",
+     "source": "IND via Deloitte NL (search): highly skilled migrant 2026 EUR 4,357 under 30, EUR 5,942 aged 30+, reduced EUR 3,122; EUR 4,357 used. Self-employed permit uses a points test, no money threshold found; start-up permit 1 year. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: digital_nomad, retirement, passive_income, investor.",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -16455,7 +16473,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -16518,7 +16536,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page found",
      "tier": "C"
     },
     "climate": {
@@ -16592,7 +16610,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page found",
      "tier": "C"
     },
     "forests": {
@@ -16642,7 +16660,7 @@
     "naturalization_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "Norway naturalisation 8 years in the last 11; udi.no citizenship pages did not state the years in the excerpt read",
+     "source": "General knowledge (8 of last 11 years); UDI citizenship pages did not state years in excerpts",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -16685,7 +16703,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 4070,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -16721,8 +16739,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Skilled worker, self-employed, skilled job seeker and student from general knowledge, thresholds not read",
-     "tier": "C"
+     "source": "UDI 'New salary levels from 1 Sep 2025' via search: bachelor-level NOK 522,600 a year (NOK 43,550 a month); a revision from 1 May 2026 exists but the amount was not found. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Skilled job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor.",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -16740,7 +16758,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -19104,7 +19122,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page found",
      "tier": "C"
     },
     "climate": {
@@ -19166,7 +19184,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Sweden allows dual citizenship since 2001; the Migrationsverket page did not address it",
+     "source": "General knowledge; Migrationsverket page did not address",
      "tier": "C"
     },
     "foreign_job_openness": {
@@ -19178,7 +19196,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
+     "source": "General knowledge; no page found",
      "tier": "C"
     },
     "forests": {
@@ -19247,7 +19265,7 @@
     "pr_years": {
      "value": 4,
      "date": "2026-12",
-     "source": "Sweden permanent residence after 4 years on work permits; not read this session",
+     "source": "General knowledge; no page found on Swedish permanent residence years",
      "tier": "C"
     },
     "religion_shares": {
@@ -19270,7 +19288,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 3620,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -19306,8 +19324,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Work permit, business owner, highly qualified job seeker and student from general knowledge, thresholds not read",
-     "tier": "C"
+     "source": "Migrationsverket 'New rules for work permits from 1 June 2026': salary at least 90% of median, SEK 34,470 a month. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Business owner, highly qualified job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor.",
+     "tier": "A"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -19325,7 +19343,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "EU Schengen area membership (general knowledge)",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en: member",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
