@@ -282,28 +282,34 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Full foreign ownership onshore for most activities since 2021, and in free zones",
-     "tier": "C"
+     "source": "Search summaries (read 2026-12): 100% foreign ownership onshore in most sectors since 2021 and in free zones; some strategic sectors still need a national",
+     "tier": "B"
     },
     "climate": {
      "value": [
       "warm_hot"
      ],
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
      "tier": "B"
     },
     "coast": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
     },
-    "conflict_risk": {
-     "value": "none",
+    "collapsed_services": {
+     "value": false,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Khaleej Times (2026-04-01) UAE Ministry of Defence: 12 deaths and 190 injured, 13 deaths by 2026-04-04 from Iranian missile and drone strikes since 2026-02-28 (580 missiles, 2,263 drones by 2026-05-08, almost all intercepted); Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): UAE 15 dead. Far under 1,000, but the Iran war has no ceasefire in force (iranwarlive.com, 2026-12-20), so tension",
+     "tier": "B"
     },
     "cost_single_usd": {
      "value": 1720,
@@ -325,7 +331,7 @@
       "south_asian"
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "currency_change_5y_pct": {
@@ -336,22 +342,22 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "no",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "UAE nationality law",
-     "tier": "C"
+     "source": "Search summaries of Khaleej Times and Global Law Experts (read 2026-12): the UAE otherwise requires renouncing, the 2021 amendment lets nominated naturalised persons keep their old nationality; scope at discretion",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Foreign freehold only in designated zones",
-     "tier": "C"
+     "source": "u.ae 'Expatriates buying a property in the UAE' (search summary, read 2026-12): foreigners may own freehold only in designated areas (Dubai about 50 areas, Abu Dhabi investment zones, otherwise 99-year usufruct or long lease)",
+     "tier": "A"
     },
     "forests": {
      "value": false,
@@ -390,7 +396,7 @@
       },
       {
        "code": "en",
-       "share": 0.8,
+       "share": 0.85,
        "official": false
       },
       {
@@ -405,20 +411,20 @@
       }
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "mountains": {
-     "value": true,
+     "value": false,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
     },
     "naturalization_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Citizenship is discretionary and not open by residence",
-     "tier": "C"
+     "source": "Khaleej Times and IMI Daily (search summaries, read 2026-12): 2021 nationality law amendment lets the cabinet and emirate rulers nominate investors, specialised talents and professionals; there is no ordinary application by years of residence, so null",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 80.1,
@@ -430,29 +436,31 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "No permanent residence; the golden visa is a renewable 10-year permit",
-     "tier": "C"
+     "source": "u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor 10 years (5 for real estate), entrepreneur 5, talent 10, student 5 or 10, all 'long-term renewable residence visas'; no permanent residence status exists. Gulf News 'Dubai property visa guide 2026' (2026-04-29, read 2026-12) agrees. Rubric: renewable fixed-term permits are not PR",
+     "tier": "B"
     },
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "No permanent residence",
-     "tier": "C"
+     "source": "u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor 10 years (5 for real estate), entrepreneur 5, talent 10, student 5 or 10, all 'long-term renewable residence visas'; no permanent residence status exists. Gulf News 'Dubai property visa guide 2026' (2026-04-29, read 2026-12) agrees. Rubric: renewable fixed-term permits are not PR",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.76,
-      "christian": 0.09,
-      "hindu": 0.07
+      "muslim": 0.74,
+      "christian": 0.12,
+      "hindu": 0.07,
+      "buddhist": 0.02,
+      "other": 0.03
      },
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
-     "tier": "B"
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
     },
     "religious_restrictions": {
      "value": "some",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
      "tier": "C"
     },
     "residence_routes": {
@@ -477,10 +485,19 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 5450,
-       "min_funds_usd": null,
+       "min_income_usd_month": 5446,
+       "min_funds_usd": 272300,
        "min_investment_usd": null,
        "min_age": 55,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
       },
@@ -489,6 +506,15 @@
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": 544600,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "job_seeker",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -513,13 +539,13 @@
       }
      ],
      "date": "2026-12",
-     "source": "Remote work visa USD 3,500 a month with 6 months of statements since Jan 2026 (added.gov.ae); retirement age 55 with AED 20,000 a month; golden visa property AED 2 million; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "u.ae Dubai virtual working programme (search summary, read 2026-12): remote worker income at least USD 3,500/month, 1 year, renewable, no PR. u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor AED 2,000,000 (USD 544,600 at 3.6725), 10 years. Gulf News (2026-04-29, read 2026-12): Dubai 2-year property visa has no minimum for a sole owner (AED 750,000 scrapped), AED 400,000 each for joint owners, so passive_income route with USD 0 amount, null stored. added.gov.ae retirement visa page (read 2026-12): 5 years, AED 1,000,000 property, investment or deposit (USD 272,300), or income AED 240,000 a year (AED 20,000 a month, USD 5,446); page states no age, Gulf News says 55+. ICP Green visa (search summary, read 2026-12): 5-year freelancer visa needs a MOHRE freelance permit and a degree (Abu Dhabi route reports AED 360,000 income over 2 years, unverified, so null). Work permit (employer sponsored), job exploration permit for skilled applicants and student visa exist, amounts not read. No route leads to PR because PR does not exist",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "schools_index": {
@@ -529,6 +555,12 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 0.6,
      "date": "2026-12",
@@ -537,9 +569,9 @@
      "data_year": 2024
     },
     "transport_index": {
-     "value": 7,
+     "value": 5,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "unemployment_pct": {
@@ -566,13 +598,13 @@
     "worship_access": {
      "value": {
       "muslim": "many",
-      "christian": "some",
+      "christian": "many",
+      "jewish": "some",
       "hindu": "some",
-      "jewish": "one",
-      "buddhist": "one"
+      "buddhist": "some"
      },
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     }
    },
@@ -3105,6 +3137,38 @@
     "lon": 50.5833
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Chambers Investing In 2026 Bahrain and US Investment Climate Statement 2019 (search summaries, read 2026-12): 100% foreign ownership allowed in most sectors without a local partner; some sectors need a Bahraini partner",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Bahrain 2 dead, 53 injured; The National (2026-11-15) and Khaleej Times: Iran again fired drones at the Riffa airbase in 2026-11 after the 2026-07-08 ceasefire collapse. Under 1,000 deaths but the war has no ceasefire in force (iranwarlive.com, 2026-12-20), so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1220,
      "date": "2026-12",
@@ -3119,12 +3183,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Bahraini nationality law' and Commoner Law (search summaries, read 2026-12): law does not permit dual nationality, naturalised citizens typically renounce, exceptions by royal decree",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Trowers & Hamlins 'Foreign real estate ownership in Bahrain and Saudi Arabia, 2026 reforms' (April 2026, search summary, read 2026-12) and Chambers Investing In 2026: non-GCC foreigners may hold freehold only in designated zones (Marsa Al Seef, Amwaj, Riffa Views, Durrat Al Bahrain, Diyar Al Muharraq)",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -3154,12 +3244,134 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.6,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.7,
+       "official": false
+      },
+      {
+       "code": "hi",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Commoner Law 'Citizenship and Naturalization in Bahrain (2026)' and Wikipedia 'Bahraini nationality law' (search summaries, read 2026-12): law text says 25 years (15 for Arabs) but grant is by royal decree at discretion and cannot be applied for as of right, so practically never granted, null",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 59.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Search summaries of NPRA golden residency coverage, Gulf News and Global Citizen Solutions (read 2026-12): the Golden Residency is a 10-year renewable visa and not a path to nationality; no indefinite permit for ordinary residents",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summaries of NPRA golden residency coverage, Gulf News and Global Citizen Solutions (read 2026-12): the Golden Residency is a 10-year renewable visa and not a path to nationality; no indefinite permit for ordinary residents",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.74,
+      "christian": 0.1,
+      "hindu": 0.1,
+      "buddhist": 0.03,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 10600,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 345000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Gulf News 2025-11 and Nairametrics 2025-11-28 (search summaries, read 2026-12): Golden Residency by property cut to BHD 130,000 (USD 345,000 at 0.376), 10 years renewable, no PR. Employee golden residency needs 5 years of work and BHD 2,000 a month, pensioner version BHD 4,000 a month pension (USD 10,600) per legit.ng and Global Citizen Solutions (amounts conflict between guides, so tier B and retirement income is the higher figure). Retirement golden residency is treated as the retirement route. Self-employment, work permits (LMRA, employer sponsored), study and investor (company, Golden for investors) exist, amounts not read. Absent: digital nomad (none found), job seeker (none found), passive income (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.1,
@@ -3168,12 +3380,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 2.8,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2020, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2020
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 1.1,
@@ -3195,6 +3419,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "one",
+      "hindu": "some",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BHR"
@@ -7301,6 +7537,38 @@
     "lon": 3.0586
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "IFLR, Chambers and DLA Piper (search summaries, read 2026-12): the 2020 finance law and Investment Law 22-18 (2022-07-24) limited the 49/51 foreign cap to strategic sectors, so 100% foreign ownership is allowed elsewhere",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and ACLED were not queried for Algeria (no source read); general knowledge: no armed conflict with 25 deaths on Algerian territory, Algeria-Morocco border closed since 1994 and relations cut since 2021, 2025 Mali drone dispute, none involving fighting on Algerian soil. Ordinary diplomatic rift, so none (judgment, tier B news basis)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 793,
      "date": "2026-12",
@@ -7315,12 +7583,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -3.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Algerian nationality law' (read 2026-12): the 1970 renunciation rule was removed in 2005 but the code has no dual nationality provision and dual nationality can lead to revocation, some offices bar dual nationals. Sources conflict, so restricted",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No official or law firm page on foreign home purchase was found in two searches (DLA Piper, Chambers and IFLR pages cover company law only); foreign purchase is limited and often tied to investment projects. Tier C, failed pages: dlapiper.com Africa Connected Algeria and chambers.com Algeria",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -7350,6 +7644,40 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "zgh",
+       "share": 0.25,
+       "official": true
+      },
+      {
+       "code": "fr",
+       "share": 0.5,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Wikipedia 'Algerian nationality law' (read 2026-12, citing the 2005 Nationality Code art. 10): 7 years of residence plus good character, health and means; no 2025 or 2026 amendment reported, though APS (2025-12-22) reports a denationalization amendment under discussion. Discretionary in practice",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 54.0,
      "date": "2026-12",
@@ -7357,12 +7685,101 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "wheretoemigrate.io Algeria general residence page (read 2026-12) lists resident cards for work, study, non-salaried activity and 'no paid activity' with no permanent status and no durations; Fragomen Algeria page (search summary) shows stays over 90 days need a permit. No PR page found on interieur.gov.dz, so tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "wheretoemigrate.io Algeria general residence page (read 2026-12) lists resident cards for work, study, non-salaried activity and 'no paid activity' with no permanent status and no durations; Fragomen Algeria page (search summary) shows stays over 90 days need a permit. No PR page found on interieur.gov.dz, so tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.98,
+      "christian": 0.01,
+      "none": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "wheretoemigrate.io Algeria general residence page (read 2026-12): resident cards exist for salaried work, studies, non-salaried activity (professional card) and without paid activity (independent means), with no amounts, ages or durations on the page; wheretoemigrate country guide says there is no digital nomad visa. No retirement or investor visa found (Fragomen and expatexchange searches), no job seeker route. Amounts stay null so tier C",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 2.5,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 11.6,
@@ -7384,6 +7801,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "DZA"
@@ -7803,6 +8232,38 @@
     "lon": 31.2358
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Invest in Egypt FDI regulations (search listing, GAFI, read 2026-12) and Investment Law 72/2017 summaries: 100% foreign ownership permitted in most sectors",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12) lists no Egyptian deaths from the Iran war; Sinai insurgency is minor (UCDP and news, general knowledge, no 12-month figure checked). Gaza border tension without fighting on Egyptian soil",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 392,
      "date": "2026-12",
@@ -7817,12 +8278,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -68.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "aqarmap 'Egyptian Nationality and Dual Nationalities' (search summary, read 2026-12): dual nationality allowed since 2004 with government authorisation; president, prime minister and families barred",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search summaries of Andersen Egypt, Tamimi and Mondaq 'Can foreigners own property in Egypt' (read 2026-12): Law 230/1996 allows units and not agricultural land (Law 15/1963); the two-property cap was reported scrapped by the prime minister in July 2026 (not confirmed officially)",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -7852,12 +8339,117 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summaries of Wikipedia 'Egyptian nationality law', aqarmap and asylumineurope (read 2026-12): Law 26/1975 says 10 years of continuous legal residence but naturalisation is a ministerial discretion and is practically never granted to ordinary residents, so null; citizenship by investment is separate",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 50.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "IMI Daily 'Egypt's new residence by investment programme' (published 2023-07-14, updated 2026-11-06, read 2026-12): investor permits last 1 to 5 years and 'do not offer a path to PR, nor to citizenship'; government reported to be working on amendments for long-time residents but none laid. asylumineurope.org Egypt residence page (read 2026-12) names only Law 89/1960 art. 16 permits",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "IMI Daily 'Egypt's new residence by investment programme' (published 2023-07-14, updated 2026-11-06, read 2026-12): investor permits last 1 to 5 years and 'do not offer a path to PR, nor to citizenship'; government reported to be working on amendments for long-time residents but none laid. asylumineurope.org Egypt residence page (read 2026-12) names only Law 89/1960 art. 16 permits",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.9,
+      "christian": 0.1
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 50000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "IMI Daily (read 2026-12): residence by investment, real estate USD 200,000 for 5 years, USD 100,000 for 3 years, USD 50,000 for 1 year (registered properties only), or a state-bank deposit of USD 100,000 (3 years) or USD 50,000 (1 year), renewable while the investment is held, no presence needed, no PR. Lowest amount USD 50,000. Egypt Independent and Asharq Al-Awsat summaries: Law 173/2018 deposit residency of EGP 7 million. Rio Times 'Retire in Egypt 2026' (summary): no retirement visa. EY digital nomad guide 07-2026 and visaprocessinfos (summaries): no digital nomad or freelance visa, so self_employed only through an OPC or LLC with company permit (no amount). Work permit (employer, Ministry of Manpower) and study exist. Absent: digital nomad, retirement, passive income, job seeker (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 1.9,
@@ -7866,12 +8458,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 13.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.8,
@@ -7893,6 +8497,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "EGY"
@@ -12212,6 +12828,39 @@
     "lon": 34.78
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "No page found that states foreign ownership rules. Search results (Chambers Private Wealth 2026, thetelavivi.com) covered property only, no foreign company search result. Foreigners can generally own 100% of an Israeli company. Tier C, pages that failed: Chambers Private Wealth 2026 Israel and thetelavivi.com foreigner guide",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Israel 73 killed, 7,841 injured as of 2026-08-05 (Times of Israel counted 20 civilians killed by Iranian missiles in the 40-day phase from 2026-02-28); Hezbollah and Gaza fronts add soldiers who died outside Israeli territory. Territory deaths stay under 1,000 over 12 months, but the war has no ceasefire in force (iranwarlive.com, 2026-12-20), so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 2648,
      "date": "2026-12",
@@ -12226,12 +12875,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -0.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Israeli nationality law' (read 2026-12): naturalising non-Jews must give up foreign nationalities, dual nationality is allowed for Law of Return immigrants (Jews and relatives), who are not ordinary foreigners",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Global Property Guide Israel buying guide, Expat Focus and Times of Israel (search summaries, read 2026-12): no citizenship or residency requirement to own, most land is state leasehold (about 93%), non-residents pay higher purchase tax (8% to 10%) and get lower loan to value. A 2011 amendment limits private land transfers to foreigners, unverified",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -12261,12 +12937,121 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "he",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "ar",
+       "share": 0.2,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.35,
+       "official": false
+      },
+      {
+       "code": "ru",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Israeli nationality law' (read 2026-12): ordinary naturalisation needs 3 of the last 5 years as a permanent resident, Hebrew and an intent to settle, but ordinary foreigners cannot become permanent residents (the Law of Return covers only Jews, their children, grandchildren and spouses), so null",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 49.6,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Wikipedia 'Israeli nationality law' (read 2026-12): permanent residence is reached by Law of Return (Jews and relatives), marriage over about 4.5 to 7.5 years, or humanitarian grounds. Ordinary foreign workers, students and experts hold only temporary B/1, A/2 and similar visas with no residence clock, so no PR path for an ordinary foreigner",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Israeli nationality law' (read 2026-12): permanent residence is reached by Law of Return (Jews and relatives), marriage over about 4.5 to 7.5 years, or humanitarian grounds. Ordinary foreign workers, students and experts hold only temporary B/1, A/2 and similar visas with no residence clock, so no PR path for an ordinary foreigner",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "jewish": 0.73,
+      "muslim": 0.18,
+      "christian": 0.02,
+      "none": 0.05,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": 4100,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "wheretoemigrate.io Israel guide, visaprocessinfos and EY alert 2026-0232 (search summaries, read 2026-12): no digital nomad visa (aggregators claim USD 1,500 a month, unverified); B/1 foreign expert visa needs a monthly salary of NIS 13,566 (about USD 4,100 at 3.3 NIS/USD) with higher B-1 salary bars from 2026-01-01, tied to an employer; Innovation Israel tech entrepreneur visa (innovationisrael.org.il) for foreign technology entrepreneurs; student visa exists. Nothing leads to PR. Absent: retirement, passive income (no such visa), job seeker (none), digital nomad (none), investor (no residence for property, per Global Property Guide: buying gives no residency)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 6.0,
@@ -12275,12 +13060,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 33.0,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.5,
@@ -12302,6 +13099,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "many",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "ISR"
@@ -12416,6 +13225,38 @@
     "lon": 44.3661
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search summaries of UNCTAD Investment Laws Navigator and a 2006 US trade guide on the Kurdistan law (read 2026-12): up to 100% foreign ownership in non-restricted sectors, 2008-era text not rechecked. Tier C, pages that failed: moj.gov.iq amended Investment Law PDF and investpromo.gov.iq legal guide (no text returned)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Arab News 'How decades of instability hollowed out Iraq's power sector' and Majalla infographic (search summaries, read 2026-12): Baghdad power cuts of about 11 to 12 hours a day in summer 2026 (4 in winter), nationwide blackout in 2026-03, Shafaq News 2026-06 to 2026-07: gap near 40 GW and protests over cuts. Single infographic for the hours figure, water and hospitals not checked, so tier B but uncertain",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "EUAA COI report (read 2026-12): ACLED recorded 612 incidents and 243 deaths in Iraq from 2026-01-01 to 2026-04-17; Wikipedia 'Casualties of the 2026 Iran war': Iraq 146 dead, 525 injured; UCDP 2024-08 to 2025-08: 346 casualties. Far under 1,000 in 12 months, but strikes by pro-Iran factions and US forces continue with no ceasefire in force (iranwarlive.com, 2026-12-20), so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1050,
      "date": "2026-12",
@@ -12430,12 +13271,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -8.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Iraqi nationality law' (read 2026-12): Iraq recognises dual nationality (constitution art. 18), applies to naturalised persons is not stated",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Tamimi 'Foreigners right to own real estate in Iraq' (search summary, read 2026-12): the constitution bars foreign ownership of immovables except by law, investors may hold property through Investment Law 13/2006, Kurdistan Law 4/2006 and KRG project schemes allow it more openly",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -12465,12 +13332,114 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.75,
+       "official": true
+      },
+      {
+       "code": "ku",
+       "share": 0.2,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Wikipedia 'Iraqi nationality law' (read 2026-12): Law 26/2006 asks '10 constituent years' of residence, good repute, oath, and bars naturalised persons from parliament and ministries for 10 years. Wording unclear and grants are rare",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 32.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Search summaries of Fragomen 2025 Iraq compliance note and EUAA COI report (read 2026-12): federal work and residence permits must be renewed annually under Foreigner Residence Law 76/2017, KRG investor and property residence permits last 1 to 5 years. No indefinite residence found. Official page moj.gov.iq Law 76/2017 (Arabic PDF) did not open as text, so tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summaries of Fragomen 2025 Iraq compliance note and EUAA COI report (read 2026-12): federal work and residence permits must be renewed annually under Foreigner Residence Law 76/2017, KRG investor and property residence permits last 1 to 5 years. No indefinite residence found. Official page moj.gov.iq Law 76/2017 (Arabic PDF) did not open as text, so tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.97,
+      "christian": 0.01,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 50000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Rudaw and Fragomen summaries (read 2026-12): KRG foreign nationals buying a residential unit worth at least USD 50,000 in an approved project get a renewable work residence permit of 1 to 3 years, KRG investors approved by the Board of Investment 3 to 5 years. Federal work permits (Ministry of Justice instruction, Official Gazette 2026-03-30) and study permits exist, amounts not found. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found in Fragomen, EUAA and EY pages read)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.1,
@@ -12479,12 +13448,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 1.5,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2019, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2019
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 15.5,
@@ -12506,6 +13487,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "IRQ"
@@ -12518,6 +13511,39 @@
     "lon": 51.3897
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "FIPPA 2002 permits 100% foreign ownership in most sectors (general knowledge). Tier C, pages that failed: no law firm or official page on foreign company ownership came up in the Iran search (UNCTAD and embassy pages cover investor visas only)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Al Jazeera 'Iran rations electricity' (2026-11-25), 'Iranians suffer from power blackouts' (2026-07-19), 'Tehran hits back after US taunts Iran over energy shortages' (2026-12-12), Middle East Monitor (2026-06-25) (search summaries, read 2026-12): rolling cuts of about 2 hours a day, strikes on power facilities, Tehran reservoirs at 22% in 2026 summer, water pumping fails with power. No hospital outage figures found, so tier B with that gap",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Iran 3,375 dead (OCHA) to 7,650 (Hengaw), HRANA 3,684, from the US-Israeli strikes starting 2026-02-28; iranwarlive.com (2026-12-20): no ceasefire in force, last US strike 2026-12-03 on Qeshm. Far over 1,000 deaths on its territory in 12 months",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 5273,
      "date": "2026-12",
@@ -12532,12 +13558,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab",
+      "caucasus_central_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -2.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2023, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2023
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Iranian nationality law' (read 2026-12): Iran does not recognise dual nationality and treats dual nationals as Iranian only",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search summaries of har.com Iran FAQ and a 2019 to 2021 broker guide (read 2026-12): foreigners need a Foreign Ministry permit, may not buy agricultural land or property in border and restricted areas",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -12567,6 +13620,40 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "fa",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "az",
+       "share": 0.2,
+       "official": false
+      },
+      {
+       "code": "ku",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Wikipedia 'Iranian nationality law' (read 2026-12): naturalisation applications go to the Foreign Ministry with proof of means, no residence years stated on the page and no evidence ordinary foreigners are granted it, so null. Tier C, pages that failed: no official Iranian text (mfa.gov.ir nationality page not returned) and no law firm guide found",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 36.0,
      "date": "2026-12",
@@ -12574,12 +13661,91 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "UNCTAD Investment Policy Monitor and Iranian embassy (mumbai.mfa.gov.ir) investor visa page (search summaries, read 2026-12): investors get a 5-year renewable permit, no indefinite residence found. Wikipedia 'Iranian nationality law' (read 2026-12) mentions permanent residence only for children of Iranian mothers (2012 law)",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "UNCTAD Investment Policy Monitor and Iranian embassy (mumbai.mfa.gov.ir) investor visa page (search summaries, read 2026-12): investors get a 5-year renewable permit, no indefinite residence found. Wikipedia 'Iranian nationality law' (read 2026-12) mentions permanent residence only for children of Iranian mothers (2012 law)",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.99,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 100000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Iranian embassy Mumbai Investment Visa page and UNCTAD Investment Policy Monitor measures 3414 and 3847 (search summaries, read 2026-12): foreigners who deposit or invest USD 100,000 get a 5-year renewable permit and work authorisation (USD 250,000 for the capital market track, threshold later lowered), family included. No age limit stated. Work permit and study visas exist, amounts not found. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; wheretoemigrate Iran investor page lists only investment)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Swedish Embassy Iran travel notice and AirTraveler (search summaries, read 2026-12): sanctions make international Visa, Mastercard and Amex unusable and transfers through the international banking system 'currently not possible'; Iranians cannot pay abroad or open foreign accounts, only the domestic Shetab network works. IMF (2026-11): US blockade cut oil exports to zero. Wikipedia '2026 Iran-US crisis'",
+     "tier": "B"
+    },
     "schools_index": {
      "value": 4.4,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 8.3,
@@ -12601,6 +13767,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "IRN"
@@ -13315,6 +14493,39 @@
     "lon": 35.9261
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge: the Investment Law lets foreigners own 100% of most businesses, with some trading and service activities reserved for Jordanians. Tier C, pages that failed: Tamimi and globallawexperts Jordan pages returned property rules only (globallawexperts returned HTTP 403)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Jordan 0 civilian deaths, 29 injured, and its text reports 3 US soldiers killed by an Iranian missile attack inside Jordan on 2026-07-17. Under 1,000, border with Syria and Iranian strikes keep it tense, and the war has no ceasefire in force (iranwarlive.com, 2026-12-20)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1121,
      "date": "2026-12",
@@ -13329,12 +14540,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Dual nationality is generally tolerated in Jordan but naturalisation is discretionary (Council of Ministers). Tier C, pages that failed: no result addressed dual nationality in the Jordan nationality search",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Tamimi 'Foreign ownership of real property in Jordan' and 'New Ownership of Real Estate Law' (2020), Enterprise 2026-08-05 and Jordan Times (search summaries, read 2026-12): Interior Ministry approval needed, limits on size and number of properties, reciprocity; 2026 amendments passed to ease residential land ownership but guardrails stay",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -13364,12 +14601,127 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.35,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summary of Wikipedia 'Jordanian nationality law' and Law 6 of 1954 (read 2026-12): the Council of Ministers may grant or reject naturalisation, residence usually 4 years with Arabic, no evidence ordinary foreigners are granted it, so null. Tier C, pages that failed: Wikipedia Jordanian nationality law (no text in search summary) and refworld Law 6 of 1954",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 60.1,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.97,
+      "christian": 0.02,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": 14100,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 14100,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 211600,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): 5-year residence without a job offer, deposit lowered to JOD 10,000 (USD 14,100 at 0.709 JOD per USD) for applicants without property, no PR; the same page lists a self-funded workless route of JOD 20,000 in a bank or JOD 10,000 plus a residential deed (lowest, USD 14,100) and a property route of JOD 150,000 to 300,000 (USD 211,600 lowest). Petra (2026-07, 403 on fetch, search summary) says investment residency rules were raised, listed-share residency JOD 1,500,000 (global law experts, unverified). Retirement: aggregators say USD 800 a month pension, unverified, treated as the workless route. Work permit (Ministry of Labour) and study exist. Absent: digital nomad (none found), job seeker (none found)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.3,
@@ -13378,12 +14730,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 15.5,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2023, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2023
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 16.5,
@@ -13405,6 +14769,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "JOR"
@@ -14415,6 +15791,38 @@
     "lon": 47.98
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Law 116 of 2013 (KDIPA) lets foreign companies and branches set up with a KDIPA licence, general knowledge puts 100% foreign ownership under that licence. Tier C, pages that failed: no search returned the ownership percentage, only Fragomen and Deloitte pages about investor residency",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Al Jazeera (2026-03-30, 2026-04-05) and AP (2026-07-17) (search summaries, read 2026-12): Iranian strikes damaged Kuwait power and desalination plants (90% of drinking water is desalinated) but reports say operations continued, no long outage in Kuwait City found, no hospital data. False with the repeated strikes as the risk",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Kuwait 14 dead, 192 injured; Al Jazeera 2026-03-30 and AP 2026-07-17: Iranian strikes on power and desalination plants, refineries; iranwarlive.com (2026-12-20) lists 2 more Kuwait deaths pending. Under 1,000, no ceasefire in force",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1494,
      "date": "2026-12",
@@ -14429,12 +15837,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab",
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -0.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "KPMG flash alert 2026-111 and Wego (search summaries, read 2026-12): new Article 11 bis of Decree-Law 52/2026 makes naturalised citizens renounce other nationalities within 3 months",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Gulf News 'Kuwait tightens property ownership rules for non-citizens' and 'Kuwait opens property market to expats under new ownership reforms' (search summaries, read 2026-12): Law 74/1979 as amended by Law 7/2025 allows GCC nationals, listed companies and funds, and non-GCC Arabs only after 10 years residence with Cabinet approval, so non-Arab and non-GCC individuals cannot buy homes",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -14464,6 +15899,40 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.55,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.6,
+       "official": false
+      },
+      {
+       "code": "hi",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "KPMG flash alert 2026-111, Gulf News and Fragomen (search summaries, read 2026-12): Decree-Law 52 of 2026 amended the 1959 Citizenship Law and Fragomen says citizenship through long-term residence is no longer available (earlier 18 to 20 years in Wikipedia); practically never granted, so null",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 73.0,
      "date": "2026-12",
@@ -14471,12 +15940,94 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Fragomen 'Kuwait investor residency permit eligibility rules' (2026-07-07, read 2026-12): the longest permit is the 15-year investor residency, a fixed term. No indefinite residence for ordinary residents (residence is tied to a sponsor under the 1959 Residence Law, not read directly)",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Fragomen 'Kuwait investor residency permit eligibility rules' (2026-07-07, read 2026-12): the longest permit is the 15-year investor residency, a fixed term. No indefinite residence for ordinary residents (residence is tied to a sponsor under the 1959 Residence Law, not read directly)",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.75,
+      "christian": 0.12,
+      "hindu": 0.08,
+      "buddhist": 0.03,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 16300000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Fragomen (2026-07-07, read 2026-12) and Deloitte on Cabinet Resolution 651 of 2026 (gazetted 2026-06-14): 15-year investor residency (up to 10 years for real estate investors since 2025-12-23) for owners, partners and managers of a KDIPA-licensed company with investment value KWD 5,000,000 (USD 16.3 million at 3.26 USD per KWD) and KWD 1,000,000 paid up in Kuwaiti bank (IMI Daily says no fixed minimum, conflict, so tier B). Fixed term, no PR. Work permits (Article 18 sponsor) and study exist, amounts not read. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; Kuwait ties residence to a sponsor or company)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 2.8,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.2,
@@ -14498,6 +16049,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "KWT"
@@ -14707,6 +16270,39 @@
     "lon": 35.5131
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge: Investment Development Law 360/2001 and the commercial code allow foreign owned companies (100% for an SARL or branch). Tier C, pages that failed: PwC Lebanon other issues page returned tax content only",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Al Jazeera 'Lebanon cuts power to public bodies' (2026-11-03), The National (2026-11-03, 2026-10-14) and LBCI (2026-08) (search summaries, read 2026-12): state power supplies about 2 to 4 hours a day in Beirut (4 hours in 2026-07, 7 to 9 in 2026-02, about 500 MW), private generators supply half of electricity, EDL threatens public water utilities; Israeli strikes since 2026-03-02. Hospital data not found",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Lebanese Health Ministry via L'Orient-Le Jour and Al Jazeera (read 2026-12): 4,390 killed and 12,429 wounded from 2026-03-02 to 2026-11-05 in Israeli attacks (4,386 on Wikipedia 'Casualties of the 2026 Iran war'), a ceasefire from 2026-04-17 killed about 340 to 380 more per differing counts, strikes continue (Khaleej Times 2026-12-16). Far over 1,000 deaths on its territory in 12 months",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1633,
      "date": "2026-12",
@@ -14721,12 +16317,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -98.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Lebanon does not bar dual nationality (general knowledge, page not found). Tier C, pages that failed: nationality search results did not cover it",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search summaries of har.com Lebanon FAQ, expatexchange and investinlebanon.gov.lb 'Legal framework for ownership of land' (read 2026-12): foreigners may buy with a permit, limited to about 3,000 m2 per person and 3% of total area, border and agricultural land need special permission",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -14756,12 +16379,105 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "fr",
+       "share": 0.4,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.45,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Naturalisation is by decree and rare (1925 decree). No page read states a residence period for ordinary foreigners. Tier C, pages that failed: the nationality search returned property and golden visa pages only (Annahar, har.com, expatexchange)",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 43.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Search summaries of Annahar, L'Orient-Le Jour and IMI Daily (read 2026-12): the golden residency bill (USD 500,000, approved by the parliamentary finance committee in 2026-06) is not law, and no indefinite permit for ordinary foreigners was found. Tier C, pages that failed: no General Security residence page reachable (sg.gov.lb not in search results) and no law firm guide",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summaries of Annahar, L'Orient-Le Jour and IMI Daily (read 2026-12): the golden residency bill (USD 500,000, approved by the parliamentary finance committee in 2026-06) is not law, and no indefinite permit for ordinary foreigners was found. Tier C, pages that failed: no General Security residence page reachable (sg.gov.lb not in search results) and no law firm guide",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.64,
+      "christian": 0.31,
+      "other": 0.05
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "IMI Daily, Annahar and L'Orient-Le Jour (search summaries, read 2026-12): the 2026 golden residency bill (non-residents investing at least USD 500,000 in deposits, property or business) passed the finance committee in 2026-06 but plenary passage was not found, so it is not stored. Work permits (Ministry of Labour) and study visas exist, amounts not found. Absent: digital nomad, retirement, passive income, self-employed, job seeker, investor (none enacted)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No sanctions cut ordinary residents off from international cards: Lebanese banks restrict deposits and withdrawals (banking crisis since 2019) and FATF grey-listed Lebanon (2024-10, kept 2026-06 per Annahar), but cards and fresh-dollar transfers work (general knowledge, tier B reading from Annahar summary only on FATF)",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.0,
@@ -14770,12 +16486,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 9.5,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 11.0,
@@ -14797,6 +16525,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "LBN"
@@ -16344,6 +18084,38 @@
     "lon": 13.1875
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Investment Law 9/2010 lets foreigners hold 100% of approved projects (general knowledge). Tier C, pages that failed: globallawexperts 'work permits in Libya' and Fragomen Libya covered work permits only",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Al Jazeera 'Libya electricity blackout protests expose country's failing grid' (2026-07-29), AFP and Reuters via Polity (2026-09-17) (search summaries, read 2026-12): up to 10 hours of blackouts a day in Tripoli, cuts up to 36 hours in a district, scheduled load-shedding back after 2 years, Great Man-Made River water supply cut off during blackout. Hospitals not found, tier B",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Oman Observer and AFP via Dawn (search summaries, read 2026-12): 2026-04 Tripoli clashes killed 55 and wounded 146 (one count 27 killed), 4 killed in Zawiya in 2026-08, 2025-05 Tripoli fighting killed dozens. No ACLED or UCDP 12-month figure found, but clearly under 1,000 deaths. Armed groups divide Tripoli, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 935,
      "date": "2026-12",
@@ -16358,12 +18130,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab",
+      "african"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -73.8,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page found on dual nationality in Libya. Tier C, pages that failed: ICMPD Legal Guide and security-legislation.ly nationality pages",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page found on foreign property rules. Foreign investors can hold land for approved projects under Investment Law 9/2010, ordinary foreigners cannot buy homes (general knowledge). Tier C, pages that failed: ICMPD Legal Guide and Fragomen Libya pages carried no property rules",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -16386,12 +18185,120 @@
      "tier": "A",
      "data_year": 2024
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "zgh",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search for Libya nationality law returned no naturalisation page (ICMPD and expatexchange cover residence only). Practically never granted to ordinary foreigners. Tier C, pages that failed: ICMPD Legal Guide 2nd edition and expatexchange Libya residency guide",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 33.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "ICMPD Legal Guide, expatexchange and Fragomen Libya summaries (search, read 2026-12): residence permits come through the Wafid platform under Law 6/1987 as amended in 2004 and by Decision 137 of 2024, categories employment, family reunion, investment and study, no indefinite status found. Tier C, pages that failed: Libyan Passport Directorate and lawsociety.ly text did not give a PR clause",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "ICMPD Legal Guide, expatexchange and Fragomen Libya summaries (search, read 2026-12): residence permits come through the Wafid platform under Law 6/1987 as amended in 2004 and by Decision 137 of 2024, categories employment, family reunion, investment and study, no indefinite status found. Tier C, pages that failed: Libyan Passport Directorate and lawsociety.ly text did not give a PR clause",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.97,
+      "christian": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Search summaries of expatexchange 'Guide to Residency in Libya', globallawexperts and ICMPD Legal Guide (read 2026-12): residence permit categories employment (employer sponsored), family reunification, investment or business and student, through the Wafid e-Residency platform, thresholds not found, no PR. africanews (2026-10-29): the eastern administration bans Iranian and Afghan nationals, not stored as a route exclusion. Absent: digital nomad, retirement, passive income, job seeker (none found), self-employed (none found)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Libya has UN arms and asset-freeze sanctions on named persons and entities, not on ordinary residents. Card limits come from Central Bank FX rules and weak banks, not sanctions. No page read on cards (search returned only power results), tier C",
+     "tier": "C"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 18.8,
@@ -16413,6 +18320,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "LBY"
@@ -16428,29 +18347,35 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge: Morocco allows 100% foreign-owned SARL and SA without a local partner. Tier C, pages that failed: the Morocco nationality and property search returned no page on company ownership",
      "tier": "C"
     },
     "climate": {
      "value": [
-      "warm_hot",
-      "mild"
+      "mild",
+      "warm_hot"
      ],
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
      "tier": "B"
     },
     "coast": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "Western Sahara conflict: Polisario attacks and Moroccan drone strikes continue at low intensity since the 2020 ceasefire collapse (UCDP and ACLED, general knowledge, no 12-month figure checked here); Wikipedia 'Casualties of the 2026 Iran war' lists no Moroccan deaths. Far under 1,000 deaths, so tension (territorial conflict), not active war; tier B basis weak, reviewer to verify",
+     "tier": "B"
     },
     "cost_single_usd": {
      "value": 1059,
@@ -16472,7 +18397,7 @@
       "african"
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "currency_change_5y_pct": {
@@ -16485,20 +18410,20 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Morocco does not require renouncing another nationality",
-     "tier": "C"
+     "source": "indexmundi Morocco citizenship and Wikipedia 'Moroccan nationality law' (search summaries, read 2026-12): dual nationality recognised, Moroccans cannot lose nationality by naturalising elsewhere",
+     "tier": "B"
     },
     "foreign_job_openness": {
-     "value": 0,
+     "value": 1,
      "date": "2026-12",
-     "source": "Work contracts need an ANAPEC check that no local candidate fits",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Foreigners may own titled urban property; agricultural land is restricted",
-     "tier": "C"
+     "source": "CitizenX and UK gov.uk 'Living in Morocco' (search summaries, read 2026-12): foreigners may buy residential and commercial property in their own name, not agricultural land, use a notary",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -16532,22 +18457,17 @@
      "value": [
       {
        "code": "ar",
-       "share": 0.92,
+       "share": 0.95,
        "official": true
       },
       {
        "code": "zgh",
-       "share": 0.26,
+       "share": 0.3,
        "official": true
       },
       {
        "code": "fr",
-       "share": 0.35,
-       "official": false
-      },
-      {
-       "code": "es",
-       "share": 0.1,
+       "share": 0.6,
        "official": false
       },
       {
@@ -16557,20 +18477,20 @@
       }
      ],
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "mountains": {
      "value": true,
      "date": "2026-12",
-     "source": "Geography (general reference)",
+     "source": "Geography, general knowledge",
      "tier": "B"
     },
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Moroccan Nationality Code: 5 years; rarely granted",
-     "tier": "C"
+     "source": "Wikipedia 'Moroccan nationality law' and expatfocus 'Morocco citizenship' (search summaries, read 2026-12): 5 years of regular continuous residence before applying, good morals, health, means, Ministry of Justice decision (Mondaq says 10, conflict); discretionary",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 56.1,
@@ -16582,40 +18502,32 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Law 02-03: 10-year residence card after several years on 1-year cards; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
+     "source": "visaatlas.org 'Morocco permanent residence card' (header 2026-07-11, read 2026-12): Law 02-03 art. 16 carte de résident after at least 4 years of lawful uninterrupted residence, 10 years and renewable, lapses after 2 years abroad, discretionary. It is Morocco's long-term resident title, so counted as PR (not a golden visa), tier B with the discretion and the 4 years as the lowest route (art. 17 grounds can be shorter for some)",
+     "tier": "B"
     },
     "pr_years": {
      "value": 4,
      "date": "2026-12",
-     "source": "Law 02-03, 10-year card after 4 years (guides disagree, confirm with DGSN)",
-     "tier": "C"
+     "source": "visaatlas.org 'Morocco permanent residence card' (header 2026-07-11, read 2026-12): Law 02-03 art. 16 carte de résident after at least 4 years of lawful uninterrupted residence, 10 years and renewable, lapses after 2 years abroad, discretionary. It is Morocco's long-term resident title, so counted as PR (not a golden visa), tier B with the discretion and the 4 years as the lowest route (art. 17 grounds can be shorter for some)",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99
+      "muslim": 0.99,
+      "other": 0.01
      },
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
-     "tier": "B"
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
     },
     "religious_restrictions": {
      "value": "some",
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
      "tier": "C"
     },
     "residence_routes": {
      "value": [
-      {
-       "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
       {
        "type": "retirement",
        "min_income_usd_month": null,
@@ -16626,12 +18538,21 @@
        "excluded_nationalities": []
       },
       {
-       "type": "investor",
+       "type": "passive_income",
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -16649,18 +18570,18 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Residence card on own means (pension or savings, no fixed minimum), investors, employment; no digital nomad visa; from GOV.UK and guides; cached rough filter, confirmed live in the route screen",
+     "source": "visaatlas.org Morocco self-funded residence card (reviewed 2026-07-10, read 2026-12): self-funded card for retirees and people of means needing 'sufficient means of support', no amount, no age, 1 to 10 years, does not lead to PR itself but continuous residence counts toward the 4-year carte de résident; Rio Times and globallawexperts (summaries): same. Work residence card (visaatlas) employer sponsored, study card and self-employment through auto-entrepreneur status (general knowledge) exist. One source says Morocco has no digital nomad visa. Absent: digital nomad, investor (no dedicated route found), job seeker (none found). Amounts not stated by any page read, so tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "schools_index": {
@@ -16670,6 +18591,12 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 31.5,
      "date": "2026-12",
@@ -16678,9 +18605,9 @@
      "data_year": 2025
     },
     "transport_index": {
-     "value": 5,
+     "value": 7,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     },
     "unemployment_pct": {
@@ -16707,11 +18634,13 @@
     "worship_access": {
      "value": {
       "muslim": "many",
-      "christian": "some",
-      "jewish": "some"
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
      },
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "General knowledge, to verify",
      "tier": "C"
     }
    },
@@ -20807,6 +22736,38 @@
     "lon": 58.5922
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Chambers and Tamimi (search summaries, read 2026-12): Foreign Capital Investment Law RD 50/2019 allows 100% foreign ownership of investment projects, outside the banned list in Ministerial Decision 209/2020, minimum capital OMR 150,000 for some forms",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Oman 14 dead, 35 injured, strikes on Omani territory during the Iran war and the Hormuz crisis; under 1,000 deaths, no ceasefire in force (iranwarlive.com, 2026-12-20)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1182,
      "date": "2026-12",
@@ -20821,12 +22782,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab",
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Omani nationality law requires the Sultan's permission to hold another nationality and gives naturalised persons no dual right (general knowledge). Tier C, pages that failed: same Oman search, no page on dual nationality",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Gulf News 'Oman clarifies foreign property ownership remains restricted to designated areas' and Tamimi (search summaries, read 2026-12): non-Omanis may own only in designated areas such as integrated tourism complexes (Sultani Decree 12/2006), usufruct terms, the ministry denied 2026 amendments widen it",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -20849,6 +22837,40 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.8,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.6,
+       "official": false
+      },
+      {
+       "code": "hi",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search for Oman nationality law returned property and company pages only (Tamimi, Zawya, Gulf News). Naturalisation is by sultanic decree after a long residence and practically never granted to ordinary foreigners (general knowledge), null. Tier C, pages that failed: Tamimi 'Foreign ownership of real estate in Oman' and Zawya freehold page (no nationality text)",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 76.0,
      "date": "2026-12",
@@ -20856,12 +22878,103 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Deloitte Middle East 'Introduction of a golden visa program for investors' (read 2026-12): long-term residency is 5 or 10 years, effective 2025-08-31, renewable fixed terms, not permanent. Search summaries of The National and Khaleej Times agree; no indefinite residence for ordinary residents",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Deloitte Middle East 'Introduction of a golden visa program for investors' (read 2026-12): long-term residency is 5 or 10 years, effective 2025-08-31, renewable fixed terms, not permanent. Search summaries of The National and Khaleej Times agree; no indefinite residence for ordinary residents",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.86,
+      "hindu": 0.06,
+      "christian": 0.05,
+      "buddhist": 0.01,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 650000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 10400,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Deloitte Middle East (read 2026-12), programme effective 2025-08-31: 10-year residency for OMR 500,000 in a company or property, 5-year residency for OMR 250,000 (USD 650,000 at 2.60) in a company or property, or for retirees a fixed monthly income of OMR 4,000 (USD 10,400); family included, renewable, no PR; no age on the page (one report says 21 for investors). Business Standard (2026-11-10) reports a new route for property owners, 403 on fetch, amounts not read. Employer-sponsored work permits and study permits exist, amounts not read. Absent: digital nomad (none found), self-employed (none found), job seeker (none found), passive income (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 4.1,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.3,
@@ -20883,6 +22996,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "some",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "OMN"
@@ -21646,6 +23771,65 @@
     "lon": 35.2017
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "The PA investment promotion law allows full foreign ownership in most sectors (general knowledge). Tier C, pages that failed: no page returned on foreign ownership in the Palestinian search",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Rubric tests the capital, Ramallah (West Bank), where power from Israeli grid and PA water and hospitals run, though under fiscal strain (general knowledge, no West Bank page read, so tier C). Gaza is collapsed: OCHA Gaza Reported Impact Snapshot 2026-12-16 and Situation Report 69 (search summaries, read 2026-12): all hospitals fully dependent on emergency generators (2026-02), 90% of energy infrastructure destroyed, 98% of water unsafe, 57% below 6 L per person per day, about half of hospitals partially operational (2026-05); Al Jazeera 2026-07-11. Reviewer: true if Gaza counts",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Palestinian Health Ministry via Ahram (about 2026-12-19 to 21): at least 1,805 killed in Gaza since the 2025-10-11 ceasefire (1,000 passed on 2026-06-17 per Al Jazeera, so about 1,400 in the last 12 months), cumulative about 74,900; WHO counted 22 attacks on health facilities in 2026; Israeli strikes continue (Al Jazeera 2026-12-13). Over 1,000 deaths on its territory in 12 months, West Bank deaths not counted",
+     "tier": "B"
+    },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Palestinian Basic Law does not bar dual nationality for Palestinians, but foreigners cannot naturalise, so restricted. Tier C, pages that failed: same search, no nationality page",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Palestinian and Jordanian-era land law, Israeli military orders govern Area C, foreigners face case-by-case limits and sales to Israelis are banned by PA law (general knowledge). Tier C, pages that failed: no property law page returned",
+     "tier": "C"
+    },
     "forests": {
      "value": false,
      "date": "2026-12",
@@ -21667,6 +23851,40 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "he",
+       "share": 0.1,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.25,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "The Palestinian Authority has no naturalisation procedure for foreigners (no citizenship law in force, general knowledge). Tier C, pages that failed: no nationality page returned in the search for Palestinian Authority residence permits",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 32.1,
      "date": "2026-12",
@@ -21674,12 +23892,64 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No residence scheme for foreigners found. Israel controls entry and the population registry in the West Bank and Gaza, so foreigners hold Israeli visitor permits (Wikipedia and OCHA pages read do not describe one). Tier C, pages that failed: the Palestinian residence search returned only Gaza OCHA snapshots, no Palestinian Authority or COGAT immigration page",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No residence scheme for foreigners found. Israel controls entry and the population registry in the West Bank and Gaza, so foreigners hold Israeli visitor permits (Wikipedia and OCHA pages read do not describe one). Tier C, pages that failed: the Palestinian residence search returned only Gaza OCHA snapshots, no Palestinian Authority or COGAT immigration page",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.9,
+      "jewish": 0.08,
+      "christian": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [],
+     "date": "2026-12",
+     "source": "No scheme found: the Palestinian residence search returned no Palestinian Authority, COGAT or Interior page, only OCHA Gaza snapshots. Foreigners enter on Israeli visitor permits, NGO and school staff get extensions through COGAT and the PA ministries, but no route with published terms was read. Empty list, so a user needing any route is excluded",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No sanctions bar ordinary Palestinians from international card payments, the West Bank uses shekel banks with Visa and Mastercard; Gaza has cash and liquidity shortages tied to the war, not sanctions (general knowledge, no page read), tier C",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 3.7,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 24.4,
@@ -21701,6 +23971,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "one",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "PSE"
@@ -22200,6 +24482,38 @@
     "lon": 51.5294
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Law 1/2019 allows up to 100% foreign ownership with approval in most sectors (general knowledge). Tier C, pages that failed: the Qatar nationality and property search returned no page on foreign company ownership (Tamimi and Qatar Living pages cover property)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Qatar 1 dead, 21 injured; Al Jazeera 2026-03-18 and NPR 2026-03-19: Iranian missile hit Ras Laffan, no casualties reported by QatarEnergy; under 1,000, no ceasefire in force (iranwarlive.com, 2026-12-20)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1893,
      "date": "2026-12",
@@ -22214,12 +24528,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab",
+      "south_asian"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia 'Qatari nationality law' (search summary, read 2026-12): Qatar does not recognise dual citizenship and can revoke for holding another",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Tamimi, Qatar Living and Al Jazeera (search summaries, read 2026-12): Law 16/2018 gives non-Qataris freehold in designated zones (The Pearl, West Bay areas, list updated 2026-06 by Cabinet Decision 21/2026) and 99-year usufruct elsewhere",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -22242,6 +24583,45 @@
      "tier": "A",
      "data_year": 2024
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.4,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.8,
+       "official": false
+      },
+      {
+       "code": "hi",
+       "share": 0.2,
+       "official": false
+      },
+      {
+       "code": "ur",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summary of Wikipedia 'Qatari nationality law' and BUSL Qatar Report 2025 (read 2026-12): 25 years of continuous residence, Arabic, discretionary 'rare and exceptional', capped at 50 people a year since 2005, so null",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 83.9,
      "date": "2026-12",
@@ -22249,12 +24629,94 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 20,
+     "date": "2026-12",
+     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.65,
+      "christian": 0.14,
+      "hindu": 0.14,
+      "buddhist": 0.03,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 200500,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Search summaries of Fragomen, Business Today (2026-02-05) and Qatar Living (read 2026-12): property residence from QAR 730,000 (USD 200,500 at 3.64), owner must spend 90 days a year in Qatar, renewable temporary permit, PR card route needs about USD 1 million in property plus Arabic per one report; 10-year long-term permits for executives and entrepreneurs (not PR); PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), self-employed (none found), job seeker (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 4.2,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 0.1,
@@ -22276,6 +24738,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "QAT"
@@ -23248,6 +25722,39 @@
     "lon": 46.715
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "MISA licences allow 100% foreign-owned companies in most sectors (general knowledge). Tier C, pages that failed: the Saudi property and company search returned no page on company ownership percentages",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Saudi Arabia 31 dead, 473 injured; AP, NPR and Al Jazeera (2026-09-19, 2026-10-12): Houthi missiles at Riyadh, airport strike killing at least 13; Khaleej Times 2026-12-15: Houthi attacks continue. Under 1,000 deaths on Saudi territory, no ceasefire in force, so tension",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1247,
      "date": "2026-12",
@@ -23262,12 +25769,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 0.0,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Saudi nationality law needs permission to hold another nationality and naturalised persons usually renounce (general knowledge). Tier C, pages that failed: gtlaw and kslaw results returned property law only, no nationality page",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Greenberg Traurig 2026-07 'implementing regulations', JLL, CMS and Reed Smith (search summaries, read 2026-12): the Law of Real Estate Ownership by Non-Saudis took effect 2026-01-21, regulations approved 2026-06-23, foreigners may own in zones designated by REGA, Makkah and Madinah only for Muslims",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -23290,12 +25823,124 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.75,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.4,
+       "official": false
+      },
+      {
+       "code": "ur",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Centuro (read 2026-12): Premium Residency does not lead to citizenship and naturalisation 'remains a complex process'; Saudi grants it by royal decree after long residence to very few, so null. Tier C, pages that failed: no Saudi nationality page returned (the search covered property and company law only: gtlaw, kslaw, jll, cms)",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 65.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.93,
+      "christian": 0.04,
+      "hindu": 0.02,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 106700,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": 213000,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Centuro Global (read 2026-12), 4,000 SAR fee products: Real Estate Owner needs a residential property of SAR 4,000,000 (USD 1,066,700 at 3.75), Investor SAR 7,000,000 for direct permanent residence, Entrepreneur category 1 SAR 400,000 (USD 106,700, 5 years renewable once, lowest investor figure used) and category 2 SAR 15,000,000 permanent, Special Talent on salary bars from SAR 14,000 a month, Unlimited Duration SAR 800,000 (USD 213,000) permanent, Limited Duration SAR 100,000 a year (USD 26,700) renewable. Employer-sponsored work permits and study visas exist, amounts not read. No retirement or digital nomad visa found. Absent: digital nomad, retirement, job seeker (none found), self-employed (no freelance visa for foreigners found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 3.3,
@@ -23304,12 +25949,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 8.1,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.0,
@@ -23331,6 +25988,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "none",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "SAU"
@@ -25448,6 +28117,38 @@
     "lon": 36.292
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "ICE Italy 2026-03 'Syria allows full foreign ownership of projects under new investment reforms' and Middle East Institute 'Syria's new investment law' (search summaries, read 2026-12): full foreign ownership rights, but MEI notes draft text not yet published in 2026-05 and market access is state mediated",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Al Jazeera 'Syria's electricity has improved' (2026-07-13) and Al-Monitor (2026-01) (search summaries, read 2026-12): Damascus gets about 5 to 6 hours of power before a cut, up to 6 hours a day in 2026-01; EUAA 2025: Damascus water authority declared an emergency cutting supply from 12 to 4 hours; UN News 2025-11: only 58% of hospitals fully functional nationally. Improving but still rationed, uncertain, tier B",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "EUAA Syria security situation, SNHR figures (read 2026-12): 3,666 civilians killed in 2025, 268 civilians in 2026 Q1, Sweida 42 civilians 2025-10 to 2026-05 (372 in 2025-07), HRW 2026-01-15: SDF clashes killed 23 and displaced 100,000. Roughly under 1,000 in the last 12 months (about 90 civilians a month), armed groups still clash, Wikipedia 'Casualties of the 2026 Iran war': Syria 4 dead, so tension",
+     "tier": "B"
+    },
     "cpi": {
      "value": 12,
      "date": "2026-12",
@@ -25455,12 +28156,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -80.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2022, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2022
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page read states the dual nationality rule for naturalised persons in Syria. Tier C, pages that failed: the Syria search returned no nationality page",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "UNCTAD Investment Policy Monitor measure 252 (search summary, read 2026-12): foreigners may acquire property under the 2011 decree with a two year bar on disposal and reciprocity conditions, unclear for 2026, ICE Italy 2026-03 reports full foreign ownership of projects",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -25483,12 +28210,121 @@
      "tier": "A",
      "data_year": 2019
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "ku",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "The nationality search returned no naturalisation page (MEI, UNCTAD and Refworld Law 2/2014 cover residence and investment only). Naturalisation is by decree and practically unavailable to ordinary foreigners (general knowledge), null. Tier C, pages that failed: Refworld Syrian nationality legislative decree 276/1969 and Wikipedia Syrian nationality law",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 25.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Search summaries of Refworld 'Law No. 2 of 2014' (entry, residence and exit of foreigners) and Middle East Institute on the investment law (read 2026-12): foreigners hold renewable residence permits, investors and families get residence for the life of the enterprise, no indefinite status; goldenvisas.com says Syria offers no residency by investment",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summaries of Refworld 'Law No. 2 of 2014' (entry, residence and exit of foreigners) and Middle East Institute on the investment law (read 2026-12): foreigners hold renewable residence permits, investors and families get residence for the life of the enterprise, no indefinite status; goldenvisas.com says Syria offers no residency by investment",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.93,
+      "christian": 0.03,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Refworld Law 2 of 2014 and MEI (search summaries, read 2026-12): investor residence for the life of the enterprise with no amount stated, every foreigner needs a residence permit with 'sufficient means'; work permits and study visas exist, no amounts. goldenvisas.com: no residency by investment. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Euronews 2026-08-27 and Al Jazeera 2026-07-11 (search summaries, read 2026-12): Caesar Act repealed 2025-12-18, US comprehensive programme ended 2025, Syria removed from the terrorism list, banks rejoined SWIFT from mid-2025 and the president paid by Visa card to mark reconnection. No page confirms ordinary resident Visa or Mastercard use, so tier B with that gap",
+     "tier": "B"
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 13.6,
@@ -25510,6 +28346,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "SYR"
@@ -26138,6 +28986,38 @@
     "lon": 10.18
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "2016 Investment Law sets freedom of investment for foreigners (Oxford Business Group, search summary) but US 2019 Investment Climate Statement shows sector caps, for example 66% in agriculture, general knowledge that consultancy and a cafe can be 100% foreign owned. Tier C, pages that failed: ecoi.net 2019 Investment Climate Statement Tunisia snippet gave only the agriculture cap",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12) lists no Tunisian deaths; no UCDP or ACLED armed conflict with 25 deaths on Tunisian territory known (general knowledge, 12-month figure not checked). Libyan border tension is political, so none",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 818,
      "date": "2026-12",
@@ -26152,12 +29032,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -6.2,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Tunisian nationality law' (read 2026-12): dual nationality allowed since the 1975 amendment, only the President is barred",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "UK gov.uk 'How to buy property in Tunisia', Global Property Guide and Mondaq (search summaries, read 2026-12): foreigners may buy urban and tourist property with governor approval (rarely refused), not agricultural land (lease only)",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -26180,12 +29086,122 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "fr",
+       "share": 0.55,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Tunisian nationality law' (read 2026-12): applicants typically need 5 years of residence, good character, no sentence over one year, grant is discretionary ('can be granted')",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 53.4,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Tunisia residence card retiree' (reviewed 2026-12-06, read 2026-12): the retiree route does not lead to permanent residency and cards last up to 1 year. One guide in a search summary (jarniascyril and IMI Daily) says a 10-year card may be issued after 3 years of legal residence, conflicting, Wikipedia 'Tunisian nationality law' (read 2026-12) describes no permanent residence category, so false. Tier C, pages that failed: no official Interior Ministry page on long-term cards found (idaraty.tn retiree page covers the retiree checklist only)",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "visaatlas.org 'Tunisia residence card retiree' (reviewed 2026-12-06, read 2026-12): the retiree route does not lead to permanent residency and cards last up to 1 year. One guide in a search summary (jarniascyril and IMI Daily) says a 10-year card may be issued after 3 years of legal residence, conflicting, Wikipedia 'Tunisian nationality law' (read 2026-12) describes no permanent residence category, so false. Tier C, pages that failed: no official Interior Ministry page on long-term cards found (idaraty.tn retiree page covers the retiree checklist only)",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.99,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "visaatlas.org Tunisia retiree card (reviewed 2026-12-06, read 2026-12): retiree residence needs proof of regular pension transfer, no amount or age, up to 1 year, no PR; IMI Daily Tunisia investor residence card (search summary): 5-year card on declaration of investment filed with the Central Bank, no minimum published; Rio Times and expat.com (summaries): no digital nomad visa, work permits only when no Tunisian counterpart exists. Study permits exist. Absent: digital nomad, passive income (retiree route covers it), self-employed (none found), job seeker (none found). No amount found, so tier C",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 2.8,
@@ -26194,12 +29210,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 34.3,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 15.1,
@@ -26221,6 +29249,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TUN"
@@ -26321,6 +29361,40 @@
     "lon": 32.8387
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "General knowledge: Turkish company law allows 100% foreign ownership in an Anonim or Limited company under the 2003 Foreign Direct Investment Law. Tier C, pages that failed: the Turkey naturalisation search returned no company page (asylumineurope, Deloitte 2023 immigration pdf)",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Turkey-PKK conflict: PKK announced dissolution 2025-05 and disarmament began 2025-07, so a war that ended within 3 years (UCDP and news, general knowledge, no 2026 death figure checked); Wikipedia 'Casualties of the 2026 Iran war' lists no Turkish deaths from Iranian missiles intercepted over Turkey. Judgment: tension, reviewer to verify",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1124,
      "date": "2026-12",
@@ -26335,12 +29409,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -82.2,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Search summaries of Global Citizen Solutions and Expat Focus (read 2026-12): Turkey does not require giving up the old nationality, indexmundi says prior permission, sources conflict slightly",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "invest.gov.tr 'Acquiring property and citizenship' and Mondaq (search summaries, read 2026-12): foreigners may buy homes in their own name, reciprocity and military or security zones excluded, home must be held 3 years for citizenship by investment",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -26363,12 +29464,141 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "tr",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "ku",
+       "share": 0.15,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Deloitte 'Turkish Immigration Processes' and Expat Focus (search summaries, read 2026-12): Citizenship Law 5901 art. 11, 5 years of uninterrupted residence, language and good conduct, ministerial discretion, processing 1 to 2 years. CMS 2026-11 notes the new investor permit may not count toward it",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 50.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search summaries of invest.gov.tr residence permit guide, IMI Daily and legit.ng (read 2026-12): long-term residence permit under Law 6458 arts 42 to 45 after 8 years of uninterrupted residence, indefinite validity, no social aid in the last 3 years, student years count half. The goc.gov.tr page returned HTTP 500, so tier B",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "Search summaries of invest.gov.tr residence permit guide, IMI Daily and legit.ng (read 2026-12): long-term residence permit under Law 6458 arts 42 to 45 after 8 years of uninterrupted residence, indefinite validity, no social aid in the last 3 years, student years count half. The goc.gov.tr page returned HTTP 500, so tier B",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.97,
+      "none": 0.02,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3000,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 21,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 150000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "CMS Law 'Türkiye opens a new door for foreign investors' (Presidential Decision 11994, gazetted 2026-11-18, read 2026-12): investor residence permit USD 150,000 for 3 years or USD 200,000 for 5 years in deposits, bonds, funds or private pensions (not property), held at least half the term, no work right, does not count toward citizenship by investment, may not count toward naturalisation (store USD 150,000 at 1.0). Property route: home worth USD 200,000 gives a renewable short-term permit (propertyturkey, restproperty, read 2026-12) and USD 400,000 property held 3 years gives citizenship (Global Citizen Solutions 2026), not a residence route. visaatlas.org Turkey digital nomad (reviewed 2026-12): certificate with USD 3,000 a month (USD 36,000 a year), degree, age 21 to 55, foreign employer or clients, 36 listed nationalities, then a short-term permit of up to 2 years, no PR. Closed neighbourhoods: Rustourism and Terra (2026-06) say Alanya areas Mahmutlar, Kestel, Avsallar and Kargicak reopened for property residence permits, no nationwide list read. Short-term 'independent means' permit exists (IMI Daily), amount tied to minimum wage not read, so tier B overall. Work and study permits exist. Absent: retirement (covered by the short-term permit), job seeker (none found)",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.9,
@@ -26377,12 +29607,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 24.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 8.5,
@@ -26404,6 +29646,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "TUR"
@@ -28427,6 +31681,39 @@
     "lon": 44.2
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Yemen Investment Law 15/2010 treats foreign and local investors alike (general knowledge). Tier C, pages that failed: ILO NATLEX Yemen investment law and Auren Doing Business in Yemen 2025",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "OCHA Yemen Humanitarian Needs and Response Plan 2026 and Sanaa Center Yemen Review Jan to Mar 2026 (search summaries, read 2026-12): 14.4 million need WASH help, 453 health facilities partly or fully closing in 2025, in DFA areas 53 hospitals disrupted, WHO supplied 610,000 litres of generator fuel to 59 northern facilities, OCHA warns of strikes on Sanaa power stations, petrol station near Sanaa hit by drone 2026-12-11. No hours-of-power figure found, tier B",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "Wikipedia 'Casualties of the 2026 Iran war' (read 2026-12): Yemen 1,282 (Health Ministry) to 2,361 (WHO) killed, iranwarlive.com 3,803 reported; ACLED analyst (acleddata.com, 2026-08) at least 169 Houthi fatalities in 6 to 21 August alone; Bernama 2026-10-23 cites ACLED over 6,400 killed in the renewed escalation (headline cites WHO 1,500); UN rights office 69 civilians killed since August. Over 1,000 deaths on its territory in 12 months",
+     "tier": "B"
+    },
     "cpi": {
      "value": 13,
      "date": "2026-12",
@@ -28434,12 +31721,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "middle_eastern_arab"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -84.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2023, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2023
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page found on dual nationality in Yemen. Tier C, pages that failed: citizenx Yemen citizenship page (says no citizenship by investment) and the Refworld nationality text",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "No page found on foreign property rules; Yemen's 2010 investment law (NATLEX entry, summary) lets investors hold projects. Tier C, pages that failed: ILO NATLEX Yemen investment law and Auren 'Doing business in Yemen 2025' (issuu) returned no ownership rules",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -28462,6 +31775,30 @@
      "tier": "A",
      "data_year": 2014
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ar",
+       "share": 0.95,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No page found on Yemen's nationality law (the search returned residence pages only). Naturalisation is practically unavailable (general knowledge), null. Tier C, pages that failed: humanrts.umn.edu Yemeni Laws34 pdf and Wikipedia 'Immigration to Yemen'",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 21.7,
      "date": "2026-12",
@@ -28469,12 +31806,82 @@
      "tier": "A",
      "data_year": 2025
     },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Search summaries of expatexchange 'Guide to Residency in Yemen', Refworld Law on Entry and Residence of Aliens (1991 or 1994 text) and Rivermate (read 2026-12): residence permits are usually 1 year, special, ordinary and temporary categories, permanent residency 'not a standard pathway'. Tier C, pages that failed: Refworld law text did not open and no official Yemeni page found",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "Search summaries of expatexchange 'Guide to Residency in Yemen', Refworld Law on Entry and Residence of Aliens (1991 or 1994 text) and Rivermate (read 2026-12): residence permits are usually 1 year, special, ordinary and temporary categories, permanent residency 'not a standard pathway'. Tier C, pages that failed: Refworld law text did not open and no official Yemeni page found",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.99,
+      "other": 0.01
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Expatexchange and Rivermate (search summaries, read 2026-12): work, family, student and investor residence categories, typically 1 year; goldenvisas.com says no residency by investment route, so the investor type is not listed. Amounts not found. Absent: digital nomad, retirement, passive income, self-employed, job seeker, investor (none found)",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Houthi-run Sanaa banks are cut off from international card and transfer systems because of US terrorist designation of the Houthis (2025) and sanctions on banks, no international Visa or Mastercard acceptance (general knowledge, no page read in this batch). Search on this returned only humanitarian reports (Sanaa Center, OCHA). Tier C",
+     "tier": "C"
+    },
     "schools_index": {
      "value": 0.7,
      "date": "2026-12",
      "source": "World Bank HD.HCI.HLOS, data year 2020, https://data.worldbank.org/indicator/HD.HCI.HLOS",
      "tier": "A",
      "data_year": 2020
+    },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 17.3,
@@ -28496,6 +31903,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "none",
+      "jewish": "none",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "YEM"
