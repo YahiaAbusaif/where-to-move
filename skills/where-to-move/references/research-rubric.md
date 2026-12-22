@@ -12,7 +12,7 @@ For the maintainer. Every research batch and every deep dive uses these definiti
 
 ## Legal facts
 
-- `pr_path`: true (bool) when a foreigner can get permanent or indefinite residence by living there, after a period or directly through a route. Renewable fixed-term permits (for example a 10-year golden visa) do not count.
+- `pr_path`: true (bool) when a foreigner can get permanent or indefinite residence by living there, after a period or directly through a route. Renewable fixed-term permits (for example a 10-year golden visa) do not count. A title renewed as of right without re-meeting the conditions that earned it (France's or Morocco's 10-year carte de résident) counts; a permit whose renewal needs the investment, job or income kept (golden visas) does not.
 - `pr_years`: whole years of legal residence before applying. 0 when a route grants it directly. Null when `pr_path` is false.
 - `naturalization_years`: whole years of residence for ordinary naturalization, not by marriage, descent or investment. Null when ordinary residents cannot naturalize or are practically never granted it.
 - `dual_citizenship`: can someone who naturalizes keep their old citizenship? `yes` generally. `restricted` only for some nationalities, by exemption or at discretion. `no` must renounce.

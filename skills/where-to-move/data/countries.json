@@ -282,8 +282,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summaries (read 2026-12): 100% foreign ownership onshore in most sectors since 2021 and in free zones; some strategic sectors still need a national",
-     "tier": "B"
+     "source": "General knowledge: onshore 100% foreign ownership since 2021 and free zones. Tier C, pages that failed: state.gov 2024 Investment Climate Statement UAE (403), no company ownership page fetched",
+     "tier": "C"
     },
     "climate": {
      "value": [
@@ -344,7 +344,7 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search summaries of Khaleej Times and Global Law Experts (read 2026-12): the UAE otherwise requires renouncing, the 2021 amendment lets nominated naturalised persons keep their old nationality; scope at discretion",
+     "source": "Wikipedia 'Emirati nationality law' (fetched 2026-12): dual citizenship banned before, permitted since 2021 for investors, professionals, special talents and families under conditions, so restricted",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -356,7 +356,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "u.ae 'Expatriates buying a property in the UAE' (search summary, read 2026-12): foreigners may own freehold only in designated areas (Dubai about 50 areas, Abu Dhabi investment zones, otherwise 99-year usufruct or long lease)",
+     "source": "u.ae 'Expatriates buying a property in the UAE' (search summary, read 2026-12): foreigners may own freehold only in designated areas (Dubai about 50 areas, Abu Dhabi investment zones, otherwise 99-year usufruct or long lease) | u.ae page fetched 2026-12: Abu Dhabi apartments and floors in nine designated areas (ownership 99 years, musataha 50, usufruct 99, lease 25+), Dubai freehold in designated areas, Sharjah usufruct only",
      "tier": "A"
     },
     "forests": {
@@ -423,7 +423,7 @@
     "naturalization_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Khaleej Times and IMI Daily (search summaries, read 2026-12): 2021 nationality law amendment lets the cabinet and emirate rulers nominate investors, specialised talents and professionals; there is no ordinary application by years of residence, so null",
+     "source": "Wikipedia 'Emirati nationality law' (fetched 2026-12): residence routes only for Arabs (7 years, 3 for Gulf Arabs) and for long settlement since 1940, no standard period for non-Arab applicants, 2021 amendments are nomination based, so null",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -436,7 +436,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor 10 years (5 for real estate), entrepreneur 5, talent 10, student 5 or 10, all 'long-term renewable residence visas'; no permanent residence status exists. Gulf News 'Dubai property visa guide 2026' (2026-04-29, read 2026-12) agrees. Rubric: renewable fixed-term permits are not PR",
+     "source": "u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor 10 years (5 for real estate), entrepreneur 5, talent 10, student 5 or 10, all 'long-term renewable residence visas'; no permanent residence status exists. Gulf News 'Dubai property visa guide 2026' (2026-04-29, read 2026-12) agrees. Rubric: renewable fixed-term permits are not PR | PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. Golden and property visas fail it (u.ae golden visa page fetched 2026-12, 'long-term renewable', tied to the investor, talent or student category), so false. Wikipedia 'Emirati nationality law' (fetched) mentions permanent residency for investors and professionals under the 2021 changes, no terms, not stored",
      "tier": "B"
     },
     "pr_years": {
@@ -539,7 +539,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "u.ae Dubai virtual working programme (search summary, read 2026-12): remote worker income at least USD 3,500/month, 1 year, renewable, no PR. u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor AED 2,000,000 (USD 544,600 at 3.6725), 10 years. Gulf News (2026-04-29, read 2026-12): Dubai 2-year property visa has no minimum for a sole owner (AED 750,000 scrapped), AED 400,000 each for joint owners, so passive_income route with USD 0 amount, null stored. added.gov.ae retirement visa page (read 2026-12): 5 years, AED 1,000,000 property, investment or deposit (USD 272,300), or income AED 240,000 a year (AED 20,000 a month, USD 5,446); page states no age, Gulf News says 55+. ICP Green visa (search summary, read 2026-12): 5-year freelancer visa needs a MOHRE freelance permit and a degree (Abu Dhabi route reports AED 360,000 income over 2 years, unverified, so null). Work permit (employer sponsored), job exploration permit for skilled applicants and student visa exist, amounts not read. No route leads to PR because PR does not exist",
+     "source": "u.ae Dubai virtual working programme (search summary, read 2026-12): remote worker income at least USD 3,500/month, 1 year, renewable, no PR. u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor AED 2,000,000 (USD 544,600 at 3.6725), 10 years. Gulf News (2026-04-29, read 2026-12): Dubai 2-year property visa has no minimum for a sole owner (AED 750,000 scrapped), AED 400,000 each for joint owners, so passive_income route with USD 0 amount, null stored. added.gov.ae retirement visa page (read 2026-12): 5 years, AED 1,000,000 property, investment or deposit (USD 272,300), or income AED 240,000 a year (AED 20,000 a month, USD 5,446); page states no age, Gulf News says 55+. ICP Green visa (search summary, read 2026-12): 5-year freelancer visa needs a MOHRE freelance permit and a degree (Abu Dhabi route reports AED 360,000 income over 2 years, unverified, so null). Work permit (employer sponsored), job exploration permit for skilled applicants and student visa exist, amounts not read. No route leads to PR because PR does not exist | Re-read 2026-12: dubai.ae 'Virtual work residence visa' page fetched, USD 3,500 a month, 1 year (official)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -3140,7 +3140,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Chambers Investing In 2026 Bahrain and US Investment Climate Statement 2019 (search summaries, read 2026-12): 100% foreign ownership allowed in most sectors without a local partner; some sectors need a Bahraini partner",
+     "source": "Legal 500 'Foreign investment in Bahrain' (fetched 2026-12): 100% foreign ownership across most sectors without a local partner, Ministerial Resolution 40/2021 schedules, Bahraini ownership needed for fishing, public transport, newspapers, real estate brokerage; schedule 3 trade and food service need 1% local. Bahrain EDB page (fetched) says 100% foreign ownership for multiple sectors",
      "tier": "B"
     },
     "climate": {
@@ -3199,9 +3199,9 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "no",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Wikipedia 'Bahraini nationality law' and Commoner Law (search summaries, read 2026-12): law does not permit dual nationality, naturalised citizens typically renounce, exceptions by royal decree",
+     "source": "Wikipedia 'Bahraini nationality law' (fetched 2026-12): dual nationality generally not allowed, since 2016 people can apply to keep both and the Interior Ministry decides case by case",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -3213,7 +3213,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Trowers & Hamlins 'Foreign real estate ownership in Bahrain and Saudi Arabia, 2026 reforms' (April 2026, search summary, read 2026-12) and Chambers Investing In 2026: non-GCC foreigners may hold freehold only in designated zones (Marsa Al Seef, Amwaj, Riffa Views, Durrat Al Bahrain, Diyar Al Muharraq)",
+     "source": "Trowers & Hamlins 'Foreign real estate ownership in Bahrain and Saudi Arabia, 2026 reforms' (fetched 2026-12): non-GCC freehold only in designated zones (Marsa Al Seef, Amwaj, Riffa Views, Durrat Al Bahrain, Diyar Al Muharraq, Bilaj Al Jazayer added 2025-04), elsewhere leasehold or usufruct",
      "tier": "B"
     },
     "forests": {
@@ -3273,9 +3273,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": null,
+     "value": 20,
      "date": "2026-12",
-     "source": "Commoner Law 'Citizenship and Naturalization in Bahrain (2026)' and Wikipedia 'Bahraini nationality law' (search summaries, read 2026-12): law text says 25 years (15 for Arabs) but grant is by royal decree at discretion and cannot be applied for as of right, so practically never granted, null",
+     "source": "Wikipedia 'Bahraini nationality law' (fetched 2026-12): 1963 law needs 10 years of legal continuous residence for Arabs and 20 years for non-Arabs, the King may grant outside the rules, discretionary. Stored 20 for a non-Arab. Previously null",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -3288,7 +3288,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "Search summaries of NPRA golden residency coverage, Gulf News and Global Citizen Solutions (read 2026-12): the Golden Residency is a 10-year renewable visa and not a path to nationality; no indefinite permit for ordinary residents",
+     "source": "commoner-law.com 'Golden Residency Visa in Bahrain (2026 Legal Guide)' (fetched 2026-12): 10-year renewable visa under Resolution 3/2022, 'residency, not citizenship'; Gulf News 2025-11 (fetched) calls it 'lifetime residency' without renewal terms. PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. The visa is tied to property, salary or pension categories, so false. Trowers (fetched) agrees on categories",
      "tier": "B"
     },
     "pr_years": {
@@ -3364,7 +3364,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Gulf News 2025-11 and Nairametrics 2025-11-28 (search summaries, read 2026-12): Golden Residency by property cut to BHD 130,000 (USD 345,000 at 0.376), 10 years renewable, no PR. Employee golden residency needs 5 years of work and BHD 2,000 a month, pensioner version BHD 4,000 a month pension (USD 10,600) per legit.ng and Global Citizen Solutions (amounts conflict between guides, so tier B and retirement income is the higher figure). Retirement golden residency is treated as the retirement route. Self-employment, work permits (LMRA, employer sponsored), study and investor (company, Golden for investors) exist, amounts not read. Absent: digital nomad (none found), job seeker (none found), passive income (none found)",
+     "source": "Gulf News 2025-11 and Nairametrics 2025-11-28 (search summaries, read 2026-12): Golden Residency by property cut to BHD 130,000 (USD 345,000 at 0.376), 10 years renewable, no PR. Employee golden residency needs 5 years of work and BHD 2,000 a month, pensioner version BHD 4,000 a month pension (USD 10,600) per legit.ng and Global Citizen Solutions (amounts conflict between guides, so tier B and retirement income is the higher figure). Retirement golden residency is treated as the retirement route. Self-employment, work permits (LMRA, employer sponsored), study and investor (company, Golden for investors) exist, amounts not read. Absent: digital nomad (none found), job seeker (none found), passive income (none found) | Re-read 2026-12: Gulf News 2025-11 (fetched): property BHD 130,000 (down from 200,000), salary BHD 2,000 with 5 years of service, retirees with 15 years in Bahrain and pension over BHD 2,000, non-resident retirees over BHD 4,000, fees BHD 5 and 300",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -7540,7 +7540,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "IFLR, Chambers and DLA Piper (search summaries, read 2026-12): the 2020 finance law and Investment Law 22-18 (2022-07-24) limited the 49/51 foreign cap to strategic sectors, so 100% foreign ownership is allowed elsewhere",
+     "source": "IFLR, Chambers and DLA Piper (search summaries, read 2026-12): the 2020 finance law and Investment Law 22-18 (2022-07-24) limited the 49/51 foreign cap to strategic sectors, so 100% foreign ownership is allowed elsewhere | Re-read 2026-12: DLA Piper Africa Connected issue 7 Algeria (fetched): 49/51 rule removed outside strategic sectors, foreign investors can hold all or the majority of capital",
      "tier": "B"
     },
     "climate": {
@@ -7601,7 +7601,7 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Wikipedia 'Algerian nationality law' (read 2026-12): the 1970 renunciation rule was removed in 2005 but the code has no dual nationality provision and dual nationality can lead to revocation, some offices bar dual nationals. Sources conflict, so restricted",
+     "source": "Wikipedia 'Algerian nationality law' (read 2026-12): the 1970 renunciation rule was removed in 2005 but the code has no dual nationality provision and dual nationality can lead to revocation, some offices bar dual nationals. Sources conflict, so restricted | Wikipedia 'Algerian nationality law' fetched 2026-12",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -8235,8 +8235,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Invest in Egypt FDI regulations (search listing, GAFI, read 2026-12) and Investment Law 72/2017 summaries: 100% foreign ownership permitted in most sectors",
-     "tier": "B"
+     "source": "General knowledge: Investment Law 72/2017 allows 100% foreign ownership in most sectors. Tier C, pages that failed: investinegypt.gov.eg FDI Regulations pdf (timeout), state.gov 2024 ICS Egypt (403); Andersen page (fetched) silent on companies",
+     "tier": "C"
     },
     "climate": {
      "value": [
@@ -8296,7 +8296,7 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "aqarmap 'Egyptian Nationality and Dual Nationalities' (search summary, read 2026-12): dual nationality allowed since 2004 with government authorisation; president, prime minister and families barred",
+     "source": "Wikipedia 'Egyptian nationality law' (fetched 2026-12): permitted since 2004 with government authorisation, barred for the president, prime minister and families",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -8308,7 +8308,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search summaries of Andersen Egypt, Tamimi and Mondaq 'Can foreigners own property in Egypt' (read 2026-12): Law 230/1996 allows units and not agricultural land (Law 15/1963); the two-property cap was reported scrapped by the prime minister in July 2026 (not confirmed officially)",
+     "source": "Andersen Egypt 'Can foreigners own property in Egypt' (fetched, July 2025): up to two residential units, 4,000 m2 each unless exempt, plots in approved areas, no agricultural land (Law 15/1963), border and military zones off limits; its own table says no cap in designated zones. A July 2026 report (search excerpt) says the unit cap was scrapped, not confirmed",
      "tier": "B"
     },
     "forests": {
@@ -8363,9 +8363,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": null,
+     "value": 10,
      "date": "2026-12",
-     "source": "Search summaries of Wikipedia 'Egyptian nationality law', aqarmap and asylumineurope (read 2026-12): Law 26/1975 says 10 years of continuous legal residence but naturalisation is a ministerial discretion and is practically never granted to ordinary residents, so null; citizenship by investment is separate",
+     "source": "Wikipedia 'Egyptian nationality law' (fetched 2026-12): general applicants need 10 years of residence (5 years under the 2018 E£7 million deposit route), Interior Ministry discretion. Stored 10, previously null",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -8378,7 +8378,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "IMI Daily 'Egypt's new residence by investment programme' (published 2023-07-14, updated 2026-11-06, read 2026-12): investor permits last 1 to 5 years and 'do not offer a path to PR, nor to citizenship'; government reported to be working on amendments for long-time residents but none laid. asylumineurope.org Egypt residence page (read 2026-12) names only Law 89/1960 art. 16 permits",
+     "source": "IMI Daily 'Egypt's new residence by investment programme' (published 2023-07-14, updated 2026-11-06, read 2026-12): investor permits last 1 to 5 years and 'do not offer a path to PR, nor to citizenship'; government reported to be working on amendments for long-time residents but none laid. asylumineurope.org Egypt residence page (read 2026-12) names only Law 89/1960 art. 16 permits | PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. Investor permits renew only while the property or deposit is kept (IMI Daily, fetched), false",
      "tier": "B"
     },
     "pr_years": {
@@ -12831,7 +12831,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "No page found that states foreign ownership rules. Search results (Chambers Private Wealth 2026, thetelavivi.com) covered property only, no foreign company search result. Foreigners can generally own 100% of an Israeli company. Tier C, pages that failed: Chambers Private Wealth 2026 Israel and thetelavivi.com foreigner guide",
+     "source": "No page found that states foreign ownership rules. Search results (Chambers Private Wealth 2026, thetelavivi.com) covered property only, no foreign company search result. Foreigners can generally own 100% of an Israeli company. Tier C, pages that failed: Chambers Private Wealth 2026 Israel and thetelavivi.com foreigner guide | Tier C, pages that failed: state.gov 2024 ICS Israel (403), globalpropertyguide Israel buying guide (403)",
      "tier": "C"
     },
     "climate": {
@@ -12906,7 +12906,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Global Property Guide Israel buying guide, Expat Focus and Times of Israel (search summaries, read 2026-12): no citizenship or residency requirement to own, most land is state leasehold (about 93%), non-residents pay higher purchase tax (8% to 10%) and get lower loan to value. A 2011 amendment limits private land transfers to foreigners, unverified",
+     "source": "thetelavivi.com 'Buy property in Israel as a foreigner' (fetched 2026-12): no citizenship or residency requirement, tabu (private) or minhal (state lease) titles, non-residents pay purchase tax 8% then 10%. globalpropertyguide.com (403)",
      "tier": "B"
     },
     "forests": {
@@ -13289,7 +13289,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Iraqi nationality law' (read 2026-12): Iraq recognises dual nationality (constitution art. 18), applies to naturalised persons is not stated",
+     "source": "Wikipedia 'Iraqi nationality law' (read 2026-12): Iraq recognises dual nationality (constitution art. 18), applies to naturalised persons is not stated | page fetched 2026-12",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -13301,8 +13301,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Tamimi 'Foreigners right to own real estate in Iraq' (search summary, read 2026-12): the constitution bars foreign ownership of immovables except by law, investors may hold property through Investment Law 13/2006, Kurdistan Law 4/2006 and KRG project schemes allow it more openly",
-     "tier": "B"
+     "source": "Tamimi 'Foreigners right to own real estate in Iraq' (search summary, read 2026-12): the constitution bars foreign ownership of immovables except by law, investors may hold property through Investment Law 13/2006, Kurdistan Law 4/2006 and KRG project schemes allow it more openly | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: no official page fetched for this key in this batch",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -13363,7 +13363,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Wikipedia 'Iraqi nationality law' (read 2026-12): Law 26/2006 asks '10 constituent years' of residence, good repute, oath, and bars naturalised persons from parliament and ministries for 10 years. Wording unclear and grants are rare",
+     "source": "Wikipedia 'Iraqi nationality law' (read 2026-12): Law 26/2006 asks '10 constituent years' of residence, good repute, oath, and bars naturalised persons from parliament and ministries for 10 years. Wording unclear and grants are rare | page fetched 2026-12",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -13577,7 +13577,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Iranian nationality law' (read 2026-12): Iran does not recognise dual nationality and treats dual nationals as Iranian only",
+     "source": "Wikipedia 'Iranian nationality law' (read 2026-12): Iran does not recognise dual nationality and treats dual nationals as Iranian only | page fetched 2026-12",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -13589,8 +13589,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search summaries of har.com Iran FAQ and a 2019 to 2021 broker guide (read 2026-12): foreigners need a Foreign Ministry permit, may not buy agricultural land or property in border and restricted areas",
-     "tier": "B"
+     "source": "Search summaries of har.com Iran FAQ and a 2019 to 2021 broker guide (read 2026-12): foreigners need a Foreign Ministry permit, may not buy agricultural land or property in border and restricted areas | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: embassy mumbai.mfa.gov.ir investment page (too many redirects)",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -13664,14 +13664,14 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "UNCTAD Investment Policy Monitor and Iranian embassy (mumbai.mfa.gov.ir) investor visa page (search summaries, read 2026-12): investors get a 5-year renewable permit, no indefinite residence found. Wikipedia 'Iranian nationality law' (read 2026-12) mentions permanent residence only for children of Iranian mothers (2012 law)",
-     "tier": "B"
+     "source": "UNCTAD Investment Policy Monitor and Iranian embassy (mumbai.mfa.gov.ir) investor visa page (search summaries, read 2026-12): investors get a 5-year renewable permit, no indefinite residence found. Wikipedia 'Iranian nationality law' (read 2026-12) mentions permanent residence only for children of Iranian mothers (2012 law) | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: embassy mumbai.mfa.gov.ir investment page (too many redirects)",
+     "tier": "C"
     },
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "UNCTAD Investment Policy Monitor and Iranian embassy (mumbai.mfa.gov.ir) investor visa page (search summaries, read 2026-12): investors get a 5-year renewable permit, no indefinite residence found. Wikipedia 'Iranian nationality law' (read 2026-12) mentions permanent residence only for children of Iranian mothers (2012 law)",
-     "tier": "B"
+     "source": "UNCTAD Investment Policy Monitor and Iranian embassy (mumbai.mfa.gov.ir) investor visa page (search summaries, read 2026-12): investors get a 5-year renewable permit, no indefinite residence found. Wikipedia 'Iranian nationality law' (read 2026-12) mentions permanent residence only for children of Iranian mothers (2012 law) | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: embassy mumbai.mfa.gov.ir investment page (too many redirects)",
+     "tier": "C"
     },
     "religion_shares": {
      "value": {
@@ -13719,8 +13719,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Iranian embassy Mumbai Investment Visa page and UNCTAD Investment Policy Monitor measures 3414 and 3847 (search summaries, read 2026-12): foreigners who deposit or invest USD 100,000 get a 5-year renewable permit and work authorisation (USD 250,000 for the capital market track, threshold later lowered), family included. No age limit stated. Work permit and study visas exist, amounts not found. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; wheretoemigrate Iran investor page lists only investment)",
-     "tier": "B"
+     "source": "Iranian embassy Mumbai Investment Visa page and UNCTAD Investment Policy Monitor measures 3414 and 3847 (search summaries, read 2026-12): foreigners who deposit or invest USD 100,000 get a 5-year renewable permit and work authorisation (USD 250,000 for the capital market track, threshold later lowered), family included. No age limit stated. Work permit and study visas exist, amounts not found. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; wheretoemigrate Iran investor page lists only investment) | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: embassy mumbai.mfa.gov.ir investment page (too many redirects)",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": true,
@@ -14496,7 +14496,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge: the Investment Law lets foreigners own 100% of most businesses, with some trading and service activities reserved for Jordanians. Tier C, pages that failed: Tamimi and globallawexperts Jordan pages returned property rules only (globallawexperts returned HTTP 403)",
+     "source": "General knowledge: the Investment Law lets foreigners own 100% of most businesses, with some trading and service activities reserved for Jordanians. Tier C, pages that failed: Tamimi and globallawexperts Jordan pages returned property rules only (globallawexperts returned HTTP 403) | Tier C, pages that failed: state.gov 2024 ICS Jordan (403), globallawexperts Jordan (403)",
      "tier": "C"
     },
     "climate": {
@@ -14556,10 +14556,10 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "yes",
      "date": "2026-12",
-     "source": "Dual nationality is generally tolerated in Jordan but naturalisation is discretionary (Council of Ministers). Tier C, pages that failed: no result addressed dual nationality in the Jordan nationality search",
-     "tier": "C"
+     "source": "Wikipedia 'Jordanian nationality law' (fetched 2026-12): restrictions on multiple nationality repealed 1987, a Jordanian who acquires another citizenship no longer loses Jordanian nationality; applies to naturalised persons not stated separately",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -14570,7 +14570,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Tamimi 'Foreign ownership of real property in Jordan' and 'New Ownership of Real Estate Law' (2020), Enterprise 2026-08-05 and Jordan Times (search summaries, read 2026-12): Interior Ministry approval needed, limits on size and number of properties, reciprocity; 2026 amendments passed to ease residential land ownership but guardrails stay",
+     "source": "Tamimi 'Foreign ownership of real property in Jordan' and 'New Ownership of Real Estate Law' (2020), Enterprise 2026-08-05 and Jordan Times (search summaries, read 2026-12): Interior Ministry approval needed, limits on size and number of properties, reciprocity; 2026 amendments passed to ease residential land ownership but guardrails stay | Excerpt, fetch failed: tamimi.com 'Foreign ownership of real property in Jordan' (HTTP 307 twice), state.gov 2024 ICS Jordan (403); excerpt quotes Interior Minister approval under Article 133",
      "tier": "B"
     },
     "forests": {
@@ -14625,10 +14625,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": null,
+     "value": 4,
      "date": "2026-12",
-     "source": "Search summary of Wikipedia 'Jordanian nationality law' and Law 6 of 1954 (read 2026-12): the Council of Ministers may grant or reject naturalisation, residence usually 4 years with Arabic, no evidence ordinary foreigners are granted it, so null. Tier C, pages that failed: Wikipedia Jordanian nationality law (no text in search summary) and refworld Law 6 of 1954",
-     "tier": "C"
+     "source": "Wikipedia 'Jordanian nationality law' (fetched 2026-12): foreigners generally need at least 4 years of residence plus Arabic, 15 years for Arab League nationals with an Arab father, Cabinet has 'absolute discretion'. Stored 4, previously null",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 60.1,
@@ -14640,7 +14640,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing (search summary): permits are renewable 1 to 5 years, not permanent | PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. visaatlas page (fetched) says the 5-year residence does not lead to PR, so false",
      "tier": "B"
     },
     "pr_years": {
@@ -14714,7 +14714,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): 5-year residence without a job offer, deposit lowered to JOD 10,000 (USD 14,100 at 0.709 JOD per USD) for applicants without property, no PR; the same page lists a self-funded workless route of JOD 20,000 in a bank or JOD 10,000 plus a residential deed (lowest, USD 14,100) and a property route of JOD 150,000 to 300,000 (USD 211,600 lowest). Petra (2026-07, 403 on fetch, search summary) says investment residency rules were raised, listed-share residency JOD 1,500,000 (global law experts, unverified). Retirement: aggregators say USD 800 a month pension, unverified, treated as the workless route. Work permit (Ministry of Labour) and study exist. Absent: digital nomad (none found), job seeker (none found)",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): 5-year residence without a job offer, deposit lowered to JOD 10,000 (USD 14,100 at 0.709 JOD per USD) for applicants without property, no PR; the same page lists a self-funded workless route of JOD 20,000 in a bank or JOD 10,000 plus a residential deed (lowest, USD 14,100) and a property route of JOD 150,000 to 300,000 (USD 211,600 lowest). Petra (2026-07, 403 on fetch, search summary) says investment residency rules were raised, listed-share residency JOD 1,500,000 (global law experts, unverified). Retirement: aggregators say USD 800 a month pension, unverified, treated as the workless route. Work permit (Ministry of Labour) and study exist. Absent: digital nomad (none found), job seeker (none found) | Tier C: amounts come from visaatlas (fetched, own summaries) and Petra and globallawexperts failed (403)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -15794,7 +15794,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Law 116 of 2013 (KDIPA) lets foreign companies and branches set up with a KDIPA licence, general knowledge puts 100% foreign ownership under that licence. Tier C, pages that failed: no search returned the ownership percentage, only Fragomen and Deloitte pages about investor residency",
+     "source": "Law 116 of 2013 (KDIPA) lets foreign companies and branches set up with a KDIPA licence, general knowledge puts 100% foreign ownership under that licence. Tier C, pages that failed: no search returned the ownership percentage, only Fragomen and Deloitte pages about investor residency | Tier C, pages that failed: kdipa.gov.kw page (fetched) silent on ownership percent, state.gov 2024 ICS Kuwait (403)",
      "tier": "C"
     },
     "climate": {
@@ -15856,7 +15856,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "KPMG flash alert 2026-111 and Wego (search summaries, read 2026-12): new Article 11 bis of Decree-Law 52/2026 makes naturalised citizens renounce other nationalities within 3 months",
+     "source": "Wikipedia 'Kuwaiti nationality law' (fetched 2026-12): Kuwait does not recognise dual nationality (citing France24), revocations of dual nationals in 2024 to 2026; Fragomen (fetched) gives no general rule",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -15866,10 +15866,10 @@
      "tier": "C"
     },
     "foreign_property": {
-     "value": "no",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Gulf News 'Kuwait tightens property ownership rules for non-citizens' and 'Kuwait opens property market to expats under new ownership reforms' (search summaries, read 2026-12): Law 74/1979 as amended by Law 7/2025 allows GCC nationals, listed companies and funds, and non-GCC Arabs only after 10 years residence with Cabinet approval, so non-Arab and non-GCC individuals cannot buy homes",
-     "tier": "B"
+     "source": "Gulf News 'Kuwait tightens property ownership rules for non-citizens' (fetched 2026-12, updated 2024-11-08): GCC nationals equal to Kuwaitis, non-GCC Arabs only after 10 years, with Cabinet approval and 1,000 m2, and the page does not state the rule for non-Arab non-GCC foreigners (assumed barred). Tier C because that group is unread. Previously 'no'",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -15930,7 +15930,7 @@
     "naturalization_years": {
      "value": null,
      "date": "2026-12",
-     "source": "KPMG flash alert 2026-111, Gulf News and Fragomen (search summaries, read 2026-12): Decree-Law 52 of 2026 amended the 1959 Citizenship Law and Fragomen says citizenship through long-term residence is no longer available (earlier 18 to 20 years in Wikipedia); practically never granted, so null",
+     "source": "Fragomen 'Kuwait restrictions implemented for nationality law' (2026-07-02, fetched): 'Naturalization framework removed', long residence no longer qualifies, so null; Wikipedia 'Kuwaiti nationality law' (fetched) gives no residence period",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -15943,7 +15943,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "Fragomen 'Kuwait investor residency permit eligibility rules' (2026-07-07, read 2026-12): the longest permit is the 15-year investor residency, a fixed term. No indefinite residence for ordinary residents (residence is tied to a sponsor under the 1959 Residence Law, not read directly)",
+     "source": "Fragomen 'Kuwait investor residency permit eligibility rules' (2026-07-07, read 2026-12): the longest permit is the 15-year investor residency, a fixed term. No indefinite residence for ordinary residents (residence is tied to a sponsor under the 1959 Residence Law, not read directly) | PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. 15-year permit needs the licensed company, KWD 5 million investment and Kuwaiti staffing kept (KDIPA page fetched), so false",
      "tier": "B"
     },
     "pr_years": {
@@ -16001,7 +16001,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Fragomen (2026-07-07, read 2026-12) and Deloitte on Cabinet Resolution 651 of 2026 (gazetted 2026-06-14): 15-year investor residency (up to 10 years for real estate investors since 2025-12-23) for owners, partners and managers of a KDIPA-licensed company with investment value KWD 5,000,000 (USD 16.3 million at 3.26 USD per KWD) and KWD 1,000,000 paid up in Kuwaiti bank (IMI Daily says no fixed minimum, conflict, so tier B). Fixed term, no PR. Work permits (Article 18 sponsor) and study exist, amounts not read. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; Kuwait ties residence to a sponsor or company)",
+     "source": "Fragomen (2026-07-07, read 2026-12) and Deloitte on Cabinet Resolution 651 of 2026 (gazetted 2026-06-14): 15-year investor residency (up to 10 years for real estate investors since 2025-12-23) for owners, partners and managers of a KDIPA-licensed company with investment value KWD 5,000,000 (USD 16.3 million at 3.26 USD per KWD) and KWD 1,000,000 paid up in Kuwaiti bank (IMI Daily says no fixed minimum, conflict, so tier B). Fixed term, no PR. Work permits (Article 18 sponsor) and study exist, amounts not read. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; Kuwait ties residence to a sponsor or company) | Re-read 2026-12: KDIPA 'Kuwait strengthens long-term residency' (fetched): up to 15 years, KWD 5 million investment, KWD 1 million capital, active operations, Kuwaiti staffing",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -16348,8 +16348,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search summaries of har.com Lebanon FAQ, expatexchange and investinlebanon.gov.lb 'Legal framework for ownership of land' (read 2026-12): foreigners may buy with a permit, limited to about 3,000 m2 per person and 3% of total area, border and agricultural land need special permission",
-     "tier": "B"
+     "source": "Search summaries of har.com Lebanon FAQ, expatexchange and investinlebanon.gov.lb 'Legal framework for ownership of land' (read 2026-12): foreigners may buy with a permit, limited to about 3,000 m2 per person and 3% of total area, border and agricultural land need special permission | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: no official page fetched for this key in this batch",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -18347,7 +18347,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge: Morocco allows 100% foreign-owned SARL and SA without a local partner. Tier C, pages that failed: the Morocco nationality and property search returned no page on company ownership",
+     "source": "General knowledge: Morocco allows 100% foreign-owned SARL and SA without a local partner. Tier C, pages that failed: the Morocco nationality and property search returned no page on company ownership | Tier C, pages that failed: state.gov 2024 ICS Morocco (403), gov.uk page (fetched) silent on companies",
      "tier": "C"
     },
     "climate": {
@@ -18410,7 +18410,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "indexmundi Morocco citizenship and Wikipedia 'Moroccan nationality law' (search summaries, read 2026-12): dual nationality recognised, Moroccans cannot lose nationality by naturalising elsewhere",
+     "source": "gov.uk 'Living in Morocco' (fetched 2026-12): 'Morocco recognises dual citizenship'; Wikipedia (fetched): allowed since 1958",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -18422,7 +18422,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "CitizenX and UK gov.uk 'Living in Morocco' (search summaries, read 2026-12): foreigners may buy residential and commercial property in their own name, not agricultural land, use a notary",
+     "source": "gov.uk 'Living in Morocco' (fetched 2026-12): foreigners generally cannot own agricultural land, otherwise buy with a notary; no residency or permit condition stated",
      "tier": "B"
     },
     "forests": {
@@ -18489,7 +18489,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Moroccan nationality law' and expatfocus 'Morocco citizenship' (search summaries, read 2026-12): 5 years of regular continuous residence before applying, good morals, health, means, Ministry of Justice decision (Mondaq says 10, conflict); discretionary",
+     "source": "Wikipedia 'Moroccan nationality law' (fetched 2026-12): typically 5 years, good character, health, means, Arabic or Tamazight, royal decree for exceptional service",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -18502,7 +18502,7 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "visaatlas.org 'Morocco permanent residence card' (header 2026-07-11, read 2026-12): Law 02-03 art. 16 carte de résident after at least 4 years of lawful uninterrupted residence, 10 years and renewable, lapses after 2 years abroad, discretionary. It is Morocco's long-term resident title, so counted as PR (not a golden visa), tier B with the discretion and the 4 years as the lowest route (art. 17 grounds can be shorter for some)",
+     "source": "Law 02-03 on entry and stay of foreigners, official text (Dahir 1-03-196, fetched 2026-12, articles 16 to 18): carte de résidence for a foreigner with at least 4 years of uninterrupted lawful residence, refusal only for public order threat, lapses after more than 2 years abroad; the 10-year term is in secondary sources (fnh.ma, fetched, 2013). The law text does not use 'renouvelable de plein droit' and sets no job, income or investment to be kept after grant, so it counts as renewed as of right in substance (tier B because the renewal wording was not found). PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. ",
      "tier": "B"
     },
     "pr_years": {
@@ -18575,7 +18575,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "visaatlas.org Morocco self-funded residence card (reviewed 2026-07-10, read 2026-12): self-funded card for retirees and people of means needing 'sufficient means of support', no amount, no age, 1 to 10 years, does not lead to PR itself but continuous residence counts toward the 4-year carte de résident; Rio Times and globallawexperts (summaries): same. Work residence card (visaatlas) employer sponsored, study card and self-employment through auto-entrepreneur status (general knowledge) exist. One source says Morocco has no digital nomad visa. Absent: digital nomad, investor (no dedicated route found), job seeker (none found). Amounts not stated by any page read, so tier C",
+     "source": "visaatlas.org Morocco self-funded residence card (reviewed 2026-07-10, read 2026-12): self-funded card for retirees and people of means needing 'sufficient means of support', no amount, no age, 1 to 10 years, does not lead to PR itself but continuous residence counts toward the 4-year carte de résident; Rio Times and globallawexperts (summaries): same. Work residence card (visaatlas) employer sponsored, study card and self-employment through auto-entrepreneur status (general knowledge) exist. One source says Morocco has no digital nomad visa. Absent: digital nomad, investor (no dedicated route found), job seeker (none found). Amounts not stated by any page read, so tier C | Tier C: visaatlas self-funded page (fetched) states no amount",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -22739,8 +22739,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Chambers and Tamimi (search summaries, read 2026-12): Foreign Capital Investment Law RD 50/2019 allows 100% foreign ownership of investment projects, outside the banned list in Ministerial Decision 209/2020, minimum capital OMR 150,000 for some forms",
-     "tier": "B"
+     "source": "General knowledge, Foreign Capital Investment Law RD 50/2019 allows 100% foreign ownership. Tier C, pages that failed: Legal 500 Oman guide (fetched) does not mention the FCIL, state.gov 2024 ICS Oman not fetched (403 seen for other states)",
+     "tier": "C"
     },
     "climate": {
      "value": [
@@ -22801,8 +22801,8 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Omani nationality law requires the Sultan's permission to hold another nationality and gives naturalised persons no dual right (general knowledge). Tier C, pages that failed: same Oman search, no page on dual nationality",
-     "tier": "C"
+     "source": "Wikipedia 'Omani nationality law' (fetched 2026-12): generally not allowed except by Royal Decree, applicants must be willing to give up other nationality",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -22813,7 +22813,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Gulf News 'Oman clarifies foreign property ownership remains restricted to designated areas' and Tamimi (search summaries, read 2026-12): non-Omanis may own only in designated areas such as integrated tourism complexes (Sultani Decree 12/2006), usufruct terms, the ministry denied 2026 amendments widen it",
+     "source": "Gulf News 2026-06-28 (fetched): ministry says foreign ownership not opened to all areas, only integrated tourism complexes, Sultan Haitham City, Al Thuraya City, Al Jabal Al Aali and integrated residential neighbourhoods such as Surouh; Legal 500 'Buying property in Oman' (fetched): usufruct with conditions",
      "tier": "B"
     },
     "forests": {
@@ -22868,8 +22868,8 @@
     "naturalization_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Search for Oman nationality law returned property and company pages only (Tamimi, Zawya, Gulf News). Naturalisation is by sultanic decree after a long residence and practically never granted to ordinary foreigners (general knowledge), null. Tier C, pages that failed: Tamimi 'Foreign ownership of real estate in Oman' and Zawya freehold page (no nationality text)",
-     "tier": "C"
+     "source": "Wikipedia 'Omani nationality law' (fetched 2026-12): 15 years of residence, 'may be granted', 'rarely given citizenship', so practically never, null",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 76.0,
@@ -22881,7 +22881,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "Deloitte Middle East 'Introduction of a golden visa program for investors' (read 2026-12): long-term residency is 5 or 10 years, effective 2025-08-31, renewable fixed terms, not permanent. Search summaries of The National and Khaleej Times agree; no indefinite residence for ordinary residents",
+     "source": "Deloitte Middle East 'Introduction of a golden visa program for investors' (read 2026-12): long-term residency is 5 or 10 years, effective 2025-08-31, renewable fixed terms, not permanent. Search summaries of The National and Khaleej Times agree; no indefinite residence for ordinary residents | PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. Deloitte (fetched): 5 and 10-year residency need the OMR 250,000 or 500,000 investment or retirement income kept, so false",
      "tier": "B"
     },
     "pr_years": {
@@ -23795,8 +23795,8 @@
     "collapsed_services": {
      "value": false,
      "date": "2026-12",
-     "source": "Rubric tests the capital, Ramallah (West Bank), where power from Israeli grid and PA water and hospitals run, though under fiscal strain (general knowledge, no West Bank page read, so tier C). Gaza is collapsed: OCHA Gaza Reported Impact Snapshot 2026-12-16 and Situation Report 69 (search summaries, read 2026-12): all hospitals fully dependent on emergency generators (2026-02), 90% of energy infrastructure destroyed, 98% of water unsafe, 57% below 6 L per person per day, about half of hospitals partially operational (2026-05); Al Jazeera 2026-07-11. Reviewer: true if Gaza counts",
-     "tier": "C"
+     "source": "OCHA 'Humanitarian situation report 26 November 2026' (fetched 2026-12): West Bank power and water problems are local, for example Al Mas'udiya (Nablus) without electricity over 2 months after settler damage and a well in Bidya (Salfit) disabled, with no Ramallah or West Bank wide outage, hospital closure or grid failure reported; the rubric tests the capital, Ramallah (administrative seat), so false. Gaza is collapsed: OCHA Gaza Reported Impact Snapshot 2026-12-16 (search excerpt) and the same report: 20 of 47 hospital generators past maintenance (43%), 76% of medical imaging equipment lost, water trucks cut from 500 to 150, 90% of energy infrastructure destroyed. No page states Ramallah hospital status, so the false rests on absence of reports",
+     "tier": "B"
     },
     "conflict_risk": {
      "value": "active_war",
@@ -24485,7 +24485,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Law 1/2019 allows up to 100% foreign ownership with approval in most sectors (general knowledge). Tier C, pages that failed: the Qatar nationality and property search returned no page on foreign company ownership (Tamimi and Qatar Living pages cover property)",
+     "source": "Law 1/2019 allows up to 100% foreign ownership with approval in most sectors (general knowledge). Tier C, pages that failed: the Qatar nationality and property search returned no page on foreign company ownership (Tamimi and Qatar Living pages cover property) | Tier C, pages that failed: tamimi.com 'Owning property in Qatar' (HTTP 307), peninsula handbook (ECONNRESET); fetched pages silent on company ownership",
      "tier": "C"
     },
     "climate": {
@@ -24547,7 +24547,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Qatari nationality law' (search summary, read 2026-12): Qatar does not recognise dual citizenship and can revoke for holding another",
+     "source": "Wikipedia 'Qatari nationality law' (search summary, read 2026-12): Qatar does not recognise dual citizenship and can revoke for holding another | Wikipedia fetched 2026-12",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -24559,7 +24559,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Tamimi, Qatar Living and Al Jazeera (search summaries, read 2026-12): Law 16/2018 gives non-Qataris freehold in designated zones (The Pearl, West Bay areas, list updated 2026-06 by Cabinet Decision 21/2026) and 99-year usufruct elsewhere",
+     "source": "Qatar Living 'Buying property in Qatar as a foreigner' (fetched 2026-12): freehold in 10 areas (Cabinet Decision 21/2026: West Bay, The Pearl, Lusail, Al Khor Resort, Al Dafna, Onaiza and others), usufruct up to 99 years in 16 areas",
      "tier": "B"
     },
     "forests": {
@@ -24619,7 +24619,7 @@
     "naturalization_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Search summary of Wikipedia 'Qatari nationality law' and BUSL Qatar Report 2025 (read 2026-12): 25 years of continuous residence, Arabic, discretionary 'rare and exceptional', capped at 50 people a year since 2005, so null",
+     "source": "Wikipedia 'Qatari nationality law' (fetched 2026-12): 25 consecutive years, capped at 50 grants a year since 2005, no application process, so practically never, null",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -24632,7 +24632,7 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit",
+     "source": "Search summaries of Fragomen 'Permanent residency introduced', Wego 'Qatar permanent residency 2026', Peninsula handbook and legit.ng (read 2026-12): Law 10 of 2018 permanent residence card after 20 years of lawful residence (10 for those born in Qatar), up to 100 grants a year, discretionary, exemptions for spouses of Qataris and for great service. Quota and discretion keep it hard, but the card is indefinite, unlike the 10-year executive permit | Fragomen alert 2019-04-17 and Wego 'Qatar permanent residency' (fetched 2026-12): permanent residence card after 20 years (10 if born in Qatar), 100 a year, committee and Interior Minister decide; neither page states card validity or renewal, so the as-of-right test could not be confirmed, kept true because the card is defined as permanent and is not tied to a job or investment. PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. ",
      "tier": "B"
     },
     "pr_years": {
@@ -24690,7 +24690,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Search summaries of Fragomen, Business Today (2026-02-05) and Qatar Living (read 2026-12): property residence from QAR 730,000 (USD 200,500 at 3.64), owner must spend 90 days a year in Qatar, renewable temporary permit, PR card route needs about USD 1 million in property plus Arabic per one report; 10-year long-term permits for executives and entrepreneurs (not PR); PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), self-employed (none found), job seeker (none found)",
+     "source": "Search summaries of Fragomen, Business Today (2026-02-05) and Qatar Living (read 2026-12): property residence from QAR 730,000 (USD 200,500 at 3.64), owner must spend 90 days a year in Qatar, renewable temporary permit, PR card route needs about USD 1 million in property plus Arabic per one report; 10-year long-term permits for executives and entrepreneurs (not PR); PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), self-employed (none found), job seeker (none found) | Re-read 2026-12: Wego (fetched): property QAR 730,000 (renewable permit) and QAR 3.65 million (PR-type privileges); Qatar Living (fetched): 90 days a year; Fragomen 2026-02-05 (fetched): executive permits QAR 50,000 or 80,000 a month, entrepreneur QAR 36,500 balance",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -25725,7 +25725,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "MISA licences allow 100% foreign-owned companies in most sectors (general knowledge). Tier C, pages that failed: the Saudi property and company search returned no page on company ownership percentages",
+     "source": "MISA licences allow 100% foreign-owned companies in most sectors (general knowledge). Tier C, pages that failed: the Saudi property and company search returned no page on company ownership percentages | Tier C, pages that failed: gtlaw and trowers pages (fetched) cover property, MISA ownership page not fetched",
      "tier": "C"
     },
     "climate": {
@@ -25785,10 +25785,10 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "no",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Saudi nationality law needs permission to hold another nationality and naturalised persons usually renounce (general knowledge). Tier C, pages that failed: gtlaw and kslaw results returned property law only, no nationality page",
-     "tier": "C"
+     "source": "Wikipedia 'Saudi nationality law' (fetched 2026-12): needs Prime Minister's permission to acquire another citizenship, dual only in limited cases (birth abroad)",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -25799,7 +25799,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Greenberg Traurig 2026-07 'implementing regulations', JLL, CMS and Reed Smith (search summaries, read 2026-12): the Law of Real Estate Ownership by Non-Saudis took effect 2026-01-21, regulations approved 2026-06-23, foreigners may own in zones designated by REGA, Makkah and Madinah only for Muslims",
+     "source": "Greenberg Traurig 2026-07 (fetched): REGA designated zones, regulations approved 2026-06-23, Makkah and Madinah protected, foreign-owned Saudi companies may buy outside zones with MISA approval; Trowers 2026 (fetched): residents may own one home outside zones with Interior licence, law in force 2026-01-21. The Muslims-only detail is not in the pages read and is dropped",
      "tier": "B"
     },
     "forests": {
@@ -25852,10 +25852,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": null,
+     "value": 10,
      "date": "2026-12",
-     "source": "Centuro (read 2026-12): Premium Residency does not lead to citizenship and naturalisation 'remains a complex process'; Saudi grants it by royal decree after long residence to very few, so null. Tier C, pages that failed: no Saudi nationality page returned (the search covered property and company law only: gtlaw, kslaw, jll, cms)",
-     "tier": "C"
+     "source": "Wikipedia 'Saudi nationality law' (fetched 2026-12): application procedure needs no less than 10 consecutive years under a regular residency permit (conditions section says 5), three-member committee scores applicants out of 33 and needs 23, Minister of Interior and King decide. Stored 10, previously null",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 65.9,
@@ -25867,7 +25867,7 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers",
+     "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, read 2026-12): the Unlimited Duration product (SAR 800,000, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly (pr_years 0). The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. Saudi Gazette (search summary) agrees on 'permanent'. No residence-time route for ordinary workers | Rule check: Unlimited Duration is permanent after one SAR 800,000 fee, no continuing condition (Centuro, fetched), so true; limited duration and 5-year talent permits do not count. PR rule (2026-12 ruling): counts only a title renewed as of right without keeping the investment, job or income that earned it. ",
      "tier": "B"
     },
     "pr_years": {
@@ -28120,8 +28120,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "ICE Italy 2026-03 'Syria allows full foreign ownership of projects under new investment reforms' and Middle East Institute 'Syria's new investment law' (search summaries, read 2026-12): full foreign ownership rights, but MEI notes draft text not yet published in 2026-05 and market access is state mediated",
-     "tier": "B"
+     "source": "ICE Italy 2026-03 'Syria allows full foreign ownership of projects under new investment reforms' and Middle East Institute 'Syria's new investment law' (search summaries, read 2026-12): full foreign ownership rights, but MEI notes draft text not yet published in 2026-05 and market access is state mediated | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: mei.edu Syria investment law (403)",
+     "tier": "C"
     },
     "climate": {
      "value": [
@@ -28186,8 +28186,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "UNCTAD Investment Policy Monitor measure 252 (search summary, read 2026-12): foreigners may acquire property under the 2011 decree with a two year bar on disposal and reciprocity conditions, unclear for 2026, ICE Italy 2026-03 reports full foreign ownership of projects",
-     "tier": "B"
+     "source": "UNCTAD Investment Policy Monitor measure 252 (search summary, read 2026-12): foreigners may acquire property under the 2011 decree with a two year bar on disposal and reciprocity conditions, unclear for 2026, ICE Italy 2026-03 reports full foreign ownership of projects | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: mei.edu Syria investment law (403)",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -28249,14 +28249,14 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "Search summaries of Refworld 'Law No. 2 of 2014' (entry, residence and exit of foreigners) and Middle East Institute on the investment law (read 2026-12): foreigners hold renewable residence permits, investors and families get residence for the life of the enterprise, no indefinite status; goldenvisas.com says Syria offers no residency by investment",
-     "tier": "B"
+     "source": "Search summaries of Refworld 'Law No. 2 of 2014' (entry, residence and exit of foreigners) and Middle East Institute on the investment law (read 2026-12): foreigners hold renewable residence permits, investors and families get residence for the life of the enterprise, no indefinite status; goldenvisas.com says Syria offers no residency by investment | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: mei.edu Syria investment law (403)",
+     "tier": "C"
     },
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Search summaries of Refworld 'Law No. 2 of 2014' (entry, residence and exit of foreigners) and Middle East Institute on the investment law (read 2026-12): foreigners hold renewable residence permits, investors and families get residence for the life of the enterprise, no indefinite status; goldenvisas.com says Syria offers no residency by investment",
-     "tier": "B"
+     "source": "Search summaries of Refworld 'Law No. 2 of 2014' (entry, residence and exit of foreigners) and Middle East Institute on the investment law (read 2026-12): foreigners hold renewable residence permits, investors and families get residence for the life of the enterprise, no indefinite status; goldenvisas.com says Syria offers no residency by investment | Tier C after review: source was a search excerpt or general knowledge; pages that failed or were not fetchable: mei.edu Syria investment law (403)",
+     "tier": "C"
     },
     "religion_shares": {
      "value": {
@@ -28989,7 +28989,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "2016 Investment Law sets freedom of investment for foreigners (Oxford Business Group, search summary) but US 2019 Investment Climate Statement shows sector caps, for example 66% in agriculture, general knowledge that consultancy and a cafe can be 100% foreign owned. Tier C, pages that failed: ecoi.net 2019 Investment Climate Statement Tunisia snippet gave only the agriculture cap",
+     "source": "2016 Investment Law sets freedom of investment for foreigners (Oxford Business Group, search summary) but US 2019 Investment Climate Statement shows sector caps, for example 66% in agriculture, general knowledge that consultancy and a cafe can be 100% foreign owned. Tier C, pages that failed: ecoi.net 2019 Investment Climate Statement Tunisia snippet gave only the agriculture cap | Tier C, pages that failed: ecoi.net 2019 Investment Climate Statement Tunisia (snippet only), state.gov ICS Tunisia (not fetched)",
      "tier": "C"
     },
     "climate": {
@@ -29062,7 +29062,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "UK gov.uk 'How to buy property in Tunisia', Global Property Guide and Mondaq (search summaries, read 2026-12): foreigners may buy urban and tourist property with governor approval (rarely refused), not agricultural land (lease only)",
+     "source": "gov.uk 'How to buy property in Tunisia' (fetched 2026-12): Governor authorisation for residential zones, tourist and industrial zones in practice still ask for a file, no agricultural land (rent up to 3 years), resale also needs authorisation",
      "tier": "B"
     },
     "forests": {
@@ -29117,7 +29117,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Tunisian nationality law' (read 2026-12): applicants typically need 5 years of residence, good character, no sentence over one year, grant is discretionary ('can be granted')",
+     "source": "Wikipedia 'Tunisian nationality law' (read 2026-12): applicants typically need 5 years of residence, good character, no sentence over one year, grant is discretionary ('can be granted') | Wikipedia 'Tunisian nationality law' fetched 2026-12 (5 years, discretionary)",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -29130,7 +29130,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "visaatlas.org 'Tunisia residence card retiree' (reviewed 2026-12-06, read 2026-12): the retiree route does not lead to permanent residency and cards last up to 1 year. One guide in a search summary (jarniascyril and IMI Daily) says a 10-year card may be issued after 3 years of legal residence, conflicting, Wikipedia 'Tunisian nationality law' (read 2026-12) describes no permanent residence category, so false. Tier C, pages that failed: no official Interior Ministry page on long-term cards found (idaraty.tn retiree page covers the retiree checklist only)",
+     "source": "visaatlas.org 'Tunisia residence card retiree' (reviewed 2026-12-06, read 2026-12): the retiree route does not lead to permanent residency and cards last up to 1 year. One guide in a search summary (jarniascyril and IMI Daily) says a 10-year card may be issued after 3 years of legal residence, conflicting, Wikipedia 'Tunisian nationality law' (read 2026-12) describes no permanent residence category, so false. Tier C, pages that failed: no official Interior Ministry page on long-term cards found (idaraty.tn retiree page covers the retiree checklist only) | Tier C, pages that failed: no official Interior page on a 10-year card, visaatlas retiree page fetched says no PR; the 'after 3 years' claim comes from an excerpt",
      "tier": "C"
     },
     "pr_years": {
@@ -29194,7 +29194,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "visaatlas.org Tunisia retiree card (reviewed 2026-12-06, read 2026-12): retiree residence needs proof of regular pension transfer, no amount or age, up to 1 year, no PR; IMI Daily Tunisia investor residence card (search summary): 5-year card on declaration of investment filed with the Central Bank, no minimum published; Rio Times and expat.com (summaries): no digital nomad visa, work permits only when no Tunisian counterpart exists. Study permits exist. Absent: digital nomad, passive income (retiree route covers it), self-employed (none found), job seeker (none found). No amount found, so tier C",
+     "source": "visaatlas.org Tunisia retiree card (reviewed 2026-12-06, read 2026-12): retiree residence needs proof of regular pension transfer, no amount or age, up to 1 year, no PR; IMI Daily Tunisia investor residence card (search summary): 5-year card on declaration of investment filed with the Central Bank, no minimum published; Rio Times and expat.com (summaries): no digital nomad visa, work permits only when no Tunisian counterpart exists. Study permits exist. Absent: digital nomad, passive income (retiree route covers it), self-employed (none found), job seeker (none found). No amount found, so tier C | Tier C: visaatlas retiree page (fetched) has no amount",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -29364,7 +29364,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge: Turkish company law allows 100% foreign ownership in an Anonim or Limited company under the 2003 Foreign Direct Investment Law. Tier C, pages that failed: the Turkey naturalisation search returned no company page (asylumineurope, Deloitte 2023 immigration pdf)",
+     "source": "General knowledge: Turkish company law allows 100% foreign ownership in an Anonim or Limited company under the 2003 Foreign Direct Investment Law. Tier C, pages that failed: the Turkey naturalisation search returned no company page (asylumineurope, Deloitte 2023 immigration pdf) | Tier C, pages that failed: invest.gov.tr pages fetched cover residence and property only; no company ownership page fetched",
      "tier": "C"
     },
     "climate": {
@@ -29428,7 +29428,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Search summaries of Global Citizen Solutions and Expat Focus (read 2026-12): Turkey does not require giving up the old nationality, indexmundi says prior permission, sources conflict slightly",
+     "source": "Wikipedia 'Turkish nationality law' (fetched 2026-12): dual citizenship possible, Turkish citizenship not lost on acquiring another",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -29440,7 +29440,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "invest.gov.tr 'Acquiring property and citizenship' and Mondaq (search summaries, read 2026-12): foreigners may buy homes in their own name, reciprocity and military or security zones excluded, home must be held 3 years for citizenship by investment",
+     "source": "invest.gov.tr 'Acquiring property and citizenship' (fetched 2026-12, marked test version): Cabinet decides which nationalities may buy, 30 hectares cap per person, 10% of a district, no military zones; ordinary home purchase allowed in own name, so free with those limits",
      "tier": "B"
     },
     "forests": {
@@ -29495,7 +29495,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Deloitte 'Turkish Immigration Processes' and Expat Focus (search summaries, read 2026-12): Citizenship Law 5901 art. 11, 5 years of uninterrupted residence, language and good conduct, ministerial discretion, processing 1 to 2 years. CMS 2026-11 notes the new investor permit may not count toward it",
+     "source": "Wikipedia 'Turkish nationality law' (fetched 2026-12): uninterrupted 5 years, not guaranteed",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -29508,14 +29508,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summaries of invest.gov.tr residence permit guide, IMI Daily and legit.ng (read 2026-12): long-term residence permit under Law 6458 arts 42 to 45 after 8 years of uninterrupted residence, indefinite validity, no social aid in the last 3 years, student years count half. The goc.gov.tr page returned HTTP 500, so tier B",
-     "tier": "B"
+     "source": "invest.gov.tr 'Obtaining a residence permit' (fetched 2026-12, official): long-term residence permit after 8 years of continuous residence, 'issued indefinitely, no extension application required', no social aid in last 3 years, proof of means. Meets the as-of-right test. Short-term investor and property permits (up to 2 years, 5 for investors) do not",
+     "tier": "A"
     },
     "pr_years": {
      "value": 8,
      "date": "2026-12",
      "source": "Search summaries of invest.gov.tr residence permit guide, IMI Daily and legit.ng (read 2026-12): long-term residence permit under Law 6458 arts 42 to 45 after 8 years of uninterrupted residence, indefinite validity, no social aid in the last 3 years, student years count half. The goc.gov.tr page returned HTTP 500, so tier B",
-     "tier": "B"
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -29591,7 +29591,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "CMS Law 'Türkiye opens a new door for foreign investors' (Presidential Decision 11994, gazetted 2026-11-18, read 2026-12): investor residence permit USD 150,000 for 3 years or USD 200,000 for 5 years in deposits, bonds, funds or private pensions (not property), held at least half the term, no work right, does not count toward citizenship by investment, may not count toward naturalisation (store USD 150,000 at 1.0). Property route: home worth USD 200,000 gives a renewable short-term permit (propertyturkey, restproperty, read 2026-12) and USD 400,000 property held 3 years gives citizenship (Global Citizen Solutions 2026), not a residence route. visaatlas.org Turkey digital nomad (reviewed 2026-12): certificate with USD 3,000 a month (USD 36,000 a year), degree, age 21 to 55, foreign employer or clients, 36 listed nationalities, then a short-term permit of up to 2 years, no PR. Closed neighbourhoods: Rustourism and Terra (2026-06) say Alanya areas Mahmutlar, Kestel, Avsallar and Kargicak reopened for property residence permits, no nationwide list read. Short-term 'independent means' permit exists (IMI Daily), amount tied to minimum wage not read, so tier B overall. Work and study permits exist. Absent: retirement (covered by the short-term permit), job seeker (none found)",
+     "source": "CMS Law 'Türkiye opens a new door for foreign investors' (Presidential Decision 11994, gazetted 2026-11-18, read 2026-12): investor residence permit USD 150,000 for 3 years or USD 200,000 for 5 years in deposits, bonds, funds or private pensions (not property), held at least half the term, no work right, does not count toward citizenship by investment, may not count toward naturalisation (store USD 150,000 at 1.0). Property route: home worth USD 200,000 gives a renewable short-term permit (propertyturkey, restproperty, read 2026-12) and USD 400,000 property held 3 years gives citizenship (Global Citizen Solutions 2026), not a residence route. visaatlas.org Turkey digital nomad (reviewed 2026-12): certificate with USD 3,000 a month (USD 36,000 a year), degree, age 21 to 55, foreign employer or clients, 36 listed nationalities, then a short-term permit of up to 2 years, no PR. Closed neighbourhoods: Rustourism and Terra (2026-06) say Alanya areas Mahmutlar, Kestel, Avsallar and Kargicak reopened for property residence permits, no nationwide list read. Short-term 'independent means' permit exists (IMI Daily), amount tied to minimum wage not read, so tier B overall. Work and study permits exist. Absent: retirement (covered by the short-term permit), job seeker (none found) | invest.gov.tr (fetched): older rule listed USD 400,000 real estate for a 5-year investor permit, superseded for the USD 150,000 route by Presidential Decision 11994 (CMS, fetched)",
      "tier": "B"
     },
     "sanctions_daily_life": {
