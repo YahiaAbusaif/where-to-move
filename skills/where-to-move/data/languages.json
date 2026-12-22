@@ -17,6 +17,12 @@
   "branch": "oghuz",
   "script": "latin"
  },
+ "be": {
+  "name": "Belarusian",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "cyrillic"
+ },
  "bg": {
   "name": "Bulgarian",
   "family": "indo_european",

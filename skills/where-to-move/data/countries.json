@@ -2789,6 +2789,39 @@
     "lon": 23.3217
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept 2026 Bulgaria Investment Climate Statement (search summary, read 2026-12): no legal limits on foreign ownership of firms apart from non-EU agricultural land and security",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 597,
      "date": "2026-12",
@@ -2803,12 +2836,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "eastern_european",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -1.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Wikipedia 'Bulgarian nationality law' (read 2026-12): naturalised citizens keep the old nationality only if EU, EEA or Swiss, covered by a reciprocity agreement, married to a Bulgarian or of Bulgarian origin; others must renounce within 18 months",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search summary of innovires.com and globallawexperts (read 2026-12) and US State Dept 2026 Bulgaria ICS: non-EU individuals can buy flats and buildings but not land (Constitution); land is bought through a Bulgarian EOOD",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -2838,12 +2898,142 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "bg",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "tr",
+       "share": 0.1,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.25,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Bulgarian nationality law' (read 2026-12): 5 years of permanent or long-term residence, Bulgarian language; investor citizenship abolished March 2022",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 69.9,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "innovires.com 'Type D visa for Bulgaria' published 2026-03-19, updated 2026-12-11 (read 2026-12): permanent residence after 5 years of lawful residence, absences up to 30 months, student years count half",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "innovires.com 'Type D visa for Bulgaria' published 2026-03-19, updated 2026-12-11 (read 2026-12): permanent residence after 5 years of lawful residence, absences up to 30 months, student years count half",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.75,
+      "muslim": 0.11,
+      "none": 0.12,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 2842,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 682,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 140600,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "innovires.com page updated 2026-12-11 (read 2026-12) and Kinstellar law firm note (read 2026-12): digital nomad permit from 2025-12-20 (law from 2025-07-01), average annual income 50 minimum wages, about EUR 27,500 on the 2025 wage or EUR 31,010 on the 2026 wage; the 2026 figure EUR 2,584/month (USD 2,842 at 1 EUR = 1.10) is used, 1 year plus 1 year, no PR link stated. Retirement: pension right plus subsistence of one minimum wage EUR 620 (USD 682). Freelance permit: 2 years experience, B1 Bulgarian, no amount. Investor D visa: BGN 600,000 real estate (EUR 306,775) or BGN 250,000 company capital in a disadvantaged region (EUR 127,823, USD 140,600) with 5 jobs; larger routes give direct PR. Work permit and Blue Card (no salary figure read), student. No job seeker or passive income permit found",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.7,
@@ -2852,12 +3042,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 30.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.5,
@@ -2879,6 +3081,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BGR"
@@ -3774,6 +3988,38 @@
     "lon": 27.5618
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept 2026 Belarus Investment Climate Statement (search summary, read 2026-12): no statutory cap on foreign ownership but limits imposed case by case; since 2023 authorities can take control of companies with non-resident shareholders",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "NPR 2025-12-03, Al Jazeera 2025-10-29, LRT 2025-10-27 (read 2026-12): Lithuania closed its Belarus border in 2025-10 and declared an emergency in 2025-12 over smuggling balloons it calls a hybrid attack; Poland closed airspace in 2026-01. No armed clashes or battle deaths in Belarus found (UCDP not reached), so tension (serious open border dispute), judgment call",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 691,
      "date": "2026-12",
@@ -3788,12 +4034,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -20.5,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Search summary of Belarus guides (read 2026-12): dual citizenship not recognised. No official page read",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "General knowledge, to verify: foreigners can own flats and houses but land is leased, not owned. No page read in this session",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -3823,12 +4095,109 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "be",
+       "share": 0.25,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.9,
+       "official": true
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Search summary of visitworld.today and atozserwisplus.com (read 2026-12): 7 years of permanent residence (5 for investors), Belarusian or Russian language, legal income. No official page read",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 62.6,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search summary of atozserwisplus.com and expatexchange Belarus guides (read 2026-12): permanent residence commonly after about 5 years of temporary residence; one source says 7. No official page read, so tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Search summary of atozserwisplus.com and expatexchange Belarus guides (read 2026-12): permanent residence commonly after about 5 years of temporary residence; one source says 7. No official page read, so tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.72,
+      "none": 0.25,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 220000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Search summary of imidaily.com 'Belarus investor residence' and Fragomen Belarus (read 2026-12): investor residence for about EUR 200,000 (USD 220,000 at 1 EUR = 1.10), or 15,000 base units (BYN 675,000). Work and study permits exist. Digital nomad, retirement, job seeker not found. Pages were commercial and inconsistent",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Belsat 'Belarusian bank cards abroad, July 2026' and Interfax 2026-03-23 (search summaries, read 2026-12): Visa stopped EEA use for Belagroprombank, Belgazprombank and Alfa-Bank Belarus cards (2026-03), Mastercard for two of them (2026-04-21); the cards still work in Belarus and outside the EU, and non-sanctioned banks' Visa and Mastercard cards keep working. Partial cut-off, not total, judgment call",
+     "tier": "B"
     },
     "schools_index": {
      "value": 6.3,
@@ -3837,12 +4206,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 13.0,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.4,
@@ -3864,6 +4245,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "BLR"
@@ -5755,6 +6148,39 @@
     "lon": 14.4214
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate Statement Czechia 2024 (search summary, read 2026-12): foreign individuals and entities operate under the same conditions as Czechs; screening only for 10%+ stakes in critical sectors",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1675,
      "date": "2026-12",
@@ -5769,12 +6195,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 6.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Brno Expat Centre guide 2026-02-27 (read 2026-12): dual citizenship fully permitted since 2014; Russian applicants must renounce Russian citizenship first",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "expats.cz 'Buying property in Czechia in 2026' (read 2026-12): almost all foreigners incl. non-EU can buy flats and houses; US State Dept ICS 2024 (search summary): non-EU can buy real estate incl. agricultural land",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -5804,12 +6257,109 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "cs",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.25,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "portal.gov.cz 'Conferment of Czech citizenship' (search summary) and Brno Expat Centre guide dated 2026-02-27 (read 2026-12): 5 years of permanent residence, or 10 years of any residence; B1 Czech exam. Total about 10 years from arrival. Stricter rule for Russian applicants since 2024/25 (must prove renunciation)",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 83.5,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search summary of ipc.gov.cz, portal.gov.cz and asylumineurope.org Czech pages (read 2026-12): permanent residence after 5 years of continuous residence, A2 Czech",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Search summary of ipc.gov.cz, portal.gov.cz and asylumineurope.org Czech pages (read 2026-12): permanent residence after 5 years of continuous residence, A2 Czech",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.3,
+      "none": 0.66,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "mzv.gov.cz long-stay visa for entrepreneurship page (read 2026-12): trade licence (zivnostensky list) or company register extract, accommodation and financial means required but the page gives no amount, so funds are null. Search summary of Czech zivno guides: 1 year visa then 2 year permit, used by freelancers and nomads (no official digital nomad visa). Employee card, EU Blue Card and study permits exist (not read in detail). No retirement, passive income or investor permit found",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.1,
@@ -5818,12 +6368,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 34.1,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.8,
@@ -5845,6 +6407,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "CZE"
@@ -6906,6 +7480,38 @@
     "lon": 24.745
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "State Dept Investment Climate pages for Estonia (search summary, read 2026-12): foreign investors treated like local ones, licences only in a few sectors",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1898,
      "date": "2026-12",
@@ -6920,12 +7526,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -1.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Riigi Teataja Citizenship Act consolidated text in force 2025-07-06 (search summary, read 2026-12): an Estonian citizen may not hold another citizenship at the same time; naturalised applicants must give up the old one",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Search summary of globalpropertyguide, investropa and law firm pages (read 2026-12): no restriction on flats; limits only for agricultural and forest land over 10 ha, small islands and the Russian border zone. Jan 2026 interior ministry proposal to bar Russians and Belarusians without permanent residence is not enacted",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -6955,12 +7588,132 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "et",
+       "share": 0.7,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.5,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "Search summary of Riigi Teataja Citizenship Act and immigrantinvest/relocate.me guides (read 2026-12): 8 years of residence, the last 5 on a permanent basis, Estonian language and constitution exams. politsei.ee page not reached (one source says 10 years)",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 81.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "EU Immigration Portal 'Self-employed worker Estonia' (read 2026-12): long-term residence after 5 years of continuous residence on a temporary permit",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "EU Immigration Portal 'Self-employed worker Estonia' (read 2026-12): long-term residence after 5 years of continuous residence on a temporary permit",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.32,
+      "none": 0.58,
+      "other": 0.09
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 4950,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": 17600,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 71500,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Jobbatical guide updated 2026-12-01 and e-Residency FAQ via search summary (read 2026-12): digital nomad visa needs EUR 4,500 gross/month (about USD 4,950 at 1 EUR = 1.10), long-stay visa not a residence permit, no PR route. EU Immigration Portal 'Self-employed worker Estonia' (read 2026-12): enterprise permit with EUR 16,000 capital (about USD 17,600), not for start-ups, up to 5 years, leads to long-term residence after 5 years. Expat Focus via search: EUR 65,000 for company route (about USD 71,500). Employment permit page politsei.ee listed, not read. No retirement, passive income or job seeker permit found",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 8.1,
@@ -6969,12 +7722,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 36.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 8.3,
@@ -6996,6 +7761,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "one",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "EST"
@@ -10723,6 +11500,39 @@
     "lon": 19.0408
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate Statement Hungary (search summary, read 2026-12): foreigners can set up businesses; approval only for strategic sectors and a COVID-era screening decree",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1448,
      "date": "2026-12",
@@ -10737,12 +11547,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -12.8,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Embassy of Hungary Canberra 'Simplified naturalization' via search summary and immigrantinvest (read 2026-12): dual citizenship is allowed",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search summary of ExpatFocus, Ecovis and dailynewshungary pages (read 2026-12): non-EU buyers need a government permit (about 30 days, HUF 50,000 to 65,000); agricultural land and heritage property not allowed",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -10772,12 +11609,127 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "hu",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.2,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "asylumineurope.org Hungary and Wikipedia Hungarian nationality law via search summary, immigrantinvest page (read 2026-12): 8 years of residence (page FAQ says 11 years counting the first 3 temporary years), Hungarian exam",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 74.5,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "immigrantinvest.com 'Permanent residence in Hungary' dated 2026-10-29 (read 2026-12): permanent residence after 3 years of continuous residence on a temporary permit; the card is renewed every 5 years",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "immigrantinvest.com 'Permanent residence in Hungary' dated 2026-10-29 (read 2026-12): permanent residence after 3 years of continuous residence on a temporary permit; the card is renewed every 5 years",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.7,
+      "none": 0.27,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3300,
+       "min_funds_usd": 11000,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 8500,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 275000,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "immigrantinvest.com page 2026-10-29 (read 2026-12): White Card digital nomad needs about EUR 3,000/month (USD 3,300 at 1 EUR = 1.10) and EUR 10,000 savings (USD 11,000), does not lead to PR; business permit needs company capital HUF 3,000,000 (about EUR 7,700, USD 8,500), no PR; employment permit becomes PR after 3 years. Search summary of imidaily.com and OIF pages: guest investor permit needs EUR 250,000 in a real estate fund (USD 275,000), introduced 2024, draft bill of Nov 2026 would stop new applications from 2027-01-01 (not yet adopted, so kept). oif.gov.hu factsheet returned 404. No retirement, passive income or job seeker permit found",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 6.5,
@@ -10786,12 +11738,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 34.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 4.5,
@@ -10813,6 +11777,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "many",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "HUN"
@@ -14438,6 +15414,38 @@
     "lon": 25.28
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "State Dept Investment Climate Lithuania (search summary, read 2026-12): no limits on foreign ownership except security and defence sectors",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1553,
      "date": "2026-12",
@@ -14452,12 +15460,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -1.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Wikipedia Lithuanian nationality law and LRT articles on the 2024-05-12 referendum (read 2026-12): dual citizenship barred by the Constitution except narrow cases; the referendum got 73.9% yes but under the 50% of voters needed, so it failed",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Search summary of globalpropertyguide, elra.eu and LRT 2026-02-24 (read 2026-12): non-EU individuals can buy flats and houses; agricultural land restricted. Russian citizens without a residence permit barred from buying real estate",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -14487,12 +15522,110 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "lt",
+       "share": 0.85,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.3,
+       "official": false
+      },
+      {
+       "code": "pl",
+       "share": 0.05,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Search summary of 2019 EMN 'Pathways to citizenship' and Wikipedia Lithuanian nationality law (read 2026-12): 10 years residence with permanent residence right. Wikipedia page gives no figure and the EMN pdf was not opened, so tier C",
+     "tier": "C"
+    },
     "political_stability_pct": {
      "value": 82.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "EU Immigration Portal 'Employed worker Lithuania' and 'Self-employed worker Lithuania' (read 2026-12): permanent resident status after 5 years of continuous legal residence, basic Lithuanian and Constitution test",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "EU Immigration Portal 'Employed worker Lithuania' and 'Self-employed worker Lithuania' (read 2026-12): permanent resident status after 5 years of continuous legal residence, basic Lithuanian and Constitution test",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "none": 0.1,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "EU Immigration Portal Lithuania self-employed and employed worker pages dated 2025-04-01 (read 2026-12): self-employed permits only for named groups (sportspeople, performers, journalists, religious members), work permits up to 2 years, no amounts, no Blue Card figure. LRT 2026-11-03: since 2026-11-01 work and undergraduate permit applications cannot be made inside Lithuania for most people. Study funds 577 EUR/month in 2026 (TRP checklist via search). Business, startup or investor permit and digital nomad rules were not found, so those types may be missing",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 6.5,
@@ -14501,12 +15634,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 33.7,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.7,
@@ -14528,6 +15673,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "LTU"
@@ -14846,6 +16003,38 @@
     "lon": 24.1069
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate pages for Latvia (search summary, read 2026-12): any foreign investor may establish and own a company; approval only for significant stakes in energy, telecoms and media",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1560,
      "date": "2026-12",
@@ -14860,12 +16049,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -1.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "pmlp.gov.lv 'Dual citizenship' (read 2026-12, updated 2026-07-24): kept only if the other citizenship is of an EU, EFTA or NATO state, Australia, Brazil or New Zealand, or with Cabinet permission; otherwise Latvian citizenship is renounced",
+     "tier": "A"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Search summary of globalcitizensolutions.com, globalpropertyguide and elra.eu (read 2026-12): non-EU buyers can buy flats and houses, not agricultural or forest land. Since 2025-07-03 Russian and Belarusian citizens are barred from buying real estate (nationality ban, not applied to others)",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -14895,12 +16111,132 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "lv",
+       "share": 0.6,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.35,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "immigrantinvest.com page (read 2026-12): citizenship after about 10 years of legal residence; Latvian Citizenship Law text via search summary requires 5 years of permanent residence registered in Latvia. pmlp.gov.lv naturalization page read but held no requirements",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 79.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "immigrantinvest.com 'Latvia residence permit types' dated 2026-10-02 (read 2026-12): permanent residence after 5 years on temporary permits including at least 4 years actual residence, A2 Latvian",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "immigrantinvest.com 'Latvia residence permit types' dated 2026-10-02 (read 2026-12): permanent residence after 5 years on temporary permits including at least 4 years actual residence, A2 Latvian",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.75,
+      "none": 0.22,
+      "other": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 4620,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": 2209,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 55000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": 1997,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "immigrantinvest.com page 2026-10-02 (read 2026-12): digital nomad needs 2.5 times average wage, about EUR 4,200/month (USD 4,620 at 1 EUR = 1.10) plus 6 months history, 1 year renewable once; investor business route EUR 50,000 (USD 55,000), real estate and deposit routes removed 2026-09-15, fund route EUR 150,000 not yet open; work permit at least average wage EUR 1,815/month (USD 1,997); Blue Card 1.5 times average; study EUR 740/month funds. EU Immigration Portal self-employed Latvia via search summary: income about EUR 2,008/month (USD 2,209), possibly outdated. No retirement, passive income or job seeker permit found",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 6.8,
@@ -14909,12 +16245,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 34.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.6,
@@ -14936,6 +16284,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "LVA"
@@ -15573,6 +16933,38 @@
     "lon": 28.8353
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept 2026 Moldova Investment Climate Statement (search summary, read 2026-12): wholly foreign-owned companies may be set up",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Search summary of Kyiv Post, Moscow Times and Kyiv Independent (read 2026-12): Russian troops (about 1,000 to 1,500) in Transnistria, Moldova declared Russian commanders persona non grata in 2026-04, Russian drones fell on Moldovan territory in 2025. No clashes or battle deaths found, so tension (territorial conflict), not active war",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1262,
      "date": "2026-12",
@@ -15587,12 +16979,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -0.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Moldovan nationality law' (read 2026-12): dual citizenship permitted for born and naturalised citizens (a category may be required to renounce); Global Citizen Solutions agrees",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "US State Dept 2026 Moldova ICS (search summary, read 2026-12) and ceelegalmatters: foreigners may own flats, houses and urban land; agricultural and forest land barred even through foreign-owned companies",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -15622,12 +17040,122 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ro",
+       "share": 0.8,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.4,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Wikipedia 'Moldovan nationality law' (read 2026-12): 10 years of lawful habitual residence, national language exam, legal income; investor citizenship repealed 2020-09-01",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 63.6,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Global Citizen Solutions Moldova 2026 report dated 2026-11-20 (read 2026-12): about 5 years to PR. igm.gov.md right-to-stay and permanent residence pages read but held no conditions, so tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Global Citizen Solutions Moldova 2026 report dated 2026-11-20 (read 2026-12): about 5 years to PR. igm.gov.md right-to-stay and permanent residence pages read but held no conditions, so tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.95,
+      "none": 0.03
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "invest.gov.md remote work page (read 2026-12): remote work residence for workers or owners of foreign firms, income 3 average Moldovan salaries a month for 6 months, up to 2 years, effective 2025-09-20 (Law 144/2025). The average salary figure was not found, so the amount is null. Fragomen note (read 2026-12): fee EUR 80 to 100, no local work. Investor, work, study routes exist (temporary permit tied to investment, 2 years max) but igm.gov.md and invest.gov.md pages gave no amounts. No retirement or job seeker permit found",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.6,
@@ -15636,12 +17164,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 32.2,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 3,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 1.5,
@@ -15663,6 +17203,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "none"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "MDA"
@@ -19782,6 +21334,39 @@
     "lon": 21.0111
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate Statement Poland (search summary, read 2026-12): foreign firms have broad market access; non-EU ownership caps only in air transport, broadcasting, airports and seaports. One-person sp. z o.o. allowed",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1372,
      "date": "2026-12",
@@ -19796,12 +21381,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": 3.7,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Search summary of Expat Focus, Wise and Fragomen Poland citizenship guides (read 2026-12): Poland does not require renouncing the old nationality",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "gov.pl MSWiA 'permit to acquire real estate by foreign citizens' (read 2026-12): non-EEA buyers need a ministry permit unless exempt; flats are exempt, houses with land and plots need a permit",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -19824,12 +21436,109 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "pl",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "Notes from Poland 2025-10-10 (read 2026-12): current rule is 3 years of permanent residency (permanent or EU long-term status itself needs 5 years, so about 8 in total). Interior ministry draft (8 years: 3 temporary plus 5 permanent, B2 Polish, loyalty oath) and president's 10-year bill are proposals, not laid or passed, so not applied here",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 77.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12, home-affairs.ec.europa.eu): EU long-term residence needs 5 years of legal continuous residence, income, insurance, Polish language",
+     "tier": "A"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12, home-affairs.ec.europa.eu): EU long-term residence needs 5 years of legal continuous residence, income, insurance, Polish language",
+     "tier": "A"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "none": 0.1,
+      "other": 0.02
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": 210,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12): business-activity temporary permit, up to 3 years, income at least PLN 776 net/month for a single person, about USD 210 at 1 PLN = 0.27 USD, company conditions; temporary permits count toward the 5 years for long-term residence. Search summary of EU portal and Chambers/Legal500 guides: work permit and EU Blue Card (150% of average wage, amount not read so min_income null), study permit. No digital nomad, retirement, passive income, investor or job seeker permit found in the pages read",
+     "tier": "B"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 7.7,
@@ -19838,12 +21547,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 36.8,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 3.0,
@@ -19865,6 +21586,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "POL"
@@ -20519,6 +22252,39 @@
     "lon": 26.0978
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate Romania (search summary, read 2026-12): no limit on foreign participation, wholly foreign-owned companies allowed",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1219,
      "date": "2026-12",
@@ -20533,12 +22299,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "eastern_european",
+      "western"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -5.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Romanian nationality law' (read 2026-12): dual citizenship generally allowed; the other country's rules still apply",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Search summary of Legal500, Chambers 2024 and investropa (read 2026-12): non-EU buyers may buy flats and buildings but land only under reciprocity treaties; land is bought through a Romanian company",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -20561,12 +22354,132 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ro",
+       "share": 0.95,
+       "official": true
+      },
+      {
+       "code": "hu",
+       "share": 0.05,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.3,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "Wikipedia 'Romanian nationality law' (read 2026-12) and Wise Romania guide (read 2026-12): 8 years of residence and a working knowledge of Romanian; halved for EU citizens and EUR 1,000,000 investors",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 69.2,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Expat Focus Romania residency via search summary and imidaily.com 'Romania self-employed visa' (read 2026-12): long-term residence after 5 years of legal continuous stay, absences up to 6 months a year and 10 in total, Romanian language",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Expat Focus Romania residency via search summary and imidaily.com 'Romania self-employed visa' (read 2026-12): long-term residence after 5 years of legal continuous stay, absences up to 6 months a year and 10 in total, Romanian language",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.93,
+      "none": 0.03,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3997,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": 1760,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": 550,
+       "min_funds_usd": null,
+       "min_investment_usd": 55000,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Wise 'Romania digital nomad visa' published 2025-12-05 (read 2026-12): digital nomad needs RON 18,500/month (about EUR 3,634, USD 3,997 at 1 EUR = 1.10) for 6 months, permit 6 months renewable up to 3 years, counts toward PR after qualifying time (not stated firmly). imidaily.com self-employed page (read 2026-12): professional activity about EUR 1,600/month (USD 1,760); commercial route EUR 50,000 to 70,000 capital (USD 55,000) with 10 to 15 jobs and EUR 500 to 700/month (USD 550). Work permit and Blue Card, study not read in detail. expatfocus.com returned 403. No retirement, passive income or job seeker permit found",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 4.7,
@@ -20575,12 +22488,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 28.5,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 6.0,
@@ -20602,6 +22527,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "ROU"
@@ -20894,6 +22831,40 @@
     "lon": 37.6175
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "State Dept ICS for Russia found only as a 2015 report (search summary, read 2026-12): strategic sector approval, media cap 20%. Current rules not read; foreign-owned LLCs are allowed but unfriendly-state owners need approvals, so tier C",
+     "tier": "C"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild",
+      "warm_hot"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "tension",
+     "date": "2026-12",
+     "source": "Novaya Gazeta Europe 2026-02-13 (read 2026-12): Conflict Intelligence Team counted 273 civilians killed on Russian territory in 2025 (Belgorod 134, Kursk 61); Moscow Times 2025-11-12: Russian MFA says 392 killed by drones in 2025. Ukrainian incursion into Kursk 2024 to early 2025. Under 1,000 deaths on its own territory in 12 months, so tension. Russia is a party to the war in Ukraine, which sits on the Ukraine row",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 919,
      "date": "2026-12",
@@ -20908,12 +22879,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -13.8,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Russian nationality law' (read 2026-12): requirement to renounce foreign citizenship abolished 2020; Lidings 2026-06-30 (read 2026-12) assumes dual citizens file certificates from each state",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "General knowledge, to verify: foreigners can buy flats and houses but not agricultural land or border territories; 'unfriendly state' nationals face extra approvals. No page read in this session, so tier C (search for ICS 2015 only)",
+     "tier": "C"
     },
     "forests": {
      "value": true,
@@ -20936,12 +22933,110 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "ru",
+       "share": 0.98,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.05,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Wikipedia 'Russian nationality law' (read 2026-12): over 5 years of residence on a residence permit, Russian language, legal income; law 138-FZ in force since 2023-10-26; Lidings 2026-06-30: criminal record certificate and certificates from every other state of citizenship required, duty RUB 50,000",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 49.0,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Lidings and Fragomen Russia migration notes (read 2026-12): temporary residence permit (RVP) under a quota (3,802 permits in 2026), permanent residence (VNZh) after 1 year of RVP; the 1 year figure is from memory, no page stated it, so tier C. Simplified route from 2026-04-15 gives 3 year TRP or direct PRP for valued specialists",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Lidings and Fragomen Russia migration notes (read 2026-12): temporary residence permit (RVP) under a quota (3,802 permits in 2026), permanent residence (VNZh) after 1 year of RVP; the 1 year figure is from memory, no page stated it, so tier C. Simplified route from 2026-04-15 gives 3 year TRP or direct PRP for valued specialists",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.68,
+      "muslim": 0.1,
+      "none": 0.18,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "high",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 187500,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Fragomen 2023-01-18 (read 2026-12): investor permanent residence permit from RUB 30,000,000 into a three-year-old company or RUB 15,000,000 in socially significant projects (about USD 187,500 at 1 USD = 80 RUB, rate assumed); IT specialist PRP. Business Today 2025-12-09 (read 2026-12): simplified route from 2026-04-15 for valued specialists, no quota, no exams. Lidings 2026-06-30: duties up to RUB 30,000 for residence permits. Work (HQS) and study permits exist. Digital nomad visa, retirement and job seeker not found",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Central Bank of Russia statement via search (read 2026-12) and Meduza 2026-07-24: since 2022-03 Visa and Mastercard cards issued in Russia do not work abroad or in foreign online stores; Sberbank closes foreign currency cards from 2026-09-01; Moscow Times 2026-11-18 on payment systems",
+     "tier": "B"
     },
     "schools_index": {
      "value": 6.6,
@@ -20950,12 +23045,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 10.9,
      "date": "2026-12",
      "source": "World Bank GC.TAX.TOTL.GD.ZS, data year 2024, https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS, central government taxes only, excludes social contributions",
      "tier": "A",
      "data_year": 2024
+    },
+    "transport_index": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 2.1,
@@ -20977,6 +23084,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "many",
+      "jewish": "many",
+      "hindu": "some",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "RUS"
@@ -22125,6 +24244,39 @@
     "lon": 17.1093
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept Investment Climate Slovakia (search summary, read 2026-12): foreign and domestic private entities may establish and own businesses; s.r.o. needs EUR 5,000 capital",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "conflict_risk": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "UCDP and news, no armed conflict on territory (general knowledge)",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 1598,
      "date": "2026-12",
@@ -22139,12 +24291,39 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "western",
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -1.1,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Wikipedia 'Slovak nationality law' (read 2026-12) only says Slovak citizens lose citizenship when they voluntarily take another; it does not say naturalised persons must renounce. A search summary of guides conflicts (one says no renunciation). mzv.sk citizenship page returned 403 and the asylumineurope page was silent, so tier C",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Search summary of CMS, globalpropertyguide, IOM Slovakia and DLA Piper (read 2026-12): non-EU buyers can buy flats and houses without residence; agricultural and forest land needs reciprocity (Act 140/2014)",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -22167,12 +24346,119 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "sk",
+       "share": 0.9,
+       "official": true
+      },
+      {
+       "code": "hu",
+       "share": 0.1,
+       "official": false
+      },
+      {
+       "code": "cs",
+       "share": 0.1,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.25,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "asylumineurope.org Slovakia naturalisation page and Wikipedia 'Slovak nationality law' (read 2026-12): 8 years of continuous permanent residence, Slovak language exam",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 77.3,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Search summary of IOM Slovakia (mic.iom.sk) and expat guides (read 2026-12): permanent residence after 5 years of continuous temporary residence; A2 Slovak exam since 2025-07-15",
+     "tier": "B"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Search summary of IOM Slovakia (mic.iom.sk) and expat guides (read 2026-12): permanent residence after 5 years of continuous temporary residence; A2 Slovak exam since 2025-07-15",
+     "tier": "B"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.68,
+      "none": 0.25,
+      "other": 0.07
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "none",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Search summary of Slovak Interior Ministry, EU Immigration Portal and expat guides (read 2026-12): temporary residence purposes business (up to 3 years), employment, EU Blue Card, study, special activity. No amounts, Blue Card salary, digital nomad, investor or retirement permit found, so thresholds are null and absent types are unverified. expatfocus.com visas page returned 403",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 6.2,
@@ -22181,12 +24467,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": "schengen",
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 36.6,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 5.4,
@@ -22208,6 +24506,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "one",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "none",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "SVK"
@@ -24343,6 +26653,39 @@
     "lon": 30.5236
    },
    "facts": {
+    "business_without_partner": {
+     "value": true,
+     "date": "2026-12",
+     "source": "US State Dept 2026 Ukraine Investment Climate Statement (search summary, read 2026-12): national treatment with few exceptions; aggressor-state nationals barred",
+     "tier": "B"
+    },
+    "climate": {
+     "value": [
+      "cold",
+      "mild"
+     ],
+     "date": "2026-12",
+     "source": "Koeppen classification, general knowledge (city 100k+ rule)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "collapsed_services": {
+     "value": true,
+     "date": "2026-12",
+     "source": "NBC News 2026-01-23 (read 2026-12): after the 2026-01-09 attack Kyiv had unscheduled outages of up to 31 hours at a time, some residents several days without power, about 1,940 residential buildings without heating (mayor Klitschko). Euromaidan Press 2026-10-08 (read 2026-12): emergency outages again, water pressure loss on the right bank. Hospitals not covered by the pages and Kyiv recovers each time, so this is a judgment call at tier B",
+     "tier": "B"
+    },
+    "conflict_risk": {
+     "value": "active_war",
+     "date": "2026-12",
+     "source": "UN Human Rights Monitoring Mission in Ukraine via ukraine.un.org press release 2026-01-12 (read 2026-12): 2,514 civilians killed in Ukraine in 2025 alone, deadliest year since 2022, over 1,000 deaths on its territory; war ongoing",
+     "tier": "B"
+    },
     "cost_single_usd": {
      "value": 711,
      "date": "2026-12",
@@ -24357,12 +26700,38 @@
      "tier": "A",
      "data_year": 2024
     },
+    "culture_regions": {
+     "value": [
+      "eastern_european"
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
     "currency_change_5y_pct": {
      "value": -35.3,
      "date": "2026-12",
      "source": "World Bank PA.NUS.FCRF, data year 2025, https://data.worldbank.org/indicator/PA.NUS.FCRF",
      "tier": "A",
      "data_year": 2025
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Kyiv Post 'Ukraine citizenship in 2026' (read 2026-12): law in force 2026-01-16; applicants generally renounce, exempt are nationals of a Cabinet list of friendly states (US, Canada, Germany, Poland, Czechia named); Russian citizenship barred. Baker McKenzie and PwC alerts not readable (429, 403)",
+     "tier": "B"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "US State Dept 2026 Ukraine ICS (search summary, read 2026-12): national treatment, foreigners barred from agricultural land, aggressor-state nationals barred from acquiring property. Flat and house purchase not confirmed on a page, so tier C",
+     "tier": "C"
     },
     "forests": {
      "value": false,
@@ -24385,12 +26754,115 @@
      "tier": "A",
      "data_year": 2025
     },
+    "languages": {
+     "value": [
+      {
+       "code": "uk",
+       "share": 0.75,
+       "official": true
+      },
+      {
+       "code": "ru",
+       "share": 0.35,
+       "official": false
+      },
+      {
+       "code": "en",
+       "share": 0.15,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography, general knowledge",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Kyiv Post 'Ukraine citizenship in 2026' (read 2026-12): 5 years of continuous legal residence with an immigration permit, B1 Ukrainian, constitution and history test, legal income",
+     "tier": "B"
+    },
     "political_stability_pct": {
      "value": 59.8,
      "date": "2026-12",
      "source": "World Bank GOV_WGI_PV.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_PV.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Pravda Dop and Peterka Partners summaries via search (read 2026-12): permanent residence by immigration permit and for employment routes; the 5 year figure was not confirmed on any page read, so tier C",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Pravda Dop and Peterka Partners summaries via search (read 2026-12): permanent residence by immigration permit and for employment routes; the 5 year figure was not confirmed on any page read, so tier C",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.78,
+      "none": 0.16,
+      "muslim": 0.02,
+      "other": 0.04
+     },
+     "date": "2026-12",
+     "source": "Pew Research and national statistics, approximate from memory",
+     "tier": "C"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Pew Government Restrictions Index category, approximate from memory",
+     "tier": "C"
+    },
+    "residence_routes": {
+     "value": [
+      {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      }
+     ],
+     "date": "2026-12",
+     "source": "Search summary of Pravda Dop, VKP and BDO Ukraine guides (read 2026-12): work permit then residence permit, director-of-own-business route, Diia City gig contract route, study. Highly skilled workers get an immigration permit and a permanent permit for 10 years. Draft law 14211 on employment of foreigners submitted 2025-11-14, not confirmed passed. No amounts found. No digital nomad, retirement, investor or job seeker permit found",
+     "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "schools_index": {
      "value": 5.9,
@@ -24399,12 +26871,24 @@
      "tier": "A",
      "data_year": 2020
     },
+    "short_stay_zone": {
+     "value": null,
+     "date": "2026-12",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
+     "tier": "A"
+    },
     "tax_revenue_pct_gdp": {
      "value": 35.0,
      "date": "2026-12",
      "source": "OECD Global Revenue Statistics, total tax revenue including social contributions, % of GDP, data year 2025",
      "tier": "A",
      "data_year": 2025
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     },
     "unemployment_pct": {
      "value": 9.8,
@@ -24426,6 +26910,18 @@
      "source": "World Bank GOV_WGI_RL.SC, data year 2025, https://data.worldbank.org/indicator/GOV_WGI_RL.SC",
      "tier": "A",
      "data_year": 2025
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "some",
+      "christian": "many",
+      "jewish": "some",
+      "hindu": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "General knowledge, to verify",
+     "tier": "C"
     }
    },
    "iso3": "UKR"
