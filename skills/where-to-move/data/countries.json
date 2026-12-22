@@ -8,7 +8,8 @@
     "lat": 42.5072,
     "lon": 1.5222
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "AND"
   },
   "AE": {
    "name": "United Arab Emirates",
@@ -18,28 +19,30 @@
     "lon": 54.3969
    },
    "facts": {
-    "pr_path": {
-     "value": false,
+    "business_without_partner": {
+     "value": true,
      "date": "2026-12",
-     "source": "No permanent residence; the golden visa is a renewable 10-year permit",
+     "source": "Full foreign ownership onshore for most activities since 2021, and in free zones",
      "tier": "C"
     },
-    "pr_years": {
-     "value": null,
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
      "date": "2026-12",
-     "source": "No permanent residence",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "naturalization_years": {
-     "value": null,
+    "coast": {
+     "value": true,
      "date": "2026-12",
-     "source": "Citizenship is discretionary and not open by residence",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "dual_citizenship": {
-     "value": "no",
+    "conflict_risk": {
+     "value": "none",
      "date": "2026-12",
-     "source": "UAE nationality law",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
     "cost_single_usd": {
@@ -48,65 +51,11 @@
      "source": "Numbeo Ajman: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
      "tier": "C"
     },
-    "tax_revenue_pct_gdp": {
-     "value": 0.6,
-     "date": "2026-01",
-     "source": "Heritage Foundation 2026 Index of Economic Freedom, United Arab Emirates (tax burden, data compiled Jan 2026)",
-     "tier": "B"
-    },
-    "currency_change_5y_pct": {
-     "value": 0.0,
-     "date": "2026-12",
-     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, AED pegged at 3.6725",
-     "tier": "A"
-    },
-    "inflation_pct": {
-     "value": 1.3,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 2.2,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 2,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
     "cpi": {
      "value": 69,
      "date": "2026-02",
      "source": "https://www.transparency.org/en/cpi/2025",
      "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 0.69,
-     "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2022",
-     "tier": "A"
-    },
-    "conflict_risk": {
-     "value": "none",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "political_stability_pct": {
-     "value": 80.1,
-     "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "culture_regions": {
      "value": [
@@ -117,33 +66,53 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religion_shares": {
-     "value": {
-      "muslim": 0.76,
-      "christian": 0.09,
-      "hindu": 0.07
-     },
+    "currency_change_5y_pct": {
+     "value": 0.0,
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, AED pegged at 3.6725",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "UAE nationality law",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Foreign freehold only in designated zones",
+     "tier": "C"
+    },
+    "forests": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
      "tier": "B"
     },
-    "worship_access": {
-     "value": {
-      "muslim": "many",
-      "christian": "some",
-      "hindu": "some",
-      "jewish": "one",
-      "buddhist": "one"
-     },
+    "healthcare_index": {
+     "value": 8,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religious_restrictions": {
-     "value": "some",
+    "homicide_rate": {
+     "value": 0.69,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2022",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 1.3,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
     },
     "languages": {
      "value": [
@@ -172,66 +141,50 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "healthcare_index": {
-     "value": 8,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 6,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "climate": {
-     "value": [
-      "warm_hot"
-     ],
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "coast": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
     "mountains": {
      "value": true,
      "date": "2026-12",
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "forests": {
-     "value": false,
+    "naturalization_years": {
+     "value": null,
      "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "foreign_property": {
-     "value": "restricted",
-     "date": "2026-12",
-     "source": "Foreign freehold only in designated zones",
+     "source": "Citizenship is discretionary and not open by residence",
      "tier": "C"
     },
-    "business_without_partner": {
-     "value": true,
+    "political_stability_pct": {
+     "value": 80.1,
      "date": "2026-12",
-     "source": "Full foreign ownership onshore for most activities since 2021, and in free zones",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "No permanent residence; the golden visa is a renewable 10-year permit",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No permanent residence",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.76,
+      "christian": 0.09,
+      "hindu": 0.07
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "some",
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
     "residence_routes": {
@@ -294,8 +247,57 @@
      "date": "2026-12",
      "source": "Remote work visa USD 3,500 a month with 6 months of statements since Jan 2026 (added.gov.ae); retirement age 55 with AED 20,000 a month; golden visa property AED 2 million; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 0.6,
+     "date": "2026-01",
+     "source": "Heritage Foundation 2026 Index of Economic Freedom, United Arab Emirates (tax burden, data compiled Jan 2026)",
+     "tier": "B"
+    },
+    "transport_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 2.2,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "hindu": "some",
+      "jewish": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "ARE"
   },
   "AF": {
    "name": "Afghanistan",
@@ -304,7 +306,8 @@
     "lat": 34.5328,
     "lon": 69.1658
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "AFG"
   },
   "AG": {
    "name": "Antigua and Barbuda",
@@ -313,7 +316,8 @@
     "lat": 17.1211,
     "lon": -61.8447
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ATG"
   },
   "AL": {
    "name": "Albania",
@@ -322,7 +326,8 @@
     "lat": 41.3283,
     "lon": 19.8181
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ALB"
   },
   "AM": {
    "name": "Armenia",
@@ -331,7 +336,8 @@
     "lat": 40.1814,
     "lon": 44.5144
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ARM"
   },
   "AO": {
    "name": "Angola",
@@ -340,7 +346,8 @@
     "lat": -8.815,
     "lon": 13.23
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "AGO"
   },
   "AR": {
    "name": "Argentina",
@@ -349,7 +356,8 @@
     "lat": -34.5997,
     "lon": -58.3819
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ARG"
   },
   "AT": {
    "name": "Austria",
@@ -358,7 +366,8 @@
     "lat": 48.2083,
     "lon": 16.3725
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "AUT"
   },
   "AU": {
    "name": "Australia",
@@ -367,7 +376,8 @@
     "lat": -35.2931,
     "lon": 149.1269
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "AUS"
   },
   "AZ": {
    "name": "Azerbaijan",
@@ -376,7 +386,8 @@
     "lat": 40.3667,
     "lon": 49.8352
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "AZE"
   },
   "BA": {
    "name": "Bosnia and Herzegovina",
@@ -385,7 +396,8 @@
     "lat": 43.8564,
     "lon": 18.4131
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BIH"
   },
   "BB": {
    "name": "Barbados",
@@ -394,7 +406,8 @@
     "lat": 13.0975,
     "lon": -59.6167
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BRB"
   },
   "BD": {
    "name": "Bangladesh",
@@ -403,7 +416,8 @@
     "lat": 23.7289,
     "lon": 90.3944
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BGD"
   },
   "BE": {
    "name": "Belgium",
@@ -412,7 +426,8 @@
     "lat": 50.8467,
     "lon": 4.3517
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BEL"
   },
   "BF": {
    "name": "Burkina Faso",
@@ -421,7 +436,8 @@
     "lat": 12.3686,
     "lon": -1.5275
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BFA"
   },
   "BG": {
    "name": "Bulgaria",
@@ -430,7 +446,8 @@
     "lat": 42.6979,
     "lon": 23.3217
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BGR"
   },
   "BH": {
    "name": "Bahrain",
@@ -439,7 +456,8 @@
     "lat": 26.2167,
     "lon": 50.5833
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BHR"
   },
   "BI": {
    "name": "Burundi",
@@ -448,7 +466,8 @@
     "lat": -3.4283,
     "lon": 29.925
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BDI"
   },
   "BJ": {
    "name": "Benin",
@@ -457,7 +476,8 @@
     "lat": 6.3667,
     "lon": 2.4167
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BEN"
   },
   "BN": {
    "name": "Brunei",
@@ -466,7 +486,8 @@
     "lat": 4.9167,
     "lon": 114.9167
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BRN"
   },
   "BO": {
    "name": "Bolivia",
@@ -475,7 +496,8 @@
     "lat": -16.4958,
     "lon": -68.1333
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BOL"
   },
   "BR": {
    "name": "Brazil",
@@ -484,7 +506,8 @@
     "lat": -15.7939,
     "lon": -47.8828
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BRA"
   },
   "BS": {
    "name": "Bahamas",
@@ -493,7 +516,8 @@
     "lat": 25.0781,
     "lon": -77.3386
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BHS"
   },
   "BT": {
    "name": "Bhutan",
@@ -502,7 +526,8 @@
     "lat": 27.4714,
     "lon": 89.6337
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BTN"
   },
   "BW": {
    "name": "Botswana",
@@ -511,7 +536,8 @@
     "lat": -24.6569,
     "lon": 25.9086
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BWA"
   },
   "BY": {
    "name": "Belarus",
@@ -520,7 +546,8 @@
     "lat": 53.9022,
     "lon": 27.5618
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BLR"
   },
   "BZ": {
    "name": "Belize",
@@ -529,7 +556,8 @@
     "lat": 17.25,
     "lon": -88.7675
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "BLZ"
   },
   "CA": {
    "name": "Canada",
@@ -538,7 +566,8 @@
     "lat": 45.4247,
     "lon": -75.695
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CAN"
   },
   "CD": {
    "name": "DR Congo",
@@ -547,7 +576,8 @@
     "lat": -4.3219,
     "lon": 15.3119
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "COD"
   },
   "CF": {
    "name": "Central African Republic",
@@ -556,7 +586,8 @@
     "lat": 4.3732,
     "lon": 18.5628
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CAF"
   },
   "CG": {
    "name": "Congo",
@@ -565,7 +596,8 @@
     "lat": -4.2694,
     "lon": 15.2711
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "COG"
   },
   "CH": {
    "name": "Switzerland",
@@ -574,16 +606,18 @@
     "lat": 46.948,
     "lon": 7.4474
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CHE"
   },
   "CI": {
    "name": "Côte d'Ivoire",
    "capital": {
-    "name": "Yamoussoukro",
-    "lat": 6.8161,
-    "lon": -5.2742
+    "name": "Abidjan",
+    "lat": 5.36,
+    "lon": -4.0083
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CIV"
   },
   "CL": {
    "name": "Chile",
@@ -592,7 +626,8 @@
     "lat": -33.4375,
     "lon": -70.65
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CHL"
   },
   "CM": {
    "name": "Cameroon",
@@ -601,7 +636,8 @@
     "lat": 3.8578,
     "lon": 11.5181
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CMR"
   },
   "CN": {
    "name": "China",
@@ -610,7 +646,8 @@
     "lat": 39.904,
     "lon": 116.4075
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CHN"
   },
   "CO": {
    "name": "Colombia",
@@ -619,7 +656,8 @@
     "lat": 4.6097,
     "lon": -74.0817
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "COL"
   },
   "CR": {
    "name": "Costa Rica",
@@ -628,7 +666,8 @@
     "lat": 9.9327,
     "lon": -84.0796
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CRI"
   },
   "CU": {
    "name": "Cuba",
@@ -637,7 +676,8 @@
     "lat": 23.1367,
     "lon": -82.3589
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CUB"
   },
   "CV": {
    "name": "Cape Verde",
@@ -646,7 +686,8 @@
     "lat": 14.9177,
     "lon": -23.5092
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CPV"
   },
   "CY": {
    "name": "Cyprus",
@@ -655,7 +696,8 @@
     "lat": 35.1725,
     "lon": 33.365
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CYP"
   },
   "CZ": {
    "name": "Czechia",
@@ -664,7 +706,8 @@
     "lat": 50.0875,
     "lon": 14.4214
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "CZE"
   },
   "DE": {
    "name": "Germany",
@@ -673,7 +716,8 @@
     "lat": 52.5167,
     "lon": 13.3833
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "DEU"
   },
   "DJ": {
    "name": "Djibouti",
@@ -682,7 +726,8 @@
     "lat": 11.595,
     "lon": 43.1481
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "DJI"
   },
   "DK": {
    "name": "Denmark",
@@ -691,7 +736,8 @@
     "lat": 55.6761,
     "lon": 12.5689
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "DNK"
   },
   "DM": {
    "name": "Dominica",
@@ -700,7 +746,8 @@
     "lat": 15.3,
     "lon": -61.3833
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "DMA"
   },
   "DO": {
    "name": "Dominican Republic",
@@ -709,7 +756,8 @@
     "lat": 18.4625,
     "lon": -69.9361
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "DOM"
   },
   "DZ": {
    "name": "Algeria",
@@ -718,7 +766,8 @@
     "lat": 36.7764,
     "lon": 3.0586
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "DZA"
   },
   "EC": {
    "name": "Ecuador",
@@ -727,7 +776,8 @@
     "lat": -0.22,
     "lon": -78.5125
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ECU"
   },
   "EE": {
    "name": "Estonia",
@@ -736,7 +786,8 @@
     "lat": 59.4372,
     "lon": 24.745
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "EST"
   },
   "EG": {
    "name": "Egypt",
@@ -745,7 +796,8 @@
     "lat": 30.0444,
     "lon": 31.2358
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "EGY"
   },
   "ER": {
    "name": "Eritrea",
@@ -754,7 +806,8 @@
     "lat": 15.3333,
     "lon": 38.9167
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ERI"
   },
   "ES": {
    "name": "Spain",
@@ -763,7 +816,8 @@
     "lat": 40.4169,
     "lon": -3.7033
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ESP"
   },
   "ET": {
    "name": "Ethiopia",
@@ -772,7 +826,8 @@
     "lat": 9.0358,
     "lon": 38.7525
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ETH"
   },
   "FI": {
    "name": "Finland",
@@ -781,7 +836,8 @@
     "lat": 60.1708,
     "lon": 24.9375
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "FIN"
   },
   "FJ": {
    "name": "Fiji",
@@ -790,7 +846,8 @@
     "lat": -18.1267,
     "lon": 178.44
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "FJI"
   },
   "FM": {
    "name": "Micronesia",
@@ -799,7 +856,8 @@
     "lat": 6.9178,
     "lon": 158.185
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "FSM"
   },
   "FR": {
    "name": "France",
@@ -808,7 +866,8 @@
     "lat": 48.8567,
     "lon": 2.3522
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "FRA"
   },
   "GA": {
    "name": "Gabon",
@@ -817,7 +876,8 @@
     "lat": 0.4078,
     "lon": 9.4403
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GAB"
   },
   "GB": {
    "name": "United Kingdom",
@@ -826,7 +886,8 @@
     "lat": 51.5072,
     "lon": -0.1275
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GBR"
   },
   "GD": {
    "name": "Grenada",
@@ -835,7 +896,8 @@
     "lat": 12.0525,
     "lon": -61.7531
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GRD"
   },
   "GE": {
    "name": "Georgia",
@@ -845,28 +907,32 @@
     "lon": 44.7925
    },
    "facts": {
-    "pr_path": {
+    "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Immigration guides (gegidze.com, visaatlas.org): permanent residence after 6 years on residence permits; cached rough filter, confirmed live in the route screen",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "pr_years": {
-     "value": 6,
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot",
+      "cold"
+     ],
      "date": "2026-12",
-     "source": "Immigration guides: 6 years on permits, visa-free time does not count",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "naturalization_years": {
-     "value": 10,
+    "coast": {
+     "value": true,
      "date": "2026-12",
-     "source": "Georgian nationality law summaries: about 10 years of residence",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "dual_citizenship": {
-     "value": "restricted",
+    "conflict_risk": {
+     "value": "tension",
      "date": "2026-12",
-     "source": "Georgian nationality law: renounce unless granted by presidential decree",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
     "cost_single_usd": {
@@ -875,65 +941,11 @@
      "source": "Numbeo Batumi: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
      "tier": "C"
     },
-    "tax_revenue_pct_gdp": {
-     "value": 24.4,
-     "date": "2026-01",
-     "source": "Heritage Foundation 2026 Index of Economic Freedom, Georgia (tax burden, data compiled Jan 2026)",
-     "tier": "B"
-    },
-    "currency_change_5y_pct": {
-     "value": 19.7,
-     "date": "2026-12",
-     "source": "National Bank of Georgia official rates: 3.0939 GEL/USD (23 Dec 2021), 2.5857 (18 Dec 2026)",
-     "tier": "A"
-    },
-    "inflation_pct": {
-     "value": 3.9,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 12.1,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 1,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
     "cpi": {
      "value": 50,
      "date": "2026-02",
      "source": "https://www.transparency.org/en/cpi/2025",
      "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 2.03,
-     "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2019",
-     "tier": "A"
-    },
-    "conflict_risk": {
-     "value": "tension",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "political_stability_pct": {
-     "value": 56.9,
-     "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "culture_regions": {
      "value": [
@@ -944,30 +956,53 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religion_shares": {
-     "value": {
-      "christian": 0.88,
-      "muslim": 0.11
-     },
+    "currency_change_5y_pct": {
+     "value": 19.7,
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "source": "National Bank of Georgia official rates: 3.0939 GEL/USD (23 Dec 2021), 2.5857 (18 Dec 2026)",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Georgian nationality law: renounce unless granted by presidential decree",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Foreigners may buy non-agricultural property; agricultural land is restricted",
+     "tier": "C"
+    },
+    "forests": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
      "tier": "B"
     },
-    "worship_access": {
-     "value": {
-      "christian": "many",
-      "muslim": "some",
-      "jewish": "some"
-     },
+    "healthcare_index": {
+     "value": 5,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religious_restrictions": {
-     "value": "none",
+    "homicide_rate": {
+     "value": 2.03,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2019",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 3.9,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
     },
     "languages": {
      "value": [
@@ -1001,66 +1036,47 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "healthcare_index": {
-     "value": 5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 3.5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 6,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 4,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "climate": {
-     "value": [
-      "mild",
-      "warm_hot",
-      "cold"
-     ],
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "coast": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
     "mountains": {
      "value": true,
      "date": "2026-12",
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "forests": {
-     "value": true,
+    "naturalization_years": {
+     "value": 10,
      "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "foreign_property": {
-     "value": "free",
-     "date": "2026-12",
-     "source": "Foreigners may buy non-agricultural property; agricultural land is restricted",
+     "source": "Georgian nationality law summaries: about 10 years of residence",
      "tier": "C"
     },
-    "business_without_partner": {
+    "political_stability_pct": {
+     "value": 56.9,
+     "date": "2026-12",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
      "value": true,
+     "date": "2026-12",
+     "source": "Immigration guides (gegidze.com, visaatlas.org): permanent residence after 6 years on residence permits; cached rough filter, confirmed live in the route screen",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Immigration guides: 6 years on permits, visa-free time does not count",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.88,
+      "muslim": 0.11
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "none",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -1107,8 +1123,55 @@
      "date": "2026-12",
      "source": "Immigration guides: work permit plus Right to Work from March 2026, investment or property residence from about USD 100,000, individual entrepreneur; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 3.5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 24.4,
+     "date": "2026-01",
+     "source": "Heritage Foundation 2026 Index of Economic Freedom, Georgia (tax burden, data compiled Jan 2026)",
+     "tier": "B"
+    },
+    "transport_index": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 12.1,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "christian": "many",
+      "muslim": "some",
+      "jewish": "some"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "GEO"
   },
   "GH": {
    "name": "Ghana",
@@ -1117,7 +1180,8 @@
     "lat": 5.556,
     "lon": -0.1969
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GHA"
   },
   "GM": {
    "name": "Gambia",
@@ -1126,7 +1190,8 @@
     "lat": 13.4531,
     "lon": -16.5775
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GMB"
   },
   "GN": {
    "name": "Guinea",
@@ -1135,7 +1200,8 @@
     "lat": 9.5092,
     "lon": -13.7122
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GIN"
   },
   "GQ": {
    "name": "Equatorial Guinea",
@@ -1144,7 +1210,8 @@
     "lat": 1.5917,
     "lon": 10.8222
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GNQ"
   },
   "GR": {
    "name": "Greece",
@@ -1153,7 +1220,8 @@
     "lat": 37.9842,
     "lon": 23.7281
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GRC"
   },
   "GT": {
    "name": "Guatemala",
@@ -1162,7 +1230,8 @@
     "lat": 14.6417,
     "lon": -90.5133
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GTM"
   },
   "GW": {
    "name": "Guinea-Bissau",
@@ -1171,7 +1240,8 @@
     "lat": 11.86,
     "lon": -15.5833
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GNB"
   },
   "GY": {
    "name": "Guyana",
@@ -1180,7 +1250,8 @@
     "lat": 6.8058,
     "lon": -58.1508
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "GUY"
   },
   "HK": {
    "name": "Hong Kong",
@@ -1189,7 +1260,8 @@
     "lat": 22.2783,
     "lon": 114.1747
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "HKG"
   },
   "HN": {
    "name": "Honduras",
@@ -1198,7 +1270,8 @@
     "lat": 14.1058,
     "lon": -87.2047
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "HND"
   },
   "HR": {
    "name": "Croatia",
@@ -1207,7 +1280,8 @@
     "lat": 45.8131,
     "lon": 15.9772
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "HRV"
   },
   "HT": {
    "name": "Haiti",
@@ -1216,7 +1290,8 @@
     "lat": 18.5469,
     "lon": -72.3403
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "HTI"
   },
   "HU": {
    "name": "Hungary",
@@ -1225,7 +1300,8 @@
     "lat": 47.4983,
     "lon": 19.0408
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "HUN"
   },
   "ID": {
    "name": "Indonesia",
@@ -1234,7 +1310,8 @@
     "lat": -6.1753,
     "lon": 106.8269
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "IDN"
   },
   "IE": {
    "name": "Ireland",
@@ -1243,7 +1320,8 @@
     "lat": 53.3497,
     "lon": -6.2603
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "IRL"
   },
   "IL": {
    "name": "Israel",
@@ -1252,7 +1330,8 @@
     "lat": 32.08,
     "lon": 34.78
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ISR"
   },
   "IN": {
    "name": "India",
@@ -1261,7 +1340,8 @@
     "lat": 28.6139,
     "lon": 77.2089
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "IND"
   },
   "IQ": {
    "name": "Iraq",
@@ -1270,7 +1350,8 @@
     "lat": 33.3153,
     "lon": 44.3661
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "IRQ"
   },
   "IR": {
    "name": "Iran",
@@ -1279,7 +1360,8 @@
     "lat": 35.6889,
     "lon": 51.3897
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "IRN"
   },
   "IS": {
    "name": "Iceland",
@@ -1288,7 +1370,8 @@
     "lat": 64.1475,
     "lon": -21.935
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ISL"
   },
   "IT": {
    "name": "Italy",
@@ -1297,7 +1380,8 @@
     "lat": 41.8931,
     "lon": 12.4828
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ITA"
   },
   "JM": {
    "name": "Jamaica",
@@ -1306,7 +1390,8 @@
     "lat": 17.9714,
     "lon": -76.7931
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "JAM"
   },
   "JO": {
    "name": "Jordan",
@@ -1315,7 +1400,8 @@
     "lat": 31.931,
     "lon": 35.9261
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "JOR"
   },
   "JP": {
    "name": "Japan",
@@ -1325,169 +1411,8 @@
     "lon": 139.6917
    },
    "facts": {
-    "pr_path": {
+    "business_without_partner": {
      "value": true,
-     "date": "2026-12",
-     "source": "Immigration Services Agency: permanent residence generally after 10 years, 1 to 3 for highly skilled professionals; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
-    },
-    "pr_years": {
-     "value": 10,
-     "date": "2026-12",
-     "source": "Immigration Services Agency general rule (10 years)",
-     "tier": "C"
-    },
-    "naturalization_years": {
-     "value": 5,
-     "date": "2026-12",
-     "source": "Nationality Act article 5: 5 years of residence",
-     "tier": "C"
-    },
-    "dual_citizenship": {
-     "value": "no",
-     "date": "2026-12",
-     "source": "Nationality Act: dual nationality not allowed for naturalised citizens",
-     "tier": "C"
-    },
-    "cost_single_usd": {
-     "value": 1327,
-     "date": "2026-12",
-     "source": "Numbeo Fukuoka: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
-     "tier": "C"
-    },
-    "tax_revenue_pct_gdp": {
-     "value": 33.7,
-     "date": "2026-01",
-     "source": "Heritage Foundation 2026 Index of Economic Freedom, Japan (tax burden, data compiled Jan 2026)",
-     "tier": "B"
-    },
-    "currency_change_5y_pct": {
-     "value": -29.2,
-     "date": "2026-12",
-     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, JPY",
-     "tier": "A"
-    },
-    "inflation_pct": {
-     "value": 3.2,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 2.5,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 1,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "cpi": {
-     "value": 71,
-     "date": "2026-02",
-     "source": "https://www.transparency.org/en/cpi/2025",
-     "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 0.23,
-     "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
-     "tier": "A"
-    },
-    "conflict_risk": {
-     "value": "none",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "political_stability_pct": {
-     "value": 87.7,
-     "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "culture_regions": {
-     "value": [
-      "east_asian"
-     ],
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "religion_shares": {
-     "value": {
-      "none": 0.57,
-      "buddhist": 0.36,
-      "christian": 0.02
-     },
-     "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
-     "tier": "B"
-    },
-    "worship_access": {
-     "value": {
-      "buddhist": "many",
-      "christian": "some",
-      "muslim": "some",
-      "hindu": "one",
-      "jewish": "one"
-     },
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "religious_restrictions": {
-     "value": "none",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "languages": {
-     "value": [
-      {
-       "code": "ja",
-       "share": 0.99,
-       "official": true
-      },
-      {
-       "code": "en",
-       "share": 0.1,
-       "official": false
-      }
-     ],
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "healthcare_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 10,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -1508,17 +1433,49 @@
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "mountains": {
-     "value": true,
+    "conflict_risk": {
+     "value": "none",
      "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     },
-    "forests": {
-     "value": true,
+    "cost_single_usd": {
+     "value": 1327,
      "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
+     "source": "Numbeo Fukuoka: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
+     "tier": "C"
+    },
+    "cpi": {
+     "value": 71,
+     "date": "2026-02",
+     "source": "https://www.transparency.org/en/cpi/2025",
+     "tier": "A"
+    },
+    "culture_regions": {
+     "value": [
+      "east_asian"
+     ],
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "currency_change_5y_pct": {
+     "value": -29.2,
+     "date": "2026-12",
+     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, JPY",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Nationality Act: dual nationality not allowed for naturalised citizens",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     },
     "foreign_property": {
      "value": "free",
@@ -1526,8 +1483,89 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "business_without_partner": {
+    "forests": {
      "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
+     "tier": "B"
+    },
+    "healthcare_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "homicide_rate": {
+     "value": 0.23,
+     "date": "2026-12",
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 3.2,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
+    },
+    "languages": {
+     "value": [
+      {
+       "code": "ja",
+       "share": 0.99,
+       "official": true
+      },
+      {
+       "code": "en",
+       "share": 0.1,
+       "official": false
+      }
+     ],
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "mountains": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
+     "tier": "B"
+    },
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Nationality Act article 5: 5 years of residence",
+     "tier": "C"
+    },
+    "political_stability_pct": {
+     "value": 87.7,
+     "date": "2026-12",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Immigration Services Agency: permanent residence generally after 10 years, 1 to 3 for highly skilled professionals; cached rough filter, confirmed live in the route screen",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Immigration Services Agency general rule (10 years)",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.57,
+      "buddhist": 0.36,
+      "christian": 0.02
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "none",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -1574,8 +1612,57 @@
      "date": "2026-12",
      "source": "Digital nomad visa JPY 10 million a year, 6 months, only for visa-exempt treaty nationals; business manager capital JPY 30 million since 16 Oct 2025 (Baker McKenzie, Morgan Lewis); converted at 161.3 JPY/USD; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 33.7,
+     "date": "2026-01",
+     "source": "Heritage Foundation 2026 Index of Economic Freedom, Japan (tax burden, data compiled Jan 2026)",
+     "tier": "B"
+    },
+    "transport_index": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 2.5,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "buddhist": "many",
+      "christian": "some",
+      "muslim": "some",
+      "hindu": "one",
+      "jewish": "one"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "JPN"
   },
   "KE": {
    "name": "Kenya",
@@ -1584,7 +1671,8 @@
     "lat": -1.2864,
     "lon": 36.8172
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KEN"
   },
   "KG": {
    "name": "Kyrgyzstan",
@@ -1593,7 +1681,8 @@
     "lat": 42.8667,
     "lon": 74.5667
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KGZ"
   },
   "KH": {
    "name": "Cambodia",
@@ -1602,7 +1691,8 @@
     "lat": 11.5696,
     "lon": 104.921
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KHM"
   },
   "KI": {
    "name": "Kiribati",
@@ -1611,7 +1701,8 @@
     "lat": 1.3333,
     "lon": 172.9667
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KIR"
   },
   "KM": {
    "name": "Comoros",
@@ -1620,7 +1711,8 @@
     "lat": -11.7036,
     "lon": 43.2536
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "COM"
   },
   "KN": {
    "name": "Saint Kitts and Nevis",
@@ -1629,7 +1721,8 @@
     "lat": 17.2983,
     "lon": -62.7342
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KNA"
   },
   "KP": {
    "name": "North Korea",
@@ -1638,7 +1731,8 @@
     "lat": 39.0167,
     "lon": 125.7475
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PRK"
   },
   "KR": {
    "name": "South Korea",
@@ -1647,7 +1741,8 @@
     "lat": 37.56,
     "lon": 126.99
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KOR"
   },
   "KW": {
    "name": "Kuwait",
@@ -1656,7 +1751,8 @@
     "lat": 29.375,
     "lon": 47.98
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KWT"
   },
   "KZ": {
    "name": "Kazakhstan",
@@ -1665,7 +1761,8 @@
     "lat": 51.1333,
     "lon": 71.4333
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "KAZ"
   },
   "LA": {
    "name": "Laos",
@@ -1674,7 +1771,8 @@
     "lat": 17.98,
     "lon": 102.63
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LAO"
   },
   "LB": {
    "name": "Lebanon",
@@ -1683,7 +1781,8 @@
     "lat": 33.8869,
     "lon": 35.5131
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LBN"
   },
   "LC": {
    "name": "Saint Lucia",
@@ -1692,7 +1791,8 @@
     "lat": 14.0108,
     "lon": -60.9894
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LCA"
   },
   "LI": {
    "name": "Liechtenstein",
@@ -1701,7 +1801,8 @@
     "lat": 47.1406,
     "lon": 9.5222
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LIE"
   },
   "LK": {
    "name": "Sri Lanka",
@@ -1710,7 +1811,8 @@
     "lat": 6.9267,
     "lon": 79.8606
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LKA"
   },
   "LR": {
    "name": "Liberia",
@@ -1719,7 +1821,8 @@
     "lat": 6.3106,
     "lon": -10.8047
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LBR"
   },
   "LS": {
    "name": "Lesotho",
@@ -1728,7 +1831,8 @@
     "lat": -29.31,
     "lon": 27.48
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LSO"
   },
   "LT": {
    "name": "Lithuania",
@@ -1737,7 +1841,8 @@
     "lat": 54.6872,
     "lon": 25.28
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LTU"
   },
   "LU": {
    "name": "Luxembourg",
@@ -1746,7 +1851,8 @@
     "lat": 49.6114,
     "lon": 6.13
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LUX"
   },
   "LV": {
    "name": "Latvia",
@@ -1755,7 +1861,8 @@
     "lat": 56.9475,
     "lon": 24.1069
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LVA"
   },
   "LY": {
    "name": "Libya",
@@ -1764,7 +1871,8 @@
     "lat": 32.8875,
     "lon": 13.1875
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "LBY"
   },
   "MA": {
    "name": "Morocco",
@@ -1774,28 +1882,31 @@
     "lon": -6.8414
    },
    "facts": {
-    "pr_path": {
+    "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Law 02-03: 10-year residence card after several years on 1-year cards; cached rough filter, confirmed live in the route screen",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "pr_years": {
-     "value": 4,
+    "climate": {
+     "value": [
+      "warm_hot",
+      "mild"
+     ],
      "date": "2026-12",
-     "source": "Law 02-03, 10-year card after 4 years (guides disagree, confirm with DGSN)",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "naturalization_years": {
-     "value": 5,
+    "coast": {
+     "value": true,
      "date": "2026-12",
-     "source": "Moroccan Nationality Code: 5 years; rarely granted",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "dual_citizenship": {
-     "value": "yes",
+    "conflict_risk": {
+     "value": "tension",
      "date": "2026-12",
-     "source": "Morocco does not require renouncing another nationality",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
     "cost_single_usd": {
@@ -1804,65 +1915,11 @@
      "source": "Numbeo Rabat: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
      "tier": "C"
     },
-    "tax_revenue_pct_gdp": {
-     "value": 30.4,
-     "date": "2026-01",
-     "source": "Heritage Foundation 2026 Index of Economic Freedom, Morocco (tax burden, data compiled Jan 2026)",
-     "tier": "B"
-    },
-    "currency_change_5y_pct": {
-     "value": -7.8,
-     "date": "2026-12",
-     "source": "Cross rate from UK consular rates Dec 2026 (13.80 MAD and 3.55 GEL per GBP) and NBG 2.5857 GEL/USD, against about 9.27 MAD/USD in Dec 2021",
-     "tier": "C"
-    },
-    "inflation_pct": {
-     "value": 0.7,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 9.0,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 0,
-     "date": "2026-12",
-     "source": "Work contracts need an ANAPEC check that no local candidate fits",
-     "tier": "C"
-    },
     "cpi": {
      "value": 39,
      "date": "2026-02",
      "source": "https://www.transparency.org/en/cpi/2025",
      "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 1.67,
-     "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2024",
-     "tier": "A"
-    },
-    "conflict_risk": {
-     "value": "tension",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "political_stability_pct": {
-     "value": 56.1,
-     "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "culture_regions": {
      "value": [
@@ -1873,29 +1930,53 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religion_shares": {
-     "value": {
-      "muslim": 0.99
-     },
+    "currency_change_5y_pct": {
+     "value": -7.8,
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "source": "Cross rate from UK consular rates Dec 2026 (13.80 MAD and 3.55 GEL per GBP) and NBG 2.5857 GEL/USD, against about 9.27 MAD/USD in Dec 2021",
+     "tier": "C"
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Morocco does not require renouncing another nationality",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Work contracts need an ANAPEC check that no local candidate fits",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Foreigners may own titled urban property; agricultural land is restricted",
+     "tier": "C"
+    },
+    "forests": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
      "tier": "B"
     },
-    "worship_access": {
-     "value": {
-      "muslim": "many",
-      "christian": "some",
-      "jewish": "some"
-     },
+    "healthcare_index": {
+     "value": 4,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religious_restrictions": {
-     "value": "some",
+    "homicide_rate": {
+     "value": 1.67,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2024",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 0.7,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
     },
     "languages": {
      "value": [
@@ -1929,65 +2010,46 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "healthcare_index": {
-     "value": 4,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 2.5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 6,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "climate": {
-     "value": [
-      "warm_hot",
-      "mild"
-     ],
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "coast": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
     "mountains": {
      "value": true,
      "date": "2026-12",
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "forests": {
-     "value": true,
+    "naturalization_years": {
+     "value": 5,
      "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "foreign_property": {
-     "value": "free",
-     "date": "2026-12",
-     "source": "Foreigners may own titled urban property; agricultural land is restricted",
+     "source": "Moroccan Nationality Code: 5 years; rarely granted",
      "tier": "C"
     },
-    "business_without_partner": {
+    "political_stability_pct": {
+     "value": 56.1,
+     "date": "2026-12",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
      "value": true,
+     "date": "2026-12",
+     "source": "Law 02-03: 10-year residence card after several years on 1-year cards; cached rough filter, confirmed live in the route screen",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 4,
+     "date": "2026-12",
+     "source": "Law 02-03, 10-year card after 4 years (guides disagree, confirm with DGSN)",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.99
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "some",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -2043,8 +2105,55 @@
      "date": "2026-12",
      "source": "Residence card on own means (pension or savings, no fixed minimum), investors, employment; no digital nomad visa; from GOV.UK and guides; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 2.5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 30.4,
+     "date": "2026-01",
+     "source": "Heritage Foundation 2026 Index of Economic Freedom, Morocco (tax burden, data compiled Jan 2026)",
+     "tier": "B"
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 9.0,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "christian": "some",
+      "jewish": "some"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "MAR"
   },
   "MC": {
    "name": "Monaco",
@@ -2053,7 +2162,8 @@
     "lat": 43.7311,
     "lon": 7.42
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MCO"
   },
   "MD": {
    "name": "Moldova",
@@ -2062,7 +2172,8 @@
     "lat": 47.0228,
     "lon": 28.8353
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MDA"
   },
   "ME": {
    "name": "Montenegro",
@@ -2071,7 +2182,8 @@
     "lat": 42.4414,
     "lon": 19.2628
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MNE"
   },
   "MG": {
    "name": "Madagascar",
@@ -2080,7 +2192,8 @@
     "lat": -18.91,
     "lon": 47.525
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MDG"
   },
   "MH": {
    "name": "Marshall Islands",
@@ -2089,7 +2202,8 @@
     "lat": 7.0918,
     "lon": 171.3802
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MHL"
   },
   "MK": {
    "name": "North Macedonia",
@@ -2098,7 +2212,8 @@
     "lat": 41.9961,
     "lon": 21.4317
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MKD"
   },
   "ML": {
    "name": "Mali",
@@ -2107,7 +2222,8 @@
     "lat": 12.6458,
     "lon": -7.9922
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MLI"
   },
   "MM": {
    "name": "Myanmar",
@@ -2116,7 +2232,8 @@
     "lat": 19.7475,
     "lon": 96.115
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MMR"
   },
   "MN": {
    "name": "Mongolia",
@@ -2125,7 +2242,8 @@
     "lat": 47.9214,
     "lon": 106.9055
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MNG"
   },
   "MO": {
    "name": "Macau",
@@ -2134,7 +2252,8 @@
     "lat": 22.1933,
     "lon": 113.5394
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MAC"
   },
   "MR": {
    "name": "Mauritania",
@@ -2143,7 +2262,8 @@
     "lat": 18.0858,
     "lon": -15.9785
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MRT"
   },
   "MT": {
    "name": "Malta",
@@ -2152,7 +2272,8 @@
     "lat": 35.8978,
     "lon": 14.5125
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MLT"
   },
   "MU": {
    "name": "Mauritius",
@@ -2161,7 +2282,8 @@
     "lat": -20.1619,
     "lon": 57.4989
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MUS"
   },
   "MV": {
    "name": "Maldives",
@@ -2170,7 +2292,8 @@
     "lat": 4.175,
     "lon": 73.5083
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MDV"
   },
   "MW": {
    "name": "Malawi",
@@ -2179,7 +2302,8 @@
     "lat": -13.9864,
     "lon": 33.7681
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MWI"
   },
   "MX": {
    "name": "Mexico",
@@ -2188,7 +2312,8 @@
     "lat": 19.3538,
     "lon": -99.1359
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MEX"
   },
   "MY": {
    "name": "Malaysia",
@@ -2198,28 +2323,30 @@
     "lon": 101.6953
    },
    "facts": {
-    "pr_path": {
-     "value": false,
+    "business_without_partner": {
+     "value": true,
      "date": "2026-12",
-     "source": "Permanent residence is discretionary and rarely granted; DE Rantau and MM2H do not lead to it",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "pr_years": {
-     "value": null,
+    "climate": {
+     "value": [
+      "warm_hot"
+     ],
      "date": "2026-12",
-     "source": "No regular path",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "naturalization_years": {
-     "value": 12,
+    "coast": {
+     "value": true,
      "date": "2026-12",
-     "source": "Federal Constitution: 10 of the last 12 years; rarely granted",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "dual_citizenship": {
-     "value": "no",
+    "conflict_risk": {
+     "value": "none",
      "date": "2026-12",
-     "source": "Malaysia does not allow dual nationality",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
     "cost_single_usd": {
@@ -2228,65 +2355,11 @@
      "source": "Numbeo George Town: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
      "tier": "C"
     },
-    "tax_revenue_pct_gdp": {
-     "value": 13.1,
-     "date": "2026-01",
-     "source": "Heritage Foundation 2026 Index of Economic Freedom, Malaysia (tax burden, data compiled Jan 2026)",
-     "tier": "B"
-    },
-    "currency_change_5y_pct": {
-     "value": 0.7,
-     "date": "2026-12",
-     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, MYR",
-     "tier": "A"
-    },
-    "inflation_pct": {
-     "value": 1.4,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 3.8,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 1,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
     "cpi": {
      "value": 52,
      "date": "2026-02",
      "source": "https://www.transparency.org/en/cpi/2025",
      "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 0.73,
-     "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
-     "tier": "A"
-    },
-    "conflict_risk": {
-     "value": "none",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "political_stability_pct": {
-     "value": 71.6,
-     "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "culture_regions": {
      "value": [
@@ -2298,34 +2371,53 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religion_shares": {
-     "value": {
-      "muslim": 0.64,
-      "buddhist": 0.19,
-      "christian": 0.09,
-      "hindu": 0.06
-     },
+    "currency_change_5y_pct": {
+     "value": 0.7,
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, MYR",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "no",
+     "date": "2026-12",
+     "source": "Malaysia does not allow dual nationality",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "restricted",
+     "date": "2026-12",
+     "source": "Minimum price thresholds and state approval for foreign buyers",
+     "tier": "C"
+    },
+    "forests": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
      "tier": "B"
     },
-    "worship_access": {
-     "value": {
-      "muslim": "many",
-      "buddhist": "many",
-      "christian": "many",
-      "hindu": "many",
-      "jewish": "none"
-     },
+    "healthcare_index": {
+     "value": 7,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religious_restrictions": {
-     "value": "some",
+    "homicide_rate": {
+     "value": 0.73,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 1.4,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
     },
     "languages": {
      "value": [
@@ -2354,64 +2446,49 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "healthcare_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 4.5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 6,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "climate": {
-     "value": [
-      "warm_hot"
-     ],
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "coast": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
     "mountains": {
      "value": true,
      "date": "2026-12",
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "forests": {
-     "value": true,
+    "naturalization_years": {
+     "value": 12,
      "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "foreign_property": {
-     "value": "restricted",
-     "date": "2026-12",
-     "source": "Minimum price thresholds and state approval for foreign buyers",
+     "source": "Federal Constitution: 10 of the last 12 years; rarely granted",
      "tier": "C"
     },
-    "business_without_partner": {
-     "value": true,
+    "political_stability_pct": {
+     "value": 71.6,
+     "date": "2026-12",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Permanent residence is discretionary and rarely granted; DE Rantau and MM2H do not lead to it",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": null,
+     "date": "2026-12",
+     "source": "No regular path",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "muslim": 0.64,
+      "buddhist": 0.19,
+      "christian": 0.09,
+      "hindu": 0.06
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "some",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -2458,8 +2535,57 @@
      "date": "2026-12",
      "source": "DE Rantau USD 24,000 a year for tech (USD 60,000 non-tech); MM2H silver USD 150,000 deposit; from MDEC FAQ and guides; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 4.5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 13.1,
+     "date": "2026-01",
+     "source": "Heritage Foundation 2026 Index of Economic Freedom, Malaysia (tax burden, data compiled Jan 2026)",
+     "tier": "B"
+    },
+    "transport_index": {
+     "value": 6,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 3.8,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "muslim": "many",
+      "buddhist": "many",
+      "christian": "many",
+      "hindu": "many",
+      "jewish": "none"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "MYS"
   },
   "MZ": {
    "name": "Mozambique",
@@ -2468,7 +2594,8 @@
     "lat": -25.9689,
     "lon": 32.5733
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "MOZ"
   },
   "NA": {
    "name": "Namibia",
@@ -2477,7 +2604,8 @@
     "lat": -22.57,
     "lon": 17.0836
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NAM"
   },
   "NE": {
    "name": "Niger",
@@ -2486,7 +2614,8 @@
     "lat": 13.515,
     "lon": 2.1175
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NER"
   },
   "NG": {
    "name": "Nigeria",
@@ -2495,7 +2624,8 @@
     "lat": 9.0556,
     "lon": 7.4914
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NGA"
   },
   "NI": {
    "name": "Nicaragua",
@@ -2504,7 +2634,8 @@
     "lat": 12.1547,
     "lon": -86.2737
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NIC"
   },
   "NL": {
    "name": "Netherlands",
@@ -2514,77 +2645,25 @@
     "lon": 4.8833
    },
    "facts": {
-    "pr_path": {
+    "business_without_partner": {
      "value": true,
-     "date": "2026-12",
-     "source": "IND: EU long-term residence after 5 years; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
-    },
-    "pr_years": {
-     "value": 5,
-     "date": "2026-12",
-     "source": "IND permanent residence (5 years)",
-     "tier": "C"
-    },
-    "naturalization_years": {
-     "value": 5,
-     "date": "2026-02",
-     "source": "IND exceptions page (updated 6 Feb 2026): 5 years is the general rule; the 10-year plan was dropped in Jan 2026",
-     "tier": "A"
-    },
-    "dual_citizenship": {
-     "value": "restricted",
-     "date": "2026-07",
-     "source": "IND dual nationality page (updated 14 Jul 2026): you must renounce, with exceptions",
-     "tier": "A"
-    },
-    "cost_single_usd": {
-     "value": 2651,
-     "date": "2026-12",
-     "source": "Numbeo Utrecht: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
-     "tier": "C"
-    },
-    "tax_revenue_pct_gdp": {
-     "value": 38.9,
-     "date": "2026-12",
-     "source": "OECD Revenue Statistics 2026, Netherlands country note, tax-to-GDP 2025 provisional",
-     "tier": "A"
-    },
-    "currency_change_5y_pct": {
-     "value": -5.4,
-     "date": "2026-12",
-     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, EUR",
-     "tier": "A"
-    },
-    "inflation_pct": {
-     "value": 3.2,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 3.9,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 2,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "cpi": {
-     "value": 78,
-     "date": "2026-02",
-     "source": "https://www.transparency.org/en/cpi/2025",
-     "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 0.69,
+    "climate": {
+     "value": [
+      "mild"
+     ],
      "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
-     "tier": "A"
+     "source": "Geography (general reference)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
     "conflict_risk": {
      "value": "none",
@@ -2592,17 +2671,17 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "political_stability_pct": {
-     "value": 75.0,
+    "cost_single_usd": {
+     "value": 2651,
      "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "Numbeo Utrecht: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
      "tier": "C"
+    },
+    "cpi": {
+     "value": 78,
+     "date": "2026-02",
+     "source": "https://www.transparency.org/en/cpi/2025",
+     "tier": "A"
     },
     "culture_regions": {
      "value": [
@@ -2612,33 +2691,53 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religion_shares": {
-     "value": {
-      "none": 0.55,
-      "christian": 0.36,
-      "muslim": 0.06
-     },
+    "currency_change_5y_pct": {
+     "value": -5.4,
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, EUR",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "restricted",
+     "date": "2026-07",
+     "source": "IND dual nationality page (updated 14 Jul 2026): you must renounce, with exceptions",
+     "tier": "A"
+    },
+    "foreign_job_openness": {
+     "value": 2,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "forests": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
      "tier": "B"
     },
-    "worship_access": {
-     "value": {
-      "christian": "many",
-      "muslim": "many",
-      "jewish": "some",
-      "hindu": "some",
-      "buddhist": "some"
-     },
+    "healthcare_index": {
+     "value": 9,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religious_restrictions": {
-     "value": "none",
+    "homicide_rate": {
+     "value": 0.69,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 3.2,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
     },
     "languages": {
      "value": [
@@ -2667,64 +2766,48 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "healthcare_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 7.5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 9,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "climate": {
-     "value": [
-      "mild"
-     ],
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "coast": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
     "mountains": {
      "value": false,
      "date": "2026-12",
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "forests": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
+    "naturalization_years": {
+     "value": 5,
+     "date": "2026-02",
+     "source": "IND exceptions page (updated 6 Feb 2026): 5 years is the general rule; the 10-year plan was dropped in Jan 2026",
+     "tier": "A"
     },
-    "foreign_property": {
-     "value": "free",
+    "political_stability_pct": {
+     "value": 75.0,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "IND: EU long-term residence after 5 years; cached rough filter, confirmed live in the route screen",
      "tier": "C"
     },
-    "business_without_partner": {
-     "value": true,
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "IND permanent residence (5 years)",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "none": 0.55,
+      "christian": 0.36,
+      "muslim": 0.06
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "none",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -2762,8 +2845,57 @@
      "date": "2026-12",
      "source": "IND: self-employed permit (points based), highly skilled migrant, study; no digital nomad visa; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 7.5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 38.9,
+     "date": "2026-12",
+     "source": "OECD Revenue Statistics 2026, Netherlands country note, tax-to-GDP 2025 provisional",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 3.9,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 9,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "christian": "many",
+      "muslim": "many",
+      "jewish": "some",
+      "hindu": "some",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "NLD"
   },
   "NO": {
    "name": "Norway",
@@ -2772,7 +2904,8 @@
     "lat": 59.9133,
     "lon": 10.7389
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NOR"
   },
   "NP": {
    "name": "Nepal",
@@ -2781,7 +2914,8 @@
     "lat": 27.71,
     "lon": 85.32
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NPL"
   },
   "NR": {
    "name": "Nauru",
@@ -2790,7 +2924,8 @@
     "lat": -0.5477,
     "lon": 166.9209
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NRU"
   },
   "NZ": {
    "name": "New Zealand",
@@ -2799,7 +2934,8 @@
     "lat": -41.2889,
     "lon": 174.7772
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "NZL"
   },
   "OM": {
    "name": "Oman",
@@ -2808,7 +2944,8 @@
     "lat": 23.6139,
     "lon": 58.5922
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "OMN"
   },
   "PA": {
    "name": "Panama",
@@ -2817,7 +2954,8 @@
     "lat": 8.9711,
     "lon": -79.5347
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PAN"
   },
   "PE": {
    "name": "Peru",
@@ -2826,7 +2964,8 @@
     "lat": -12.06,
     "lon": -77.0375
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PER"
   },
   "PG": {
    "name": "Papua New Guinea",
@@ -2835,7 +2974,8 @@
     "lat": -9.4789,
     "lon": 147.1494
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PNG"
   },
   "PH": {
    "name": "Philippines",
@@ -2844,7 +2984,8 @@
     "lat": 14.5958,
     "lon": 120.9772
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PHL"
   },
   "PK": {
    "name": "Pakistan",
@@ -2853,7 +2994,8 @@
     "lat": 33.6989,
     "lon": 73.0369
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PAK"
   },
   "PL": {
    "name": "Poland",
@@ -2862,7 +3004,8 @@
     "lat": 52.23,
     "lon": 21.0111
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "POL"
   },
   "PS": {
    "name": "Palestine",
@@ -2871,7 +3014,8 @@
     "lat": 31.8969,
     "lon": 35.2017
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PSE"
   },
   "PT": {
    "name": "Portugal",
@@ -2881,77 +3025,26 @@
     "lon": -9.139
    },
    "facts": {
-    "pr_path": {
+    "business_without_partner": {
      "value": true,
-     "date": "2026-12",
-     "source": "AIMA: permanent residence after 5 years of legal residence; cached rough filter, confirmed live in the route screen",
-     "tier": "C"
-    },
-    "pr_years": {
-     "value": 5,
-     "date": "2026-12",
-     "source": "AIMA permanent residence rule (5 years)",
-     "tier": "C"
-    },
-    "naturalization_years": {
-     "value": 10,
-     "date": "2026-05",
-     "source": "Chambers, amendments to the Portuguese Nationality Law (Decree 48/XVII promulgated 3 May 2026): 10 years, 7 for EU and CPLP nationals",
-     "tier": "B"
-    },
-    "dual_citizenship": {
-     "value": "yes",
-     "date": "2026-05",
-     "source": "Portuguese Nationality Law 37/81 allows multiple nationality",
-     "tier": "B"
-    },
-    "cost_single_usd": {
-     "value": 1477,
-     "date": "2026-12",
-     "source": "Numbeo Braga: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
-     "tier": "C"
-    },
-    "tax_revenue_pct_gdp": {
-     "value": 35.1,
-     "date": "2026-12",
-     "source": "OECD Revenue Statistics 2026, Portugal country note, tax-to-GDP 2024",
-     "tier": "A"
-    },
-    "currency_change_5y_pct": {
-     "value": -5.4,
-     "date": "2026-12",
-     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, EUR",
-     "tier": "A"
-    },
-    "inflation_pct": {
-     "value": 2.3,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 6.2,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 1,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "cpi": {
-     "value": 56,
-     "date": "2026-02",
-     "source": "https://www.transparency.org/en/cpi/2025",
-     "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 0.72,
+    "climate": {
+     "value": [
+      "mild",
+      "warm_hot"
+     ],
      "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2022",
-     "tier": "A"
+     "source": "Geography (general reference)",
+     "tier": "B"
+    },
+    "coast": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
     "conflict_risk": {
      "value": "none",
@@ -2959,17 +3052,17 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "political_stability_pct": {
-     "value": 77.9,
+    "cost_single_usd": {
+     "value": 1477,
      "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "Numbeo Braga: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
      "tier": "C"
+    },
+    "cpi": {
+     "value": 56,
+     "date": "2026-02",
+     "source": "https://www.transparency.org/en/cpi/2025",
+     "tier": "A"
     },
     "culture_regions": {
      "value": [
@@ -2979,33 +3072,53 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religion_shares": {
-     "value": {
-      "christian": 0.85,
-      "none": 0.13,
-      "muslim": 0.01
-     },
+    "currency_change_5y_pct": {
+     "value": -5.4,
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, EUR",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-05",
+     "source": "Portuguese Nationality Law 37/81 allows multiple nationality",
      "tier": "B"
     },
-    "worship_access": {
-     "value": {
-      "christian": "many",
-      "muslim": "some",
-      "jewish": "some",
-      "hindu": "some",
-      "buddhist": "some"
-     },
+    "foreign_job_openness": {
+     "value": 1,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religious_restrictions": {
-     "value": "none",
+    "foreign_property": {
+     "value": "free",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
+    },
+    "forests": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
+     "tier": "B"
+    },
+    "healthcare_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "homicide_rate": {
+     "value": 0.72,
+     "date": "2026-12",
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2022",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 2.3,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
     },
     "languages": {
      "value": [
@@ -3034,65 +3147,48 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "healthcare_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 6.5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 8,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "climate": {
-     "value": [
-      "mild",
-      "warm_hot"
-     ],
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "coast": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
     "mountains": {
      "value": true,
      "date": "2026-12",
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "forests": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
+    "naturalization_years": {
+     "value": 10,
+     "date": "2026-05",
+     "source": "Chambers, amendments to the Portuguese Nationality Law (Decree 48/XVII promulgated 3 May 2026): 10 years, 7 for EU and CPLP nationals",
      "tier": "B"
     },
-    "foreign_property": {
-     "value": "free",
+    "political_stability_pct": {
+     "value": 77.9,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
+     "value": true,
+     "date": "2026-12",
+     "source": "AIMA: permanent residence after 5 years of legal residence; cached rough filter, confirmed live in the route screen",
      "tier": "C"
     },
-    "business_without_partner": {
-     "value": true,
+    "pr_years": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "AIMA permanent residence rule (5 years)",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.85,
+      "none": 0.13,
+      "muslim": 0.01
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "none",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -3166,8 +3262,57 @@
      "date": "2026-12",
      "source": "D8 four times the 2026 minimum wage (EUR 3,680), D7 one minimum wage (EUR 920) plus 12 months in savings, golden visa fund EUR 500,000; converted at 1.0704 USD/EUR; from expatica and immigration guides; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 6.5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 35.1,
+     "date": "2026-12",
+     "source": "OECD Revenue Statistics 2026, Portugal country note, tax-to-GDP 2024",
+     "tier": "A"
+    },
+    "transport_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 6.2,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 8,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "christian": "many",
+      "muslim": "some",
+      "jewish": "some",
+      "hindu": "some",
+      "buddhist": "some"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "PRT"
   },
   "PW": {
    "name": "Palau",
@@ -3176,7 +3321,8 @@
     "lat": 7.5006,
     "lon": 134.6242
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PLW"
   },
   "PY": {
    "name": "Paraguay",
@@ -3185,7 +3331,8 @@
     "lat": -25.28,
     "lon": -57.6344
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "PRY"
   },
   "QA": {
    "name": "Qatar",
@@ -3194,7 +3341,8 @@
     "lat": 25.2861,
     "lon": 51.5294
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "QAT"
   },
   "RO": {
    "name": "Romania",
@@ -3203,7 +3351,8 @@
     "lat": 44.4134,
     "lon": 26.0978
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ROU"
   },
   "RS": {
    "name": "Serbia",
@@ -3212,7 +3361,8 @@
     "lat": 44.8178,
     "lon": 20.4569
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SRB"
   },
   "RU": {
    "name": "Russia",
@@ -3221,7 +3371,8 @@
     "lat": 55.7506,
     "lon": 37.6175
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "RUS"
   },
   "RW": {
    "name": "Rwanda",
@@ -3230,7 +3381,8 @@
     "lat": -1.9525,
     "lon": 30.115
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "RWA"
   },
   "SA": {
    "name": "Saudi Arabia",
@@ -3239,7 +3391,8 @@
     "lat": 24.6383,
     "lon": 46.715
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SAU"
   },
   "SB": {
    "name": "Solomon Islands",
@@ -3248,7 +3401,8 @@
     "lat": -9.4333,
     "lon": 159.95
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SLB"
   },
   "SC": {
    "name": "Seychelles",
@@ -3257,7 +3411,8 @@
     "lat": -4.6236,
     "lon": 55.4544
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SYC"
   },
   "SD": {
    "name": "Sudan",
@@ -3266,7 +3421,8 @@
     "lat": 15.6031,
     "lon": 32.5265
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SDN"
   },
   "SE": {
    "name": "Sweden",
@@ -3275,7 +3431,8 @@
     "lat": 59.3294,
     "lon": 18.0686
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SWE"
   },
   "SG": {
    "name": "Singapore",
@@ -3284,7 +3441,8 @@
     "lat": 1.3,
     "lon": 103.8
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SGP"
   },
   "SI": {
    "name": "Slovenia",
@@ -3293,7 +3451,8 @@
     "lat": 46.0514,
     "lon": 14.5061
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SVN"
   },
   "SK": {
    "name": "Slovakia",
@@ -3302,7 +3461,8 @@
     "lat": 48.1517,
     "lon": 17.1093
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SVK"
   },
   "SL": {
    "name": "Sierra Leone",
@@ -3311,7 +3471,8 @@
     "lat": 8.4872,
     "lon": -13.2356
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SLE"
   },
   "SM": {
    "name": "San Marino",
@@ -3320,7 +3481,8 @@
     "lat": 43.932,
     "lon": 12.4484
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SMR"
   },
   "SN": {
    "name": "Senegal",
@@ -3329,7 +3491,8 @@
     "lat": 14.6726,
     "lon": -17.432
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SEN"
   },
   "SO": {
    "name": "Somalia",
@@ -3338,7 +3501,8 @@
     "lat": 2.0392,
     "lon": 45.3419
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SOM"
   },
   "SR": {
    "name": "Suriname",
@@ -3347,7 +3511,8 @@
     "lat": 5.8667,
     "lon": -55.1667
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SUR"
   },
   "SS": {
    "name": "South Sudan",
@@ -3356,7 +3521,8 @@
     "lat": 4.8539,
     "lon": 31.5825
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SSD"
   },
   "ST": {
    "name": "São Tomé and Príncipe",
@@ -3365,7 +3531,8 @@
     "lat": 0.3375,
     "lon": 6.7283
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "STP"
   },
   "SV": {
    "name": "El Salvador",
@@ -3374,7 +3541,8 @@
     "lat": 13.6976,
     "lon": -89.1912
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SLV"
   },
   "SY": {
    "name": "Syria",
@@ -3383,7 +3551,8 @@
     "lat": 33.513,
     "lon": 36.292
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SYR"
   },
   "SZ": {
    "name": "Eswatini",
@@ -3392,7 +3561,8 @@
     "lat": -26.3167,
     "lon": 31.1333
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "SWZ"
   },
   "TD": {
    "name": "Chad",
@@ -3401,7 +3571,8 @@
     "lat": 12.11,
     "lon": 15.05
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TCD"
   },
   "TG": {
    "name": "Togo",
@@ -3410,7 +3581,8 @@
     "lat": 6.13,
     "lon": 1.2158
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TGO"
   },
   "TH": {
    "name": "Thailand",
@@ -3419,7 +3591,8 @@
     "lat": 13.75,
     "lon": 100.5167
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "THA"
   },
   "TJ": {
    "name": "Tajikistan",
@@ -3428,7 +3601,8 @@
     "lat": 38.5731,
     "lon": 68.7864
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TJK"
   },
   "TL": {
    "name": "Timor-Leste",
@@ -3437,7 +3611,8 @@
     "lat": -8.5536,
     "lon": 125.5783
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TLS"
   },
   "TM": {
    "name": "Turkmenistan",
@@ -3446,7 +3621,8 @@
     "lat": 37.95,
     "lon": 58.3833
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TKM"
   },
   "TN": {
    "name": "Tunisia",
@@ -3455,7 +3631,8 @@
     "lat": 36.8008,
     "lon": 10.18
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TUN"
   },
   "TO": {
    "name": "Tonga",
@@ -3464,7 +3641,8 @@
     "lat": -21.1343,
     "lon": -175.2018
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TON"
   },
   "TR": {
    "name": "Türkiye",
@@ -3473,7 +3651,8 @@
     "lat": 39.9358,
     "lon": 32.8387
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TUR"
   },
   "TT": {
    "name": "Trinidad and Tobago",
@@ -3482,7 +3661,8 @@
     "lat": 10.6667,
     "lon": -61.5167
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TTO"
   },
   "TV": {
    "name": "Tuvalu",
@@ -3491,7 +3671,8 @@
     "lat": -8.5048,
     "lon": 179.1174
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TUV"
   },
   "TW": {
    "name": "Taiwan",
@@ -3500,7 +3681,8 @@
     "lat": 25.0375,
     "lon": 121.5625
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TWN"
   },
   "TZ": {
    "name": "Tanzania",
@@ -3509,7 +3691,8 @@
     "lat": -6.1835,
     "lon": 35.746
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "TZA"
   },
   "UA": {
    "name": "Ukraine",
@@ -3518,7 +3701,8 @@
     "lat": 50.45,
     "lon": 30.5236
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "UKR"
   },
   "UG": {
    "name": "Uganda",
@@ -3527,7 +3711,8 @@
     "lat": 0.3136,
     "lon": 32.5811
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "UGA"
   },
   "US": {
    "name": "United States",
@@ -3536,7 +3721,8 @@
     "lat": 38.895,
     "lon": -77.0367
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "USA"
   },
   "UY": {
    "name": "Uruguay",
@@ -3546,28 +3732,30 @@
     "lon": -56.1913
    },
    "facts": {
-    "pr_path": {
+    "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Dirección Nacional de Migración: permanent residence can be requested directly; cached rough filter, confirmed live in the route screen",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "pr_years": {
-     "value": 0,
+    "climate": {
+     "value": [
+      "mild"
+     ],
      "date": "2026-12",
-     "source": "Permanent residence on application (immigration guides)",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "naturalization_years": {
-     "value": 5,
+    "coast": {
+     "value": true,
      "date": "2026-12",
-     "source": "Uruguay legal citizenship: 5 years single, 3 with family (guides disagree, confirm with DNM)",
-     "tier": "C"
+     "source": "Geography (general reference)",
+     "tier": "B"
     },
-    "dual_citizenship": {
-     "value": "yes",
+    "conflict_risk": {
+     "value": "none",
      "date": "2026-12",
-     "source": "Uruguay allows multiple nationality",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
     "cost_single_usd": {
@@ -3576,65 +3764,11 @@
      "source": "Numbeo Montevideo: single person costs without rent plus 1 bedroom outside centre, Dec 2026",
      "tier": "C"
     },
-    "tax_revenue_pct_gdp": {
-     "value": 27.4,
-     "date": "2026-01",
-     "source": "Heritage Foundation 2026 Index of Economic Freedom, Uruguay (tax burden, data compiled Jan 2026)",
-     "tier": "B"
-    },
-    "currency_change_5y_pct": {
-     "value": 6.9,
-     "date": "2026-12",
-     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, UYU",
-     "tier": "A"
-    },
-    "inflation_pct": {
-     "value": 4.7,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
-     "tier": "A"
-    },
-    "unemployment_pct": {
-     "value": 7.5,
-     "date": "2026-12",
-     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
-     "tier": "A"
-    },
-    "foreign_job_openness": {
-     "value": 1,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
     "cpi": {
      "value": 73,
      "date": "2026-02",
      "source": "https://www.transparency.org/en/cpi/2025",
      "tier": "A"
-    },
-    "homicide_rate": {
-     "value": 11.25,
-     "date": "2026-12",
-     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
-     "tier": "A"
-    },
-    "conflict_risk": {
-     "value": "none",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "political_stability_pct": {
-     "value": 88.4,
-     "date": "2026-12",
-     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
-     "tier": "A"
-    },
-    "sanctions_daily_life": {
-     "value": false,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
     },
     "culture_regions": {
      "value": [
@@ -3645,31 +3779,53 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religion_shares": {
-     "value": {
-      "christian": 0.57,
-      "none": 0.41
-     },
+    "currency_change_5y_pct": {
+     "value": 6.9,
      "date": "2026-12",
-     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "source": "IMF representative rates 23 Dec 2021 and 18 Dec 2026, UYU",
+     "tier": "A"
+    },
+    "dual_citizenship": {
+     "value": "yes",
+     "date": "2026-12",
+     "source": "Uruguay allows multiple nationality",
+     "tier": "C"
+    },
+    "foreign_job_openness": {
+     "value": 1,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "foreign_property": {
+     "value": "free",
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "forests": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Geography (general reference)",
      "tier": "B"
     },
-    "worship_access": {
-     "value": {
-      "christian": "many",
-      "jewish": "some",
-      "muslim": "one",
-      "buddhist": "one"
-     },
+    "healthcare_index": {
+     "value": 7,
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "religious_restrictions": {
-     "value": "none",
+    "homicide_rate": {
+     "value": 11.25,
      "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
+     "source": "UNODC via Our World in Data (homicide-rate-unodc), data year 2023",
+     "tier": "A"
+    },
+    "inflation_pct": {
+     "value": 4.7,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator FP.CPI.TOTL.ZG, data year 2025",
+     "tier": "A"
     },
     "languages": {
      "value": [
@@ -3693,64 +3849,47 @@
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
     },
-    "healthcare_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "schools_index": {
-     "value": 4.5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "utilities_index": {
-     "value": 7,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "transport_index": {
-     "value": 5,
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
-     "tier": "C"
-    },
-    "climate": {
-     "value": [
-      "mild"
-     ],
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "coast": {
-     "value": true,
-     "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
     "mountains": {
      "value": false,
      "date": "2026-12",
      "source": "Geography (general reference)",
      "tier": "B"
     },
-    "forests": {
-     "value": false,
+    "naturalization_years": {
+     "value": 5,
      "date": "2026-12",
-     "source": "Geography (general reference)",
-     "tier": "B"
-    },
-    "foreign_property": {
-     "value": "free",
-     "date": "2026-12",
-     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "source": "Uruguay legal citizenship: 5 years single, 3 with family (guides disagree, confirm with DNM)",
      "tier": "C"
     },
-    "business_without_partner": {
+    "political_stability_pct": {
+     "value": 88.4,
+     "date": "2026-12",
+     "source": "World Bank WGI 2025, GOV_WGI_PV_SC political stability score 0 to 100, data year 2025",
+     "tier": "A"
+    },
+    "pr_path": {
      "value": true,
+     "date": "2026-12",
+     "source": "Dirección Nacional de Migración: permanent residence can be requested directly; cached rough filter, confirmed live in the route screen",
+     "tier": "C"
+    },
+    "pr_years": {
+     "value": 0,
+     "date": "2026-12",
+     "source": "Permanent residence on application (immigration guides)",
+     "tier": "C"
+    },
+    "religion_shares": {
+     "value": {
+      "christian": 0.57,
+      "none": 0.41
+     },
+     "date": "2026-12",
+     "source": "CIA World Factbook religions and Pew Research estimates, rounded",
+     "tier": "B"
+    },
+    "religious_restrictions": {
+     "value": "none",
      "date": "2026-12",
      "source": "Claude estimate for the seed dataset, to verify in a deep dive",
      "tier": "C"
@@ -3806,8 +3945,56 @@
      "date": "2026-12",
      "source": "No statutory income minimum; about USD 1,500 a month single in practice; 6-month digital nomad permit, permanent residence requested separately; from immigration guides; cached rough filter, confirmed live in the route screen",
      "tier": "C"
+    },
+    "sanctions_daily_life": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "schools_index": {
+     "value": 4.5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "tax_revenue_pct_gdp": {
+     "value": 27.4,
+     "date": "2026-01",
+     "source": "Heritage Foundation 2026 Index of Economic Freedom, Uruguay (tax burden, data compiled Jan 2026)",
+     "tier": "B"
+    },
+    "transport_index": {
+     "value": 5,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 7.5,
+     "date": "2026-12",
+     "source": "World Bank WDI API, indicator SL.UEM.TOTL.ZS (ILO modelled), data year 2025",
+     "tier": "A"
+    },
+    "utilities_index": {
+     "value": 7,
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
+    },
+    "worship_access": {
+     "value": {
+      "christian": "many",
+      "jewish": "some",
+      "muslim": "one",
+      "buddhist": "one"
+     },
+     "date": "2026-12",
+     "source": "Claude estimate for the seed dataset, to verify in a deep dive",
+     "tier": "C"
     }
-   }
+   },
+   "iso3": "URY"
   },
   "UZ": {
    "name": "Uzbekistan",
@@ -3816,7 +4003,8 @@
     "lat": 41.3111,
     "lon": 69.2797
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "UZB"
   },
   "VA": {
    "name": "Vatican City",
@@ -3825,7 +4013,8 @@
     "lat": 41.904,
     "lon": 12.453
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "VAT"
   },
   "VC": {
    "name": "Saint Vincent and the Grenadines",
@@ -3834,7 +4023,8 @@
     "lat": 13.1553,
     "lon": -61.2274
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "VCT"
   },
   "VE": {
    "name": "Venezuela",
@@ -3843,7 +4033,8 @@
     "lat": 10.5061,
     "lon": -66.9144
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "VEN"
   },
   "VN": {
    "name": "Vietnam",
@@ -3852,7 +4043,8 @@
     "lat": 21.0245,
     "lon": 105.8412
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "VNM"
   },
   "VU": {
    "name": "Vanuatu",
@@ -3861,7 +4053,8 @@
     "lat": -17.7333,
     "lon": 168.3167
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "VUT"
   },
   "WS": {
    "name": "Samoa",
@@ -3870,7 +4063,8 @@
     "lat": -13.8333,
     "lon": -171.8333
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "WSM"
   },
   "XK": {
    "name": "Kosovo",
@@ -3879,7 +4073,8 @@
     "lat": 42.6667,
     "lon": 21.1667
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "XKS"
   },
   "YE": {
    "name": "Yemen",
@@ -3888,7 +4083,8 @@
     "lat": 15.35,
     "lon": 44.2
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "YEM"
   },
   "ZA": {
    "name": "South Africa",
@@ -3897,7 +4093,8 @@
     "lat": -25.7464,
     "lon": 28.1881
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ZAF"
   },
   "ZM": {
    "name": "Zambia",
@@ -3906,7 +4103,8 @@
     "lat": -15.4167,
     "lon": 28.2833
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ZMB"
   },
   "ZW": {
    "name": "Zimbabwe",
@@ -3915,7 +4113,8 @@
     "lat": -17.8292,
     "lon": 31.0522
    },
-   "facts": {}
+   "facts": {},
+   "iso3": "ZWE"
   }
  }
 }

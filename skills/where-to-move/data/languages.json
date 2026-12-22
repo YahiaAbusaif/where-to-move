@@ -1,42 +1,48 @@
 {
- "ar": {
-  "name": "Arabic",
-  "family": "afro_asiatic",
-  "branch": "semitic",
-  "script": "arabic"
- },
- "he": {
-  "name": "Hebrew",
-  "family": "afro_asiatic",
-  "branch": "semitic",
-  "script": "hebrew"
- },
  "am": {
   "name": "Amharic",
   "family": "afro_asiatic",
   "branch": "semitic",
   "script": "ethiopic"
  },
- "zgh": {
-  "name": "Tamazight",
+ "ar": {
+  "name": "Arabic",
   "family": "afro_asiatic",
-  "branch": "berber",
-  "script": "tifinagh"
+  "branch": "semitic",
+  "script": "arabic"
  },
- "so": {
-  "name": "Somali",
-  "family": "afro_asiatic",
-  "branch": "cushitic",
+ "az": {
+  "name": "Azerbaijani",
+  "family": "turkic",
+  "branch": "oghuz",
   "script": "latin"
  },
- "ha": {
-  "name": "Hausa",
-  "family": "afro_asiatic",
-  "branch": "chadic",
+ "bg": {
+  "name": "Bulgarian",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "cyrillic"
+ },
+ "bn": {
+  "name": "Bengali",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "bengali"
+ },
+ "ca": {
+  "name": "Catalan",
+  "family": "indo_european",
+  "branch": "romance",
   "script": "latin"
  },
- "en": {
-  "name": "English",
+ "cs": {
+  "name": "Czech",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "latin"
+ },
+ "da": {
+  "name": "Danish",
   "family": "indo_european",
   "branch": "germanic",
   "script": "latin"
@@ -47,32 +53,14 @@
   "branch": "germanic",
   "script": "latin"
  },
- "nl": {
-  "name": "Dutch",
+ "el": {
+  "name": "Greek",
   "family": "indo_european",
-  "branch": "germanic",
-  "script": "latin"
+  "branch": "hellenic",
+  "script": "greek"
  },
- "sv": {
-  "name": "Swedish",
-  "family": "indo_european",
-  "branch": "germanic",
-  "script": "latin"
- },
- "da": {
-  "name": "Danish",
-  "family": "indo_european",
-  "branch": "germanic",
-  "script": "latin"
- },
- "no": {
-  "name": "Norwegian",
-  "family": "indo_european",
-  "branch": "germanic",
-  "script": "latin"
- },
- "is": {
-  "name": "Icelandic",
+ "en": {
+  "name": "English",
   "family": "indo_european",
   "branch": "germanic",
   "script": "latin"
@@ -83,10 +71,22 @@
   "branch": "romance",
   "script": "latin"
  },
- "pt": {
-  "name": "Portuguese",
+ "et": {
+  "name": "Estonian",
+  "family": "uralic",
+  "branch": "finnic",
+  "script": "latin"
+ },
+ "fa": {
+  "name": "Persian",
   "family": "indo_european",
-  "branch": "romance",
+  "branch": "iranian",
+  "script": "arabic"
+ },
+ "fi": {
+  "name": "Finnish",
+  "family": "uralic",
+  "branch": "finnic",
   "script": "latin"
  },
  "fr": {
@@ -95,65 +95,29 @@
   "branch": "romance",
   "script": "latin"
  },
- "it": {
-  "name": "Italian",
+ "ga": {
+  "name": "Irish",
   "family": "indo_european",
-  "branch": "romance",
+  "branch": "celtic",
   "script": "latin"
  },
- "ro": {
-  "name": "Romanian",
-  "family": "indo_european",
-  "branch": "romance",
+ "ha": {
+  "name": "Hausa",
+  "family": "afro_asiatic",
+  "branch": "chadic",
   "script": "latin"
  },
- "ca": {
-  "name": "Catalan",
-  "family": "indo_european",
-  "branch": "romance",
-  "script": "latin"
+ "he": {
+  "name": "Hebrew",
+  "family": "afro_asiatic",
+  "branch": "semitic",
+  "script": "hebrew"
  },
- "ru": {
-  "name": "Russian",
+ "hi": {
+  "name": "Hindi",
   "family": "indo_european",
-  "branch": "slavic",
-  "script": "cyrillic"
- },
- "uk": {
-  "name": "Ukrainian",
-  "family": "indo_european",
-  "branch": "slavic",
-  "script": "cyrillic"
- },
- "bg": {
-  "name": "Bulgarian",
-  "family": "indo_european",
-  "branch": "slavic",
-  "script": "cyrillic"
- },
- "sr": {
-  "name": "Serbian",
-  "family": "indo_european",
-  "branch": "slavic",
-  "script": "cyrillic"
- },
- "pl": {
-  "name": "Polish",
-  "family": "indo_european",
-  "branch": "slavic",
-  "script": "latin"
- },
- "cs": {
-  "name": "Czech",
-  "family": "indo_european",
-  "branch": "slavic",
-  "script": "latin"
- },
- "sk": {
-  "name": "Slovak",
-  "family": "indo_european",
-  "branch": "slavic",
-  "script": "latin"
+  "branch": "indo_aryan",
+  "script": "devanagari"
  },
  "hr": {
   "name": "Croatian",
@@ -161,22 +125,10 @@
   "branch": "slavic",
   "script": "latin"
  },
- "sl": {
-  "name": "Slovenian",
-  "family": "indo_european",
-  "branch": "slavic",
-  "script": "latin"
- },
- "el": {
-  "name": "Greek",
-  "family": "indo_european",
-  "branch": "hellenic",
-  "script": "greek"
- },
- "sq": {
-  "name": "Albanian",
-  "family": "indo_european",
-  "branch": "albanian",
+ "hu": {
+  "name": "Hungarian",
+  "family": "uralic",
+  "branch": "ugric",
   "script": "latin"
  },
  "hy": {
@@ -184,6 +136,78 @@
   "family": "indo_european",
   "branch": "armenian",
   "script": "armenian"
+ },
+ "id": {
+  "name": "Indonesian",
+  "family": "austronesian",
+  "branch": "malayic",
+  "script": "latin"
+ },
+ "ig": {
+  "name": "Igbo",
+  "family": "niger_congo",
+  "branch": "volta_niger",
+  "script": "latin"
+ },
+ "is": {
+  "name": "Icelandic",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
+ "it": {
+  "name": "Italian",
+  "family": "indo_european",
+  "branch": "romance",
+  "script": "latin"
+ },
+ "ja": {
+  "name": "Japanese",
+  "family": "japonic",
+  "branch": "japonic",
+  "script": "japanese"
+ },
+ "ka": {
+  "name": "Georgian",
+  "family": "kartvelian",
+  "branch": "kartvelian",
+  "script": "georgian"
+ },
+ "kk": {
+  "name": "Kazakh",
+  "family": "turkic",
+  "branch": "kipchak",
+  "script": "cyrillic"
+ },
+ "km": {
+  "name": "Khmer",
+  "family": "austroasiatic",
+  "branch": "khmer",
+  "script": "khmer"
+ },
+ "ko": {
+  "name": "Korean",
+  "family": "koreanic",
+  "branch": "koreanic",
+  "script": "hangul"
+ },
+ "ku": {
+  "name": "Kurdish",
+  "family": "indo_european",
+  "branch": "iranian",
+  "script": "latin"
+ },
+ "ky": {
+  "name": "Kyrgyz",
+  "family": "turkic",
+  "branch": "kipchak",
+  "script": "cyrillic"
+ },
+ "lo": {
+  "name": "Lao",
+  "family": "kra_dai",
+  "branch": "tai",
+  "script": "lao"
  },
  "lt": {
   "name": "Lithuanian",
@@ -197,22 +221,64 @@
   "branch": "baltic",
   "script": "latin"
  },
- "ga": {
-  "name": "Irish",
-  "family": "indo_european",
-  "branch": "celtic",
+ "mg": {
+  "name": "Malagasy",
+  "family": "austronesian",
+  "branch": "barito",
   "script": "latin"
  },
- "fa": {
-  "name": "Persian",
-  "family": "indo_european",
-  "branch": "iranian",
-  "script": "arabic"
+ "ml": {
+  "name": "Malayalam",
+  "family": "dravidian",
+  "branch": "dravidian",
+  "script": "malayalam"
  },
- "ku": {
-  "name": "Kurdish",
+ "mn": {
+  "name": "Mongolian",
+  "family": "mongolic",
+  "branch": "mongolic",
+  "script": "cyrillic"
+ },
+ "ms": {
+  "name": "Malay",
+  "family": "austronesian",
+  "branch": "malayic",
+  "script": "latin"
+ },
+ "my": {
+  "name": "Burmese",
+  "family": "sino_tibetan",
+  "branch": "lolo_burmese",
+  "script": "burmese"
+ },
+ "ne": {
+  "name": "Nepali",
   "family": "indo_european",
-  "branch": "iranian",
+  "branch": "indo_aryan",
+  "script": "devanagari"
+ },
+ "nl": {
+  "name": "Dutch",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
+ "no": {
+  "name": "Norwegian",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
+ "pa": {
+  "name": "Punjabi",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "gurmukhi"
+ },
+ "pl": {
+  "name": "Polish",
+  "family": "indo_european",
+  "branch": "slavic",
   "script": "latin"
  },
  "ps": {
@@ -221,29 +287,23 @@
   "branch": "iranian",
   "script": "arabic"
  },
- "hi": {
-  "name": "Hindi",
+ "pt": {
+  "name": "Portuguese",
   "family": "indo_european",
-  "branch": "indo_aryan",
-  "script": "devanagari"
+  "branch": "romance",
+  "script": "latin"
  },
- "ur": {
-  "name": "Urdu",
+ "ro": {
+  "name": "Romanian",
   "family": "indo_european",
-  "branch": "indo_aryan",
-  "script": "arabic"
+  "branch": "romance",
+  "script": "latin"
  },
- "bn": {
-  "name": "Bengali",
+ "ru": {
+  "name": "Russian",
   "family": "indo_european",
-  "branch": "indo_aryan",
-  "script": "bengali"
- },
- "ne": {
-  "name": "Nepali",
-  "family": "indo_european",
-  "branch": "indo_aryan",
-  "script": "devanagari"
+  "branch": "slavic",
+  "script": "cyrillic"
  },
  "si": {
   "name": "Sinhala",
@@ -251,11 +311,47 @@
   "branch": "indo_aryan",
   "script": "sinhala"
  },
- "pa": {
-  "name": "Punjabi",
+ "sk": {
+  "name": "Slovak",
   "family": "indo_european",
-  "branch": "indo_aryan",
-  "script": "gurmukhi"
+  "branch": "slavic",
+  "script": "latin"
+ },
+ "sl": {
+  "name": "Slovenian",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "latin"
+ },
+ "so": {
+  "name": "Somali",
+  "family": "afro_asiatic",
+  "branch": "cushitic",
+  "script": "latin"
+ },
+ "sq": {
+  "name": "Albanian",
+  "family": "indo_european",
+  "branch": "albanian",
+  "script": "latin"
+ },
+ "sr": {
+  "name": "Serbian",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "cyrillic"
+ },
+ "sv": {
+  "name": "Swedish",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
+ "sw": {
+  "name": "Swahili",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
  },
  "ta": {
   "name": "Tamil",
@@ -269,131 +365,11 @@
   "branch": "dravidian",
   "script": "telugu"
  },
- "ml": {
-  "name": "Malayalam",
-  "family": "dravidian",
-  "branch": "dravidian",
-  "script": "malayalam"
- },
- "tr": {
-  "name": "Turkish",
-  "family": "turkic",
-  "branch": "oghuz",
-  "script": "latin"
- },
- "az": {
-  "name": "Azerbaijani",
-  "family": "turkic",
-  "branch": "oghuz",
-  "script": "latin"
- },
- "kk": {
-  "name": "Kazakh",
-  "family": "turkic",
-  "branch": "kipchak",
-  "script": "cyrillic"
- },
- "uz": {
-  "name": "Uzbek",
-  "family": "turkic",
-  "branch": "karluk",
-  "script": "latin"
- },
- "ky": {
-  "name": "Kyrgyz",
-  "family": "turkic",
-  "branch": "kipchak",
-  "script": "cyrillic"
- },
- "ka": {
-  "name": "Georgian",
-  "family": "kartvelian",
-  "branch": "kartvelian",
-  "script": "georgian"
- },
- "fi": {
-  "name": "Finnish",
-  "family": "uralic",
-  "branch": "finnic",
-  "script": "latin"
- },
- "et": {
-  "name": "Estonian",
-  "family": "uralic",
-  "branch": "finnic",
-  "script": "latin"
- },
- "hu": {
-  "name": "Hungarian",
-  "family": "uralic",
-  "branch": "ugric",
-  "script": "latin"
- },
- "zh": {
-  "name": "Chinese",
-  "family": "sino_tibetan",
-  "branch": "sinitic",
-  "script": "han"
- },
- "my": {
-  "name": "Burmese",
-  "family": "sino_tibetan",
-  "branch": "lolo_burmese",
-  "script": "burmese"
- },
- "ja": {
-  "name": "Japanese",
-  "family": "japonic",
-  "branch": "japonic",
-  "script": "japanese"
- },
- "ko": {
-  "name": "Korean",
-  "family": "koreanic",
-  "branch": "koreanic",
-  "script": "hangul"
- },
- "mn": {
-  "name": "Mongolian",
-  "family": "mongolic",
-  "branch": "mongolic",
-  "script": "cyrillic"
- },
  "th": {
   "name": "Thai",
   "family": "kra_dai",
   "branch": "tai",
   "script": "thai"
- },
- "lo": {
-  "name": "Lao",
-  "family": "kra_dai",
-  "branch": "tai",
-  "script": "lao"
- },
- "vi": {
-  "name": "Vietnamese",
-  "family": "austroasiatic",
-  "branch": "vietic",
-  "script": "latin"
- },
- "km": {
-  "name": "Khmer",
-  "family": "austroasiatic",
-  "branch": "khmer",
-  "script": "khmer"
- },
- "ms": {
-  "name": "Malay",
-  "family": "austronesian",
-  "branch": "malayic",
-  "script": "latin"
- },
- "id": {
-  "name": "Indonesian",
-  "family": "austronesian",
-  "branch": "malayic",
-  "script": "latin"
  },
  "tl": {
   "name": "Filipino",
@@ -401,22 +377,34 @@
   "branch": "philippine",
   "script": "latin"
  },
- "mg": {
-  "name": "Malagasy",
-  "family": "austronesian",
-  "branch": "barito",
+ "tr": {
+  "name": "Turkish",
+  "family": "turkic",
+  "branch": "oghuz",
   "script": "latin"
  },
- "sw": {
-  "name": "Swahili",
-  "family": "niger_congo",
-  "branch": "bantu",
+ "uk": {
+  "name": "Ukrainian",
+  "family": "indo_european",
+  "branch": "slavic",
+  "script": "cyrillic"
+ },
+ "ur": {
+  "name": "Urdu",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "arabic"
+ },
+ "uz": {
+  "name": "Uzbek",
+  "family": "turkic",
+  "branch": "karluk",
   "script": "latin"
  },
- "zu": {
-  "name": "Zulu",
-  "family": "niger_congo",
-  "branch": "bantu",
+ "vi": {
+  "name": "Vietnamese",
+  "family": "austroasiatic",
+  "branch": "vietic",
   "script": "latin"
  },
  "yo": {
@@ -425,10 +413,22 @@
   "branch": "volta_niger",
   "script": "latin"
  },
- "ig": {
-  "name": "Igbo",
+ "zgh": {
+  "name": "Tamazight",
+  "family": "afro_asiatic",
+  "branch": "berber",
+  "script": "tifinagh"
+ },
+ "zh": {
+  "name": "Chinese",
+  "family": "sino_tibetan",
+  "branch": "sinitic",
+  "script": "han"
+ },
+ "zu": {
+  "name": "Zulu",
   "family": "niger_congo",
-  "branch": "volta_niger",
+  "branch": "bantu",
   "script": "latin"
  }
 }

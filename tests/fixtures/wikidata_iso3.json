@@ -1,0 +1,6 @@
+{"head": {"vars": ["iso2", "iso3"]},
+ "results": {"bindings": [
+  {"iso2": {"type": "literal", "value": "PT"}, "iso3": {"type": "literal", "value": "PRT"}},
+  {"iso2": {"type": "literal", "value": "TW"}, "iso3": {"type": "literal", "value": "TWN"}},
+  {"iso2": {"type": "literal", "value": "PT"}, "iso3": {"type": "literal", "value": "PRT"}}
+ ]}}
