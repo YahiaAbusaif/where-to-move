@@ -52022,7 +52022,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Clyde and Co 'The Tanzania Investment Act of 2022' (clydeco.com, January 2023, fetched 2026-12): sets separate capital thresholds for wholly foreign owned businesses and joint ventures and describes no local partner requirement",
+     "source": "Clyde and Co 'The Tanzania Investment Act of 2022' (clydeco.com, January 2023, fetched 2026-12): minimum investment capital is USD 500,000 for a foreign owned business and USD 50,000 for a Tanzanian owned one (reduced from USD 100,000), and the strategic investor figure of USD 50 million applies to a business wholly owned by a foreign investor or a JV, so full foreign ownership is possible; no local partner requirement is described",
      "tier": "B"
     },
     "climate": {
