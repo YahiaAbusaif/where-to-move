@@ -300,8 +300,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge: onshore 100% foreign ownership since 2021 and free zones. Tier C, pages that failed: state.gov 2024 Investment Climate Statement UAE (403), no company ownership page fetched",
-     "tier": "C"
+     "source": "Pinsent Masons 'The UAE's foreign investment regime' https://www.pinsentmasons.com/out-law/guides/the-uaes-foreign-investment-regime (law firm, dated 2026-12-01, fetched 2026-12): all companies except those in strategic impact activities (security, defence, banking, finance, insurance, currency printing, communications, Hajj and Umra services, Quran centres, fishing traps) can be 100% foreign owned",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -460,7 +460,7 @@
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor 10 years (5 for real estate), entrepreneur 5, talent 10, student 5 or 10, all 'long-term renewable residence visas'; no permanent residence status exists. Gulf News 'Dubai property visa guide 2026' (2026-04-29, read 2026-12) agrees. Rubric: renewable fixed-term permits are not PR",
+     "source": "u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor 10 years (5 for real estate), entrepreneur 5, talent 10, student 5 or 10, all 'long-term renewable residence visas'; no permanent residence status exists. Gulf News 'Dubai property visa guide 2026' (2026-04-29, read 2026-12) agrees",
      "tier": "B"
     },
     "religion_shares": {
@@ -494,7 +494,7 @@
       },
       {
        "type": "self_employed",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 8169,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -503,7 +503,16 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 5446,
+       "min_income_usd_month": 4084,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 55,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
        "min_funds_usd": 272300,
        "min_investment_usd": null,
        "min_age": 55,
@@ -511,19 +520,10 @@
        "excluded_nationalities": []
       },
       {
-       "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 544600,
+       "min_investment_usd": 108900,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -557,7 +557,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "dubai.ae 'Virtual work residence visa' page (official, fetched 2026-12) and u.ae Dubai virtual working programme (search summary): remote worker income at least USD 3,500 a month, 1 year, renewable, no PR. u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor AED 2,000,000 (USD 544,600 at 3.6725), 10 years. Gulf News (2026-04-29, read 2026-12): Dubai 2-year property visa has no minimum for a sole owner (AED 750,000 scrapped), AED 400,000 each for joint owners, so passive_income route with USD 0 amount, null stored. added.gov.ae retirement visa page (read 2026-12): 5 years, AED 1,000,000 property, investment or deposit (USD 272,300), or income AED 240,000 a year (AED 20,000 a month, USD 5,446); page states no age, Gulf News says 55+. ICP Green visa (search summary, read 2026-12): 5-year freelancer visa needs a MOHRE freelance permit and a degree (Abu Dhabi route reports AED 360,000 income over 2 years, unverified, so null). Work permit (employer sponsored), job exploration permit for skilled applicants and student visa exist, amounts not read. No route leads to PR because PR does not exist",
+     "source": "dubai.ae 'Virtual work residence visa' page (official, fetched 2026-12) and u.ae Dubai virtual working programme (search summary): remote worker income at least USD 3,500 a month, 1 year, renewable, no PR. Rate: 1 USD=AED 3.6725 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: u.ae Golden visa page (updated 2026-07-28, read 2026-12) AED 2,000,000, 10 years; Gulf News (2026-04-29, read 2026-12) and search summaries of Khaleej Times and Gulf Today (2026): Dubai's 2-year property investor visa has no minimum for a sole owner (the AED 750,000 floor was removed) and needs a share of AED 400,000 for each joint owner; the published AED 400,000 share is stored as the lowest investor figure (USD 108,900). It is a property owner's visa, not a passive income visa, so it is stored under investor. retirement (age 55 and, per u.ae, at least 15 years of work, which the data cannot hold): u.ae 'Residence visa for the retired' (fetched 2026-12) annual income AED 180,000 (AED 240,000 when applying from Dubai), or property of AED 1,000,000 plus savings of AED 1,000,000; added.gov.ae retirement visa page (read 2026-12, Abu Dhabi) 5 years, AED 1,000,000 in property, investment or deposit. The two are alternatives, so stored as two entries: income AED 15,000 a month (USD 4,084) and funds AED 1,000,000 (USD 272,300). self_employed: added.gov.ae Green visa for freelancers (fetched 2026-12): MOHRE freelance work permit, bachelor's degree or specialised diploma, self-employment income of AED 360,000 in each of the previous two years (AED 30,000 a month, USD 8,169) or proof of financial solvency for the whole stay (no amount given), 5 years. job_seeker: job exploration permit for skilled applicants; work_permit (employer sponsored) and student visa exist, amounts not read. passive_income: no visa for passive income below retirement age was found. No route leads to PR because PR does not exist",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -1635,7 +1635,7 @@
     "naturalization_years": {
      "value": 3,
      "date": "2026-12",
-     "source": "Wikipedia 'Armenian nationality law' and Libertymundo 'Residency in Armenia' (fetched 2026-12): 3 years of permanent residence or lawful residence, plus Armenian language and Constitution test. armenian-lawyer.com overhaul page also says the standard route runs on a 3-year qualification. No official page fetched",
+     "source": "Wikipedia 'Armenian nationality law' and Libertymundo 'Residency in Armenia' (fetched 2026-12): 3 years of permanent residence or lawful residence, plus Armenian language and Constitution test. armenian-lawyer.com overhaul page also says the standard route runs on a 3-year qualification. No official page fetched. Total 3 from arrival: lawful residence counts, so the 3 years to permanent residence are not added",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -1679,7 +1679,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 2532,
+       "min_funds_usd": 2797,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -1689,7 +1689,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 5063,
+       "min_investment_usd": 5594,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -1714,7 +1714,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "armenian-lawyer.com 'Armenia immigration law overhaul November 2026', Libertymundo 'Residency in Armenia' and MFA Armenia residency page (all fetched 2026-12); reform in force since 2026-11-01, only a 1-year temporary permit and a 5-year permanent permit remain. Rate about AMD 395 per USD (page converts AMD 155,950 to USD 395). Self-employed: individual entrepreneur needs AMD 1,000,000 (USD 2,532) in an Armenian bank account or turnover, which is also the remote-worker route (no separate digital nomad permit; remote work for foreign clients needs no work permit). Investor: company shareholder AMD 2,000,000 (USD 5,063) capital; investor permanent-residence thresholds unpublished, USD 150,000 figures online were a 2022 draft never enacted. Work permit: labour market test abolished, annual quota replaces it, no income test. Study: temporary permit ground. leads_to_pr True for the work, business and investor grounds (temporary permit time counts toward the 3 of 5 years), study stored False. Absent: digital_nomad (no separate permit), retirement, passive_income and job_seeker (the permit grounds on mfa.am and the overhaul page are employment, business, study, family, volunteer, scientific). Implementing acts such as quotas were unpublished, so thresholds may change",
+     "source": "armenian-lawyer.com 'Armenia immigration law overhaul November 2026', Libertymundo 'Residency in Armenia' and MFA Armenia residency page (all fetched 2026-12); reform in force since 2026-11-01, only a 1-year temporary permit and a 5-year permanent permit remain. Rate 1 USD=AMD 357.5 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-amd-rate, fetched 2026-12-23). Self-employed: individual entrepreneur needs AMD 1,000,000 (USD 2,797) in an Armenian bank account or turnover, which is also the remote-worker route (no separate digital nomad permit; remote work for foreign clients needs no work permit). Investor: company shareholder AMD 2,000,000 (USD 5,594) capital; investor permanent-residence thresholds unpublished, USD 150,000 figures online were a 2022 draft never enacted. Work permit: labour market test abolished, annual quota replaces it, no income test. Study: temporary permit ground. leads_to_pr True for the work, business and investor grounds (temporary permit time counts toward the 3 of 5 years), study stored False. Absent: digital_nomad (no separate permit), retirement, passive_income and job_seeker (the permit grounds on mfa.am and the overhaul page are employment, business, study, family, volunteer, scientific). Implementing acts such as quotas were unpublished, so thresholds may change",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -3173,7 +3173,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 58800,
+       "min_investment_usd": 58803,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -3207,7 +3207,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "State Migration Service 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): 20+ grounds. Rate about AZN 1.70 per USD. Investor: real estate worth AZN 100,000 (USD 58,800; the checklist note on the same page says AZN 200,000, so the figure is inconsistent), or a bank deposit of AZN 100,000, or investment of AZN 500,000 (USD 294,000), lowest stored 58800; permit up to 3 years for investors. Work permit and highly qualified specialist grounds, no income threshold. Entrepreneurship ground (self_employed) turnover set by the Ministry of Economy, amount not stated, so tier B with null income. Study: full-time education ground. All temporary grounds except study feed the 2-year path to permanent residence. Absent: digital_nomad, retirement, passive_income, job_seeker (not among the grounds on the official page; veles-club.com fetch failed)",
+     "source": "State Migration Service 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): 20+ grounds. Rate 1 USD=AZN 1.7006 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-azn-rate, fetched 2026-12-23). Investor: real estate worth AZN 100,000 (USD 58,803; the checklist note on the same page says AZN 200,000, so the figure is inconsistent), or a bank deposit of AZN 100,000, or investment of AZN 500,000 (USD 294,000), lowest stored 58803; permit up to 3 years for investors. Work permit and highly qualified specialist grounds, no income threshold. Entrepreneurship ground (self_employed) turnover set by the Ministry of Economy, amount not stated, so tier B with null income. Study: full-time education ground. All temporary grounds except study feed the 2-year path to permanent residence. Absent: digital_nomad, retirement, passive_income, job_seeker (not among the grounds on the official page; veles-club.com fetch failed)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -4002,7 +4002,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Bangladeshi nationality law' (fetched 2026-12): 5 years of legal residence, good character, Bengali, discretionary with an oath. Legalseba (fetched 2026-12) says 5 years of continuous lawful PR residence, so ordinary residents on work permits rarely qualify. No official page fetched",
+     "source": "Wikipedia 'Bangladeshi nationality law' (fetched 2026-12): 5 years of legal residence, good character, Bengali, discretionary with an oath. Legalseba (fetched 2026-12) says 5 years of continuous lawful PR residence, so ordinary residents on work permits rarely qualify. No official page fetched. 5 is the total from arrival by the Wikipedia reading (legal residence, no permanent residence step needed)",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -5242,17 +5242,8 @@
     "residence_routes": {
      "value": [
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "retirement",
-       "min_income_usd_month": 10600,
+       "min_income_usd_month": 10638,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -5263,7 +5254,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 345000,
+       "min_investment_usd": 345745,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -5288,7 +5279,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Gulf News 2025-11 (fetched 2026-12) and Nairametrics 2025-11-28 (search summary): Golden Residency by property cut to BHD 130,000 from 200,000 (USD 345,000 at 0.376), 10 years renewable, no PR; salary route BHD 2,000 a month with 5 years of service; retirees with 15 years in Bahrain and a pension over BHD 2,000, non-resident retirees over BHD 4,000 a month (USD 10,600); fees BHD 5 and 300. legit.ng and Global Citizen Solutions give conflicting amounts, so the retirement income stored is the higher figure. Retirement golden residency is treated as the retirement route. Self-employment, work permits (LMRA, employer sponsored), study and investor (company, Golden for investors) exist, amounts not read. Absent: digital nomad (none found), job seeker (none found), passive income (none found)",
+     "source": "Gulf News 2025-11 (fetched 2026-12) and Nairametrics 2025-11-28 (search summary): Golden Residency by property cut to BHD 130,000 from 200,000 (USD 345,745 at 1 USD=BHD 0.376, x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12), 10 years renewable, no PR; salary route BHD 2,000 a month with 5 years of service; retirees with 15 years in Bahrain and a pension over BHD 2,000, non-resident retirees over BHD 4,000 a month (USD 10,638); fees BHD 5 and 300. legit.ng and Global Citizen Solutions give conflicting amounts, so the retirement income stored is the higher figure. Retirement golden residency is treated as the retirement route. Work permits (LMRA, employer sponsored), study and investor (company, Golden for investors) exist, amounts not read. Absent: digital nomad (none found), job seeker (none found), passive income (none found). No self_employed: Fragomen 'Bahrain flexible work permit program discontinued' (fetched 2026-12) ended the Flexi Permit for foreigners in October 2022 and no other self-employment residence for a newcomer was found",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -6138,7 +6129,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -6152,7 +6143,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Pebbles 'Brunei citizenship' (fetched 2026-12) shows only the RP/EP (resident permit and entry permit) system. expatfocus.com Brunei residency (403) and visafalcon.com (404) failed, no immigration page was read. work_permit: employment pass sponsored by an employer, thresholds unknown (null), PR possible long term (tier C). Absent: digital_nomad, retirement, passive_income, self_employed, investor, job_seeker (no page read on any of them, so absence is unconfirmed). study: presumed (rule), no page read.",
+     "source": "Pebbles 'Brunei citizenship' (fetched 2026-12) shows only the RP/EP (resident permit and entry permit) system. expatfocus.com Brunei residency (403) and visafalcon.com (404) failed, no immigration page was read. work_permit: employment pass sponsored by an employer, thresholds unknown (null), leads_to_pr True because permanent residence is open to long residents, typically after about 15 years, discretionary (see pr_years, tier C). Absent: digital_nomad, retirement, passive_income, self_employed, investor, job_seeker (no page read on any of them, so absence is unconfirmed). study: presumed (rule), no page read.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -10702,7 +10693,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 500000,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -10718,7 +10709,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Beijing municipal government 'China to launch new type of visa for young science and technology professionals' https://english.beijing.gov.cn (official, fetched 2026-12) and NIA PR guidelines (fetched 2026-12); rate 6.706 CNY per USD (x-rates 2026-12-22). job_seeker: K visa from 2025-10-01 for young STEM talent, bachelor's or higher from a prestigious institution, no employer invitation needed, age and experience thresholds not published on the page, not immigration, no PR; thresholds null. work_permit: employment (Z visa and work permit), PR after 4 consecutive years only at senior grade, leads_to_pr True. investor: direct stable investment with 3 years of tax record leads to PR, no RMB figure on the NIA page, null. Absent: digital_nomad, retirement, passive_income, self_employed (no such visa found on the pages read). study: presumed (rule), no page read. Tier C: thresholds unknown and no work visa page read",
+     "source": "Beijing municipal government 'China to launch new type of visa for young science and technology professionals' https://english.beijing.gov.cn (official, fetched 2026-12) and NIA PR guidelines (fetched 2026-12); rate 6.706 CNY per USD (x-rates 2026-12-22). job_seeker: K visa from 2025-10-01 for young STEM talent, bachelor's or higher from a prestigious institution, no employer invitation needed, age and experience thresholds not published on the page, not immigration, no PR; thresholds null. work_permit: employment (Z visa and work permit), PR after 4 consecutive years only at senior grade, leads_to_pr True. investor: NIA 'Regulations on Examination and Approval of Permanent Residence of Aliens' art. 7 https://en.nia.gov.cn/n147418/n147458/c155972/content.html (official, fetched 2026-12): 3 years of stable investment and tax record, paid-in capital over USD 500,000 (encouraged industries or western and poverty-relief counties), USD 1 million (central China) or USD 2 million (anywhere); lowest 500000 stored. Absent: digital_nomad, retirement, passive_income, self_employed (no such visa found on the pages read). study: X1 or X2 student visa, presumed (rule), no page read. Tier C: no work visa page read and job seeker thresholds unpublished",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -14421,7 +14412,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "wheretoemigrate.io Algeria general residence page (read 2026-12): resident cards exist for salaried work, studies, non-salaried activity (professional card) and without paid activity (independent means), with no amounts, ages or durations on the page; wheretoemigrate country guide says there is no digital nomad visa. No retirement or investor visa found (Fragomen and expatexchange searches), no job seeker route. Amounts stay null so tier C",
+     "source": "wheretoemigrate.io Algeria general residence page (read 2026-12): resident cards exist for salaried work, studies, non-salaried activity (professional card) and without paid activity (independent means), with no amounts, ages or durations on the page; wheretoemigrate country guide says there is no digital nomad visa. No retirement or investor visa found (Fragomen and expatexchange searches), no job seeker route. Amounts stay null so tier C. A second search in 2026-12 (French) again found no official resource amount",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -15300,15 +15291,6 @@
     "residence_routes": {
      "value": [
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -15337,7 +15319,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "imidaily.com 'Egypt residence by investment' page (fetched 2026-12): real estate USD 200,000 for 5 years, USD 100,000 for 3 years, USD 50,000 for 1 year (registered properties only), or a state-bank deposit of USD 100,000 (3 years) or USD 50,000 (1 year), 'renewable indefinitely as long as the investment is maintained', no presence needed, no PR. Lowest amount USD 50,000. The page covers no retirement, work or study route; the rest rests on search summaries: Egypt Independent and Asharq Al-Awsat (Law 173/2018 deposit residency of EGP 7 million), Rio Times 'Retire in Egypt 2026' (no retirement visa), EY digital nomad guide 07-2026 and visaprocessinfos (no digital nomad or freelance visa, so self_employed only through an OPC or LLC with company permit, no amount). Work permit (employer, Ministry of Manpower) and study exist. Absent: digital nomad, retirement, passive income, job seeker (none found)",
+     "source": "imidaily.com 'Egypt residence by investment' page (fetched 2026-12): real estate USD 200,000 for 5 years, USD 100,000 for 3 years, USD 50,000 for 1 year (registered properties only), or a state-bank deposit of USD 100,000 (3 years) or USD 50,000 (1 year), 'renewable indefinitely as long as the investment is maintained', no presence needed, no PR. Lowest amount USD 50,000. The page covers no retirement, work or study route; the rest rests on search summaries: Egypt Independent and Asharq Al-Awsat (Law 173/2018 deposit residency of EGP 7 million), Rio Times 'Retire in Egypt 2026' (no retirement visa), EY digital nomad guide 07-2026 and visaprocessinfos (no digital nomad or freelance visa). Andersen Egypt 'Residency permits for foreigners' (fetched 2026-12): no permit for the self-employed or retirees, a company founder uses the investor and property residency from USD 50,000, so no self_employed entry. Work permit (employer, Ministry of Manpower) and study exist. Absent: digital nomad, retirement, passive income, job seeker (none found)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -18499,7 +18481,7 @@
       },
       {
        "type": "self_employed",
-       "min_income_usd_month": 1540,
+       "min_income_usd_month": 1611,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -18535,7 +18517,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12) and IMI Daily 'Georgia to hike property-based investor visa' (fetched 2026-12). Rate assumed 2.7 GEL per USD. The C5 remote-worker visa is a visa and not a residence permit, and no page read shows that it counts toward the 6 years, so leads_to_pr False. Remote work: Libertymundo (fetched 2026-12) reported a Special Labour Activity Permit from 2026-03-01 (income 5 times the subsistence minimum, about GEL 630 a month, or GEL 50,000 turnover), but EY alert 2026-1369 of 2026-06-25 (fetched, summary only) says Georgia then created a new remote-worker visa category and let people work for non-resident employers without work authorisation, and Investor.ge (fetched 2026-12) describes it as a C5 visa, multiple entry up to 5 years, stays up to 1 year, USD 300 fee, income level not specified, date in force not stated. Fragomen 2020 (fetched) shows the older Remotely from Georgia programme at USD 2,000 a month, now outdated. So digital_nomad income is null and the routes are tier C; visa-free stay up to 365 days for about 94 nationalities is not a permit. Self-employed: register an individual entrepreneur or LLC, turnover at least GEL 50,000 a year (USD 18,500, USD 1,540 a month). Investor: property of USD 150,000 (raised from USD 100,000 on 2026-03-01) gives a renewable 1-year permit, or USD 300,000 gives a 5-year permit, lowest stored 150000. Work permit: employer turnover over GEL 50,000 per foreign employee. Study: D3 visa then permit renewed yearly up to 5 years. IT residency permit (since 2025-09) is a work variant. Whether the property and study time counts toward the 6 years is not stated; leads_to_pr True for employment, business and investor (temporary permits), False for study. Absent: retirement, passive_income and job_seeker (no such permit on the Libertymundo page, which lists retirees only as a profile). Secondary pages only, tier C, sda.gov.ge fetch failed",
+     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12) and IMI Daily 'Georgia to hike property-based investor visa' (fetched 2026-12). Rate 1 USD=GEL 2.586 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-gel-rate, fetched 2026-12-23). The C5 remote-worker visa is a visa and not a residence permit, and no page read shows that it counts toward the 6 years, so leads_to_pr False. Remote work: Libertymundo (fetched 2026-12) reported a Special Labour Activity Permit from 2026-03-01 (income 5 times the subsistence minimum, about GEL 630 a month, or GEL 50,000 turnover), but EY alert 2026-1369 of 2026-06-25 (fetched, summary only) says Georgia then created a new remote-worker visa category and let people work for non-resident employers without work authorisation, and Investor.ge (fetched 2026-12) describes it as a C5 visa, multiple entry up to 5 years, stays up to 1 year, USD 300 fee, income level not specified, date in force not stated. Fragomen 2020 (fetched) shows the older Remotely from Georgia programme at USD 2,000 a month, now outdated. stampednomad.com (fetched 2026-12) and EY (fetched 2026-12) give no income amount either, so digital_nomad income is null and the routes are tier C; visa-free stay up to 365 days for about 94 nationalities is not a permit. Self-employed: individual entrepreneur residence permit needs turnover of at least GEL 50,000 over 12 months (USD 19,335, stored as USD 1,611 a month) and pbservices.ge (fetched 2026-12) also lists certified income of 5 times the subsistence minimum (about GEL 1,500 a month). Investor: property of USD 150,000 (raised from USD 100,000 on 2026-03-01) gives a renewable 1-year permit, or USD 300,000 gives a 5-year permit, lowest stored 150000. Work permit: employer turnover over GEL 50,000 per foreign employee. visaatlas.org (fetched 2026-12): the USD 300,000 investment residence also needs a written recommendation; it is dearer than the property permit, so the lowest figure is stored. Study: D3 visa then permit renewed yearly up to 5 years. IT residency permit (since 2025-09) is a work variant. Whether the property and study time counts toward the 6 years is not stated; leads_to_pr True for employment, business and investor (temporary permits), False for study. Absent: retirement, passive_income and job_seeker (no such permit on the Libertymundo page, which lists retirees only as a profile). Secondary pages only, tier C, sda.gov.ge fetch failed",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -20967,8 +20949,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "No page read. Hong Kong has no foreign ownership limit for ordinary companies (general knowledge, to verify)",
-     "tier": "C"
+     "source": "Companies Registry FAQ https://www.cr.gov.hk/en/faq/local-company/incorporation.htm (official, fetched 2026-12): non-Hong Kong residents may incorporate a local limited company, no local shareholder or director requirement (the secretary must be resident or a Hong Kong firm); InvestHK setting-up page (fetched 2026-12) describes wholly owned subsidiaries",
+     "tier": "A"
     },
     "climate": {
      "value": [
@@ -21041,8 +21023,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "IRD 'Demand-side management measures' https://www.ird.gov.hk/eng/faq/dsmm.htm (official, fetched 2026-12): Buyer's Stamp Duty and Special Stamp Duty for non-permanent residents were abolished on 2024-02-28; non-HKPR buyers pay ordinary ad valorem stamp duty. The page does not address purchase limits, none known (general knowledge)",
-     "tier": "C"
+     "source": "jarniascyril.com 'Foreigners property purchase process Hong Kong' (fetched 2026-12): no nationality restriction and no permit, only subsidised housing is kept for permanent residents. IRD 'Demand-side management measures' https://www.ird.gov.hk/eng/faq/dsmm.htm (official, fetched 2026-12): Buyer's Stamp Duty and Special Stamp Duty were abolished on 2024-02-28 (the commercial page is out of date on that). globalpropertyguide.com and expatfocus.com returned 403",
+     "tier": "B"
     },
     "homicide_rate": {
      "value": 0.38,
@@ -21143,12 +21125,17 @@
       },
       {
        "type": "self_employed",
-       "min_income_usd_month": 26596,
+       "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AF",
+        "CN",
+        "CU",
+        "KP"
+       ]
       },
       {
        "type": "job_seeker",
@@ -21179,8 +21166,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "ImmD GEP page, TTPS page and New CIES FAQ (official, all fetched 2026-12); rate 7.8341 HKD per USD (x-rates 2026-12-22). work_permit: General Employment Policy, job offer, no quota, 36 months initial stay, counts toward the 7 years. self_employed: Top Talent Pass Category A, income at least HK$2.5 million in the year before (from employment or own company, not investments) = USD 319,150 a year = USD 26,596 a month, 36 months. job_seeker: TTPS Categories B and C, degree from an eligible top university (B plus 3 years of experience, C graduates within 5 years, quota), no job offer, 24 months, stay can be extended and counts toward the 7 years (TTPS entrants may apply for right of abode after 7 years, page says). investor: New CIES, HK$30 million net assets for 6 months and HK$30 million in permissible assets = USD 3,829,000, 24 months then 3-year extensions; the FAQ says meeting the financial requirement for 7 years does not itself give permanent residence, so leads_to_pr False. Absent: retirement, passive_income, digital_nomad (no such scheme on the ImmD pages). study: presumed (rule), no page read.",
-     "tier": "B"
+     "source": "ImmD GEP page, TTPS page and New CIES FAQ (official, all fetched 2026-12); rate 7.8341 HKD per USD (x-rates 2026-12-22). work_permit: General Employment Policy, job offer, no quota, 36 months initial stay, counts toward the 7 years. self_employed: ImmD 'Investment as entrepreneurs' https://www.immd.gov.hk/eng/services/visas/investment.html (official, fetched 2026-12): business plan, usually a first degree, a local sponsor, discretionary, no minimum amount (the investment only has to support the business), up to 36 months, counts toward right of abode; not open to mainland Chinese or nationals of Afghanistan, Cuba and North Korea. (Top Talent Pass Category A, HK$2.5 million annual income, is a high earner talent pass and is not stored.) job_seeker: TTPS Categories B and C, degree from an eligible top university (B plus 3 years of experience, C graduates within 5 years, quota), no job offer, 24 months, stay can be extended and counts toward the 7 years (TTPS entrants may apply for right of abode after 7 years, page says). investor: New CIES, HK$30 million net assets for 6 months and HK$30 million in permissible assets = USD 3,829,000, 24 months then 3-year extensions; the FAQ says meeting the financial requirement for 7 years does not itself give permanent residence, so leads_to_pr False. Absent: retirement, passive_income, digital_nomad (no such scheme on the ImmD pages). study: presumed (rule), no page read. Tier C: the entrepreneur entry has no published amount",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -22417,7 +22404,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "ASEAN Briefing 'Indonesia's minimum investment requirements' and DFDL (both fetched 2026-12): a PT PMA needs an investment plan above IDR 10 billion (about USD 542,000) per business line (KBLI) and paid-up capital about IDR 2.5 billion; neither page says whether 100% foreign ownership is allowed. From the positive investment list (general knowledge) most service sectors are open to 100% foreign equity, so True, but unconfirmed by a fetched page and the capital hurdle is high, so tier C",
+     "source": "ASEAN Briefing 'Indonesia's minimum investment requirements' and DFDL (both fetched 2026-12): a PT PMA needs an investment plan above IDR 10 billion (about USD 542,000) per business line (KBLI) and paid-up capital about IDR 2.5 billion; neither page says whether 100% foreign ownership is allowed. From the positive investment list (general knowledge) most service sectors are open to 100% foreign equity, so True, but unconfirmed by a fetched page and the capital hurdle is high, so tier C. aseanbriefing.com 'Foreign ownership limits in Indonesia' (fetched 2026-12): 100% is possible only in fully open business lines, restaurants and consultancies are not named, paid-up capital IDR 10 billion per business line",
      "tier": "C"
     },
     "climate": {
@@ -22605,7 +22592,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 108500,
+       "min_funds_usd": 108516,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -22649,7 +22636,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Fragomen 'Indonesia remote worker visa implemented', ASEAN Briefing 'Indonesia launches golden visa', ASEAN Briefing 'second home visa', visafoto.com 'Second Home e-Visa' and imidaily.com 'retirement KITAS' (all fetched 2026-12); rate 18,432.7 IDR per USD (x-rates 2026-12-22). digital_nomad: E33G remote worker visa, USD 60,000 a year = USD 5,000 a month, USD 2,000 bank balance, 1 year renewable once, not PR. passive_income: second home visa, IDR 2 billion deposit in a state bank = USD 108,500, 5 or 10 years, no local work, visafoto says ITAP after 3 years so leads_to_pr True (single page). retirement: E33F KITAS, age 55, USD 1,500 a month or USD 18,000 a year, housing proof, KITAP after 5 years. investor: golden visa, USD 350,000 in government bonds or listed shares for 5 years (USD 700,000 for 10, USD 2.5 million with a company), no PR stated. work_permit and study (KITAS for employment or study) exist but their pages were not read, thresholds null. Absent: self_employed (no freelance visa, remote workers use E33G), job_seeker (none found). imigrasi.go.id golden visa page 404, so no tier A page",
+     "source": "Fragomen 'Indonesia remote worker visa implemented', ASEAN Briefing 'Indonesia launches golden visa', ASEAN Briefing 'second home visa', visafoto.com 'Second Home e-Visa' and imidaily.com 'retirement KITAS' (all fetched 2026-12); rate 1 EUR=IDR 19,702.15=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). digital_nomad: E33G remote worker visa, USD 60,000 a year = USD 5,000 a month, USD 2,000 bank balance, 1 year renewable once, not PR. passive_income: second home visa, IDR 2 billion deposit in a state bank = USD 108,516, 5 or 10 years, no local work, visafoto says ITAP after 3 years so leads_to_pr True (single page). retirement: E33F KITAS, age 55, USD 1,500 a month or USD 18,000 a year, housing proof, KITAP after 5 years. investor: golden visa, USD 350,000 in government bonds or listed shares for 5 years (USD 700,000 for 10, USD 2.5 million with a company), no PR stated. work_permit and study (KITAS for employment or study) exist but their pages were not read, thresholds null. Absent: self_employed (no freelance visa, remote workers use E33G), job_seeker (none found). imigrasi.go.id golden visa page 404, and its E33E and E33F pages (fetched 2026-12) give only the titles (second home visa for seniors, 5 and 1 year). libertymundo.com 'Retire in Indonesia' (fetched 2026-12) agrees on age 55 and USD 1,500; some agent guides say USD 3,000 and a search excerpt mentions an unread 2026-10-08 regulation",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -23225,17 +23212,8 @@
     "residence_routes": {
      "value": [
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "work_permit",
-       "min_income_usd_month": 4100,
+       "min_income_usd_month": 4049,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -23253,7 +23231,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "wheretoemigrate.io Israel guide, visaprocessinfos and EY alert 2026-0232 (search summaries, read 2026-12): no digital nomad visa (aggregators claim USD 1,500 a month, unverified); B/1 foreign expert visa needs a monthly salary of NIS 13,566 (about USD 4,100 at 3.3 NIS/USD) with higher B-1 salary bars from 2026-01-01, tied to an employer; Innovation Israel tech entrepreneur visa (innovationisrael.org.il) for foreign technology entrepreneurs; student visa exists. Nothing leads to PR. Absent: retirement, passive income (no such visa), job seeker (none), digital nomad (none), investor (no residence for property, per Global Property Guide: buying gives no residency)",
+     "source": "wheretoemigrate.io Israel guide, visaprocessinfos and EY alert 2026-0232 (search summaries, read 2026-12): no digital nomad visa (aggregators claim USD 1,500 a month, unverified); B/1 foreign expert visa needs a monthly salary of NIS 13,566 (USD 4,049 at 1 EUR=ILS 3.582=USD 1.069, ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12) with higher B-1 salary bars from 2026-01-01, tied to an employer; Innovation Israel tech entrepreneur visa (innovationisrael.org.il) for foreign technology entrepreneurs; student visa exists. Nothing leads to PR. Absent: retirement, passive income (no such visa), job seeker (none), digital nomad (none), investor (no residence for property, per Global Property Guide: buying gives no residency). No self_employed: the Innovation Visa is only for foreign technology entrepreneurs whose venture the Innovation Authority recommends (search summaries; the official page returned 403), not an ordinary freelance permit",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -23526,7 +23504,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 1111000,
+       "min_investment_usd": 1077648,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": [
@@ -23535,7 +23513,7 @@
       },
       {
        "type": "work_permit",
-       "min_income_usd_month": 2083,
+       "min_income_usd_month": 2155,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -23553,7 +23531,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Mackrell 'India golden visa' (fetched 2026-12): investor PRS INR 100,000,000 within 18 months (about USD 1,111,000 at INR 90 per USD, assumed), B-4 visa first, 10 years renewable, 20 jobs a year, Pakistani nationals excluded, leads_to_pr False (renewable permit). Business visa with FRRO residence permit (not for money lending, petty trade or employment, up to 10 years): self_employed, no amount stated. Employment visa: a search excerpt (not fetched, fetch failed: indianvisaonline.gov.in 404 and expatfocus.com 403) gives a minimum salary of USD 25,000 a year (USD 2,083 a month), up to 5 years, extendable, sponsor-bound. Student visas exist (general knowledge). Absent: digital_nomad (none exists), retirement (none found), passive_income (none), job_seeker (none), and no route leads to PR for ordinary foreigners. Tier C because the employment figure is excerpt only and the business route has no amount",
+     "source": "Mackrell 'India golden visa' (fetched 2026-12): investor PRS INR 100,000,000 within 18 months (USD 1,077,648 at 1 EUR=INR 99.1975=USD 1.069, ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12; a search summary of 2016 cabinet releases agrees on the terms), B-4 visa first, 10 years renewable, 20 jobs a year, Pakistani nationals excluded, leads_to_pr False (renewable permit). Business visa with FRRO residence permit (not for money lending, petty trade or employment, up to 10 years): self_employed, no amount stated. Employment visa: Fragomen 'India: minimum salary level for employment visas significantly increased' (fetched 2026-12): at least INR 2,400,000 a year from 2026-10-16, up from INR 1,625,000 (USD 2,155 a month), applied to new visas and renewals without a published Home Ministry notice, up to 5 years, sponsor-bound. Student visas exist (general knowledge). Absent: digital_nomad (none exists), retirement (none found), passive_income (none), job_seeker (none), and no route leads to PR for ordinary foreigners. Tier C because the business route has no amount",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -25368,7 +25346,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 14100,
+       "min_funds_usd": 14104,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -25377,7 +25355,7 @@
       {
        "type": "retirement",
        "min_income_usd_month": null,
-       "min_funds_usd": 14100,
+       "min_funds_usd": 14104,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -25387,7 +25365,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 211600,
+       "min_investment_usd": 211566,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -25412,7 +25390,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): 5-year residence without a job offer, deposit lowered to JOD 10,000 (USD 14,100 at 0.709 JOD per USD) for applicants without property, no PR; the same page lists a self-funded workless route of JOD 20,000 in a bank or JOD 10,000 plus a residential deed (lowest, USD 14,100) and a property route of JOD 150,000 to 300,000 (USD 211,600 lowest). Petra (2026-07, 403 on fetch, search summary) says investment residency rules were raised, listed-share residency JOD 1,500,000 (global law experts, unverified). Retirement: aggregators say USD 800 a month pension, unverified, treated as the workless route. Work permit (Ministry of Labour) and study exist. Absent: digital nomad (none found), job seeker (none found). Tier C: amounts come from visaatlas (fetched, own summaries); Petra and globallawexperts failed (403)",
+     "source": "visaatlas.org 'Jordan five-year residence' (read 2026-12): 5-year residence without a job offer, deposit lowered to JOD 10,000 (USD 14,104 at 1 USD=JOD 0.709, Wise mid-market, https://wise.com/us/currency-converter/usd-to-jod-rate, fetched 2026-12-23) for applicants without property, no PR; the same page lists a self-funded workless route of JOD 20,000 in a bank or JOD 10,000 plus a residential deed (lowest, USD 14,104) and a property route of JOD 150,000 to 300,000 (USD 211,566 lowest). Petra (2026-07, 403 on fetch, search summary) says investment residency rules were raised, listed-share residency JOD 1,500,000 (global law experts, unverified). Retirement: aggregators say USD 800 a month pension, unverified, treated as the workless route. Work permit (Ministry of Labour) and study exist. Absent: digital nomad (none found), job seeker (none found). Tier C: amounts come from visaatlas (fetched, own summaries); Petra and globallawexperts failed (403)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -25670,18 +25648,175 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 5160,
+       "min_income_usd_month": 5154,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AD",
+        "AF",
+        "AG",
+        "AL",
+        "AM",
+        "AO",
+        "AR",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BO",
+        "BS",
+        "BT",
+        "BW",
+        "BY",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CI",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "CY",
+        "DJ",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GT",
+        "GW",
+        "GY",
+        "HN",
+        "HT",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LC",
+        "LI",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MC",
+        "MD",
+        "ME",
+        "MG",
+        "MH",
+        "MK",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MT",
+        "MU",
+        "MV",
+        "MW",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NI",
+        "NP",
+        "NR",
+        "OM",
+        "PA",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "PW",
+        "PY",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SL",
+        "SM",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TT",
+        "TV",
+        "TZ",
+        "UA",
+        "UG",
+        "UZ",
+        "VA",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "XK",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
       },
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 185740,
+       "min_funds_usd": 185547,
        "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 185547,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -25706,7 +25841,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "english.visajapan.jp PR guide, japan-visa.com 'Policy changes', housingjapan.com business guide and RSM Shiodome 'Japan digital nomad visa application guide' (all fetched 2026-12); MOJ and MOFA pages returned 403; rate 161.52 JPY per USD (x-rates 2026-12-22). digital_nomad: Designated Activities visa, annual income JPY 10 million = USD 61,915 = USD 5,160 a month, nationals of visa-exempt tax-treaty countries only (over 50), max 6 months, not renewable, no residence card, no PR. self_employed: Business Manager visa since 2025-10-16, capital JPY 30 million = USD 185,740, one full-time employee, 3 years management experience, N2 Japanese; counts toward the 10 year PR clock (Startup Visa gives 2 years to prepare with no capital). work_permit: engineer, specialist and Highly Skilled Professional statuses, PR in 1 to 10 years. study: student status (not read). Absent: retirement and passive_income (no such visa in the pages read), investor (Business Manager is the only investment route), job_seeker (J-Find exists only for graduates of top-ranked universities, mentioned by RSM, stored as absent because it needs a specific degree)",
+     "source": "english.visajapan.jp PR guide, japan-visa.com 'Policy changes', housingjapan.com business guide and RSM Shiodome 'Japan digital nomad visa application guide' (all fetched 2026-12); MOJ and MOFA pages returned 403; rate 1 EUR=JPY 172.84=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). digital_nomad: Designated Activities visa, annual income JPY 10 million = USD 61,849 = USD 5,154 a month, nationals of the 51 countries and territories listed by legit.ng 'Japan publishes names of countries eligible for digital nomad visa' (fetched 2026-12, citing the Foreign Ministry list; all others excluded; imidaily.com, fetched 2026-12, confirms a closed list and the income; Japan's consulate page failed 403), max 6 months, not renewable, no residence card, no PR. self_employed: Business Manager visa since 2025-10-16, capital JPY 30 million = USD 185,547, one full-time employee, 3 years management experience, N2 Japanese; the same visa is stored under investor too; counts toward the 10 year PR clock (Startup Visa gives 2 years to prepare with no capital). work_permit: engineer, specialist and Highly Skilled Professional statuses, PR in 1 to 10 years. study: student status (not read). Absent: retirement and passive_income (no such visa in the pages read), job_seeker (J-Find exists only for graduates of top-ranked universities, mentioned by RSM, stored as absent because it needs a specific degree)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -26308,7 +26443,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 114000,
+       "min_investment_usd": 114337,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -26333,7 +26468,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Imidaily 'Kyrgyzstan investment visa' and 'Central Asia golden visa guide' (fetched 2026-12). Rate about KGS 87.7 per USD (page: KGS 10 million is about USD 114,000). Investor: KGS 10 million into industry, farming, banking, education, ICT and similar sectors within 3 years, no passive investment, leads to permanent residency (24.kg says temporary permit, so leads_to_pr False). Ordinary work permit and study permits exist (not read, no thresholds). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker (Imidaily states no other routes; expatexchange fetch failed with 403). 24.kg (fetched 2026-12) confirms the KGS 10 million investment ground, for a temporary permit. Tier B on secondary sources",
+     "source": "Imidaily 'Kyrgyzstan investment visa' and 'Central Asia golden visa guide' (fetched 2026-12). Rate 1 USD=KGS 87.4608 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-kgs-rate, fetched 2026-12-23). Investor: KGS 10 million into industry, farming, banking, education, ICT and similar sectors within 3 years, no passive investment, leads to permanent residency (24.kg says temporary permit, so leads_to_pr False). Ordinary work permit and study permits exist (not read, no thresholds). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker (Imidaily states no other routes; expatexchange fetch failed with 403). 24.kg (fetched 2026-12) confirms the KGS 10 million investment ground, for a temporary permit. Tier B on secondary sources",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -27692,8 +27827,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Invest Korea page (fetched 2026-12) says foreign-invested companies register after a foreign investment notification but does not state ownership caps. Foreign direct investment is open in most sectors with 100% ownership (general knowledge), not confirmed by a fetched page, so tier C",
-     "tier": "C"
+     "source": "Forvis Mazars 'A guide to foreign investment in Korea' https://www.forvismazars.com/kr/en/insights/blog/a-guide-to-foreign-investment-in-korea (fetched 2026-12): the regime is largely open; only listed sectors are closed (postal, banking, broadcasting and others) or capped at about 50% (newspapers, fishing, domestic transport, telecoms and others), so an ordinary consultancy or cafe can be fully foreign owned (inference from the lists)",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -27818,7 +27953,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'South Korean nationality law' (fetched 2026-12): more than 5 years of residence as a permanent resident over 20, Korean language; shorter for spouses of Koreans. Naturalisation was very rare before 2000 but 200,000 had naturalised by 2019, so grants are not nil",
+     "source": "Wikipedia 'South Korean nationality law' (fetched 2026-12): more than 5 years of residence for adults, permanent residence status held, Korean language; shorter for spouses of Koreans. Naturalisation was very rare before 2000 but 200,000 had naturalised by 2019, so grants are not nil. Total 5 from arrival: Nationality Act art. 5 (KLRI translation https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=61297, fetched 2026-12) asks 5 consecutive years of domicile and the qualification for permanent residence at the time, not 5 years after it, and the F-5 wait (5) runs inside the same years",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -27861,7 +27996,16 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 6520,
+       "min_income_usd_month": 6524,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": 18,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3262,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": 18,
@@ -27872,7 +28016,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 373270,
+       "min_investment_usd": 74689,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -27906,7 +28050,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "MOFA Korea (Seattle consulate) 'F-1-D Workation' page, visaskorea.com F-5 page, migaku.com F-5 guide and kowork.kr D-10 page (all fetched 2026-12); rate 1,339.49 KRW per USD (x-rates 2026-12-22). digital_nomad: F-1-D workation visa, income above 2x previous-year GNI per capita (GNI KRW 52.42 million, threshold KRW 104.84 million after tax) = USD 78,270 a year = USD 6,520 a month, age 18+, 1 year plus 1 year extension, foreign income only, no PR (secondary sites mention a 1x tier for ages 18 to 34 outside the capital region, not on the MOFA page). investor: D-8 investor KRW 500 million = USD 373,270 (migaku), 3 years on D-8 then F-5 (visaskorea gives USD 500,000 for F-5-5 under the Foreign Investment Promotion Act), leads_to_pr True. job_seeker: D-10-1, needs a bachelor's degree and 60 of 190 points, 6 months extendable 4 times, no funds figure, no PR. work_permit: E-visas, 5 years to F-5, True. study: D-2 counts toward the 5 years, True. Absent: retirement and passive_income (the retirement investment immigration scheme was abolished 2023-06-29 per search excerpts; F-5-23 only covers old holders; no other retiree visa found), self_employed (only D-8 start-up and investor founder routes, stored under investor). Official HiKorea pages were not fetched",
+     "source": "MOFA Korea (Seattle consulate) 'F-1-D Workation' page, visaskorea.com F-5 page, migaku.com F-5 guide and kowork.kr D-10 page (all fetched 2026-12); rate 1 EUR=KRW 1,431.26=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). digital_nomad: F-1-D workation visa (permanent since 2026-06-30), foreign income only, age 18+, up to 3 years, no PR. Business Today and Seoul Economic Daily (both fetched 2026-12): twice the previous year's GNI per capita (KRW 52.41 million, so KRW 104.82 million, USD 6,524 a month) in general, once (KRW 52.41 million, USD 3,262 a month) for ages 18 to 34 living outside Seoul, Incheon and Gyeonggi; both stored as entries because the data cannot hold the age ceiling. investor: D-8 corporate investor visa, at least KRW 100 million per investor (USD 74,689), 10% voting shares or an officer seat (visaskorea.com 'D-8 minimum investment', fetched 2026-12, citing the Enforcement Decree of 2026-03-24); counts toward the 5-year F-5 route (migaku), F-5-5 direct permanent residence needs USD 500,000. job_seeker: D-10-1, needs a bachelor's degree and 60 of 190 points, 6 months extendable 4 times, no funds figure, no PR. work_permit: E-visas, 5 years to F-5, True. study: D-2 counts toward the 5 years, True. Absent: retirement and passive_income (the retirement investment immigration scheme was abolished 2023-06-29 per search excerpts; F-5-23 only covers old holders; F-5-13 overseas-pension residence needs an existing visa held, so it is not a route from abroad; no other retiree visa found), self_employed (only D-8 start-up and investor founder routes, stored under investor). Official HiKorea pages were not fetched",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -28170,7 +28314,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 16300000,
+       "min_investment_usd": 16068232,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -28195,7 +28339,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Fragomen (2026-07-07, read 2026-12), Deloitte on Cabinet Resolution 651 of 2026 (gazetted 2026-06-14) and KDIPA 'Kuwait strengthens long-term residency' (fetched 2026-12): 15-year investor residency (up to 10 years for real estate investors since 2025-12-23) for owners, partners and managers of a KDIPA-licensed company with investment value KWD 5,000,000 (USD 16.3 million at 3.26 USD per KWD), KWD 1,000,000 capital paid up in a Kuwaiti bank, active operations and Kuwaiti staffing (IMI Daily says no fixed minimum, conflict, so tier B). Fixed term, no PR. Work permits (Article 18 sponsor) and study exist, amounts not read. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; Kuwait ties residence to a sponsor or company)",
+     "source": "Fragomen (2026-07-07, read 2026-12), Deloitte on Cabinet Resolution 651 of 2026 (gazetted 2026-06-14) and KDIPA 'Kuwait strengthens long-term residency' (fetched 2026-12): 15-year investor residency (up to 10 years for real estate investors since 2025-12-23) for owners, partners and managers of a KDIPA-licensed company with investment value KWD 5,000,000 (USD 16,068,232 at 1 USD=KWD 0.311173, x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12), KWD 1,000,000 capital paid up in a Kuwaiti bank, active operations and Kuwaiti staffing (IMI Daily says no fixed minimum, conflict, so tier B). Fixed term, no PR. Work permits (Article 18 sponsor) and study exist, amounts not read. Absent: digital nomad, retirement, passive income, self-employed, job seeker (none found; Kuwait ties residence to a sponsor or company)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -28407,7 +28551,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Kazakhstani nationality law' and Uppersetup 2026 guide (fetched 2026-12): 5 years of lawful residence (permanent), 3 years for spouses. Imidaily counts about 7 years in practice via the investor path (2 to permanent residence plus 5). Wikipedia sources are from 2024-03, no official page fetched",
+     "source": "Wikipedia 'Kazakhstani nationality law' and Uppersetup 2026 guide (fetched 2026-12): 5 years of lawful residence (permanent), 3 years for spouses. Wikipedia sources are from 2024-03, no official page fetched. Total 5 from arrival: 0 years to permanent residence (see pr_years) plus 5 years as a permanent resident (Law 1017-XII art. 16(1), quoted by uppersetup.com, fetched 2026-12)",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -28420,13 +28564,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Contested. gov.kz MFA press item 'Kazakhstan Introduces New Investor Visa' (fetched 2026-12): A6 needs USD 300,000 and gives a residence permit up to 10 years, nothing on permanent residence. Imidaily (fetched 2026-12) says PR after about 2 years on it, wheretoemigrate (search excerpt) says the A6 is temporary and does not lead to PR. Tengrinews and gov.kz (fetched 2026-12): the residence permit card is a 10-year document of permanent residence, requires solvency and a clean record and 183 days a year, treated as renewed as of right; the points pilot (2026-02-14 to 2026-12-31) grants it without prior years. Years 2 is unconfirmed, tier C",
+     "source": "Contested. gov.kz MFA press item 'Kazakhstan Introduces New Investor Visa' (fetched 2026-12): A6 needs USD 300,000 and gives a residence permit up to 10 years, nothing on permanent residence. Imidaily (fetched 2026-12) says PR after about 2 years on it, wheretoemigrate (search excerpt) says the A6 is temporary and does not lead to PR. Tengrinews and gov.kz (fetched 2026-12): the residence permit card is a 10-year document of permanent residence, requires solvency and a clean record and 183 days a year, treated as renewed as of right; the points pilot (2026-02-14 to 2026-12-31) grants it without prior years. The ordinary wait is in pr_years, tier C",
      "tier": "C"
     },
     "pr_years": {
-     "value": 2,
+     "value": 0,
      "date": "2026-12",
-     "source": "Contested. gov.kz MFA press item 'Kazakhstan Introduces New Investor Visa' (fetched 2026-12): A6 needs USD 300,000 and gives a residence permit up to 10 years, nothing on permanent residence. Imidaily (fetched 2026-12) says PR after about 2 years on it, wheretoemigrate (search excerpt) says the A6 is temporary and does not lead to PR. Tengrinews and gov.kz (fetched 2026-12): the residence permit card is a 10-year document of permanent residence, requires solvency and a clean record and 183 days a year, treated as renewed as of right; the points pilot (2026-02-14 to 2026-12-31) grants it without prior years. Years 2 is unconfirmed, tier C",
+     "source": "Tier C. uppersetup.com 'Kazakhstan residence permits in 2026' (fetched 2026-12, citing Law 477-IV art. 7): a permanent residence permit can be filed directly on a permanent residence visa, investor or in-demand profession visa, or visa-free arrival, with KZT 5,709,000 in bank funds and (pilot to 2026-12-31) a language and points test; no years of temporary residence are stated. imidaily.com (fetched 2026-12) speaks of about 2 years on the A6 investor visa, not confirmed. egov.kz (no text) and gov.kz (timeout) failed",
      "tier": "C"
     },
     "religion_shares": {
@@ -28450,11 +28594,11 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 3000,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -28495,7 +28639,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Imidaily Central Asia golden visa guide, Uppersetup 'Kazakhstan residence permits in 2026' and Tengrinews (fetched 2026-12). Rate about KZT 520 per USD, assumed. Investor: A6 visa, more than USD 300,000 into Kazakh company capital or listed securities, a renewable 10-year permit, PR after about 2 years, so leads_to_pr True. AIFC investment tax residency from USD 60,000 gives a 5-year visa, not stored (not clearly a residence permit). Digital nomad: Astana Hub Digital Nomad Residency (a permanent-residence pilot until 2026-12-31, no income threshold; Neo Nomad B12-1 visa up to 1 year, USD 3,000 a month in ministry guidance, not in rules), so income null and tier C. Work permit: permanent residents work without a permit, other foreigners need a labour permit, no income test. Self-employed: business immigrant temporary permit exists (Chambers/Mondaq title), thresholds not read. Study: student visa and temporary permit. Absent: retirement, passive_income, job_seeker (not found on any page read; the gov.kz page lists the permanent-residence grounds as permanent-residence visa, investor visa, in-demand profession, visa-free nationals, refugees, ethnic Kazakhs)",
+     "source": "Imidaily Central Asia golden visa guide, Uppersetup 'Kazakhstan residence permits in 2026' and Tengrinews (fetched 2026-12). Investor: A6 visa, more than USD 300,000 into Kazakh company capital or listed securities, a renewable 10-year permit, permanent residence follows (imidaily says after about 2 years, unconfirmed), so leads_to_pr True. AIFC investment tax residency from USD 60,000 gives a 5-year visa, not stored (not clearly a residence permit). Digital nomad: Neo Nomad B12-1 visa for remote workers paid from abroad, at least USD 3,000 a month, up to 1 year plus 1 (uppersetup.com 'Kazakhstan's Neo Nomad visa 2026', fetched 2026-12; gov.kz press pages timed out), an invitation letter is needed unless the applicant's country is one of 48 listed, not named. The B9-1 Astana Hub visa is for IT specialists on petition, a skilled worker scheme, not stored as nomad. Work permit: permanent residents work without a permit, other foreigners need a labour permit, no income test. Self-employed: business immigrant temporary permit exists (Chambers/Mondaq title), thresholds not read. Study: student visa and temporary permit. Absent: retirement, passive_income, job_seeker (not found on any page read; the gov.kz page lists the permanent-residence grounds as permanent-residence visa, investor visa, in-demand profession, visa-free nationals, refugees, ethnic Kazakhs)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -28783,7 +28927,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "asialongstay.com 'Laos long-stay visa options (2026)' (fetched 2026-07 content, read 2026-12); USD amounts as stated. retirement and passive_income: the I-B3 general long-stay category needs USD 20,000 in a Lao bank for 6 months (USD 40,000 for 1 year), no work rights, page says Laos has no dedicated retirement visa but retirees may use I-B3; no PR. work_permit: LA-B2 needs a registered Lao employer, foreign labour quota and work permit, 3 to 12 months renewable. investor: NI-B2 or I-B2 for an approved investment, up to 12 months renewable, no USD threshold on the page, null. study: ST-B2 needs a Lao institution, no threshold. Absent: digital_nomad (page says no remote worker visa), self_employed, job_seeker (none listed). Tier C because the investor threshold is unknown and the page is commercial",
+     "source": "asialongstay.com 'Laos long-stay visa options (2026)' (fetched 2026-07 content, read 2026-12); USD amounts as stated. retirement and passive_income: the I-B3 general long-stay category needs USD 20,000 in a Lao bank for 6 months (USD 40,000 for 1 year), no work rights, page says Laos has no dedicated retirement visa but retirees may use I-B3; no PR. work_permit: LA-B2 needs a registered Lao employer, foreign labour quota and work permit, 3 to 12 months renewable. investor: NI-B2 or I-B2 for an approved investment, up to 12 months renewable, no USD threshold on the page, null. study: ST-B2 needs a Lao institution, no threshold. Absent: digital_nomad (page says no remote worker visa), self_employed, job_seeker (none listed). Tier C because the investor threshold is unknown and the page is commercial. 2026-12 search: the general minimum registered capital for foreign companies was abolished (Tilleke summary), so no published investor amount",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -32003,7 +32147,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "visaatlas.org Morocco self-funded residence card (reviewed 2026-07-10, read 2026-12): self-funded card for retirees and people of means needing 'sufficient means of support', no amount, no age, 1 to 10 years, does not lead to PR itself but continuous residence counts toward the 4-year carte de résident; Rio Times and globallawexperts (summaries): same. Work residence card (visaatlas) employer sponsored, study card and self-employment through auto-entrepreneur status (general knowledge) exist. One source says Morocco has no digital nomad visa. Absent: digital nomad, investor (no dedicated route found), job seeker (none found). Amounts not stated by any page read, so tier C",
+     "source": "visaatlas.org Morocco self-funded residence card (reviewed 2026-07-10, read 2026-12): self-funded card for retirees and people of means needing 'sufficient means of support', no amount, no age, 1 to 10 years, does not lead to PR itself but continuous residence counts toward the 4-year carte de résident; Rio Times and globallawexperts (summaries): same. Work residence card (visaatlas) employer sponsored, study card and self-employment through auto-entrepreneur status (general knowledge) exist. One source says Morocco has no digital nomad visa. Absent: digital nomad, investor (no dedicated route found), job seeker (none found). Amounts not stated by any page read, so tier C. A search of French sources in 2026-12 found no legal minimum income for the retiree or self-funded card (openshores.co summary: left to the authorities), so amounts stay null",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -34248,10 +34392,10 @@
      "tier": "B"
     },
     "collapsed_services": {
-     "value": true,
+     "value": false,
      "date": "2026-12",
-     "source": "Irrawaddy 2026-11-12 'Myanmar faces year of blackouts as regime admits 30% power shortfall' (search excerpt, fetch 403) and Myanmar Now / Eleven Myanmar 2026-04 (excerpts): unpredictable outages in Yangon, reported 8 to 16 hours a day without power at times, DVB 2026-07-23 reports power cuts disrupting Yangon's water supply; hospitals strained by war. 3.7 million displaced",
-     "tier": "B"
+     "source": "Tier C: judged on the capital, Naypyidaw, over the last 3 months, power leg. Search excerpt of Irrawaddy 'Myanmar's capital, home to junta leaders, spared nationwide power outages' (2026-10-12, fetch 403) says shortages are rare there, another excerpt says outages have grown in neighbourhoods far from government offices, so district level, not capital wide. Yangon has long daily cuts that also stop water pumping (Irrawaddy, DVB 2026-07-23 excerpts) and does not decide the value",
+     "tier": "C"
     },
     "conflict_risk": {
      "value": "active_war",
@@ -34590,10 +34734,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": 8,
      "date": "2026-12",
-     "source": "Wikipedia 'Mongolian nationality law' (fetched 2026-12): more than 5 years of permanent residence, income, Mongolian language and Constitution knowledge, no intentional crime; former nationality must be given up. Official page not read",
-     "tier": "B"
+     "source": "Wikipedia 'Mongolian nationality law' (fetched 2026-12): more than 5 years of permanent residence, income, Mongolian language and Constitution knowledge, no intentional crime; former nationality must be given up. Official page not read. Total 8 from arrival: 3 years to the permanent (immigrant) permit (pr_years, tier C) plus more than 5 years of permanent residence",
+     "tier": "C"
     },
     "political_stability_pct": {
      "value": 75.5,
@@ -34663,7 +34807,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Invest Mongolia 'Visas and work permits' guide PDF (official, fetched 2026-12) and GRATA 'Doing business in Mongolia 2026' (fetched 2026-12). investor: B1 investor visa and residence permit for a registered investment company, minimum equity USD 100,000 (GRATA), permit up to 1 year extendable to 3 more years, applied within 21 days of arrival; no PR stored. work_permit: Type C work visa, employer must first try to hire locally for 14 days, workplace fee 2x minimum wage a month (MNT 1,584,000), residence permit as long as the work permit, up to 1 year renewable; G permit PR route is a separate category (tier C), stored True for work. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (none listed). study: presumed (rule), no page read.",
+     "source": "Invest Mongolia 'Visas and work permits' guide PDF (official, fetched 2026-12) and GRATA 'Doing business in Mongolia 2026' (fetched 2026-12). investor: B1 investor visa and residence permit for a registered investment company, minimum equity USD 100,000 (GRATA), permit up to 1 year extendable to 3 more years, applied within 21 days of arrival; no PR stored. work_permit: Type C work visa, employer must first try to hire locally for 14 days, workplace fee 2x minimum wage a month (MNT 1,584,000), residence permit as long as the work permit, up to 1 year renewable; the G immigrant permit (see pr_years, tier C) is the step from work to permanent residence, so leads_to_pr True. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (none listed). study: presumed (rule), no page read.",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -36100,7 +36244,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 250000,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -36125,7 +36269,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Visa Atlas 'Maldives' (fetched 2026-12, verified 2026-06): Work Visa employer-sponsored; Resident Visa for eligible family members of citizens and qualifying Corporate Resident Visa investors (investor threshold not stated, so null and tier C). IMI Daily (fetched 2026-12): a real-estate investor visa (about USD 250,000 in other sources, 5-year renewable, announced 2025-07 with Henley and Partners) had no published amount or launch date, so not stored separately. The government is only considering a remote work visa. Absent: digital_nomad (not launched), self_employed, retirement, passive_income, job_seeker. study: presumed (rule), no page read.",
+     "source": "Visa Atlas 'Maldives' (fetched 2026-12, verified 2026-06): Work Visa employer-sponsored; Resident Visa for eligible family members of citizens and qualifying Corporate Resident Visa investors (IMI Daily 'Maldives corporate resident visa' https://www.imidaily.com/maldives-corporate-resident-visa, fetched 2026-12: USD 250,000 fixed deposit for 5 years or approved real estate, or USD 1,000,000 direct investment; lowest 250000 stored, tier C, and the page does not say whether applications are open). IMI Daily (fetched 2026-12): a real-estate investor visa (about USD 250,000 in other sources, 5-year renewable, announced 2025-07 with Henley and Partners) had no published amount or launch date, so not stored separately. The government is only considering a remote work visa. Absent: digital_nomad (not launched), self_employed, retirement, passive_income, job_seeker. study: presumed (rule), no page read.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -36800,7 +36944,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "MIDA 'Equity policy' page (fetched 2026-12) says the Companies Act 2016 sets no equity conditions on Malaysian companies and 100% foreign equity in manufacturing, but 'specific equity conditions may be imposed' by licensing ministries for some services and gives no blanket services rule. Search excerpts (US Country Commercial Guide, not fetched) say 100% foreign ownership is allowed in many services since 2009 to 2011 (retail, professional, environmental); legal services capped at 51%. Consultancy and cafe judged open, but unconfirmed by a fetched page, so tier C",
+     "source": "MIDA 'Equity policy' page (fetched 2026-12) says the Companies Act 2016 sets no equity conditions on Malaysian companies and 100% foreign equity in manufacturing, but 'specific equity conditions may be imposed' by licensing ministries for some services and gives no blanket services rule. Search excerpts (US Country Commercial Guide, not fetched) say 100% foreign ownership is allowed in many services since 2009 to 2011 (retail, professional, environmental); legal services capped at 51%. Consultancy and cafe judged open, but unconfirmed by a fetched page, so tier C. aseanbriefing.com 'Minimum capital requirements for foreign investors in Malaysia' (fetched 2026-12) also says up to 100% foreign ownership in many sectors but is silent on cafes and consultancies",
      "tier": "C"
     },
     "climate": {
@@ -36928,7 +37072,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Wikipedia 'Malaysian nationality law' (fetched 2026-12): 10 years of residence (10 of the last 12, last 12 months continuous), Malay proficiency, discretionary with about 45% of applications approved in 2000 to 2009, no appeal. malaysia.gov.my citizenship page returned 403. Whether PR is needed first was not confirmed",
+     "source": "Wikipedia 'Malaysian nationality law' (fetched 2026-12): 10 years of residence (10 of the last 12, last 12 months continuous), Malay proficiency, discretionary with about 45% of applications approved in 2000 to 2009, no appeal. malaysia.gov.my citizenship page returned 403. Whether PR is needed first was not confirmed. 10 is the total from arrival: the 10 years are aggregate residence, so time before permanent residence is not added",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -37001,7 +37145,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 119709,
+       "min_funds_usd": 119746,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -37009,8 +37153,8 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 9577,
-       "min_funds_usd": 239423,
+       "min_income_usd_month": 9580,
+       "min_funds_usd": 239493,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -37036,7 +37180,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 4.1767 MYR per USD (x-rates 2026-12-22). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds 32,000 age 50 and passive_income funds 65,000 age 21 (SEZ tiers). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC temporarily paused new applications. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,709 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,423, income RM 40,000 a month = USD 9,577 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,885), up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income) (no investor visa read, MM2H is a residence-by-deposit programme stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
+     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 1 EUR=MYR 4.4636=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds 32,000 age 50 and passive_income funds 65,000 age 21 (SEZ tiers). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC paused new applications for November 2026 and search summaries of law firm alerts say they resumed on 2026-12-01 under the new thresholds. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,746 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,493, income RM 40,000 a month = USD 9,580 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,899), up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -40177,14 +40321,14 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 650000,
+       "min_investment_usd": 649693,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 10400,
+       "min_income_usd_month": 10395,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -40211,7 +40355,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Deloitte Middle East (read 2026-12), programme effective 2025-08-31: 10-year residency for OMR 500,000 in a company or property, 5-year residency for OMR 250,000 (USD 650,000 at 2.60) in a company or property, or for retirees a fixed monthly income of OMR 4,000 (USD 10,400); family included, renewable, no PR; no age on the page (one report says 21 for investors). Business Standard (2026-11-10) reports a new route for property owners, 403 on fetch, amounts not read. Employer-sponsored work permits and study permits exist, amounts not read. Absent: digital nomad (none found), self-employed (none found), job seeker (none found), passive income (none found)",
+     "source": "Deloitte Middle East (read 2026-12), programme effective 2025-08-31: 10-year residency for OMR 500,000 in a company or property, 5-year residency for OMR 250,000 (USD 649,693 at 1 USD=OMR 0.384797, x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12) in a company or property, or for retirees a fixed monthly income of OMR 4,000 (USD 10,395); family included, renewable, no PR; no age on the page (one report says 21 for investors). Business Standard (2026-11-10) reports a new route for property owners, 403 on fetch, amounts not read. Employer-sponsored work permits and study permits exist, amounts not read. Absent: digital nomad (none found), self-employed (none found), job seeker (none found), passive income (none found)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -41150,8 +41294,8 @@
     "business_without_partner": {
      "value": false,
      "date": "2026-12",
-     "source": "Search excerpts only (aseanbriefing.com timed out twice, PwC 403): 13th Foreign Investment Negative List (EO 113, May 2026) and RA 11595 allow 100% foreign retail only with PHP 25 million paid-up capital, smaller retail enterprises capped at 40% foreign, domestic-market enterprises need a minimum capital. A small cafe or consultancy therefore normally needs a partner or large capital. Tier C",
-     "tier": "C"
+     "source": "Gulf News 'Philippine foreign ownership rules updated' https://gulfnews.com/business/philippine-foreign-ownership-rules-updated-what-it-means-for-global-investors-1.500510016 (fetched 2026-12): retail below PHP 25 million paid-up capital and micro and small domestic market enterprises below USD 200,000 are capped at 40% foreign equity, so an ordinary small business needs a partner",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -41212,8 +41356,8 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Philippine nationality law' (fetched 2026-12) does not say whether naturalised foreigners keep their nationality; the naturalisation oath requires renouncing allegiance to other states (general knowledge, to verify), dual citizenship law covers only former Filipinos. Tier C",
-     "tier": "C"
+     "source": "Wikipedia 'Oath of Allegiance (Philippines)' https://en.wikipedia.org/wiki/Oath_of_Allegiance_(Philippines) (fetched 2026-12): the oath of naturalised aliens under the Revised Naturalization Law (CA 473) renounces all other allegiance; the 2003 dual citizenship law (RA 9225) covers only former Filipinos. refworld.org and pcw.gov.ph copies of CA 473 returned 403",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -41224,8 +41368,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search excerpts only (aseanbriefing.com timed out twice, PwC 403): foreigners cannot own land, condominium units allowed while foreign ownership of the project is at most 40%. Tier C",
-     "tier": "C"
+     "source": "ASEAN Briefing 'Foreign ownership rules in the Philippines' https://www.aseanbriefing.com/news/foreign-ownership-rules-in-the-philippines-whats-allowed-and-restricted/ (fetched 2026-12): foreigners cannot own land (long leases only) and may own condominium units while foreign equity in the building is at most 40%",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -41330,6 +41474,33 @@
        "excluded_nationalities": []
       },
       {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 30000,
+       "min_investment_usd": null,
+       "min_age": 50,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 800,
+       "min_funds_usd": 25000,
+       "min_investment_usd": null,
+       "min_age": 40,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 50000,
+       "min_investment_usd": null,
+       "min_age": 40,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "digital_nomad",
        "min_income_usd_month": 2000,
        "min_funds_usd": null,
@@ -41343,7 +41514,7 @@
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": 75000,
-       "min_age": null,
+       "min_age": 21,
        "leads_to_pr": false,
        "excluded_nationalities": []
       },
@@ -41367,8 +41538,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "PRA 'SRRV' page https://www.pra.gov.ph/srrvisa (official, fetched 2026-12) and Gulf News 'Philippines opens Digital Nomad Visa' (fetched 2026-12); rate 64.22 PHP per USD (x-rates 2026-12-22). retirement: SRRV Classic, age 40+, deposit USD 15,000 for age 50+ with a lifetime pension of at least USD 800 a month (USD 25,000 at 40 to 49, USD 30,000 at 50+ without pension, USD 50,000 at 40 to 49 without), indefinite while the deposit stays, not stored as PR. digital_nomad: EO 86 visa, foreign income USD 24,000 a year = USD 2,000 a month, age 18+, 12 months renewable once, no PR; one guide (Nov 2026) says the DFA portal had not yet published the rules, so status disputed. investor: Special Investor's Resident Visa, USD 75,000 (general knowledge, not read). work_permit: 9(g) work visa and study visa exist (not read), thresholds null, no PR. Absent: self_employed (no freelance visa found), passive_income (SRRV non-pensioner deposit stored under retirement tier), job_seeker (none found). Tier C because investor, work and study were not read",
-     "tier": "C"
+     "source": "retirement: PRA 'SRRV' page https://www.pra.gov.ph/srrvisa (official, fetched 2026-12), SRRV Classic, age 40+, indefinite while the deposit stays, not stored as PR: pensioners (lifetime pension at least USD 800 a month single) deposit USD 15,000 from age 50 or USD 25,000 at 40 to 49, non-pensioners USD 30,000 from 50 or USD 50,000 at 40 to 49, four entries. digital_nomad: EO 86 https://lawphil.net/executive/execord/eo2025/eo_86_2025.html (fetched 2026-12): age 18+, remote work, only nationals of countries that offer a digital nomad visa to Filipinos and where the Philippines has a foreign service post (list not published, so no exclusions are stored), no amount in the order; Gulf News 'Philippines opens Digital Nomad Visa' (fetched 2026-12) reports foreign income of USD 24,000 a year (USD 2,000 a month), stored; 12 months renewable once, no PR. investor: emerhub.com 'Special Investor's Resident Visa' (fetched 2026-12): at least USD 75,000 in shares of an eligible company, age 21+, indefinite while kept, not PR. work_permit: 9(g) work visa and study visa exist (not read), thresholds null, no PR. Absent: self_employed (no freelance visa found), passive_income (the SRRV is a retiree visa, non-pension income is covered by its deposit tier), job_seeker (none found)",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -42036,7 +42207,7 @@
     "collapsed_services": {
      "value": false,
      "date": "2026-12",
-     "source": "Tier C: judgment from the absence of West Bank outage reports. OCHA 'Humanitarian situation report 26 November 2026' (fetched 2026-12): West Bank power and water problems are local, for example Al Mas'udiya (Nablus) without electricity over 2 months after settler damage and a well in Bidya (Salfit) disabled, with no Ramallah or West Bank wide outage, hospital closure or grid failure reported; the rubric tests the capital, Ramallah (administrative seat), so false. Gaza is collapsed: OCHA Gaza Reported Impact Snapshot 2026-12-16 (search excerpt) and the same report: 20 of 47 hospital generators past maintenance (43%), 76% of medical imaging equipment lost, water trucks cut from 500 to 150, 90% of energy infrastructure destroyed. No page states Ramallah hospital status, so the false rests on absence of reports",
+     "source": "Tier C: judgment from the absence of West Bank outage reports. OCHA 'Humanitarian situation report 26 November 2026' (fetched 2026-12): West Bank power and water problems are local, for example Al Mas'udiya (Nablus) without electricity over 2 months after settler damage and a well in Bidya (Salfit) disabled, with no Ramallah or West Bank wide outage, hospital closure or grid failure reported; the rubric tests the capital, Ramallah (administrative seat), so false. Gaza is collapsed: OCHA Gaza Reported Impact Snapshot 2026-12-16 (search excerpt) and the same report: 20 of 47 hospital generators past maintenance (43%), 76% of medical imaging equipment lost, water trucks cut from 500 to 150, 90% of energy infrastructure destroyed. No page states Ramallah hospital status, so the false rests on absence of reports. Legs judged: power and water in Ramallah",
      "tier": "C"
     },
     "conflict_risk": {
@@ -43304,7 +43475,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -43315,10 +43486,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": 10027,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Wego, Qatar Living and Fragomen (2026-02-05) (all fetched 2026-12) and a Business Today (2026-02-05) search summary: property residence from QAR 730,000 (USD 200,500 at 3.64), renewable temporary permit, owner must spend 90 days a year in Qatar; QAR 3.65 million gives PR-type privileges; one report says the PR card route needs about USD 1 million in property plus Arabic. Long-term permits for executives (QAR 50,000 or 80,000 a month) and entrepreneurs (QAR 36,500 balance), not PR; PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), self-employed (none found), job seeker (none found)",
+     "source": "Wego, Qatar Living and Fragomen (2026-02-05) (all fetched 2026-12) and a Business Today (2026-02-05) search summary: property residence from QAR 730,000 (USD 200,500 at 3.64), renewable temporary permit, owner must spend 90 days a year in Qatar; QAR 3.65 million gives PR-type privileges; one report says the PR card route needs about USD 1 million in property plus Arabic. Fragomen 'Qatar long-term residence permit for executives and entrepreneurs' (fetched 2026-12): 10-year residence permits (announced 2026-02), not PR. Executives need a Qatar employment contract (salary QAR 50,000 or 80,000 a month) and existing residency; entrepreneurs need nomination by an approved Qatar business incubator and a bank balance of QAR 36,500 kept for 3 months (USD 10,027 at 3.64), stored as self_employed. PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), freelance visa (none; only the incubator-backed entrepreneur permit), job seeker (none found). Rate 1 USD=QAR 3.64 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). work_permit leads_to_pr False to match pr_path (the PR card can be revoked if income is lost)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -44562,7 +44742,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "MISA licences allow 100% foreign-owned companies in most sectors (general knowledge). Tier C, pages that failed: the Saudi property and company search returned no page on company ownership percentages, gtlaw and trowers pages (fetched) cover property, the MISA ownership page was not fetched",
+     "source": "Tier C: MISA registration allows 100% foreign ownership in most sectors (general knowledge and a search excerpt, not a page read). Pages that failed: whitecase.com 'Saudi Arabia new foreign investment rules' (403) and clydeco.com 'KSA investment law implementing regulations' (fetched, silent on ownership caps, mentions an excluded activities list)",
      "tier": "C"
     },
     "climate": {
@@ -44736,7 +44916,25 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 106700,
+       "min_investment_usd": 1066700,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 1866700,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "self_employed",
+       "min_income_usd_month": null,
+       "min_funds_usd": 106700,
+       "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -44744,7 +44942,16 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 213000,
+       "min_funds_usd": 26700,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": 213300,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -44770,7 +44977,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Centuro Global (read 2026-12), 4,000 SAR fee products: Real Estate Owner needs a residential property of SAR 4,000,000 (USD 1,066,700 at 3.75), Investor SAR 7,000,000 for direct permanent residence, Entrepreneur category 1 SAR 400,000 (USD 106,700, 5 years renewable once, lowest investor figure used) and category 2 SAR 15,000,000 permanent, Special Talent on salary bars from SAR 14,000 a month, Unlimited Duration SAR 800,000 (USD 213,000) permanent, Limited Duration SAR 100,000 a year (USD 26,700) renewable. Employer-sponsored work permits and study visas exist, amounts not read. No retirement or digital nomad visa found. Absent: digital nomad, retirement, job seeker (none found), self-employed (no freelance visa for foreigners found)",
+     "source": "Centuro Global 'Saudi Premium Residency' https://www.centuroglobal.com/article/saudi-premium-residency/ (fetched 2026-12); rate 1 USD=SAR 3.75 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: Real Estate Owner needs a residential property of at least SAR 4,000,000 (USD 1,066,700), tied to the property, not PR; Investor residency needs SAR 7,000,000 (USD 1,866,700) of capital and 10 jobs within two years and is direct permanent residency (Entrepreneur category 2: SAR 15,000,000, permanent). self_employed: Entrepreneur category 1, licence, at least SAR 400,000 (USD 106,700) invested by an accredited entity, a recommendation letter and 20% ownership, 5 years renewable once, not PR. passive_income: Limited Duration SAR 100,000 a year (USD 26,700) renewable, or Unlimited Duration SAR 800,000 once (USD 213,300) permanent; both ask proof of financial capability (no amount) and are open to any foreigner, so they are the only routes for a person living on their own means. work_permit: employer sponsored work visas; Special Talent residency (salary from SAR 14,000 a month with other conditions) allows permanent residency after 30 months. study: visas exist, amounts not read. All products carry a SAR 4,000 fee except Limited and Unlimited. Absent: digital_nomad, retirement, job_seeker (none found on the page)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -45983,8 +46190,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "No page read on company ownership (ACRA page 404). Foreigners may own 100% of a Singapore company with one locally resident director (general knowledge, to verify)",
-     "tier": "C"
+     "source": "ASEAN Briefing 'Singapore foreign ownership rules' https://www.aseanbriefing.com/doing-business-guide/singapore/company-establishment/singapore-foreign-ownership-rules (fetched 2026-12): a private limited company can generally be fully owned by one foreign shareholder, no local partner; it needs one director ordinarily resident in Singapore (a nominee director service is allowed); regulated sectors have lower limits",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -46163,7 +46370,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 4306,
+       "min_income_usd_month": 4304,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -46173,7 +46380,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 76857,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -46183,7 +46390,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 7688000,
+       "min_investment_usd": 7685671,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -46199,8 +46406,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1.3007 SGD per USD (x-rates 2026-12-22). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,306, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR, amounts not on the EDB page fetched; stored S$10 million = USD 7,688,000 from general knowledge, to verify. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,882) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; only the funding option has an amount, so no mandatory threshold is stored (null). The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found). Tier C because the investor amount is not from a read page and several types were not read",
-     "tier": "C"
+     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1 EUR=SGD 1.3909=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,304, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR; EDB 'Changes to Global Investor Programme' (official, fetched 2026-12, from 2023-03-15): Option A at least S$10 million invested in a Singapore business (USD 7,685,671), Option B S$25 million in a select fund, needs a business track record. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,857) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; the funding option is the only published amount, so S$100,000 (USD 76,857, raised from investors, not own savings) is stored. The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found). Tier B",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -50204,7 +50411,7 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Conflict, no page settles it: Wikipedia 'Thai nationality law' (fetched 2026-12) says a general naturalisation applicant must make a declaration of intent to renounce previous citizenship (Section 10, 1965 Act; UK government pack cited in search excerpts says the same, the gov.uk page fetched did not address it); law-firm and forum excerpts say Thailand tolerates dual nationality in practice. Wikipedia 'Thai nationality law' (conflicting: a declaration of intent to renounce is asked, but naturalised persons usually keep both) and Expatica 'Does Thailand allow dual citizenship' (fetched 2026-12, says it depends on Thai practice and the home country); no official or law firm page found, so tier C",
+     "source": "Conflict, no page settles it: Wikipedia 'Thai nationality law' (fetched 2026-12) says a general naturalisation applicant must make a declaration of intent to renounce previous citizenship (Section 10, 1965 Act; UK government pack cited in search excerpts says the same, the gov.uk page fetched did not address it); law-firm and forum excerpts say Thailand tolerates dual nationality in practice. Wikipedia 'Thai nationality law' (conflicting: a declaration of intent to renounce is asked, but naturalised persons usually keep both) and Expatica 'Does Thailand allow dual citizenship' (fetched 2026-12, says it depends on Thai practice and the home country); no official or law firm page found, so tier C. aseannow.com (fetched 2026-12): the Interior Minister revoked a naturalised man's citizenship on 2026-10-01 for travelling on a former passport and not declaring another nationality, and says naturalised Thais may otherwise keep a passport their home country allows; khaosodenglish.com report of the same failed (403)",
      "tier": "C"
     },
     "foreign_job_openness": {
@@ -50310,7 +50517,7 @@
       {
        "type": "digital_nomad",
        "min_income_usd_month": null,
-       "min_funds_usd": 14659,
+       "min_funds_usd": 14665,
        "min_investment_usd": null,
        "min_age": 20,
        "leads_to_pr": false,
@@ -50319,7 +50526,16 @@
       {
        "type": "retirement",
        "min_income_usd_month": null,
-       "min_funds_usd": 23454,
+       "min_funds_usd": 23464,
+       "min_investment_usd": null,
+       "min_age": 50,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1906,
+       "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": 50,
        "leads_to_pr": false,
@@ -50329,7 +50545,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 26386,
+       "min_investment_usd": 26397,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -50354,7 +50570,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "The Thaiger visa pages 'LTR', 'DTV', 'Retirement visa', 'Thailand Privilege' and the 'Visas' index (all fetched 2026-12); rate 34.11 THB per USD (x-rates 2026-12-22). digital_nomad: DTV, THB 500,000 savings = USD 14,659, age 20+, 5 years, remote work only, no PR (income stored null, funds stored for reference; the gate checks income only). retirement: age 50+, THB 800,000 in a Thai bank = USD 23,454, or THB 65,000 a month = USD 1,906 (stored as funds; income alternative is cheaper per month), 1-year extensions, not a PR category (PR categories are employment, family, investment). investor: Thailand Privilege membership, Gold THB 900,000 = USD 26,386 for 5 years (Bronze THB 650,000 closes 2026-12-31), no work rights; also LTR wealthy global citizen USD 1,000,000 assets with USD 500,000 invested, 10-year visa which the Thaiger says is not PR. LTR wealthy pensioner (50+, USD 80,000 a year) and remote professional (USD 80,000 a year) exist but are dearer than DTV or retirement, so not stored separately. work_permit: Non-B visa plus work permit, leads to PR after 3 years. study: ED visa for degrees, Thai or Muay Thai, no threshold, no PR. Absent: self_employed (no separate freelance visa, DTV is the named route), job_seeker (the Thaiger visa index lists none). Official BOI, MFA and immigration pages were not fetched, so tier B",
+     "source": "The Thaiger visa pages 'LTR', 'DTV', 'Retirement visa', 'Thailand Privilege' and the 'Visas' index (all fetched 2026-12); rate 1 EUR=THB 36.448=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). digital_nomad: DTV, THB 500,000 savings = USD 14,665, age 20+, 5 years, remote work only, no PR (income stored null, funds stored for reference; the gate checks income only). retirement: age 50+, THB 800,000 in a Thai bank = USD 23,464, or THB 65,000 a month = USD 1,906 (alternatives, so stored as two entries), 1-year extensions, not a PR category (PR categories are employment, family, investment). investor: Thailand Privilege membership, Gold THB 900,000 = USD 26,397 for 5 years (Bronze THB 650,000 closes 2026-12-31), no work rights; also LTR wealthy global citizen USD 1,000,000 assets with USD 500,000 invested, 10-year visa which the Thaiger says is not PR. LTR wealthy pensioner (50+, USD 80,000 a year) and remote professional (USD 80,000 a year) exist but are dearer than DTV or retirement, so not stored separately. work_permit: Non-B visa plus work permit, leads to PR after 3 years. study: ED visa for degrees, Thai or Muay Thai, no threshold, no PR. Absent: self_employed (no separate freelance visa, DTV is the named route), job_seeker (the Thaiger visa index lists none). Official BOI, MFA and immigration pages were not fetched, so tier B",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -50612,7 +50828,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -50626,7 +50842,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rivermate 'Tajikistan work permits and visas' (fetched 2026-12): work permit up to 1 year from the Ministry of Labor plus a Category M work visa, employer needs a general licence. Imidaily Central Asia guide (fetched 2026-12): Tajikistan has no investor route at all. An investor category of up to 3 years appears in a search excerpt only, not stored. Study permits exist (not read). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker, investor (no page read lists them). Tier C because the migration-service pages were not read",
+     "source": "Rivermate 'Tajikistan work permits and visas' (fetched 2026-12): work permit up to 1 year from the Ministry of Labor plus a Category M work visa, employer needs a general licence. Imidaily Central Asia guide (fetched 2026-12): Tajikistan has no investor route at all. An investor category of up to 3 years appears in a search excerpt only, not stored. Study permits exist (not read). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker, investor (no page read lists them). Tier C because the migration-service pages were not read. work_permit leads_to_pr True on the same search excerpt as pr_path (long-term legal residence, tier C)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -51079,10 +51295,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 7,
+     "value": 9,
      "date": "2026-12",
-     "source": "Wikipedia 'Turkmenistani nationality law' (fetched 2026-12): 7 years of permanent residence, language, lawful livelihood, oath; Imidaily agrees (7 consecutive years of permanent residence)",
-     "tier": "B"
+     "source": "Wikipedia 'Turkmenistani nationality law' (fetched 2026-12): 7 years of permanent residence, language, lawful livelihood, oath; Imidaily agrees (7 consecutive years of permanent residence). Total 9 from arrival: 2 years to permanent residence (pr_years, tier C) plus 7 years as a permanent resident",
+     "tier": "C"
     },
     "political_stability_pct": {
      "value": 69.7,
@@ -51420,10 +51636,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "visaatlas.org Tunisia retiree card (reviewed 2026-12-06, read 2026-12): retiree residence needs proof of regular pension transfer, no amount or age, up to 1 year, no PR; IMI Daily Tunisia investor residence card (search summary): 5-year card on declaration of investment filed with the Central Bank, no minimum published; Rio Times and expat.com (summaries): no digital nomad visa, work permits only when no Tunisian counterpart exists. Study permits exist. Absent: digital nomad, passive income (retiree route covers it), self-employed (none found), job seeker (none found). No amount found (the visaatlas retiree page has none), so tier C",
+     "source": "visaatlas.org Tunisia retiree card (reviewed 2026-12-06, read 2026-12): retiree residence needs proof of regular pension transfer, no amount or age, up to 1 year, no PR; IMI Daily Tunisia investor residence card (search summary): 5-year card on declaration of investment filed with the Central Bank, no minimum published; Rio Times and expat.com (summaries): no digital nomad visa, work permits only when no Tunisian counterpart exists. Study permits exist. Absent: digital nomad, self-employed (none found), job seeker (none found). No amount found (the visaatlas retiree page has none), so tier C. A search in 2026-12 again found no published minimum for the retiree card (pension or any other regular income, so stored also as passive_income) or for the investor card (imidaily.com summary: no minimum investment)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -51790,8 +52015,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge: Turkish company law allows 100% foreign ownership in an Anonim or Limited company under the 2003 Foreign Direct Investment Law. Tier C, pages that failed: no company ownership page fetched (the Turkey naturalisation search returned asylumineurope and a Deloitte 2023 immigration pdf only; the invest.gov.tr pages fetched cover residence and property only)",
-     "tier": "C"
+     "source": "invest.gov.tr 'Establishing a business' https://www.invest.gov.tr/en/investmentguide/pages/establishing-a-business.aspx (Investment Office, official, fetched 2026-12): international investors may set up any company form on the same terms as local investors, with no restriction on the nationality of shareholders except in sectors such as broadcasting, maritime and civil aviation",
+     "tier": "A"
     },
     "climate": {
      "value": [
@@ -51921,7 +52146,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Turkish nationality law' (fetched 2026-12): uninterrupted 5 years, not guaranteed",
+     "source": "Wikipedia 'Turkish nationality law' (fetched 2026-12): uninterrupted 5 years, not guaranteed. Total 5 from arrival: the 5 uninterrupted years are on any lawful residence, no long term (8 year) permit is needed first",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -51968,22 +52193,176 @@
        "min_investment_usd": null,
        "min_age": 21,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AD",
+        "AE",
+        "AF",
+        "AG",
+        "AL",
+        "AM",
+        "AO",
+        "AR",
+        "AU",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BN",
+        "BO",
+        "BR",
+        "BS",
+        "BT",
+        "BW",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CI",
+        "CL",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "CY",
+        "DJ",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GT",
+        "GW",
+        "GY",
+        "HK",
+        "HN",
+        "HT",
+        "ID",
+        "IL",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "JP",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KR",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LC",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MC",
+        "MD",
+        "ME",
+        "MG",
+        "MH",
+        "MK",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MU",
+        "MV",
+        "MW",
+        "MX",
+        "MY",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NI",
+        "NP",
+        "NR",
+        "NZ",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "PW",
+        "PY",
+        "QA",
+        "RS",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SG",
+        "SL",
+        "SM",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TT",
+        "TV",
+        "TW",
+        "TZ",
+        "UG",
+        "UY",
+        "UZ",
+        "VA",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "XK",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
       },
       {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": 150000,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -52017,8 +52396,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "CMS Law 'Türkiye opens a new door for foreign investors' (Presidential Decision 11994, gazetted 2026-11-18, read 2026-12): investor residence permit USD 150,000 for 3 years or USD 200,000 for 5 years in deposits, bonds, funds or private pensions (not property), held at least half the term, no work right, does not count toward citizenship by investment, may not count toward naturalisation (store USD 150,000 at 1.0). Property route: home worth USD 200,000 gives a renewable short-term permit (propertyturkey, restproperty, read 2026-12) and USD 400,000 property held 3 years gives citizenship (Global Citizen Solutions 2026), not a residence route. visaatlas.org Turkey digital nomad (reviewed 2026-12): certificate with USD 3,000 a month (USD 36,000 a year), degree, age 21 to 55, foreign employer or clients, 36 listed nationalities, then a short-term permit of up to 2 years, no PR. Closed neighbourhoods: Rustourism and Terra (2026-06) say Alanya areas Mahmutlar, Kestel, Avsallar and Kargicak reopened for property residence permits, no nationwide list read. Short-term 'independent means' permit exists (IMI Daily), amount tied to minimum wage not read, so tier B overall. Work and study permits exist. Absent: retirement (covered by the short-term permit), job seeker (none found). invest.gov.tr (fetched) lists USD 400,000 real estate for a 5-year investor permit, an older rule superseded for the USD 150,000 route by Presidential Decision 11994 (CMS, fetched)",
-     "tier": "B"
+     "source": "investor: CMS Law 'Türkiye opens a new door for foreign investors' (Presidential Decision 11994, gazetted 2026-11-18, read 2026-12; search summaries of IMI Daily and others agree): residence permit for USD 150,000 held 3 years or USD 200,000 for 5 years in deposits, government bonds, funds or private pensions, not property, no work right, does not lead to citizenship by investment (store USD 150,000). Property: Legal500 'Important updates: obtaining certain residence permits becomes more challenging in Türkiye' (fetched 2026-12): owners who live in a residential property worth at least USD 200,000 outside restricted districts may get a short-term permit; dearer than the investor permit, so not a separate entry. invest.gov.tr (fetched 2026-12) lists a 5-year investor permit at USD 400,000 property or USD 500,000 otherwise. digital_nomad: GoTürkiye digital nomad platform https://goturkiye.com/digitalnomads/application-requirements-for-digital-nomad-visa-and-short-term-residence (official, fetched 2026-12): monthly income USD 3,000 (USD 36,000 a year), age 21 to 55, university degree, only nationals of the 36 countries on the list (all others excluded), then a short-term permit, no PR. self_employed: csgb.gov.tr 'Work permit types' (official, fetched 2026-12): independent work permit, discretionary, judged on education, experience and investment, no amount published, so null. passive_income and retirement: no permit for passive income. The same Legal500 page says the touristic short-term permit (about USD 6,500 of liquid funds, pension counts) is mostly refused on first application since 2023, so not stored. work_permit and study permits exist, amounts not read. Absent: job_seeker (none found)",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -52616,8 +52995,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "No page found on foreign ownership caps. Foreign investors may own 100% in most sectors outside the MOEA negative list (general knowledge, to verify); Ecovis page (fetched 2026-12) says nothing on company ownership",
-     "tier": "C"
+     "source": "JETRO 'Taiwan: rules on foreign capital' https://www.jetro.go.jp/world/asia/tw/invest_02.html (fetched 2026-12): the Company Act and foreign investment statute set no shareholding cap, 100% foreign ownership is possible with prior investment approval, except listed sectors (broadcasting, telecoms, aviation, power distribution and others)",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -52742,16 +53121,289 @@
      "value": [
       {
        "type": "digital_nomad",
+       "min_income_usd_month": 3333,
+       "min_funds_usd": 10000,
+       "min_investment_usd": null,
+       "min_age": 30,
+       "leads_to_pr": false,
+       "excluded_nationalities": [
+        "AE",
+        "AF",
+        "AG",
+        "AM",
+        "AO",
+        "AR",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BO",
+        "BR",
+        "BS",
+        "BT",
+        "BW",
+        "BY",
+        "CD",
+        "CF",
+        "CG",
+        "CI",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "DJ",
+        "DM",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GW",
+        "GY",
+        "HK",
+        "ID",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KP",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MD",
+        "ME",
+        "MG",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MU",
+        "MV",
+        "MW",
+        "MX",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NP",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PK",
+        "PS",
+        "QA",
+        "RS",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SL",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "TD",
+        "TG",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TR",
+        "TT",
+        "TZ",
+        "UA",
+        "UG",
+        "UY",
+        "UZ",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
+      },
+      {
+       "type": "digital_nomad",
        "min_income_usd_month": 1667,
        "min_funds_usd": 10000,
        "min_investment_usd": null,
        "min_age": 20,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AE",
+        "AF",
+        "AG",
+        "AM",
+        "AO",
+        "AR",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BO",
+        "BR",
+        "BS",
+        "BT",
+        "BW",
+        "BY",
+        "CD",
+        "CF",
+        "CG",
+        "CI",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "DJ",
+        "DM",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GW",
+        "GY",
+        "HK",
+        "ID",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KP",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MD",
+        "ME",
+        "MG",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MU",
+        "MV",
+        "MW",
+        "MX",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NP",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PK",
+        "PS",
+        "QA",
+        "RS",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SL",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "TD",
+        "TG",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TR",
+        "TT",
+        "TZ",
+        "UA",
+        "UG",
+        "UY",
+        "UZ",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
       },
       {
        "type": "self_employed",
-       "min_income_usd_month": 4829,
+       "min_income_usd_month": 4843,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -52762,7 +53414,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 200000,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -52787,8 +53439,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "evisa-card.com 'Taiwan expat guide 2026' and asiavisaguide.com 'Taiwan Gold Card' (both fetched 2026-12); rate 33.13 TWD per USD (x-rates 2026-12-22). digital_nomad: visitor visa 6 months extendable to 2 years since 2026-01, income USD 40,000 a year for age 30+ or USD 20,000 for ages 20 to 29 (stored lowest, USD 1,667 a month), average savings USD 10,000 over 6 months, no ARC, no PR (single commercial page). self_employed: Employment Gold Card, salary NT$160,000 a month gross = USD 4,829 (judged on tax documents), 1 to 3 years, open work permit, can start a company, no age limit, counts toward PR (3 years, or 1 year at NT$6 million a year). work_permit: employer-sponsored permit via the WDA, salary at least NT$47,971 for the job, counts toward the 5 years for APRC. investor: an investment residence exists but its NT$ amount was not found, stored null. study: student visa exists, not read. Absent: retirement and passive_income (evisa-card says there is no retirement visa), job_seeker (none found). Tier C because the investor threshold is unknown and the NDC Gold Card page and NIA pages were not read",
-     "tier": "C"
+     "source": "digital_nomad: BOCA digital nomad visitor visa https://www.boca.gov.tw/cp-158-7718-c0382-2.html (official, fetched 2026-12): only nationals of visa exempt countries (others excluded, from data/visa-matrix.csv), annual salary in one of the last two years at least USD 40,000 from age 30 (USD 3,333 a month) or USD 20,000 at 20 to 29 (USD 1,667), or a digital nomad visa of another country, and a 6 month average balance of USD 10,000; two entries because the data cannot hold the age ceiling; no residence card, no PR. investor: BOCA resident visa for investment https://www.boca.gov.tw/cp-166-278-9b20e-2.html (official, fetched 2026-12): at least USD 200,000 invested with approval of the competent authority. self_employed: Employment Gold Card (asiavisaguide.com, fetched 2026-12): salary NT$160,000 a month gross (USD 4,843 at 33.037308 TWD per USD, x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22) or other field criteria, open work permit, counts toward APRC. The entrepreneur visa needs about NT$2 million of venture funding or an incubator (search summaries only, not stored). work_permit: employer-sponsored permit via the WDA, salary at least NT$47,971, counts toward the 5 years for APRC. study: student visa exists, not read. Absent: retirement and passive_income (evisa-card.com, fetched 2026-12, says there is no retirement visa), job_seeker (none found)",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -54452,7 +55104,7 @@
     "pr_years": {
      "value": 0,
      "date": "2026-12",
-     "source": "Armenian-lawyer.com 'Residency by investment or entrepreneurship in Uzbekistan' and Imidaily Central Asia guide (fetched 2026-12): buying new residential property worth USD 100,000 to 300,000 (by region) gives a permanent residence permit directly, limited to citizens of designated countries (decree UP-5611, 111 countries). Renewal conditions not stated, so tier B and treated as granted directly",
+     "source": "Armenian-lawyer.com 'Residency by investment or entrepreneurship in Uzbekistan' and Imidaily Central Asia guide (fetched 2026-12): buying new residential property worth USD 100,000 to 300,000 (by region) gives a permanent residence permit directly, limited to citizens of designated countries (decree UP-5611, 111 countries). Renewal conditions not stated, so tier B and treated as granted directly. No ordinary path by years of residence: gendermadad.adliya.uz (Justice Ministry help site, fetched 2026-12) lists only categories (home owners, relatives, spouses, invited specialists, former residents, real estate buyers of listed countries), so 0 stands for the narrow direct route",
      "tier": "B"
     },
     "religion_shares": {
@@ -55282,8 +55934,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "No page read on company ownership (Legal500 404). Foreign investors may form 100% foreign-owned companies in most sectors outside the conditional list (general knowledge, to verify); asialongstay.com (fetched 2026-12) says investor TRC needs VND 3 billion of paid-in capital",
-     "tier": "C"
+     "source": "LuatVietnam 'Market access restrictions for foreign investors in Vietnam' https://luatvietnam.vn/legal-news/market-access-restrictions-for-foreign-investors-in-vietnam-4729-108280-article.html (fetched 2026-12): negative list approach, sectors not listed (Appendix I of Decree 96/2026, conditional list of the 2025 Investment Law) get the same conditions as domestic investors, so full foreign ownership is possible in principle; restaurants and consultancies are not named",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -55343,10 +55995,10 @@
      "data_year": 2024
     },
     "dual_citizenship": {
-     "value": "no",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Wikipedia 'Vietnamese nationality law' (fetched 2026-12) says Vietnam does not prohibit citizens holding another nationality, but naturalised foreigners are normally required to renounce theirs unless the President permits (general knowledge, to verify). No page read on the foreigner rule, so tier C",
-     "tier": "C"
+     "source": "Duane Morris 'Notable changes in Law on Vietnamese Nationality (amended)' https://blogs.duanemorris.com/vietnam/2025/07/03/vietnam-legal-alert-notable-changes-in-law-on-vietnamese-nationality-amended/ (law firm, fetched 2026-12, Law 79/2025/QH15 in force 2025-07-01): foreign nationality may be kept only by those with a Vietnamese spouse, child, parent or grandparent, people of special merit and some minors, with approval; others are expected to give it up",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -55402,8 +56054,8 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Search excerpt of migrationprotect.com (not fetched) lists 5 years lawful residence plus Vietnamese language and self-sufficiency; Wikipedia 'Vietnamese nationality law' (fetched 2026-12) says nothing on residence years. No official page read, so tier C, and grants to ordinary foreigners may be near nil",
-     "tier": "C"
+     "source": "Duane Morris 'Notable changes in Law on Vietnamese Nationality (amended)' https://blogs.duanemorris.com/vietnam/2025/07/03/vietnam-legal-alert-notable-changes-in-law-on-vietnamese-nationality-amended/ (law firm, fetched 2026-12, Law 79/2025/QH15 in force 2025-07-01): foreigners generally need at least 5 years of residence, Vietnamese language and means of support; spouses and relatives of citizens and contributors are exempt. Grants to ordinary foreigners are few",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 67.7,
@@ -55448,7 +56100,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 120000,
+       "min_investment_usd": 115218,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -55473,7 +56125,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "asialongstay.com 'Vietnam long-stay visa and TRC options (2026)' and Apolat Legal PR page (fetched 2026-12); rate about 25,000 VND per USD (the page's own conversion, x-rates did not list VND). investor: ĐT3 TRC for VND 3 billion to under 50 billion of paid-in charter capital = USD 120,000, TRC up to 3 years (ĐT2 VND 50 billion, 5 years; ĐT1 VND 100 billion, 10 years); ĐT4 under VND 3 billion gets only a 12-month visa; no PR. work_permit: LĐ TRC up to 2 years with a Vietnamese employer sponsor and work permit, no PR. study: student visa not covered by the page, thresholds null. Absent: digital_nomad and retirement (the page says Vietnam has neither), passive_income, self_employed, job_seeker (none on the page)",
+     "source": "asialongstay.com 'Vietnam long-stay visa and TRC options (2026)' and Apolat Legal PR page (fetched 2026-12); rate 1 USD=VND 26,037.5 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-vnd-rate, fetched 2026-12-23). investor: ĐT3 TRC for VND 3 billion to under 50 billion of paid-in charter capital = USD 115,218, TRC up to 3 years (ĐT2 VND 50 billion, 5 years; ĐT1 VND 100 billion, 10 years); ĐT4 under VND 3 billion gets only a 12-month visa; no PR. work_permit: LĐ TRC up to 2 years with a Vietnamese employer sponsor and work permit, no PR. study: student visa not covered by the page, thresholds null. Absent: digital_nomad and retirement (the page says Vietnam has neither), passive_income, self_employed, job_seeker (none on the page)",
      "tier": "B"
     },
     "sanctions_daily_life": {
