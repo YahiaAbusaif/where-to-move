@@ -108,6 +108,66 @@ class WorldBankTests(unittest.TestCase):
         self.assertIn("data year 2025", f["source"])
         self.assertIsNone(self.one({"PA.NUS.PRVT.PP": {"AAA": {2025: 1.0}}}, "cost_single_usd"))
 
+    def cost(self, ppp, fx, level=None, gdp_year=2025):
+        series = {"PA.NUS.PRVT.PP": {"AAA": {2025: ppp}}, "PA.NUS.FCRF": {"AAA": {2025: fx}}}
+        if level is not None:
+            series["NY.GDP.PCAP.CD"] = {"AAA": {gdp_year: 40000 * level}}
+            series["NY.GDP.PCAP.PP.CD"] = {"AAA": {gdp_year: 40000}}
+        return self.one(series, "cost_single_usd")
+
+    def test_cost_in_mismatched_units_uses_gdp_price_level(self):
+        f = self.cost(0.4146, 1.7352, 0.457)
+        self.assertAlmostEqual(f["value"], 1143, delta=1)
+        self.assertEqual((f["tier"], f["data_year"]), ("C", 2025))
+        self.assertIn("NY.GDP.PCAP.CD", f["source"])
+        self.assertIn("NY.GDP.PCAP.PP.CD", f["source"])
+        self.assertIn("do not match", f["source"])
+
+    def test_cost_far_above_gdp_price_level_uses_gdp(self):
+        self.assertEqual(self.cost(7.9, 10.0, 0.1)["value"], 250)
+
+    def test_cost_close_to_gdp_price_level_is_kept(self):
+        f = self.cost(0.55, 1.0, 0.5)
+        self.assertEqual(f, self.cost(0.55, 1.0))
+        self.assertNotIn("NY.GDP", f["source"])
+
+    def test_cost_without_gdp_for_that_year_is_unchanged(self):
+        self.assertEqual(self.cost(0.4146, 1.7352)["value"], 597)
+        self.assertEqual(self.cost(0.4146, 1.7352, 0.457, gdp_year=2024)["value"], 597)
+
+    def test_minimum_cost_applies_to_the_stored_value(self):
+        self.assertEqual(self.cost(0.01, 1.0, 0.5)["value"], 1250)
+        self.assertIsNone(self.cost(0.5, 1.0, 0.01))
+
+    def test_gdp_indicators_are_fetched(self):
+        _, urls, _, _ = self.run_main({2025: 1.0})
+        for code in ("NY.GDP.PCAP.CD", "NY.GDP.PCAP.PP.CD"):
+            self.assertTrue(any(f"/indicator/{code}?" in u for u in urls), code)
+
+    def test_malformed_first_page_raises(self):
+        for payload in ([], [{"pages": 1}], [None, []], [{"pages": 1}, [], []]):
+            with self.assertRaises(RuntimeError, msg=payload) as ctx:
+                wb.fetch_pages("u", get=lambda url: payload)
+            self.assertIn("(u)", str(ctx.exception))
+
+    def test_empty_first_page_is_valid(self):
+        for rows in ([], None):
+            self.assertEqual(wb.fetch_pages("u", get=lambda url: [{"pages": 0}, rows])[1], [])
+
+    def test_promised_page_without_rows_raises(self):
+        first = [{"pages": 2}, [{"countryiso3code": "AAA", "date": "2023", "value": 1.0}]]
+        for later in ([], [{"pages": 2}], [{"pages": 2}, []], [{"pages": 2}, None]):
+            pages = {"u": first, "u&page=2": later}
+            with self.assertRaises(RuntimeError, msg=later) as ctx:
+                wb.fetch_pages("u", get=pages.__getitem__)
+            self.assertIn("u&page=2", str(ctx.exception))
+
+    def test_empty_country_list_raises(self):
+        with mock.patch.object(wb, "_get", lambda url: [{"pages": 1}, []]):
+            with self.assertRaises(RuntimeError) as ctx:
+                wb.known_codes(["AAA"])
+        self.assertIn(wb.COUNTRY_URL, str(ctx.exception))
+
     def test_schools_clamp(self):
         for raw, want in ((620, 10.0), (280, 0.0), (450, 5.0)):
             f = self.one({"HD.HCI.HLOS": {"AAA": {2020: raw}}}, "schools_index")

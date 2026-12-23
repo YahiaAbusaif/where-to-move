@@ -4888,9 +4888,9 @@
      "tier": "B"
     },
     "cost_single_usd": {
-     "value": 597,
+     "value": 1143,
      "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2025",
+     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank GDP price level (NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.CD), data year 2025, used because the consumer price level and the exchange rate do not match for this country",
      "tier": "C",
      "data_year": 2025
     },
@@ -5500,9 +5500,9 @@
      "tier": "B"
     },
     "cost_single_usd": {
-     "value": 1142,
+     "value": 508,
      "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2025",
+     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank GDP price level (NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.CD), data year 2025, used because the consumer price level and the exchange rate do not match for this country",
      "tier": "C",
      "data_year": 2025
     },
@@ -24235,9 +24235,9 @@
      "tier": "B"
     },
     "cost_single_usd": {
-     "value": 5273,
+     "value": 667,
      "date": "2026-12",
-     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2023",
+     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank GDP price level (NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.CD), data year 2023, used because the consumer price level and the exchange rate do not match for this country",
      "tier": "C",
      "data_year": 2023
     },
@@ -30425,6 +30425,13 @@
      "date": "2026-12",
      "source": "Our World in Data (UCDP and others) 'Deaths in armed conflicts based on where they occurred', grapher CSV fetched 2026-12 (data to 2026-12-15): 0 conflict deaths in Liberia in 2024, 2025 and 2026 to mid-December, no armed conflict",
      "tier": "B"
+    },
+    "cost_single_usd": {
+     "value": 1136,
+     "date": "2026-12",
+     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank GDP price level (NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.CD), data year 2024, used because the consumer price level and the exchange rate do not match for this country",
+     "tier": "C",
+     "data_year": 2024
     },
     "cpi": {
      "value": 27,
@@ -50148,6 +50155,13 @@
      "source": "EUAA Syria security situation, SNHR figures (read 2026-12): 3,666 civilians killed in 2025, 268 civilians in 2026 Q1, Sweida 42 civilians 2025-10 to 2026-05 (372 in 2025-07), HRW 2026-01-15: SDF clashes killed 23 and displaced 100,000. Roughly under 1,000 in the last 12 months (about 90 civilians a month), armed groups still clash, Wikipedia 'Casualties of the 2026 Iran war': Syria 4 dead, so tension",
      "tier": "B"
     },
+    "cost_single_usd": {
+     "value": 361,
+     "date": "2026-12",
+     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank GDP price level (NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.CD), data year 2021, used because the consumer price level and the exchange rate do not match for this country",
+     "tier": "C",
+     "data_year": 2021
+    },
     "cpi": {
      "value": 12,
      "date": "2026-12",
@@ -59277,6 +59291,13 @@
      "date": "2026-12",
      "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
+    },
+    "cost_single_usd": {
+     "value": 1354,
+     "date": "2026-12",
+     "source": "Model: 2,500 USD US reference (one person, mid-sized city, 1-bedroom rent outside the centre plus living costs) × World Bank GDP price level (NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.CD), data year 2021, used because the consumer price level and the exchange rate do not match for this country",
+     "tier": "C",
+     "data_year": 2021
     },
     "cpi": {
      "value": 21,

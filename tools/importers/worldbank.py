@@ -12,6 +12,12 @@ USER_AGENT = "where-to-move-data-tools"
 US_REFERENCE_USD = 2500
 WGI_PV = "GOV_WGI_PV.SC"
 WGI_RL = "GOV_WGI_RL.SC"
+# GDP per head in dollars and in PPP dollars: their ratio is a price level that
+# does not depend on the local currency unit.
+GDP_USD = "NY.GDP.PCAP.CD"
+GDP_PPP = "NY.GDP.PCAP.PP.CD"
+# Consumer price level over GDP price level, outside which the consumer one is wrong.
+PRICE_RATIO_RANGE = (0.6, 1.8)
 
 # Changes of currency: first year of the PA.NUS.FCRF series in the new currency,
 # and old units per new unit.
@@ -27,6 +33,7 @@ INDICATORS = [
     "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS", "PA.NUS.FCRF", "PA.NUS.PRVT.PP",
     "SH_UHC_SCI", "HD.HCI.HLOS", "EG.ELC.ACCS.ZS", "SH.H2O.SMDW.ZS",
     "IT.NET.USER.ZS", "AG.LND.FRST.ZS", "GC.TAX.TOTL.GD.ZS", WGI_PV, WGI_RL,
+    GDP_USD, GDP_PPP,
 ]
 
 
@@ -77,22 +84,34 @@ def _checked(payload, url):
     return payload
 
 
+def _page(payload, url):
+    """A page is [metadata, rows]; rows is null when there is no data at all."""
+    if len(payload) != 2 or not isinstance(payload[0], dict):
+        raise RuntimeError(f"World Bank API returned a malformed page ({url})")
+    return payload
+
+
 def fetch_pages(url, get=None):
     get = get or _get
     payload = _checked(get(url), url)
-    pages = int(payload[0].get("pages", 1)) if payload and isinstance(payload[0], dict) else 1
-    rows = list(payload[1] or []) if len(payload) > 1 else []
-    for page in range(2, pages + 1):
+    meta, first = _page(payload, url)
+    rows = list(first or [])
+    for page in range(2, int(meta.get("pages", 1)) + 1):
         page_url = url + f"&page={page}"
-        more = _checked(get(page_url), page_url)
-        rows.extend(more[1] or [] if len(more) > 1 else [])
-    return [payload[0], rows]
+        more = _page(_checked(get(page_url), page_url), page_url)[1]
+        if not more:
+            raise RuntimeError(f"World Bank API returned a page without rows ({page_url})")
+        rows.extend(more)
+    return [meta, rows]
 
 
 def known_codes(codes):
     """The codes the World Bank knows. One unknown code fails a whole block."""
     known = {row.get("id") for row in fetch_pages(COUNTRY_URL)[1]}
-    return sorted(set(codes) & known)
+    out = sorted(set(codes) & known)
+    if not out:  # no codes would mean the all-country request, which times out
+        raise RuntimeError(f"World Bank country list has none of our codes ({COUNTRY_URL})")
+    return out
 
 
 CHUNK = 40
@@ -195,6 +214,18 @@ def _country_facts(get, run_month, redenomination=None, breaks=None):
                       "mid-sized city, 1-bedroom rent outside the centre plus living costs) "
                       "× World Bank private consumption price level "
                       f"(PA.NUS.PRVT.PP / PA.NUS.FCRF), data year {year}")
+            usd, intl = get(GDP_USD), get(GDP_PPP)
+            if usd.get(year) and intl.get(year):
+                level = usd[year] / intl[year]
+                low, high = PRICE_RATIO_RANGE
+                if not low <= ppp[year] / fx[year] / level <= high:
+                    cost = round(US_REFERENCE_USD * level)
+                    source = (f"Model: {US_REFERENCE_USD:,} USD US reference (one person, "
+                              "mid-sized city, 1-bedroom rent outside the centre plus living "
+                              "costs) × World Bank GDP price level "
+                              f"({GDP_USD} / {GDP_PPP}), data year {year}, used because the "
+                              "consumer price level and the exchange rate do not match for "
+                              "this country")
             if cost >= MIN_COST_USD and year >= int(run_month[:4]) - 5:
                 facts["cost_single_usd"] = _fact(cost, year, source, "C", run_month)
 
