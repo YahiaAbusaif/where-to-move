@@ -8,6 +8,8 @@ The top N countries of `ranking.md`, default 20. Ask whether they want a differe
 
 ## For each country
 
+Flagged `free-movement`: check the agreement's conditions (`data/free-movement.json`) on an official page instead of a route. Flagged `unknown-minimum:<route>`: find the amount first.
+
 1. List the routes that could fit their `income_source`, income band, savings band, age band and family (the cached routes are in `data/countries.json`; also look for routes the cache lacks).
 2. Find the official page for the best candidate route. Note its income or funds threshold, how income is proven (months of statements, contract), nationality restrictions, length, renewal and whether it leads to permanent residence.
 3. Check the opposite (see `source-rules.md`): quotas, nationality lists, recent changes, end dates.

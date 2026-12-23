@@ -28,7 +28,7 @@ The person may change any number; keep the total at 100. One category may get mo
 | `rule_of_law` | corruption index p (CPI), World Bank rule of law score w (0 to 100) | CPI part of 6 (80+ 6, 70+ 5, 60+ 4, 50+ 3, 40+ 2, 31+ 1) + World Bank rule of law score part of 4 (4 at 72.7 or more, 3 at 61.9, 2 at 51.1, 1 at 41.3; bands in `WGI_RL_BANDS`). No score: CPI part x 10 / 6 | p of 33 or lower |
 | `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (2 at 71.6 or more, 1 at 57.9 or more; bands in `STABILITY_BANDS`) | h of 8 or more, or active war |
 | `culture` | the country's cultural regions (main one first), their chosen cultures | main region chosen 10, another listed region chosen 6, else 0 | score 0 |
-| `religion` | religion shares, places of worship by faith, restrictions | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 | majority wanted and share under 0.5; or practise freely and no place of worship or high restrictions |
+| `religion` | religion shares, places of worship by faith, restrictions | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 | majority wanted and share under 0.5; or practise freely and no place of worship, or high restrictions unless at least half the people share their faith |
 | `language` | the country's languages and shares, their languages, their choice | speak, close, learn any: the language score below. A named language or family: 10 when it is official or spoken by half, 6 when it is in the same branch, else 0 | speak: under 8; close: under 6; learn any: never; named: under 10 |
 | `services` | healthcare, schools, utilities (power, water, internet), public transport, each 0 to 10 | mean of the chosen services (all four when none chosen) | a chosen service under 4 |
 | `climate` | climate types, coast, mountains, forests | 7 if a chosen climate is present, plus 3 x share of chosen nature present; no nature chosen: climate part x 10 / 7 | no chosen climate present |
@@ -53,7 +53,11 @@ Branches and scripts come from `data/languages.json` (Romance, Germanic, Slavic,
 
 ## Residence route gate
 
-Not a weighted category. It applies when the stay is longer than repeated 90-day visits and the country is not one of their nationalities. The country stays in only if at least one cached route fits:
+Not a weighted category. It applies when the stay is longer than repeated 90-day visits and the country is not one of their nationalities. Three things are checked in this order:
+
+1. One of their own passports lets them live there under an agreement in `data/free-movement.json` (the EU, for example): the gate passes with the flag `free-movement`. The conditions are in that file. The `residence` and `jobs` "must have" filters then never remove the country. Scores do not change, so jobs and ownership still describe other foreigners.
+2. Their spouse holds the country's passport, or may live there under such an agreement: the gate passes with the flag `family-route` (a spouse or family route; the route screen confirms it).
+3. Otherwise the country stays in only if at least one cached route fits:
 
 - digital nomad: remote job or freelance income
 - self-employed: freelance or own business
@@ -64,9 +68,12 @@ Not a weighted category. It applies when the stay is longer than repeated 90-day
 
 The five types above also need the money. Every threshold on the route must be met, each on its own: monthly income against the minimum income, savings against the minimum funds, and savings against the minimum investment (never against their sum). Job seeker, work permit and study routes check no money.
 
-When their spouse holds the country's passport, the gate passes with the flag `family-route` (a spouse or family route; the route screen confirms it).
+A route closed to every passport they hold does not fit. A route that fits with a known minimum, or that checks no money, gives no flag. When none does, up to two flags show:
 
-A route closed to every passport they hold does not fit. A missing minimum passes. When a minimum is above their band's floor but within the band's top, the route passes with the flag `near-threshold:<route>`. A country with no cached routes passes with `unknown-route`. The route screen confirms all of this live.
+- `near-threshold:<route>`: a minimum is above their band's floor but within the band's top.
+- `unknown-minimum:<route>`: the route checks money, but no income, funds or investment minimum is known.
+
+A country with no cached routes passes with `unknown-route`. `route-no-pr` shows when `residence` has weight and no fitting route with a known minimum leads to permanent residence. It never shows for their own passport, a spouse, free movement or a country with no cached routes. The route screen confirms all of this live.
 
 ## Their own passport
 
@@ -86,5 +93,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 - A "must have" that cannot be checked never removes the country; it gets `unknown-must:<category>`.
 - A fact older than 18 months adds `stale:<fact>`.
 - A used fact whose `data_year` is more than 5 years before the run year adds `old-data:<fact>`.
+- `over-budget`: the household cost is above their budget. It shows when `cost` has weight and its score is computed, not verified.
+- `religious-restrictions`: `religion` is a "must have" with "practise freely", restrictions are high, and the country stays because at least half the people share their faith. The score is still capped at 3.
 - `stay` of `short_visits` in a country with a shared short-stay zone adds `shared-90-180:<zone>`.
 - Scores in `verified-scores.json` replace computed ones; extra categories come from `custom-scores.json`.

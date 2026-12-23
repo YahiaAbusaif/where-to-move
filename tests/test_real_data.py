@@ -143,6 +143,10 @@ class RealDataTest(unittest.TestCase):
                     for key in common.IMPORTED_KEYS}
         self.assertEqual(listed, expected)
 
+    def test_short_visits_persona_skips_residence_and_citizenship(self):
+        importance = data.load_json(PERSONA_DIR / "retiree_short_visits.json")["importance"]
+        self.assertEqual((importance["residence"], importance["citizenship"]), ("none", "none"))
+
     def test_personas_rank_on_real_data(self):
         ctx = self.context()
         auto = {c for c, _ in knockouts.proposed_exclusions(self.countries)}

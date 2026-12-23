@@ -99,4 +99,4 @@ Batches are defined in `tools/batches.json`. A batch file lives in `research/<B>
 
 ## Supplements
 
-For a country an importer has no data for, take the figure from the national statistics office (tier A), put it in a batch under the imported key, and merge it with `python -m tools.merge_facts research/<B>.json --supplement`. A supplement only fills a fact that is missing. It never overwrites one.
+For a country an importer has no data for, take the figure from the national statistics office (tier A), put it in a batch under the imported key, and merge it with `python -m tools.merge_facts research/<B>.json --supplement`. A supplement only fills a fact that is missing. It never overwrites one. To change a fact that exists, drop it first with `python -m tools.drop_facts <key> "<text in its source>"`, then merge. No importer refreshes a supplement, so check it again every year.

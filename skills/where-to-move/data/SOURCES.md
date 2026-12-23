@@ -5,6 +5,7 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | Data | Source | License | Date |
 | :--- | :--- | :--- | :--- |
 | Visa level by passport (`visa-matrix.csv`), tier C | [imorte/passport-index-data](https://github.com/imorte/passport-index-data), successor of [ilyankou/passport-index-dataset](https://github.com/ilyankou/passport-index-dataset), commit `842d43c` | MIT (`LICENSE-passport-index.txt`) | 2026-02 |
+| Free movement agreements (`free-movement.json`) | Official pages (EU, Switzerland, Norway, UK, New Zealand, UAE, India, OECS, Saint Vincent, US, Mercosur hosts), Wikipedia, Newland Chase and others, named per agreement | cited as facts, Wikipedia CC BY-SA 4.0 | read 2026-12 |
 | Country names, capitals, coordinates, ISO codes | [Wikidata](https://www.wikidata.org) | CC0 | read 2026-12 |
 | `cpi` | [Transparency International](https://www.transparency.org/en/cpi) Corruption Perceptions Index, via [Our World in Data](https://ourworldindata.org) | CC BY-ND 4.0, scores unchanged | data 2024 (BN 2020) |
 | `homicide_rate` | [UNODC](https://dataunodc.un.org), via [Our World in Data](https://ourworldindata.org) | CC BY 4.0 | data 1994 to 2025 |
@@ -50,6 +51,10 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - Tax mixes measures. OECD figures are total tax with social contributions. World Bank figures (33 countries) are central government tax without them, so those countries look lower taxed. OM also leaves out oil and gas taxes.
 - `healthcare_index` measures how much of the population essential services cover, not whether care is free.
 - `cost_single_usd` is a model from price levels, not a survey. Seven countries (BG BI IR LR SY TW ZW) use the GDP price level instead. SY and ZW describe 2021.
+- HK, SG and MO look cheaper than they are, because the price level behind `cost_single_usd` does not weigh rent the way a newcomer pays it.
+- `homicide_rate` in very small countries is one year of noise. One case moves PW or LI by several points.
+- Supplements (single gaps filled by hand) are not refreshed by an importer.
+- `free-movement.json` lists only agreements a page confirmed. A right that is missing there may still exist.
 - `currency_change_5y_pct` is corrected for changes of currency.
 - Some statistics are years old. The ranking flags any that are more than 5 years old.
 - Tier C legal facts rest on excerpts, single commercial pages or unknown amounts, and many property and business rules on general knowledge where no page settled them. Check them live before relying on them.

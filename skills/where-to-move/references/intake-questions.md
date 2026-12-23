@@ -70,6 +70,8 @@ Values in `importance`: `must`, `very`, `nice`, `none`.
 
 Explain once: "Must have" removes every country that fails it. "Doesn't matter" gives the category 0 points.
 
+When `stay` is `short_visits`, do not ask about `residence` and `citizenship`: a visitor gets neither. Set both to `none`.
+
 | Screen | Categories (key, how to name it) |
 | :---: | :--- |
 | 5 | `entry` (getting in: visa), `residence` (long-term residence), `citizenship` (citizenship), `cost` (cost of living) |
@@ -81,7 +83,7 @@ If every category comes back "Doesn't matter", say there is nothing to rank by a
 
 ## Screens 9 and 10: preferences
 
-Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (uses `stay`), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`), `rule_of_law`, `safety`.
+Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (a stay of over 5 years only adds weight), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`), `rule_of_law`, `safety`.
 
 - `entry`: Most visa hassle you accept? → `entry_max`
   Options: Visa-free only · Up to visa on arrival or e-visa · Up to an easy visa

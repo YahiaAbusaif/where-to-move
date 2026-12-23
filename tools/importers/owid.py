@@ -182,9 +182,6 @@ def main():
             years[key][fact["data_year"]] += 1
     for key in sorted(counts):
         print(f"{key}: {counts[key]}, data years {dict(sorted(years[key].items()))}")
-    seed = [c for c in ("PT", "NL", "GE", "JP", "UY", "AE", "MY", "MA")
-            for key in CHARTS if key not in batch["countries"].get(c, {}).get("facts", {})]
-    print("seed countries without OWID value:", seed or "none")
     return 0
 
 

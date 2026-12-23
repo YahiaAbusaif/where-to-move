@@ -10,6 +10,7 @@ For the maintainer of this repo, not for a person choosing a country.
 | `data/languages.json` | language family, branch and script | this repo |
 | `data/visa-matrix.csv` | passport to destination visa levels | MIT, see `data/LICENSE-passport-index.txt` |
 | `data/visa-matrix.meta.json` | the matrix's source, commit and date | |
+| `data/free-movement.json` | agreements that let nationals of one country live in another | facts with their sources |
 
 Every fact is `{"value": ..., "date": "YYYY-MM", "source": "...", "tier": "A" | "B" | "C"}`. The date is the month the value was read from its source (or the source's publication month). When the year the statistic describes differs from that month, set `data_year` (below). A fact older than 18 months is stale and flagged on every ranking that uses it.
 
@@ -32,7 +33,25 @@ Put the commit and its month in `visa-matrix.meta.json`. Then check it loads (an
 python3 -c "import sys; sys.path.insert(0, 'skills/where-to-move/scripts'); from wtm import visa; print(len(visa.load_visa_matrix('skills/where-to-move/data/visa-matrix.csv')))"
 ```
 
+## Refresh free movement
+
+`free-movement.json` is edited by hand, once a year and when an agreement changes. Each entry has `name`, `from`, `to`, `conditions`, `source`, `tier` and `date`. A national of a `from` country may live in every `to` country.
+
+1. Open the pages named in `source`, or newer official ones. Look for an end date, a new member, a member that left, and the opposite of every claim.
+2. Keep an entry only when the right is in force and an ordinary national can stay long term without a job offer, an income class or an investment. Visits, work only after a job is found, and plans do not count.
+3. List only the direction a page supports. When hosts accept different countries (Mercosur), write one entry per host.
+4. Update `conditions`, `source`, `tier` and `date` together, then run `check-data`. It reports unknown codes, missing fields and a missing file.
+
 ## Update facts
+
+Facts change through the tools, not by hand. To change a fact that exists, drop it first, then merge a batch with the new one:
+
+```bash
+python -m tools.drop_facts <key> "<text in its source>"
+python -m tools.merge_facts research/<B>.json
+```
+
+`drop_facts` drops the key in every country whose source holds that text, so pick text only that fact has, and check the codes it prints. An imported key needs `--supplement` on the merge, which refuses a fact that still exists. Change the batch file too, or a later merge brings the old value back.
 
 1. Change the value, its `date`, `source` and `tier` together. Never change a value without its date.
 2. Keep each fact's meaning: `tax_revenue_pct_gdp` is tax revenue as % of GDP. OECD figures include social contributions, the World Bank fallback and OM do not, so those countries look lower taxed; `political_stability_pct` is the WGI 0 to 100 score; `cost_single_usd` is a single person's monthly cost including rent in a mid-sized city.
@@ -51,7 +70,7 @@ Run from the repo root, in this order. Importers write only importer-owned facts
 5. `python -m tools.importers.oecd`: tax revenue from OECD Global Revenue Statistics. It replaces the World Bank fallback where it has data.
 6. Research batches for stale researched facts, one batch at a time, under `research-rubric.md`. Batches are listed in `tools/batches.json`.
 
-For a country an importer cannot cover, see Supplements in `research-rubric.md`.
+For a country an importer cannot cover, see Supplements in `research-rubric.md`. No importer refreshes a supplement: check each one by hand.
 
 ## Check and release
 

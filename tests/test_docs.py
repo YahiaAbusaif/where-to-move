@@ -88,6 +88,19 @@ class DocsTest(unittest.TestCase):
         self.assertIn("family-route", text)
         self.assertIn("kept-by-you", text)
 
+    def test_every_flag_is_explained(self):
+        for path in (SKILL, REFS / "categories-and-scoring.md"):
+            text = path.read_text(encoding="utf-8")
+            for flag in ("free-movement", "family-route", "near-threshold:<route>", "unknown-minimum:<route>",
+                         "unknown-route", "route-no-pr", "over-budget", "religious-restrictions"):
+                self.assertIn(f"`{flag}`", text, f"{flag} in {path.name}")
+            self.assertIn("free-movement.json", text, path.name)
+
+    def test_intake_leaves_residence_and_citizenship_out_of_short_visits(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("When `stay` is `short_visits`, do not ask about `residence` and `citizenship`", text)
+        self.assertNotIn("uses `stay`", text)
+
     def test_reality_checks_do_not_rank_before_weights_or_overwrite_weights(self):
         text = (REFS / "reality-checks.md").read_text(encoding="utf-8")
         self.assertIn("no weights yet", text)
@@ -117,6 +130,20 @@ class DocsTest(unittest.TestCase):
         text = (helpers.SKILL_DIR / "data" / "SOURCES.md").read_text(encoding="utf-8")
         self.assertNotIn("marked tier B", text)
         self.assertIn("List_of_elevation_extremes_by_country", text)
+
+    def test_changing_a_fact_drops_it_first(self):
+        maintaining = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
+        supplements = (REFS / "research-rubric.md").read_text(encoding="utf-8").split("## Supplements", 1)[1]
+        for text in (maintaining, supplements):
+            self.assertIn("python -m tools.drop_facts", text)
+        self.assertIn("## Refresh free movement", maintaining)
+
+    def test_sources_md_names_free_movement_and_the_new_limits(self):
+        text = (helpers.SKILL_DIR / "data" / "SOURCES.md").read_text(encoding="utf-8")
+        self.assertIn("`free-movement.json`", text)
+        limits = text.split("## Limits", 1)[1]
+        for part in ("PW", "LI", "HK, SG and MO", "Supplements"):
+            self.assertIn(part, limits)
 
     def test_maintaining_data_names_every_refresh_module(self):
         text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
