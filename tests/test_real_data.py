@@ -1,17 +1,25 @@
 """Checks on the shipped data and the texts that describe it."""
 
+import datetime
 import json
 import re
 import unittest
 
 from tests import helpers
 from tools import common
-from wtm import data, knockouts
+from wtm import data, knockouts, visa
+from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS
+from wtm.rank import rank
+from wtm.scoring import make_context
+from wtm.validate import validate_answers
+from wtm.weights import propose_weights
 
 SOURCES = helpers.SKILL_DIR / "data" / "SOURCES.md"
 SKILL = helpers.SKILL_DIR / "SKILL.md"
 README = helpers.REPO / "README.md"
 MANIFESTS = helpers.REPO / ".claude-plugin"
+PERSONA_DIR = helpers.FIXTURES / "personas"
+PERSONA_NAMES = ("remote_dev", "family_job_seeker", "retiree_short_visits")
 
 
 class RealDataTest(unittest.TestCase):
@@ -84,6 +92,25 @@ class RealDataTest(unittest.TestCase):
                                 if key not in c.get("facts", {})) or ["none"]
                     for key in common.IMPORTED_KEYS}
         self.assertEqual(listed, expected)
+
+    def test_personas_rank_on_real_data(self):
+        matrix = visa.load_visa_matrix(common.DATA_DIR / "visa-matrix.csv")
+        matrix_date = data.load_json(common.DATA_DIR / "visa-matrix.meta.json")["date"]
+        ctx = make_context(self.countries, self.languages, matrix, datetime.date(2026, 12, 23), matrix_date)
+        auto = {c for c, _ in knockouts.proposed_exclusions(self.countries)}
+        researched_cats = [k for k in CATEGORY_KEYS
+                           if CATEGORY_FACTS[k] and set(CATEGORY_FACTS[k]) <= common.RESEARCHED_KEYS]
+        for name in PERSONA_NAMES:
+            with self.subTest(name):
+                answers = data.load_json(PERSONA_DIR / f"{name}.json")
+                self.assertEqual(validate_answers(answers), [])
+                result = rank(answers, propose_weights(answers)[0], ctx)
+                self.assertGreater(len(result.ranked), 0, name)
+                self.assertFalse(auto & {r.code for r in result.ranked}, name)
+                for row in result.ranked[:20]:
+                    self.assertFalse([f for f in row.flags
+                                      if f.startswith("missing:") and f.split(":")[1] in researched_cats],
+                                     (name, row.code))
 
 
 if __name__ == "__main__":
