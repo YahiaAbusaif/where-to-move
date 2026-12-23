@@ -7,10 +7,20 @@ from tools import common
 
 URL = ("https://api.worldbank.org/v2/country/all/indicator/{code}"
        "?format=json&per_page=1000&date=2010:2026")
+COUNTRY_URL = "https://api.worldbank.org/v2/country?format=json&per_page=400"
 USER_AGENT = "where-to-move-data-tools"
 US_REFERENCE_USD = 2500
 WGI_PV = "GOV_WGI_PV.SC"
 WGI_RL = "GOV_WGI_RL.SC"
+
+# Changes of currency: first year of the PA.NUS.FCRF series in the new currency,
+# and old units per new unit.
+REDENOMINATIONS = {
+    "HRV": (2023, 7.5345),     # kuna to euro
+    "ZWE": (2025, 2498.7242),  # Zimbabwe dollar (ZWL) to ZiG
+    "BGR": (2026, 1.95583),    # lev to euro
+}
+MAX_GAIN_PCT = 50
 
 SOURCES = {"SH_UHC_SCI": 2}
 INDICATORS = [
@@ -59,15 +69,30 @@ def _get(url):
         return decode_wb(resp.read())
 
 
+def _checked(payload, url):
+    """The World Bank reports errors as data: never read one as zero rows."""
+    if payload and isinstance(payload[0], dict) and "message" in payload[0]:
+        text = "; ".join(str(m.get("value") or m.get("key")) for m in payload[0]["message"])
+        raise RuntimeError(f"World Bank API error: {text} ({url})")
+    return payload
+
+
 def fetch_pages(url, get=None):
     get = get or _get
-    payload = get(url)
+    payload = _checked(get(url), url)
     pages = int(payload[0].get("pages", 1)) if payload and isinstance(payload[0], dict) else 1
     rows = list(payload[1] or []) if len(payload) > 1 else []
     for page in range(2, pages + 1):
-        more = get(url + f"&page={page}")
+        page_url = url + f"&page={page}"
+        more = _checked(get(page_url), page_url)
         rows.extend(more[1] or [] if len(more) > 1 else [])
     return [payload[0], rows]
+
+
+def known_codes(codes):
+    """The codes the World Bank knows. One unknown code fails a whole block."""
+    known = {row.get("id") for row in fetch_pages(COUNTRY_URL)[1]}
+    return sorted(set(codes) & known)
 
 
 CHUNK = 40
@@ -108,8 +133,9 @@ def _clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def _country_facts(get, run_month):
-    """get(indicator) -> {year: value} for one country."""
+def _country_facts(get, run_month, redenomination=None, breaks=None):
+    """get(indicator) -> {year: value} for one country. A currency gain too large
+    to be real is appended to breaks and not written."""
     facts = {}
 
     def simple(key, ind, convert, extra="", valid=None):
@@ -137,9 +163,18 @@ def _country_facts(get, run_month):
     if fx:
         for year in sorted(fx, reverse=True):
             if year - 5 in fx and fx[year]:
-                change = round((fx[year - 5] / fx[year] - 1) * 100, 1)
-                facts["currency_change_5y_pct"] = _fact(
-                    change, year, _source("PA.NUS.FCRF", year), "A", run_month)
+                old, new = fx[year - 5], fx[year]
+                if redenomination:
+                    first, rate = redenomination
+                    old = old / rate if year - 5 < first else old
+                    new = new / rate if year < first else new
+                change = round((old / new - 1) * 100, 1)
+                if change > MAX_GAIN_PCT:
+                    if breaks is not None:
+                        breaks.append(change)
+                else:
+                    facts["currency_change_5y_pct"] = _fact(
+                        change, year, _source("PA.NUS.FCRF", year), "A", run_month)
                 break
         ppp = get("PA.NUS.PRVT.PP")
         both = [y for y in fx if y in ppp and fx[y]]
@@ -168,7 +203,7 @@ def _country_facts(get, run_month):
     return facts
 
 
-def build_wb_facts(series_by_indicator, index, run_month):
+def build_wb_facts(series_by_indicator, index, run_month, breaks=None):
     codes = set()
     for series in series_by_indicator.values():
         codes.update(series)
@@ -177,8 +212,12 @@ def build_wb_facts(series_by_indicator, index, run_month):
         iso2 = index.get(iso3)
         if iso2 is None:
             continue
+        gains = []
         facts = _country_facts(
-            lambda ind, iso3=iso3: series_by_indicator.get(ind, {}).get(iso3, {}), run_month)
+            lambda ind, iso3=iso3: series_by_indicator.get(ind, {}).get(iso3, {}), run_month,
+            REDENOMINATIONS.get(iso3), gains)
+        if breaks is not None:
+            breaks.extend((iso2, gain) for gain in gains)
         if facts:
             countries[iso2] = {"facts": facts}
     return {"countries": countries}
@@ -188,8 +227,10 @@ def main():
     import datetime
     doc, languages = common.load_data(common.DATA_DIR)
     index = common.iso3_index(doc["countries"])
-    series = {code: parse_wb(fetch_indicator(code, SOURCES.get(code), index if code in SOURCES else None)) for code in INDICATORS}
-    batch = build_wb_facts(series, index, datetime.date.today().strftime("%Y-%m"))
+    codes = known_codes(index)
+    series = {code: parse_wb(fetch_indicator(code, SOURCES.get(code), codes if code in SOURCES else None)) for code in INDICATORS}
+    breaks = []
+    batch = build_wb_facts(series, index, datetime.date.today().strftime("%Y-%m"), breaks)
     new_doc, new_langs, problems = common.merge(doc, languages, batch, "import")
     if problems:
         print("\n".join(problems))
@@ -201,6 +242,9 @@ def main():
             counts[key] = counts.get(key, 0) + 1
     for key in sorted(counts):
         print(f"{key}: {counts[key]}")
+    for iso2, gain in breaks:
+        print(f"{iso2}: currency_change_5y_pct {gain} not written, probable change of "
+              "currency: add it to REDENOMINATIONS")
     return 0
 
 

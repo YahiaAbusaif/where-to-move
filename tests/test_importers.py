@@ -1,6 +1,11 @@
+import contextlib
+import io
 import json
 import pathlib
+import shutil
+import tempfile
 import unittest
+from unittest import mock
 
 from tools import common
 from tools.importers import oecd, owid, wikidata, worldbank as wb
@@ -163,6 +168,90 @@ class WorldBankTests(unittest.TestCase):
         self.assertIn("/country/C00;C01;", urls[0])
         self.assertIn("&source=2", urls[0])
         self.assertNotIn("/country/all/", urls[1])
+
+    def test_error_payload_raises(self):
+        error = [{"message": [{"id": "120", "key": "Invalid value",
+                               "value": "The provided parameter value is not valid"}]}]
+        first = [{"pages": 2}, [{"countryiso3code": "AAA", "date": "2023", "value": 1.0}]]
+        for pages, bad in (({"u": error}, "u"), ({"u": first, "u&page=2": error}, "u&page=2")):
+            with self.assertRaises(RuntimeError) as ctx:
+                wb.fetch_pages("u", get=pages.__getitem__)
+            self.assertIn("The provided parameter value is not valid", str(ctx.exception))
+            self.assertIn(bad, str(ctx.exception))
+
+    def test_error_in_one_block_raises(self):
+        def fake(url):
+            if "C40" in url:
+                return [{"message": [{"id": "120", "value": "bad block"}]}]
+            return [{"pages": 1}, [{"countryiso3code": "C00", "date": "2023", "value": 1.0}]]
+
+        with mock.patch.object(wb, "_get", fake):
+            with self.assertRaises(RuntimeError) as ctx:
+                wb.fetch_indicator("SH_UHC_SCI", 2, [f"C{i:02d}" for i in range(45)])
+        self.assertIn("bad block", str(ctx.exception))
+
+    def run_main(self, fx):
+        """Run main() on a copy of the fixture data against a fake World Bank."""
+        urls = []
+
+        def fake(url):
+            urls.append(url)
+            if "/v2/country?" in url:
+                return [{"pages": 1}, [{"id": "AAA"}, {"id": "BBB"}]]
+            if "PA.NUS.FCRF" in url:
+                return [{"pages": 1}, [{"countryiso3code": "AAA", "date": str(y), "value": v}
+                                       for y, v in fx.items()]]
+            return [{"pages": 1}, []]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("countries.json", "languages.json"):
+                shutil.copy(FIXTURES / name, tmp)
+            doc, langs = common.load_data(tmp)
+            del doc["countries"]["AA"]["facts"]["currency_change_5y_pct"]
+            doc["countries"]["XK"] = dict(doc["countries"]["AA"], iso3="VAT")
+            common.write_data(tmp, doc, langs)
+            out = io.StringIO()
+            with mock.patch.object(wb, "_get", fake), \
+                    mock.patch.object(common, "DATA_DIR", pathlib.Path(tmp)), \
+                    contextlib.redirect_stdout(out):
+                status = wb.main()
+            written, _ = common.load_data(tmp)
+        return status, urls, out.getvalue(), written
+
+    def test_blocks_ask_only_for_known_codes(self):
+        status, urls, _, _ = self.run_main({2025: 1.0})
+        self.assertEqual(status, 0)
+        blocks = [u for u in urls if "&source=2" in u]
+        self.assertEqual(len(blocks), 1)
+        self.assertIn("/country/AAA;BBB/", blocks[0])
+        for url in blocks:
+            self.assertNotIn("OWID_KOS", url)
+            self.assertNotIn("VAT", url)
+        self.assertEqual(sum("/v2/country?" in u for u in urls), 1)
+
+    def test_currency_change_across_redenomination(self):
+        for iso3, old, new, want in (("HRV", 6.6141, 0.885, -0.8),
+                                     ("ZWE", 51.329, 26.5962, -99.9)):
+            series = {"PA.NUS.FCRF": {iso3: {2020: old, 2025: new}}}
+            batch = wb.build_wb_facts(series, {iso3: "AA"}, "2026-12")
+            facts = batch["countries"]["AA"]["facts"]
+            self.assertEqual(facts["currency_change_5y_pct"]["value"], want, iso3)
+
+    def test_redenomination_after_series_end_changes_nothing(self):
+        series = {"PA.NUS.FCRF": {"BGR": {y: 1.7 for y in range(2020, 2025)}}}
+        series["PA.NUS.FCRF"]["BGR"][2025] = 1.6
+        batch = wb.build_wb_facts(series, {"BGR": "BG"}, "2026-12")
+        fact = batch["countries"]["BG"]["facts"]["currency_change_5y_pct"]
+        self.assertEqual(fact["value"], 6.2)
+
+    def test_unexplained_gain_is_not_written_and_is_reported(self):
+        status, _, out, written = self.run_main({2020: 4.0, 2025: 2.5})
+        self.assertEqual(status, 0)
+        self.assertNotIn("currency_change_5y_pct",
+                         written["countries"]["AA"].get("facts", {}))
+        self.assertIn("AA: currency_change_5y_pct 60.0", out)
+        self.assertIn("probable change of currency", out)
+        self.assertIn("REDENOMINATIONS", out)
 
     def test_block_page_raises(self):
         with self.assertRaises(RuntimeError) as ctx:
