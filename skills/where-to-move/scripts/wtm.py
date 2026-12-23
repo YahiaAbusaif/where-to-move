@@ -38,7 +38,8 @@ def _report(title, problems):
         print(f"- {p}")
 
 
-def _answers(ws):
+def _answers(args):
+    ws = args.workspace
     path = ws / "answers.json"
     if not path.exists():
         print(f"No answers.json in {ws} yet. Finish the intake first.")
@@ -48,7 +49,7 @@ def _answers(ws):
     except ValueError as e:
         print(f"answers.json is not valid JSON: {e}")
         return None
-    problems = validate_answers(answers)
+    problems = validate_answers(answers, data.load_countries(args.data_dir / "countries.json"))
     if problems:
         _report("answers.json has problems. Fix them and run the command again:", problems)
         return None
@@ -74,7 +75,7 @@ def cmd_check_data(args):
 
 
 def cmd_weights(args):
-    answers = _answers(args.workspace)
+    answers = _answers(args)
     if answers is None:
         return 1
     try:
@@ -89,7 +90,7 @@ def cmd_weights(args):
 
 
 def cmd_exclusions(args):
-    answers = _answers(args.workspace)
+    answers = _answers(args)
     if answers is None:
         return 1
     countries = data.load_countries(args.data_dir / "countries.json")
@@ -104,7 +105,7 @@ def cmd_exclusions(args):
 
 def cmd_rank(args):
     ws = args.workspace
-    answers = _answers(ws)
+    answers = _answers(args)
     if answers is None:
         return 1
     weights = _optional_json(ws / "weights.json")

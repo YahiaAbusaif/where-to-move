@@ -13,6 +13,11 @@ from wtm.constants import CATEGORY_KEYS
 CLI = helpers.SCRIPTS / "wtm.py"
 
 
+def known(**overrides):
+    """The base answers with a passport the fixture data has."""
+    return answers(**dict({"nationalities": ["BB"]}, **overrides))
+
+
 class CliTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -55,7 +60,7 @@ class CliTest(unittest.TestCase):
         self.assertIn("'UK'", p.stdout)
 
     def test_cli_rank_uses_free_movement(self):
-        self.write_answers(answers(nationalities=["AA"], current_country="DD", monthly_income_usd=0, savings_usd=0,
+        self.write_answers(known(nationalities=["AA"], current_country="DD", monthly_income_usd=0, savings_usd=0,
                                    importance={k: "nice" for k in CATEGORY_KEYS}))
         self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
         p = self.run_cli("rank", str(self.ws))
@@ -63,19 +68,19 @@ class CliTest(unittest.TestCase):
         self.assertIn("free-movement", (self.ws / "ranking.md").read_text(encoding="utf-8"))
 
     def test_cli_weights_all_none_exits_1(self):
-        self.write_answers(answers(importance={k: "none" for k in CATEGORY_KEYS}))
+        self.write_answers(known(importance={k: "none" for k in CATEGORY_KEYS}))
         p = self.run_cli("weights", str(self.ws))
         self.assertEqual(p.returncode, 1)
         self.assertIn("Doesn't matter", p.stdout + p.stderr)
 
     def test_cli_exclusions_lists_war(self):
-        self.write_answers(answers(importance={k: "nice" for k in CATEGORY_KEYS}))
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}))
         p = self.run_cli("exclusions", str(self.ws))
         self.assertEqual(p.returncode, 0)
         self.assertIn("CC", p.stdout)
 
     def test_cli_rank_exit_0_and_summary(self):
-        self.write_answers(answers(importance={k: "nice" for k in CATEGORY_KEYS}, auto_exclusions_kept=["CC"]))
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, auto_exclusions_kept=["CC"]))
         self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
         p = self.run_cli("rank", str(self.ws))
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
@@ -83,20 +88,29 @@ class CliTest(unittest.TestCase):
         self.assertTrue((self.ws / "ranking.md").exists())
 
     def test_cli_rank_without_weights_exits_1(self):
-        self.write_answers(answers(importance={k: "nice" for k in CATEGORY_KEYS}))
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}))
         p = self.run_cli("rank", str(self.ws))
         self.assertEqual(p.returncode, 1)
         self.assertIn("weights", p.stdout + p.stderr)
 
     def test_cli_weights_invalid_answers_exits_1(self):
-        self.write_answers(answers(importance={k: "nice" for k in CATEGORY_KEYS}, income_source="freelance"))
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, income_source="freelance"))
         p = self.run_cli("weights", str(self.ws))
         self.assertEqual(p.returncode, 1)
         self.assertIn("income_source", p.stdout)
         self.assertNotIn("Traceback", p.stderr)
 
+    def test_cli_unknown_country_code_exits_1(self):
+        for command in ("weights", "exclusions", "rank"):
+            self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, nationalities=["UK"]))
+            p = self.run_cli(command, str(self.ws))
+            self.assertEqual(p.returncode, 1, command)
+            self.assertIn("nationalities: 'UK'", p.stdout)
+            self.assertIn("GB", p.stdout)
+            self.assertNotIn("Traceback", p.stderr)
+
     def test_cli_rank_unknown_weight_key_exits_1(self):
-        self.write_answers(answers(importance={k: "nice" for k in CATEGORY_KEYS}))
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}))
         w = {k: 0 for k in CATEGORY_KEYS}
         w["rule of law"] = 100
         (self.ws / "weights.json").write_text(json.dumps(w), encoding="utf-8")

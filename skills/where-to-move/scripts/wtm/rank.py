@@ -5,7 +5,7 @@ import json
 
 from .constants import CATEGORY_FACTS, CATEGORY_KEYS
 from .data import fact, fact_date, months_between, old_facts, write_text
-from .knockouts import must_fail, proposed_exclusions, residence_gate
+from .knockouts import must_fail, proposed_exclusions, residence_gate, restricted_majority, route_no_pr
 from .scoring import SERVICE_FACTS, entry_for, score_category
 
 START = "<!-- rank.py start -->"
@@ -77,6 +77,8 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
                     flags.append(f"stale:{f}")
             old = {k for _c, k, _y in old_facts({code: country}, ctx.today)}
             flags.extend(f"old-data:{f}" for f in used if f in old)
+            if key == "cost" and must_fail("cost", code, country, answers, ctx):
+                flags.append("over-budget")
         if value is None:
             scores[key] = 5.0
             flags.append(f"missing:{key}")
@@ -139,6 +141,8 @@ def rank(answers, weights, ctx, verified=None, custom=None):
             )
             continue
         flags.extend(gate_flags)
+        if weights.get("residence") and route_no_pr(code, country, answers, ctx.free_movement):
+            flags.append("route-no-pr")
 
         reasons, failed = [], []
         for key in must_keys:
@@ -149,6 +153,8 @@ def rank(answers, weights, ctx, verified=None, custom=None):
                 counts[key] = counts.get(key, 0) + 1
             elif score_category(key, code, country, answers, ctx) is None:
                 flags.append(f"unknown-must:{key}")
+            if not reason and key == "religion" and restricted_majority(country, answers):
+                flags.append("religious-restrictions")
         for c in customs:
             if c.get("importance") == "must":
                 est = custom.get(c["key"], {}).get(code)

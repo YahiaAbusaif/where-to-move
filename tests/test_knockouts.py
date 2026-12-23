@@ -1,7 +1,7 @@
 import unittest
 
 from tests.scoring_helpers import answers, context, country, free_movement
-from wtm.knockouts import must_fail, proposed_exclusions, residence_gate
+from wtm.knockouts import must_fail, proposed_exclusions, residence_gate, restricted_majority, route_no_pr
 
 
 class MustFailTest(unittest.TestCase):
@@ -44,6 +44,30 @@ class MustFailTest(unittest.TestCase):
 
     def test_missing_fact_never_fails(self):
         self.assertIsNone(self.mf("safety", country()))
+
+    def religion(self, faith, shares, access="many", restrictions="high", env="practise_freely"):
+        c = country(religion_shares=shares, worship_access={"muslim": access, "hindu": access},
+                    religious_restrictions=restrictions)
+        a = answers(religion=faith, religion_env=env)
+        return must_fail("religion", "AA", c, a, self.ctx), restricted_majority(c, a)
+
+    def test_religion_high_restrictions_pass_for_the_majority_faith(self):
+        self.assertEqual(self.religion("muslim", {"muslim": 0.5}), (None, True))
+        self.assertEqual(self.religion("hindu", {"hindu": 0.8}), (None, True))
+
+    def test_religion_high_restrictions_fail_every_other_faith(self):
+        for faith, shares in (("muslim", {"muslim": 0.49}), ("christian", {"muslim": 0.9}),
+                              ("none", {"none": 0.9}), ("other", {"other": 0.9}), ("prefer_not", {"muslim": 0.9})):
+            reason, majority = self.religion(faith, shares)
+            self.assertIn("restrictions", reason or "", faith)
+            self.assertFalse(majority, faith)
+
+    def test_religion_no_place_of_worship_still_fails_the_majority_faith(self):
+        self.assertIn("place of worship", self.religion("muslim", {"muslim": 0.9}, access="none")[0])
+
+    def test_religion_majority_flag_only_for_high_restrictions_when_practising_freely(self):
+        self.assertEqual(self.religion("muslim", {"muslim": 0.9}, restrictions="some"), (None, False))
+        self.assertEqual(self.religion("muslim", {"muslim": 0.9}, env="muslim_majority"), (None, False))
 
     def test_own_passport_country_never_fails_entry_residence_citizenship(self):
         c = country(pr_path=False, naturalization_years=None, dual_citizenship="no")
@@ -190,6 +214,67 @@ class FreeMovementTest(unittest.TestCase):
     def test_other_musts_still_remove(self):
         c = country(cost_single_usd=9000)
         self.assertIsNotNone(must_fail("cost", "BB", c, answers(nationalities=["AA"]), self.ctx))
+
+
+class UnknownMinimumTest(unittest.TestCase):
+    def gate(self, *routes, **kw):
+        return residence_gate("AA", country(residence_routes=[dict(r) for r in routes]), answers(**kw))
+
+    def test_each_money_checked_type_without_a_minimum_is_flagged(self):
+        for kind, src in (("digital_nomad", "remote_job"), ("self_employed", "freelance_business"),
+                          ("retirement", "retired_passive"), ("passive_income", "retired_passive"),
+                          ("investor", "job_seeker")):
+            self.assertEqual(self.gate({"type": kind}, income_source=src), (True, [f"unknown-minimum:{kind}"]), kind)
+
+    def test_types_without_a_money_check_get_no_flag(self):
+        self.assertEqual(self.gate({"type": "work_permit"}, income_source="job_seeker"), (True, []))
+        self.assertEqual(self.gate({"type": "study"}, income_source="student"), (True, []))
+
+    def test_unknown_minimum_still_needs_the_income_source_and_age(self):
+        self.assertEqual(self.gate({"type": "digital_nomad"}, income_source="retired_passive"), (False, []))
+        old = {"type": "retirement", "min_age": 60}
+        self.assertEqual(self.gate(old, income_source="retired_passive", age_band="30_44"), (False, []))
+
+    def test_clean_route_wins_whatever_the_order(self):
+        unknown, clean = {"type": "investor"}, {"type": "digital_nomad", "min_income_usd_month": 1000}
+        self.assertEqual(self.gate(unknown, clean), (True, []))
+        self.assertEqual(self.gate(clean, unknown), (True, []))
+
+    def test_near_and_unknown_both_show(self):
+        near = {"type": "digital_nomad", "min_income_usd_month": 4000}
+        result = self.gate({"type": "investor"}, near, income_band_max=5000)
+        self.assertEqual(result, (True, ["near-threshold:digital_nomad", "unknown-minimum:investor"]))
+
+    def test_a_minimum_of_zero_is_known(self):
+        self.assertEqual(self.gate({"type": "investor", "min_investment_usd": 0}), (True, []))
+
+
+class RouteNoPrTest(unittest.TestCase):
+    NOMAD = {"type": "digital_nomad", "min_income_usd_month": 1000}
+
+    def no_pr(self, *routes, code="AA", agreements=(), **kw):
+        return route_no_pr(code, country(residence_routes=list(routes)), answers(**kw), agreements)
+
+    def test_fitting_route_decides(self):
+        self.assertTrue(self.no_pr(dict(self.NOMAD, leads_to_pr=False)))
+        self.assertFalse(self.no_pr(dict(self.NOMAD, leads_to_pr=True)))
+
+    def test_route_that_does_not_fit_does_not_count(self):
+        work = {"type": "work_permit", "leads_to_pr": True}
+        self.assertTrue(self.no_pr(dict(self.NOMAD, leads_to_pr=False), work))
+
+    def test_near_route_counts_and_unknown_minimum_does_not(self):
+        near = {"type": "digital_nomad", "min_income_usd_month": 4000, "leads_to_pr": True}
+        self.assertFalse(self.no_pr(near, income_band_max=5000))
+        self.assertTrue(self.no_pr({"type": "investor", "leads_to_pr": True}))
+
+    def test_not_when_the_gate_did_not_need_a_route(self):
+        route = dict(self.NOMAD, leads_to_pr=False)
+        self.assertFalse(self.no_pr(route, nationalities=["AA"]))
+        self.assertFalse(self.no_pr(route, spouse_nationalities=["AA"]))
+        self.assertFalse(self.no_pr(route, stay="short_visits"))
+        self.assertFalse(self.no_pr(route, code="BB", nationalities=["AA"], agreements=free_movement()))
+        self.assertFalse(route_no_pr("DD", country(), answers()))
 
 
 class ExclusionsTest(unittest.TestCase):

@@ -122,7 +122,7 @@ class RealDataTest(unittest.TestCase):
         for name in PERSONA_NAMES:
             with self.subTest(name):
                 answers = data.load_json(PERSONA_DIR / f"{name}.json")
-                self.assertEqual(validate_answers(answers), [])
+                self.assertEqual(validate_answers(answers, self.countries), [])
                 result = rank(answers, propose_weights(answers)[0], ctx)
                 self.assertGreater(len(result.ranked), 0, name)
                 self.assertFalse(auto & {r.code for r in result.ranked}, name)

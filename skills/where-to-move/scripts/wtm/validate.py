@@ -5,6 +5,7 @@ import re
 from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES
 
 CODE = re.compile(r"^[A-Z]{2}$")
+CODE_HINTS = {"UK": "GB"}
 CODE_LISTS = ("nationalities", "spouse_nationalities", "blacklist", "auto_exclusions_kept", "kept_countries")
 ENUMS = {
     "income_source": ("remote_job", "freelance_business", "job_seeker", "retired_passive", "student"),
@@ -47,7 +48,12 @@ def _list_of(name, value, allowed):
     return [f"{name}: {', '.join(map(repr, bad))} is not one of {', '.join(allowed)}"] if bad else []
 
 
-def _codes(answers):
+def _unknown_code(name, code, countries):
+    hint = f", use {CODE_HINTS[code]}" if code in CODE_HINTS else ""
+    return [] if countries is None or code in countries else [f"{name}: {code!r} is not a country in the data{hint}"]
+
+
+def _codes(answers, countries):
     problems = []
     if not answers.get("nationalities"):
         problems.append("nationalities: list at least one passport")
@@ -59,9 +65,14 @@ def _codes(answers):
         bad = [v for v in value if not (isinstance(v, str) and CODE.match(v))]
         if bad:
             problems.append(f"{name}: {', '.join(map(repr, bad))} must be uppercase two-letter codes such as BR")
+        for v in value:
+            if v not in bad:
+                problems += _unknown_code(name, v, countries)
     current = answers.get("current_country")
     if not (isinstance(current, str) and CODE.match(current)):
         problems.append(f"current_country: {current!r} must be an uppercase two-letter code such as BR")
+    else:
+        problems += _unknown_code("current_country", current, countries)
     return problems
 
 
@@ -120,11 +131,12 @@ def _custom(answers):
     return problems
 
 
-def validate_answers(answers):
-    """Plain-language problems with answers.json; empty when it is usable."""
+def validate_answers(answers, countries=None):
+    """Plain-language problems with answers.json; empty when it is usable.
+    Country codes are looked up when the known countries are given."""
     if not isinstance(answers, dict):
         return ["answers.json must hold one JSON object"]
-    problems = _codes(answers)
+    problems = _codes(answers, countries)
     langs = answers.get("languages")
     if not isinstance(langs, list) or not all(isinstance(x, str) for x in langs):
         problems.append("languages: must be a list of language codes such as pt")

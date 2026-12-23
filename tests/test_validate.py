@@ -26,6 +26,21 @@ class ValidateAnswersTest(unittest.TestCase):
         self.assertTrue(any("nationalities" in p for p in problems))
         self.assertTrue(any("current_country" in p for p in problems))
 
+    def test_unknown_country_codes_are_problems(self):
+        known = {"AA", "BB", "GB"}
+        self.assertEqual(validate_answers(full(nationalities=["AA"], kept_countries=["BB"]), known), [])
+        for name in ("nationalities", "spouse_nationalities", "blacklist", "auto_exclusions_kept", "kept_countries"):
+            problems = validate_answers(full(**dict({"nationalities": ["AA"]}, **{name: ["AA", "ZZ"]})), known)
+            self.assertEqual(len(problems), 1, name)
+            self.assertIn(f"{name}: 'ZZ'", problems[0])
+        problems = validate_answers(full(nationalities=["AA"], current_country="UK"), known)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("current_country: 'UK'", problems[0])
+        self.assertIn("GB", problems[0])
+
+    def test_codes_are_not_looked_up_without_the_countries(self):
+        self.assertEqual(validate_answers(full(nationalities=["ZZ"])), [])
+
     def test_unknown_income_source_is_a_problem(self):
         self.assertTrue(any("income_source" in p for p in validate_answers(full(income_source="freelance"))))
 

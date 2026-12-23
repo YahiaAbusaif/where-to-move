@@ -7,6 +7,8 @@ from .scoring import SERVICE_FACTS, _capital, entry_for, household_multiplier, s
 from .visa import ENTRY_RANK, may_live_in
 
 ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
+MONEY_CHECKED = ("digital_nomad", "self_employed", "retirement", "passive_income", "investor")
+MINIMUMS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd")
 AGE_TOP = {"under_30": 29, "30_44": 44, "45_59": 59, "60_plus": 120}
 
 
@@ -97,6 +99,20 @@ def _culture(code, country, answers, ctx):
     return "culture is not one you chose" if score == 0 else None
 
 
+def restricted_majority(country, answers):
+    """High restrictions, but at least half the people share the person's own faith."""
+    if _prefs(answers).get("religion_env", "practise_freely") != "practise_freely":
+        return False
+    if not _need(country, "religion_shares", "worship_access", "religious_restrictions"):
+        return False
+    faith = answers.get("religion")
+    return (
+        fact(country, "religious_restrictions") == "high"
+        and faith in fact(country, "worship_access")
+        and fact(country, "religion_shares").get(faith, 0) >= 0.5
+    )
+
+
 def _religion(code, country, answers, ctx):
     if not _need(country, "religion_shares", "worship_access", "religious_restrictions"):
         return None
@@ -107,7 +123,7 @@ def _religion(code, country, answers, ctx):
     if env == "christian_majority" and shares.get("christian", 0) < 0.5:
         return "not a Christian majority country"
     if env == "practise_freely":
-        if fact(country, "religious_restrictions") == "high":
+        if fact(country, "religious_restrictions") == "high" and not restricted_majority(country, answers):
             return "high restrictions on religious practice"
         if fact(country, "worship_access").get(answers.get("religion")) == "none":
             return "no place of worship for your faith"
@@ -214,6 +230,7 @@ def _combine(*results):
 
 
 def _route_result(route, answers):
+    """How a route fits: yes, near (top of a band only), unknown (no known minimum) or no."""
     passports = answers.get("nationalities", [])
     excluded = route.get("excluded_nationalities") or []
     if passports and all(p in excluded for p in passports):
@@ -225,6 +242,8 @@ def _route_result(route, answers):
     investment = _meets(savings, savings_max, route.get("min_investment_usd"))
     money = _combine(income, funds, investment)
     kind = route["type"]
+    if kind in MONEY_CHECKED and all(route.get(k) is None for k in MINIMUMS):
+        money = "unknown"
     if kind == "digital_nomad":
         return money if src in ("remote_job", "freelance_business") else "no"
     if kind == "self_employed":
@@ -257,22 +276,33 @@ def _pass_without_route(code, answers, agreements):
     return None
 
 
+def _fitting_routes(country, answers):
+    results = [(route, _route_result(route, answers)) for route in fact(country, "residence_routes")]
+    return [(route, result) for route, result in results if result != "no"]
+
+
 def residence_gate(code, country, answers, agreements=()):
     flags = _pass_without_route(code, answers, agreements)
     if flags is not None:
         return True, flags
     if not has_fact(country, "residence_routes"):
         return True, ["unknown-route"]
-    near = None
-    for route in fact(country, "residence_routes"):
-        result = _route_result(route, answers)
-        if result == "yes":
-            return True, []
-        if result == "near" and near is None:
-            near = route["type"]
-    if near:
-        return True, [f"near-threshold:{near}"]
-    return False, []
+    first = {}
+    for route, result in _fitting_routes(country, answers):
+        first.setdefault(result, route["type"])
+    if "yes" in first:
+        return True, []
+    labels = (("near", "near-threshold"), ("unknown", "unknown-minimum"))
+    flags = [f"{label}:{first[result]}" for result, label in labels if result in first]
+    return bool(flags), flags
+
+
+def route_no_pr(code, country, answers, agreements=()):
+    """True when a route had to fit and none with a known minimum leads to permanent residence."""
+    if _pass_without_route(code, answers, agreements) is not None or not has_fact(country, "residence_routes"):
+        return False
+    fits = _fitting_routes(country, answers)
+    return not any(route.get("leads_to_pr") and result in ("yes", "near") for route, result in fits)
 
 
 def proposed_exclusions(countries):

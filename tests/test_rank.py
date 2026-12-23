@@ -157,6 +157,38 @@ class RankTest(unittest.TestCase):
         self.assertIn("free-movement", row.flags)
         self.assertEqual(row.scores, by_code(before, "BB").scores)
 
+    def test_route_no_pr_needs_residence_weight(self):
+        a, w, ctx = build(current_country="DD", blacklist=[])
+        self.assertIn("route-no-pr", by_code(rank(a, w, ctx), "AA").flags)
+        self.assertNotIn("route-no-pr", by_code(rank(a, w, ctx), "BB").flags)
+        self.assertNotIn("route-no-pr", by_code(rank(a, w, ctx), "CC").flags)
+        a["importance"]["residence"] = "none"
+        w, _ = propose_weights(a)
+        self.assertNotIn("route-no-pr", by_code(rank(a, w, ctx), "AA").flags)
+
+    def test_over_budget_flag(self):
+        a, w, ctx = build(budget_usd=2500)
+        a["importance"]["cost"] = "nice"
+        w, _ = propose_weights(a)
+        self.assertIn("over-budget", by_code(rank(a, w, ctx), "CC").flags)
+        self.assertNotIn("over-budget", by_code(rank(dict(a, budget_usd=2600), w, ctx), "CC").flags)
+        self.assertIn("over-budget", by_code(rank(dict(a, budget_usd=2600, family="married"), w, ctx), "CC").flags)
+        self.assertNotIn("over-budget", by_code(rank(a, w, ctx, verified={"CC": {"cost": 6}}), "CC").flags)
+        a["importance"]["cost"] = "none"
+        w, _ = propose_weights(a)
+        self.assertNotIn("over-budget", by_code(rank(a, w, ctx), "CC").flags)
+
+    def test_religious_restrictions_flag_and_cap(self):
+        a, w, ctx = build(current_country="DD", blacklist=[], religion="muslim")
+        ctx.countries["AA"]["facts"]["religious_restrictions"]["value"] = "high"
+        a["preferences"]["religion_env"] = "practise_freely"
+        self.assertNotIn("religious-restrictions", by_code(rank(a, w, ctx), "AA").flags)
+        a["importance"]["religion"] = "must"
+        w, _ = propose_weights(a)
+        row = by_code(rank(a, w, ctx), "AA")
+        self.assertIn("religious-restrictions", row.flags)
+        self.assertEqual(row.scores["religion"], 3)
+
     def test_blacklist_wins_over_kept(self):
         result = rank(*build(kept_countries=["BB"]))
         self.assertIn("BB", [r.code for r in result.removed])
