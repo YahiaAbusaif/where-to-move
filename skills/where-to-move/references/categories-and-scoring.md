@@ -55,12 +55,14 @@ Branches and scripts come from `data/languages.json` (Romance, Germanic, Slavic,
 
 Not a weighted category. It applies when the stay is longer than repeated 90-day visits and the country is not one of their nationalities. The country stays in only if at least one cached route fits:
 
-- digital nomad: remote job or freelance income at or above the route's minimum
-- self-employed: freelance or own business, income and funds at or above the minimums
-- retirement and passive income: retired or passive income, income and funds at or above the minimums; retirement also needs the top of their age band to reach the minimum age
-- investor: savings at or above the minimum investment, any income source
+- digital nomad: remote job or freelance income
+- self-employed: freelance or own business
+- retirement and passive income: retired or passive income; retirement also needs the top of their age band to reach the minimum age
+- investor: any income source
 - job seeker and work permit: they will look for a job there, or they need a local job
 - study: they are a student
+
+The five types above also need the money. Every threshold on the route must be met, each on its own: monthly income against the minimum income, savings against the minimum funds, and savings against the minimum investment (never against their sum). Job seeker, work permit and study routes check no money.
 
 When their spouse holds the country's passport, the gate passes with the flag `family-route` (a spouse or family route; the route screen confirms it).
 

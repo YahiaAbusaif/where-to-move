@@ -92,6 +92,57 @@ class ResidenceGateTest(unittest.TestCase):
         self.assertEqual(residence_gate("AA", self.c["AA"], a), (True, ["family-route"]))
 
 
+class ResidenceGateThresholdTest(unittest.TestCase):
+    def gate(self, kind, thresholds, **kw):
+        route = dict(type=kind, **thresholds)
+        return residence_gate("AA", country(residence_routes=[route]), answers(**kw))
+
+    def test_nomad_funds_only_savings_below_fails(self):
+        self.assertEqual(self.gate("digital_nomad", {"min_funds_usd": 20000}, savings_usd=10000), (False, []))
+
+    def test_nomad_funds_only_band_reaching_minimum_is_near(self):
+        result = self.gate("digital_nomad", {"min_funds_usd": 20000}, savings_usd=10000, savings_band_max=50000)
+        self.assertEqual(result, (True, ["near-threshold:digital_nomad"]))
+
+    def test_nomad_funds_only_savings_above_passes(self):
+        self.assertEqual(self.gate("digital_nomad", {"min_funds_usd": 20000}, savings_usd=25000), (True, []))
+
+    def test_self_employed_investment_above_savings_fails(self):
+        result = self.gate(
+            "self_employed", {"min_investment_usd": 50000}, income_source="freelance_business", savings_usd=10000
+        )
+        self.assertEqual(result, (False, []))
+
+    def test_passive_income_met_but_investment_not_fails(self):
+        result = self.gate(
+            "passive_income",
+            {"min_income_usd_month": 2000, "min_investment_usd": 200000},
+            income_source="retired_passive",
+            monthly_income_usd=3000,
+            savings_usd=10000,
+        )
+        self.assertEqual(result, (False, []))
+
+    def test_investor_investment_met_but_income_not_fails(self):
+        result = self.gate(
+            "investor",
+            {"min_investment_usd": 100000, "min_income_usd_month": 5000},
+            monthly_income_usd=3000,
+            savings_usd=150000,
+        )
+        self.assertEqual(result, (False, []))
+
+    def test_investor_investment_met_but_funds_not_fails(self):
+        result = self.gate(
+            "investor", {"min_investment_usd": 100000, "min_funds_usd": 200000}, savings_usd=150000
+        )
+        self.assertEqual(result, (False, []))
+
+    def test_all_three_met_passes_without_adding_funds_to_investment(self):
+        thresholds = {"min_income_usd_month": 2000, "min_funds_usd": 100000, "min_investment_usd": 100000}
+        self.assertEqual(self.gate("investor", thresholds, savings_usd=100000), (True, []))
+
+
 class ExclusionsTest(unittest.TestCase):
     def test_proposed_exclusions(self):
         excluded = proposed_exclusions(context().countries)

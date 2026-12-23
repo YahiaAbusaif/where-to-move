@@ -216,20 +216,23 @@ def _route_result(route, answers):
         return "no"
     src = answers.get("income_source")
     income = _meets(answers.get("monthly_income_usd"), answers.get("income_band_max"), route.get("min_income_usd_month"))
-    funds = _meets(answers.get("savings_usd"), answers.get("savings_band_max"), route.get("min_funds_usd"))
+    savings, savings_max = answers.get("savings_usd"), answers.get("savings_band_max")
+    funds = _meets(savings, savings_max, route.get("min_funds_usd"))
+    investment = _meets(savings, savings_max, route.get("min_investment_usd"))
+    money = _combine(income, funds, investment)
     kind = route["type"]
     if kind == "digital_nomad":
-        return income if src in ("remote_job", "freelance_business") else "no"
+        return money if src in ("remote_job", "freelance_business") else "no"
     if kind == "self_employed":
-        return _combine(income, funds) if src == "freelance_business" else "no"
+        return money if src == "freelance_business" else "no"
     if kind in ("retirement", "passive_income"):
         if src != "retired_passive":
             return "no"
         if kind == "retirement" and route.get("min_age") and AGE_TOP.get(answers.get("age_band"), 0) < route["min_age"]:
             return "no"
-        return _combine(income, funds)
+        return money
     if kind == "investor":
-        return _meets(answers.get("savings_usd"), answers.get("savings_band_max"), route.get("min_investment_usd"))
+        return money
     if kind in ("job_seeker", "work_permit"):
         return "yes" if src == "job_seeker" or answers.get("need_local_job") == "yes" else "no"
     if kind == "study":
