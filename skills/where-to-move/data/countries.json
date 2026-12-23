@@ -149,13 +149,13 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12) and Andorra Solutions https://www.andorra-solutions.com/passive-residency-andorra/ (fetched 2026-12): permits run 2, 2, 3 then 10 years, and the 10 year renewals still require the investment, insurance and presence conditions, so they are not permanent residence. Immigrant Invest says there is no direct permanent residency and also mentions applying after 20 years without describing any title; no page describing such a title was found.",
+     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12), a commercial page, claims permanent residency can be applied for after holding a residence permit for at least 20 years (it also says there is no direct permanent residency and describes no such title); Andorra Solutions https://www.andorra-solutions.com/passive-residency-andorra/ (fetched 2026-12) does not confirm it. Permits run 2, 2, 3 then 10 years, and the 10 year renewals need the investment, insurance and presence conditions kept, so no permanent residence is counted.",
      "tier": "C"
     },
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12): no ordinary permanent residence status.",
+     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12), a commercial page, claims permanent residency can be applied for after holding a residence permit for at least 20 years (it also says there is no direct permanent residency and describes no such title); Andorra Solutions https://www.andorra-solutions.com/passive-residency-andorra/ (fetched 2026-12) does not confirm it. Permits run 2, 2, 3 then 10 years, and the 10 year renewals need the investment, insurance and presence conditions kept, so no permanent residence is counted.",
      "tier": "C"
     },
     "religion_shares": {
@@ -179,7 +179,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": 4892,
-       "min_funds_usd": null,
+       "min_funds_usd": 53450,
        "min_investment_usd": 427600,
        "min_age": null,
        "leads_to_pr": false,
@@ -188,7 +188,7 @@
       {
        "type": "retirement",
        "min_income_usd_month": 4892,
-       "min_funds_usd": null,
+       "min_funds_usd": 53450,
        "min_investment_usd": 427600,
        "min_age": null,
        "leads_to_pr": false,
@@ -232,7 +232,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IMI Daily https://www.imidaily.com/program-updates/andorra-passive-residency-quota-december-2026/ (fetched 2026-12): passive residence EUR 1,000,000 in Andorran assets or EUR 400,000 through the Housing Fund (stored, lowest), EUR 50,000 non-refundable fee, 200 new permits, 90 days presence; active (self-employed) residence needs over 34% of a company and pays the EUR 50,000 non-refundable state fee (stored as funds). Passive income over 300% of the minimum wage (EUR 54,912 a year in 2026) is asked, pensions count as passive income, so retirement carries the same thresholds, Andorra Solutions https://www.andorra-solutions.com/passive-residency-andorra/ (fetched 2026-12). Digital nomad 300% of the minimum wage, EUR 54,912 a year in 2026 (andorrainsiders and andorra-solutions, search excerpts). Work permit is quota based; study presumed (rule). Absent: investor (the passive route), job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "IMI Daily https://www.imidaily.com/program-updates/andorra-passive-residency-quota-december-2026/ (fetched 2026-12): passive residence EUR 1,000,000 in Andorran assets or EUR 400,000 through the Housing Fund (stored, lowest), EUR 50,000 non-refundable fee, the fee is separate from the EUR 400,000 investment and is stored as funds on passive_income and retirement; 200 new permits, 90 days presence; active (self-employed) residence needs over 34% of a company and pays the EUR 50,000 non-refundable state fee (stored as funds). Passive income over 300% of the minimum wage (EUR 54,912 a year in 2026) is asked, pensions count as passive income, so retirement carries the same thresholds, Andorra Solutions https://www.andorra-solutions.com/passive-residency-andorra/ (fetched 2026-12). Digital nomad 300% of the minimum wage, EUR 54,912 a year in 2026 (andorrainsiders and andorra-solutions, search excerpts). Work permit is quota based; study presumed (rule). Absent: investor (the passive route), job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -13343,6 +13343,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "work_permit",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -13362,7 +13371,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Supplementary Pay Limit DKK 462,000 a year from 1 Jan 2027 (DKK 446,000 in 2026), KPMG https://kpmg.com/dk/en/insights/mobility/danish-immigration-updates-requirements-updates-2027.html (fetched 2026-12); a collective agreement scheme at DKK 333,000 from 2027 is only for nationals of listed countries and is not stored. The Positive List schemes (listed job titles, updated 1 January and 1 July, same page) have no fixed pay limit, pay must match Danish standards (nyidanmark, excerpt, fetch failed: connection timeouts). Self-employment and Start-up Denmark (innovative company approved by a panel), no capital figure (nyidanmark, excerpt). study: presumed (rule). Absent: digital_nomad, retirement, passive_income, investor, job_seeker (only a 6 month search permit after losing a Danish job; the Greencard scheme ended). Rate: 1 DKK=0.142997 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Supplementary Pay Limit DKK 462,000 a year from 1 Jan 2027 (DKK 446,000 in 2026), KPMG https://kpmg.com/dk/en/insights/mobility/danish-immigration-updates-requirements-updates-2027.html (fetched 2026-12); a collective agreement scheme at DKK 333,000 from 2027 is only for nationals of listed countries and is not stored. The Positive List schemes (listed job titles, updated 1 January and 1 July, same page) have no fixed pay limit (second work_permit entry, null thresholds: it needs a job on the Positive List, a condition the engine cannot model), pay must match Danish standards (nyidanmark, excerpt, fetch failed: connection timeouts). Self-employment and Start-up Denmark (innovative company approved by a panel), no capital figure (nyidanmark, excerpt). study: presumed (rule). Absent: digital_nomad, retirement, passive_income, investor, job_seeker (only a 6 month search permit after losing a Danish job; the Greencard scheme ended). Rate: 1 DKK=0.142997 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
