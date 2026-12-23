@@ -1042,14 +1042,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Conflict, no page settles it. Search summaries of Expat Focus, Biz Latin Hub and Immigrant Invest (no page fetched, no official Immigration Department page found) give 4 years and 5 years of lawful continuous residence; the higher 5 is stored. Search of globalcitizensolutions and immigrantinvest pages returned only excerpts. Also a Permanent Residence Certificate by flat tax (USD 20,000 a year, 30 days a year presence, income over USD 100,000), a kept-payment permit that is not counted",
-     "tier": "C"
+     "source": "Immigration Department of Antigua and Barbuda 'Residency Permit FAQs' (official, https://immigration.gov.ag/frequently-asked-questions/residency-permit-faqs/, fetched 2026-12): a residence permit after 4 years of uninterrupted lawful residence for work permit holders (class A, work permit valid at application), 2 years for investors, retired home owners and persons of independent means, 1 year for spouses and students. The table is headed 'Permanent residence'. A separate flat tax certificate is kept by paying and is not counted",
+     "tier": "A"
     },
     "pr_years": {
-     "value": 5,
+     "value": 4,
      "date": "2026-12",
-     "source": "Conflict, no page settles it. Search summaries of Expat Focus, Biz Latin Hub and Immigrant Invest (no page fetched, no official Immigration Department page found) give 4 years and 5 years of lawful continuous residence; the higher 5 is stored. Search of globalcitizensolutions and immigrantinvest pages returned only excerpts. Also a Permanent Residence Certificate by flat tax (USD 20,000 a year, 30 days a year presence, income over USD 100,000), a kept-payment permit that is not counted",
-     "tier": "C"
+     "source": "Immigration Department of Antigua and Barbuda 'Residency Permit FAQs' (official, https://immigration.gov.ag/frequently-asked-questions/residency-permit-faqs/, fetched 2026-12): a residence permit after 4 years of uninterrupted lawful residence for work permit holders (class A, work permit valid at application), 2 years for investors, retired home owners and persons of independent means, 1 year for spouses and students. The table is headed 'Permanent residence'. Stored 4, the wait of a worker",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -1070,15 +1070,6 @@
     },
     "residence_routes": {
      "value": [
-      {
-       "type": "digital_nomad",
-       "min_income_usd_month": 4167,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
       {
        "type": "work_permit",
        "min_income_usd_month": null,
@@ -1108,7 +1099,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "High Commission for Antigua and Barbuda UK, Nomad Digital Residence page (antigua-barbuda.com/ova_sev/nomad-digital-residence-visa-programme, fetched 2026-12) and Visahunter Antigua and Barbuda page (visahunter.com, fetched 2026-12). digital_nomad: Nomad Digital Residence, expected income of at least USD 50,000 a year for each year of the stay = USD 4,167 a month, valid up to 2 years, fees USD 1,500 single, USD 2,000 couple, USD 3,000 family, no PR, leads_to_pr false. A search summary says one guide claims the programme was discontinued in November, with several 2026 guides still listing it; the fetched official page shows it as offered with no notice. work_permit (Visahunter): the Ministry of Labour issues the permit, the employer applies to the Commissioner of Labour, normally valid up to 1 year; leads_to_pr true (rule: pr_path true and no page says work time is excluded). study: presumed (rule), no page read. Citizenship by investment (Wikipedia: USD 230,000 as of 2025) grants citizenship, not residence, so no investor route is stored. Absent: retirement, self_employed, job_seeker, because no page read covers them (Rio Times Antigua page failed with 404). passive_income: the Permanent Residence Certificate by flat tax (search summaries, see pr_years: USD 20,000 a year, income over USD 100,000 a year = USD 8,334 a month, 30 days a year presence) is a tax residence permit kept by paying, leads_to_pr false. Tier C: the work permit rests on one aggregator page (Visahunter) and the flat tax permit on search excerpts",
+     "source": "Immigration Department of Antigua and Barbuda 'Residency Permit FAQs' (immigration.gov.ag/frequently-asked-questions/residency-permit-faqs, fetched 2026-12), Visahunter Antigua and Barbuda page (visahunter.com, fetched 2026-12), immigrantinvest.com Antigua tax residency page (dated 2026-11-25, fetched 2026-12), antiguabarbuda.com Nomad Digital Residence page (fetched 2026-12). work_permit (Visahunter): the Ministry of Labour issues the permit, the employer applies to the Commissioner of Labour, normally valid up to 1 year; leads_to_pr true (official FAQ: class A residence permit for work permit holders after 4 years). study: presumed (rule), no page read. passive_income: Permanent Residence Certificate by flat tax, a tax residence permit (USD 20,000 a year, income over USD 100,000 a year = USD 8,334 a month, rented or owned home, 30 days a year), kept by paying, leads_to_pr false; globalcitizensolutions.com says a 2021 amendment set a USD 500,000 minimum income, which may concern the statutory permanent residence permit instead, so this figure is tier C. No digital_nomad route: the Nomad Digital Residence ended on 15 November 2025. The FAQ also gives residence permits to retired residents and home owners (class E) and persons of independent means (class F) after 2 years of lawful residence (the page elsewhere says 5 for independent means), and to investors with a work permit after 2 years; these need earlier lawful residence, so they are not routes a newcomer can apply on. Citizenship by investment grants citizenship, not residence. Absent: retirement, self_employed, job_seeker, investor: no route a newcomer can apply for was found",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -2439,7 +2430,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Argentina official procedure pages argentina.gob.ar/node/38331 and /node/152615 (rentista and pensionado, 5 SMVM, 'residencia temporaria hasta 3 años', no date shown), Disposición 1732/2023 (Art 2 and 5, five SMVM, argentina.gob.ar/normativa/nacional/norma-384788), Papelea 'inversionista' procedure page (updated 2025-03-06, fetched), Rio Times 'Argentina residency for foreigners 2026' (updated 2026-11-08, fetched), Argentina Visa Law digital nomad page (fetched). FX: x-rates.com tables for 2026-12-22, 1 USD = 1,626.79 ARS (x-rates). retirement: pensionado, pension of 5 SMVM a month, SMVM ARS 406,400 from 2026-12-01 (Resolution 4/2026, Canal26 2026-11-30, search excerpt), so ARS 2,032,000 = USD 1,249, leads_to_pr true (temporary residence counts toward PR, Rio Times). passive_income: rentista, same 5 SMVM from assets (USD 1,249), leads_to_pr true. investor: inversionista, ARS 1,500,000 in a productive activity = USD 922 (figure not updated since 2017 per guides, still on the procedure page), leads_to_pr true. digital_nomad: transitory 180 days plus one extension, no fixed income minimum (Argentina Visa Law: 'no fixed dollar minimum'), only nationals visa-exempt for tourism (the others excluded, from data/visa-matrix.csv), no published minimum, so the threshold stays null, does not count toward PR, leads_to_pr false. work_permit and study: presumed (rule). Absent: self_employed (no separate route found on pages read, autónomo work sits under the work category), job_seeker (none found). Mercosur residence agreement (nationals of UY BR PY BO CL PE EC CO VE GY SR get 2 year temporary residence with no income test and PR after 2 years) depends on nationality and is not stored as a route. work_permit leads_to_pr true: temporary residence reaches permanent after 3 years (see pr_years)",
+     "source": "Argentina official procedure pages argentina.gob.ar/node/38331 and /node/152615 (rentista and pensionado, 5 SMVM, 'residencia temporaria hasta 3 años', no date shown), Disposición 1732/2023 (Art 2 and 5, five SMVM, argentina.gob.ar/normativa/nacional/norma-384788), Papelea 'inversionista' procedure page (updated 2025-03-06, fetched), Rio Times 'Argentina residency for foreigners 2026' (updated 2026-11-08, fetched), Argentina Visa Law digital nomad page (fetched). FX: x-rates.com tables for 2026-12-22, 1 USD = 1,626.79 ARS (x-rates). retirement: pensionado, pension of 5 SMVM a month, SMVM ARS 406,400 from 2026-12-01 (Resolution 4/2026, argentinavisalaw.com/visas/rentista, fetched 2026-12), so ARS 2,032,000 = USD 1,249, leads_to_pr true (temporary residence counts toward PR, Rio Times). passive_income: rentista, same 5 SMVM from assets (USD 1,249), leads_to_pr true. investor: inversionista, ARS 1,500,000 in a productive activity = USD 922 (figure not updated since 2017 per guides, still on the procedure page), leads_to_pr true. digital_nomad: transitory 180 days plus one extension, no fixed income minimum (Argentina Visa Law: 'no fixed dollar minimum'), only nationals visa-exempt for tourism (the others excluded, from data/visa-matrix.csv), no published minimum, so the threshold stays null, does not count toward PR, leads_to_pr false. work_permit and study: presumed (rule). Absent: self_employed (no separate route found on pages read, autónomo work sits under the work category), job_seeker (none found). Mercosur residence agreement (nationals of UY BR PY BO CL PE EC CO VE GY SR get 2 year temporary residence with no income test and PR after 2 years) depends on nationality and is not stored as a route. work_permit leads_to_pr true: temporary residence reaches permanent after 3 years (see pr_years). Reread 2026-12: no newer investor amount than ARS 1,500,000 was found (search)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -3878,15 +3869,6 @@
     "residence_routes": {
      "value": [
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": 4167,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "retirement",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -3924,7 +3906,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Barbados Welcome Stamp page (visitbarbados.org/barbados-welcome-stamp, fetched 2026-12) and Rio Times 'Moving to Barbados 2026' (fetched). digital_nomad: Welcome Stamp, USD 50,000 over the 12 months = USD 4,167 a month, from outside Barbados, USD 2,000 fee (USD 3,000 family), 12 months, reapply to stay longer, Cabinet approval published only to 2026-12-31, leads_to_pr false. retirement: Special Entry and Reside Permit, over 60, means of support, Invest Barbados targets USD 5,000,000 assets and a USD 2,000,000 investment but that is a target, not a stated rule; fees quoted USD 3,500 to 5,000, leads_to_pr false. work_permit: short term up to 11 months, long term up to 3 years, employer sponsored, no PR path, leads_to_pr false. study: presumed (rule), no page read. The permit is meant for wealthy applicants: no official threshold is published, and Rio Times 'Retire in Barbados' (fetched 2026-12) reports adviser figures of about USD 5,000,000 net worth, USD 2,000,000 invested or a USD 300,000 home; the lowest, USD 300,000 property, is stored on retirement (60+) and on investor (the property owner category). Welcome Stamp Cabinet approval ends 2026-12-31 and no extension was found (search, 2026-12-23). Absent: passive_income, self_employed, job_seeker, no page read. Tier C: adviser figures",
+     "source": "LEX Caribbean 'Making residency a reality in Barbados' (businessbarbados.com, 2025-01-20, fetched 2026-12), Rio Times 'Moving to Barbados 2026' and 'Retire in Barbados' (fetched 2026-12). retirement and investor: Special Entry and Reside Permit, Category 2, at least USD 300,000 in Barbados real estate from foreign funds plus proof of self support; 60 or older gets an indefinite permit (retirement entry), under 60 a 5 year renewable one (investor entry); no work permit; fee USD 5,000. Category 1 (USD 2,000,000 invested and USD 5,000,000 net worth, work permit allowed) is dearer. The permit rests on policy, not law, and no official page with the requirement was found (immigration.gov.bb returned 404), so tier C. Not permanent residence as of right, leads_to_pr false. work_permit: short term up to 11 months, long term up to 3 years, employer sponsored, no PR path, leads_to_pr false. study: presumed (rule), no page read. No digital_nomad route: the Welcome Stamp's Cabinet approval ends 2026-12-31 and no extension was found (search 2026-12-23). Absent: passive_income, self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -5645,9 +5627,9 @@
      "tier": "C"
     },
     "pr_years": {
-     "value": 10,
+     "value": 0,
      "date": "2026-12",
-     "source": "visaatlas.org 'Burundi permanent resident visa' (fetched 2026-12): one ground is ten continuous years of residence with investments; expat guides (search excerpts) give 5 to 10 years, discretionary. No official CGM page read. The direct route: a certified investment grants it after about 6 months (wheretoemigrate.io, migrantiq.com), carried by the investor route",
+     "source": "visaatlas.org 'Burundi permanent resident visa' (fetched 2026-12): grounds are ten continuous years of residence with investments, investment with lasting jobs, marriage, or an old indefinite visa; employment alone is not listed. No ordinary path, and the only path is a narrow investor one, so 0. The investor route carries it. No official CGM page read",
      "tier": "C"
     },
     "religion_shares": {
@@ -5676,7 +5658,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -5708,7 +5690,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "wheretoemigrate.io Burundi (fetched 2026-12, routes list), migrantiq.com (fetched 2026-12), search excerpts of the 2026 state.gov Investment Climate Statement (fetch 403) and luckynomads.io. USD as published. work_permit: ordinary establishment visa for salaried work, 2 years; the work permit comes from the Ministry of Labour. self_employed: the same establishment visa for self employment, refundable bank deposit USD 1,500 (excerpt of the state.gov 2026 report, which also gives a two year renewable residence visa at USD 500), so min_funds 1,500. investor: permanent resident visa through a certified investment, USD 50,000 minimum initial foreign investment per the 2021 state.gov report excerpt (older, to be checked); leads_to_pr true. study: EAC student visa and DRC student visa listed. digital_nomad, retirement, passive_income, job_seeker absent: no page names them. EAC citizens (Kenya, Rwanda, South Sudan, Tanzania, Uganda) have regional movement rights depending on nationality, not stored as a route. work_permit leads_to_pr true: permanent residence is reachable after years of legal residence (see pr_years)",
+     "source": "wheretoemigrate.io Burundi (fetched 2026-12, routes list), migrantiq.com (fetched 2026-12), search excerpts of the 2026 state.gov Investment Climate Statement (fetch 403) and luckynomads.io. USD as published. work_permit: ordinary establishment visa for salaried work, 2 years; the work permit comes from the Ministry of Labour. self_employed: the same establishment visa for self employment, refundable bank deposit USD 1,500 (excerpt of the state.gov 2026 report, which also gives a two year renewable residence visa at USD 500), so min_funds 1,500. investor: permanent resident visa through a certified investment, USD 50,000 minimum initial foreign investment per the 2021 state.gov report excerpt (older, to be checked); leads_to_pr true. study: EAC student visa and DRC student visa listed. digital_nomad, retirement, passive_income, job_seeker absent: no page names them. EAC citizens (Kenya, Rwanda, South Sudan, Tanzania, Uganda) have regional movement rights depending on nationality, not stored as a route. work_permit leads_to_pr false: visaatlas.org 'Burundi permanent resident visa' (fetched 2026-12) lists ten years of residence with investments, investment that creates lasting jobs, and marriage, not employment alone",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -7136,7 +7118,7 @@
        "excluded_nationalities": []
       },
       {
-       "type": "digital_nomad",
+       "type": "passive_income",
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
@@ -7164,7 +7146,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched), Stamped Nomad BEATS page (fetched) and Chambers 'Economic permanent residency in the Bahamas' (chambers.com, fetched 2026-12). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years, grants a permanent residence certificate; Chambers says it is lifelong but revocable and the holder 'must maintain ownership of the residence for a minimum of 10 years', so the title depends on the kept investment, leads_to_pr false. retirement: annual residence permit for retirees and the financially independent, renewable yearly, no work, no fee or income threshold given on the page, leads_to_pr false. digital_nomad: BEATS (USD 1,000 permit fee, no income minimum, 12 months, renewable to 3 years, no PR) per Stamped Nomad, stored with null thresholds (July 2026 listings describe it as current, search excerpts 2026-12; Rio Times says it was not listed on Immigration Department pages as of 2026-12-17). work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, leads_to_pr true, no threshold. study: presumed (rule), no page read. Absent: passive_income, self_employed, job_seeker, no page read",
+     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Retire in the Bahamas' 2026 (riotimesonline.com/retire-in-bahamas-foreigners-2026, fetched 2026-12) and 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched), Chambers 'Economic permanent residency in the Bahamas' (chambers.com, fetched 2026-12), visaatlas.org BEATS page (reviewed 2026-12-04, fetched 2026-12). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years; Chambers says it is lifelong but revocable and the holder 'must maintain ownership of the residence for a minimum of 10 years', so it depends on the kept investment, leads_to_pr false. retirement and passive_income: the Annual Permit to Reside for people not working, renewable yearly, bank statements showing support but no amount published (B$3,000 a year fee), stored under both with null thresholds, leads_to_pr false. work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, leads_to_pr true. study: presumed (rule), no page read. No digital_nomad route: BEATS is suspended until further notice (visaatlas.org, citing the Department of Immigration 2022 annual report; no reopening found, although bahamasbeats.com still shows fees). Absent: self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -7740,7 +7722,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "expatsi.com 'Moving to Botswana' (as of September 2026, reviewed 2026-10-22, fetched 2026-12). Fees in pula are on the page; no income or investment minimum is stored as none is published. retirement and passive_income: retiree or self supporting residence, proof of support and bank statement, no minimum published (fee BWP 1,500). investor: business or investor residence with company papers, a search excerpt says BWP 1,000,000 in one guide and none in another, so null; may apply for PR before five years. work_permit: work residence plus work permit after a 14 day citizen advertisement, leads_to_pr true. study: admission letter and funds proof. digital_nomad absent (none, per the same search), self_employed and job_seeker absent. SADC and regional rules depend on nationality and are not stored. Checked again 2026-12 (search): gov.bw permanent residence and residence permit pages publish no minimum, so the nulls stand (one guide's BWP 1,000,000 investor figure is contradicted)",
+     "source": "expatsi.com 'Moving to Botswana' (as of September 2026, reviewed 2026-10-22, fetched 2026-12). Fees in pula are on the page; no income or investment minimum is stored as none is published. retirement and passive_income: retiree or self supporting residence, proof of support and bank statement, no minimum published (fee BWP 1,500). investor: business or investor residence with company papers, a search excerpt says BWP 1,000,000 in one guide and none in another, so null; may apply for PR before five years. work_permit: work residence plus work permit after a 14 day citizen advertisement, leads_to_pr true. study: admission letter and funds proof. digital_nomad absent (none, per the same search), self_employed and job_seeker absent. SADC and regional rules depend on nationality and are not stored. Checked again 2026-12 (search): gov.bw permanent residence and residence permit pages publish no minimum, so the nulls stand (one guide's BWP 1,000,000 investor figure is contradicted). Reread 2026-12: wheretoemigrate.io Botswana (updated 2026-12-16, fetched) lists work, investor and self supporting residence permits with no minimum amounts",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -8249,13 +8231,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Belize 2026' (2026-09, fetched 2026-12): permanent residence needs one continuous year of physical presence before applying, and permanent residents may work. The QRP card does not lead to PR on that page (it says call BTB). Wikipedia 'Belizean nationality law' does not cover PR. No official immigration page fetched. A PR permit has no income conditions, so renewed as of right",
+     "source": "Rio Times 'Retire in Belize 2026' (2026-09, fetched 2026-12): permanent residence needs one continuous year of physical presence before applying, and permanent residents may work. The QRP card does not lead to PR on that page (it says call BTB). Wikipedia 'Belizean nationality law' does not cover PR. immigration.gov.bz 'Do you qualify' (official, fetched 2026-12): anyone legally residing for 1 year may apply, no more than 14 days abroad in it. A PR permit has no income conditions, so renewed as of right",
      "tier": "B"
     },
     "pr_years": {
      "value": 1,
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Belize 2026' (2026-09, fetched 2026-12): permanent residence needs one continuous year of physical presence before applying, and permanent residents may work. The QRP card does not lead to PR on that page (it says call BTB). Wikipedia 'Belizean nationality law' does not cover PR. No official immigration page fetched. A PR permit has no income conditions, so renewed as of right",
+     "source": "Rio Times 'Retire in Belize 2026' (2026-09, fetched 2026-12): permanent residence needs one continuous year of physical presence before applying, and permanent residents may work. The QRP card does not lead to PR on that page (it says call BTB). Wikipedia 'Belizean nationality law' does not cover PR. immigration.gov.bz 'Do you qualify' (official, fetched 2026-12): anyone legally residing for 1 year may apply, no more than 14 days abroad in it. A PR permit has no income conditions, so renewed as of right",
      "tier": "B"
     },
     "religion_shares": {
@@ -14387,7 +14369,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Dominican Republic residency' (2026-09, updated 2026-09-08, fetched 2026-12) and Globalization Partners Dominican Republic visa page (globalization-partners.com, fetched 2026-12). retirement: pensionado, about USD 1,500 a month foreign pension plus extra per dependant, leads_to_pr true (temporary residence renewable, conversion to permanent; timing disputed). passive_income: rentista, about USD 2,000 a month stable foreign passive income, leads_to_pr true. investor: USD 200,000 in real estate or a ProDominicana certified project, residence card stage after 6 months for property owners, leads_to_pr true. work_permit (Globalization Partners): business visa for employment, one year, renewable while the work contract lasts, plus a residence permit for stays over two months, employer contract needed. Its leads_to_pr true rests on an excerpt only: the official DGM RP-1 page (migracion.gob.do/servicio/pe) returned 403, and its search excerpt says permanent residence follows 5 years of renewed ordinary temporary residence. study: presumed (rule), no page read. digital_nomad: the Rio Times page does not mention it; search summaries say none exists and remote workers use rentista. Absent: self_employed, job_seeker, no page read",
+     "source": "Rio Times 'Dominican Republic residency' (2026-09, updated 2026-09-08, fetched 2026-12) and Globalization Partners Dominican Republic visa page (globalization-partners.com, fetched 2026-12). retirement: pensionado, about USD 1,500 a month foreign pension plus extra per dependant, leads_to_pr true (temporary residence renewable, conversion to permanent; timing disputed). passive_income: rentista, about USD 2,000 a month stable foreign passive income, leads_to_pr true. investor: USD 200,000 in real estate or a ProDominicana certified project, residence card stage after 6 months for property owners, leads_to_pr true. work_permit (Globalization Partners): business visa for employment, one year, renewable while the work contract lasts, plus a residence permit for stays over two months, employer contract needed. Its leads_to_pr true rests on an excerpt only: the official DGM RP-1 page (migracion.gob.do/servicio/pe) returned 403, and its search excerpt says permanent residence follows 5 years of renewed ordinary temporary residence. study: presumed (rule), no page read. digital_nomad: the Rio Times page does not mention it; search summaries say none exists and remote workers use rentista. Absent: self_employed, job_seeker, no page read. Reread 2026-12: migratiolex.com rentier residency page (reviewed December 2026, fetched) gives USD 2,000 passive income and says permanent residence may be applied for after four years of renewals; search results agree on USD 1,500 (pension) and USD 200,000 (investment)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -19080,6 +19062,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -19090,7 +19081,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Ghana visa residency' (2026, fetched 2026-12), Legal 500 article (2024-09-02, fetched 2026-12), gis.gov.gh FAQ excerpt (search). FX GHS per USD 11.9877 (xe.com currency table for 2026-12-22, https://www.xe.com/currencytables/?from=USD&date=2026-12-22, fetched 2026-12), the USD amounts are as published. investor: GIPC Act s.35 expatriate quota from paid-up capital of USD 50,000 (one expatriate), which backs a work and residence permit, so min_investment 50,000 USD; leads_to_pr true (permit time counts toward the 5 of 7 years); the minimum under the new Act 1173 was not confirmed (the 2013 JV and wholly owned minimums of USD 200,000 and 500,000 may apply). work_permit: employer needs Immigrant Quota Committee approval, permit tied to one employer, first permit up to 4 years; leads_to_pr true. retirement: the GIS FAQ excerpt says residence permits exist for retirement (no separate retiree permit per another excerpt), no threshold published, so null (tier C), leads_to_pr true. study: Rio Times lists a student permit family, no threshold. Absent: digital_nomad (Rio Times sidebar says no nomad visa), self_employed, passive_income, job_seeker (the article does not address them)",
+     "source": "IBN 'Ghana retiree permit' (ibn.co.za, fetched 2026-12), Legal500 FAQ on the Ghana Investment Promotion Authority Act 2026, Act 1173 (legal500.com, fetched 2026-12), Rio Times 'Ghana visa residency' (2026, fetched 2026-12), Legal 500 article (2024-09-02, fetched 2026-12). USD amounts are as published. investor: Act 1173 (assented 2026-07-15) gives expatriate quotas from USD 50,000 of invested capital, which back a work and residence permit, so min_investment 50,000; trading businesses need USD 500,000; leads_to_pr true (permit time counts toward the 5 of 7 years). work_permit: employer needs Immigrant Quota Committee approval, permit tied to one employer, first permit up to 4 years; leads_to_pr true. retirement and passive_income: retiree residence permit for people who support themselves (land or steady income, bank statements), no amount or age published (IBN), up to 4 years, at most 8 with renewals, no work; thresholds null, tier C, leads_to_pr true. study: Rio Times lists a student permit, no threshold. Absent: digital_nomad (Rio Times says none), self_employed, job_seeker (no page names them)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -25368,7 +25359,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Jamaica residency visa requirements' (fetched 2026-12), Jamaica Gleaner 2026-03-18 and Observer 2026-03-18 via search. retirement: listed as a permanent residence category, no age, income or savings threshold given, thresholds null (one aggregator says about USD 1,500 a month, not read), leads_to_pr true. work_permit: employer applies, about 10 business days, more than 3 years of work leads to PR, leads_to_pr true. investor: investors apply for work permits through JAMPRO, no amount given, null, leads_to_pr false. study: presumed (rule), no page read. digital_nomad: no route in force, a 2026 digital nomad programme is an opposition proposal per the Gleaner. Absent: passive_income, self_employed, job_seeker, no page read. Tier C: null thresholds",
+     "source": "Rio Times 'Jamaica residency visa requirements' (fetched 2026-12), Jamaica Gleaner 2026-03-18 and Observer 2026-03-18 via search. retirement: listed as a permanent residence category, no age, income or savings threshold given, thresholds null (one aggregator says about USD 1,500 a month, not read), leads_to_pr true. work_permit: employer applies, about 10 business days, more than 3 years of work leads to PR, leads_to_pr true. investor: investors apply for work permits through JAMPRO, no amount given, null, leads_to_pr false. study: presumed (rule), no page read. digital_nomad: no route in force, a 2026 digital nomad programme is an opposition proposal per the Gleaner. Absent: passive_income, self_employed, job_seeker, no page read. Tier C: null thresholds. Reread 2026-12: Rio Times 'Retire in Jamaica' (updated 2026-11-08, fetched) confirms the retirement category with no published amount; an investor residency bill is not yet law",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -26465,7 +26456,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "immigration.go.ke 'Work permits' (fetched 2026-12; lists Class D employment, G specific trade, business or consultancy, K ordinary residents, no Class N), fns.immigration.go.ke Class G and Class K pages (fetched 2026-12), BIEA 'Kenya Class N permit' (updated 2026-09-21, fetched 2026-12). USD amounts as published. digital_nomad: Class N under Legal Notice 155 of 2024, assured foreign income USD 24,000 a year (USD 2,000 a month) per BIEA, the eFNS page publishes no number; 1 or 2 years, no PR route stated. self_employed and investor: Class G (specific trade, business, consultancy or profession, alone or in partnership), at least USD 100,000 to be invested (official); permit time counts to the 7 year PR route (Category B), so leads_to_pr true. retirement: Class K (ordinary residents), age 35 or older, assured annual income of at least USD 24,000 from outside Kenya or a pension or annuity, no work without a permit (official), leads_to_pr false (PR Category B names work permit holders). passive_income: the same Class K permit, stored as its own type. work_permit: Class D employment, leads_to_pr true. study presumed (rule). job_seeker absent: no page names it. EAC (Common Market) citizens of Burundi, Rwanda, South Sudan, Tanzania, Uganda have regional movement rights depending on nationality, not stored as a route",
+     "source": "immigration.go.ke 'Work permits' (fetched 2026-12; lists Class D employment, G specific trade, business or consultancy, K ordinary residents, no Class N), fns.immigration.go.ke Class G and Class K pages (fetched 2026-12), BIEA 'Kenya Class N permit' (updated 2026-09-21, fetched 2026-12). USD amounts as published. digital_nomad: Class N under Legal Notice 155 of 2024, assured foreign income USD 24,000 a year (USD 2,000 a month) per BIEA, the eFNS page publishes no number; 1 or 2 years, no PR route stated. self_employed and investor: Class G (specific trade, business, consultancy or profession, alone or in partnership), at least USD 100,000 to be invested (official); permit time counts to the 7 year PR route (Category B), so leads_to_pr true. retirement: Class K (ordinary residents), age 35 or older, assured annual income of at least USD 24,000 from outside Kenya or a pension or annuity, no work without a permit (official), leads_to_pr false (PR Category B names work permit holders). passive_income: the same Class K permit, stored as its own type. work_permit: Class D employment, leads_to_pr true. study presumed (rule). job_seeker absent: no page names it. EAC (Common Market) citizens of Burundi, Rwanda, South Sudan, Tanzania, Uganda have regional movement rights depending on nationality, not stored as a route. Reread 2026-12: immigration.go.ke Class K page (official, https://immigration.go.ke/?p=13373, fetched) gives age 35 and USD 24,000 a year",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -27772,13 +27763,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "No official page and no fetched page states it. Search summary of a consultancy (visaatlas and others, excerpt only): 7 years of legal residence before permanent residence, then 7 more before naturalisation; retirees owning a USD 350,000 home for 7 years may qualify. Rio Times 'Moving to Saint Kitts and Nevis 2026' (fetched 2026-12) gives no timeline. Tier C",
-     "tier": "C"
+     "source": "Nevis Style Realty 'Residency' (fetched 2026-12): permanent residence for retirees with enough means (no years given), and for people who lived there at least 7 years and own substantial assets; Abrova (2026-09-04, fetched 2026-12): foreign workers may apply after 5 years of continuous residence. No official page read. Both pages say permanent residence exists",
+     "tier": "B"
     },
     "pr_years": {
      "value": 7,
      "date": "2026-12",
-     "source": "No official page and no fetched page states it. Search summary of a consultancy (visaatlas and others, excerpt only): 7 years of legal residence before permanent residence, then 7 more before naturalisation; retirees owning a USD 350,000 home for 7 years may qualify. Rio Times 'Moving to Saint Kitts and Nevis 2026' (fetched 2026-12) gives no timeline. Tier C",
+     "source": "Nevis Style Realty 'Residency' (fetched 2026-12): permanent residence for retirees with enough means (no years given), and for people who lived there at least 7 years and own substantial assets; Abrova (2026-09-04, fetched 2026-12): foreign workers may apply after 5 years of continuous residence. No official page read. The pages conflict on years, the higher 7 is stored",
      "tier": "C"
     },
     "religion_shares": {
@@ -27801,6 +27792,24 @@
     "residence_routes": {
      "value": [
       {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -27820,7 +27829,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Moving to Saint Kitts and Nevis 2026' (2026-11-02, fetched 2026-12). No passive_income: the Nevis Special Annual Residency Status (EC$2,700 fee) was a one time regularisation for people already out of status and long attending students, deadline 2026-10-30 passed (Nevis Island Administration nia.gov.kn notice, search excerpt 2026-12). work_permit: requested from outside the country by an employer for a specialised post after a 3 week local advertisement, tied to one employer, no fee given, leads_to_pr true (rule: pr_path true and no page says work time is excluded). study: presumed (rule), no page read. Citizenship by investment (SISC donation USD 250,000, real estate from USD 325,000) grants citizenship, not residence, so no investor route. Absent: retirement, digital_nomad, self_employed, job_seeker, no page read. Tier C: one guide page",
+     "source": "Nevis Style Realty 'Residency' page (nevisstylerealty.com/residency, fetched 2026-12), Rio Times 'Moving to Saint Kitts and Nevis 2026' (2026-11-02, fetched 2026-12), Abrova 'Jobs in Saint Kitts and Nevis for foreigners' (2026-09-04, fetched 2026-12). retirement and passive_income: the retirement provision gives permanent residence, at the Minister's discretion, to someone who plans to retire there and has assets, income or other means to support themselves; no amount or age published, thresholds null, leads_to_pr true, one commercial page, tier C. work_permit: requested from outside the country by an employer for a specialised post after a 3 week local advertisement, tied to one employer, leads_to_pr true (Abrova: foreign workers may apply for permanent residency). study: presumed (rule), no page read. The Nevis Special Annual Residency Status was a one time regularisation closed on 2026-10-30, not stored. Citizenship by investment grants citizenship, not residence, so no investor route. Absent: digital_nomad, self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -29696,14 +29705,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Conflict, no official page fetched. Search summary of GCS and Pinnacle St Lucia (excerpt only): permanent residence after 5 years of continuous residence, reduced for retirees buying property; other excerpts say 2 years under a valid visa or work permit. Rio Times 'Moving to Saint Lucia 2026' (fetched 2026-12) gives no timeline. 5 years is taken from the first excerpts, tier C",
-     "tier": "C"
+     "source": "talent.stlucia.studio 'Moving to Saint Lucia: work permits and visas' (fetched 2026-12): after 5 years of continuous legal residence on a work permit one may apply for permanent residence. visaatlas.org 'Saint Lucia permanent residence' (fetched 2026-12) also gives 5 years, at Cabinet discretion. No official page read",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Conflict, no official page fetched. Search summary of GCS and Pinnacle St Lucia (excerpt only): permanent residence after 5 years of continuous residence, reduced for retirees buying property; other excerpts say 2 years under a valid visa or work permit. Rio Times 'Moving to Saint Lucia 2026' (fetched 2026-12) gives no timeline. 5 years is taken from the first excerpts, tier C",
-     "tier": "C"
+     "source": "talent.stlucia.studio 'Moving to Saint Lucia: work permits and visas' (fetched 2026-12): after 5 years of continuous legal residence on a work permit one may apply for permanent residence. visaatlas.org 'Saint Lucia permanent residence' (fetched 2026-12) also gives 5 years, at Cabinet discretion. No official page read",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -29744,7 +29753,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Moving to Saint Lucia 2026' (2026-10-04, fetched 2026-12) and Stamped Nomad 'Saint Lucia digital nomad visa' (fetched 2026-12). work_permit: needs a job offer and a work permit, no fixed fee or timeline, leads_to_pr true (rule: pr_path true and no page says work time is excluded; a search excerpt says a work permit is still needed even with PR). study: presumed (rule), no page read. The 'Live It' extended stay promotion is discontinued per Stamped Nomad (no longer listed by the Tourism Authority), so no digital_nomad route. The page says Saint Lucia has no single retirement visa. Citizenship by investment (USD 240,000 National Economic Fund contribution) grants citizenship, not residence, so no investor route. Absent: retirement (confirmed none by Rio Times), digital_nomad (Live It discontinued), passive_income, self_employed, job_seeker, no page read",
+     "source": "Rio Times 'Moving to Saint Lucia 2026' (2026-10-04, fetched 2026-12) and Stamped Nomad 'Saint Lucia digital nomad visa' (fetched 2026-12). work_permit: needs a job offer and a work permit, no fixed fee or timeline, leads_to_pr true (talent.stlucia.studio 'Moving to Saint Lucia: work permits and visas', fetched 2026-12: after 5 years of continuous legal residence on a work permit one may apply; a permit is still needed to work after PR). study: presumed (rule), no page read. The 'Live It' extended stay promotion is discontinued per Stamped Nomad (no longer listed by the Tourism Authority), so no digital_nomad route. The page says Saint Lucia has no single retirement visa. Citizenship by investment (USD 240,000 National Economic Fund contribution) grants citizenship, not residence, so no investor route. Absent: retirement (confirmed none by Rio Times), digital_nomad (Live It discontinued), passive_income, self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -36258,8 +36267,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "residency.mu (EDB residency portal, fetched 2026-12), Expat.com Premium Visa guide (updated 2026-02-14, fetched 2026-12), Expat.com 'Working, investing or retiring' (2026-09-07, fetched 2026-12), start.mu Budget 2026-27 permit changes (2026-08-20), real-estate-mauritius.mu visa guide, sovereigngroup.com permit amendments (all fetched 2026-12), mauritius-life.com (fetched 2026-12, undated). digital_nomad: Premium Visa, income from abroad USD 1,500 a month plus USD 500 per dependent (Expat.com; mauritius-life.com instead says no fixed minimum, about MUR 60,000 to 100,000 a month, so the figures conflict and tier is C), valid 1 year renewable, no work in Mauritius, no PR. self_employed: Self-Employed Occupation Permit, investment USD 50,000 (mauritius-life.com and a search excerpt of redomiciled.global; the Expat.com 2026 article gives no amount; an older Harvey Law page says USD 35,000), three client letters of intent. investor: Investor Occupation Permit, minimum initial investment USD 100,000 (start.mu 2026-08-20, real-estate-mauritius.mu). retirement: Retired Non-Citizen permit, age 50+, USD 2,000 a month or USD 24,000 a year transferred to a Mauritius account (Expat.com 2026-09-07 from the EDB newsletter of August 2026, Sovereign). work_permit: Professional Occupation Permit (basic salary from MUR 50,000 a month per mauritius-life.com, not modelled); the Young Professional permit needs Rs 25,000. Property linked residence (PDS, Smart City, from USD 375,000) is dearer than the investor permit so it is not a separate entry. leads_to_pr false everywhere because the 20 year PRP renewal needs the income or investment kept (see pr_path). passive_income and job_seeker absent: no page names them (the retirement permit covers passive income for people over 50). study presumed (rule)",
-     "tier": "C"
+     "source": "residency.mu (EDB residency portal, fetched 2026-12), Expat.com Premium Visa guide (updated 2026-02-14, fetched 2026-12), Expat.com 'Working, investing or retiring' (2026-09-07, fetched 2026-12), start.mu Budget 2026-27 permit changes (2026-08-20), real-estate-mauritius.mu visa guide, sovereigngroup.com permit amendments (all fetched 2026-12), mauritius-life.com (fetched 2026-12, undated). digital_nomad: Premium Visa, income from abroad USD 1,500 a month plus USD 500 per dependent (visaatlas.org premium visa page, reviewed 2026-12-07, fetched, citing the EDB; mauritius-life.com says no fixed minimum), valid 1 year renewable, no work in Mauritius, no PR. self_employed: Self-Employed Occupation Permit, investment USD 50,000 (mauritius-life.com and a search excerpt of redomiciled.global; the Expat.com 2026 article gives no amount; an older Harvey Law page says USD 35,000), three client letters of intent. investor: Investor Occupation Permit, minimum initial investment USD 100,000 (start.mu 2026-08-20, real-estate-mauritius.mu, fromparistomoris.com Finance Act 2026 page, fetched 2026-12, which also confirms USD 50,000 for the self employed; a USD 1,000,000 golden visa is dearer). retirement: Retired Non-Citizen permit, age 50+, USD 2,000 a month or USD 24,000 a year transferred to a Mauritius account (Expat.com 2026-09-07 from the EDB newsletter of August 2026, Sovereign). work_permit: Professional Occupation Permit (basic salary from MUR 50,000 a month per mauritius-life.com, not modelled); the Young Professional permit needs Rs 25,000. Property linked residence (PDS, Smart City, from USD 375,000) is dearer than the investor permit so it is not a separate entry. leads_to_pr false everywhere because the 20 year PRP renewal needs the income or investment kept (see pr_path). passive_income and job_seeker absent: no page names them (the retirement permit covers passive income for people over 50). study presumed (rule)",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -38098,7 +38107,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "ibn.co.za 'Namibia permanent residence' (updated 2025-08-05, fetched 2026-12), expatriates.ai Namibia (checked against official sources July 2026, fetched 2026-12). ZAR 17.721962 per USD, x-rates.com historical table https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22 (Dec 22, 2026 17:00 UTC, fetched 2026-12), N$ pegged 1:1 to the rand. digital_nomad: visa for remote workers of non-Namibian employers, USD 2,000 a month (plus USD 1,000 spouse, USD 500 per child), 6 months, not renewable, reapply after 12 months, no PR. retirement: retiree permanent residence, aged 60 or older, minimum net investment N$4,000,000 (USD 225709), grants PR directly; a search excerpt of other guides gives N$25,000 a month or no fixed figure. passive_income: residence on independent means (search excerpts say no published figure), null. investor: business route, no amount published, PR after more than 5 years, leads_to_pr true. work_permit: work permit, PR after 10 years. study presumed (rule). self_employed (the business investor route covers it) and job_seeker absent. SADC rules depend on nationality and are not stored. Checked again 2026-12: the investor permit publishes no minimum (ibn.co.za, fetched 2026-12)",
+     "source": "ibn.co.za 'Namibia permanent residence' (updated 2025-08-05, fetched 2026-12), expatriates.ai Namibia (checked against official sources July 2026, fetched 2026-12). ZAR 17.721962 per USD, x-rates.com historical table https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22 (Dec 22, 2026 17:00 UTC, fetched 2026-12), N$ pegged 1:1 to the rand. digital_nomad: visa for remote workers of non-Namibian employers, USD 2,000 a month (plus USD 1,000 spouse, USD 500 per child), 6 months, not renewable, reapply after 12 months, no PR. retirement: retiree permanent residence, aged 60 or older, minimum net investment N$4,000,000 (USD 225709), grants PR directly; a search excerpt of other guides gives N$25,000 a month or no fixed figure. passive_income: residence on independent means (search excerpts say no published figure), null. investor: business route, no amount published, PR after more than 5 years, leads_to_pr true. work_permit: work permit, PR after 10 years. study presumed (rule). self_employed (the business investor route covers it) and job_seeker absent. SADC rules depend on nationality and are not stored. Checked again 2026-12: the investor permit publishes no minimum (ibn.co.za, fetched 2026-12). Reread 2026-12: ibn.co.za (2026-10-20, fetched) reports a new investor work permit of up to 5 years from 2026-09-01, minimum investment not yet published",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -40862,7 +40871,7 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Global Citizen Solutions 'Pensionado visa Panama' and Relofirm 'Retire in Panama' (updated 2026-11-11), both fetched 2026-12: the Pensionado visa gives permanent residence immediately, for an indefinite period with no renewal, and the Qualified Investor visa (USD 300,000) also gives immediate permanent residence. The pension must be kept only for the application, so this counts as renewed as of right. No official Migracion page fetched",
+     "source": "Global Citizen Solutions 'Pensionado visa Panama' and Relofirm 'Retire in Panama' (updated 2026-11-11), both fetched 2026-12: the Pensionado visa gives permanent residence immediately, for an indefinite period with no renewal, and the Qualified Investor visa (USD 300,000) also gives immediate permanent residence. The pension must be kept only for the application, so this counts as renewed as of right. No official Migracion page fetched. Work permits: panamalegalcenter.com/work-permit (fetched 2026-12) says highly skilled worker permit holders may apply after 2 years; it does not describe 10% quota permits as leading to PR (stay capped at 6 years), while the Kraemer work permit page says quota workers may apply after extensions",
      "tier": "B"
     },
     "pr_years": {
@@ -41403,7 +41412,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Expat.com 'Cambio de calidad migratoria en Perú' (updated 2026-07-27), Rio Times 'Peru visa residency' (published 2026-09-06, updated 2026-09-08) and 'Retire in Peru 2026' (2026-09-11), Biz Latin Hub permanent residence guide (2019), all fetched 2026-12; Migraciones gob.pe pages returned 418 and were not read. USD amounts need no FX; Wise mid-market USD/PEN page, fetched 2026-12-22, 1 USD = 3.4743 PEN (the investor figure below uses 3.4813). passive_income: rentista residente, net permanent income USD 1,000 a month from abroad via an SBS-supervised bank (Rio Times quoting the Peruvian consulate, Jan 2026; USD 500 per dependant removed by DL 1350), no right to work, permit 'not subject to renewal'. retirement: the same visa, pensions count as permanent income (Expat.com), USD 1,000 a month, no age stated. Both stored leads_to_pr false: the 2026 Expat.com list of PR qualifiers (worker, investor, researcher, religious) leaves out rentista, although Biz Latin Hub 2019 lists rentista PR requirements. investor: resident investor, PEN 500,000 (Expat.com and Biz Latin Hub, secondary; the gob.pe procedure page names only the amount set in migration rules) = USD 143,624 at 3.4813 PEN per USD (xe.com table for 2026-12-22); one agency site says USD 30,000, unconfirmed, tier C. leads_to_pr true. work_permit: trabajador residente, contract over one year, 365 days extendable, leads_to_pr true. study: calidad de formación, leads_to_pr false (presumed). Absent: digital_nomad (a nomad visa was legislated in 2023 but no page read shows it operating), self_employed (Expat.com: Peru has no specific freelancer visa, only temporary worker), job_seeker (none found)",
+     "source": "Expat.com 'Cambio de calidad migratoria en Perú' (updated 2026-07-27), Rio Times 'Peru visa residency' (published 2026-09-06, updated 2026-09-08) and 'Retire in Peru 2026' (2026-09-11), Biz Latin Hub permanent residence guide (2019), all fetched 2026-12; Migraciones gob.pe pages returned 418 and were not read. USD amounts need no FX; Wise mid-market USD/PEN page, fetched 2026-12-22, 1 USD = 3.4743 PEN (the investor figure below uses 3.4813). passive_income: rentista residente, net permanent income USD 1,000 a month from abroad via an SBS-supervised bank (Rio Times quoting the Peruvian consulate, Jan 2026; USD 500 per dependant removed by DL 1350), no right to work, permit 'not subject to renewal'. retirement: the same visa, pensions count as permanent income (Expat.com), USD 1,000 a month, no age stated. Both stored leads_to_pr false: the 2026 Expat.com list of PR qualifiers (worker, investor, researcher, religious) leaves out rentista, although Biz Latin Hub 2019 lists rentista PR requirements. investor: resident investor, PEN 500,000 (Expat.com and Biz Latin Hub, secondary; the gob.pe procedure page names only the amount set in migration rules) = USD 143,624 at 3.4813 PEN per USD (xe.com table for 2026-12-22); one agency site says USD 30,000, unconfirmed, tier C. leads_to_pr true. work_permit: trabajador residente, contract over one year, 365 days extendable, leads_to_pr true. study: calidad de formación, leads_to_pr false (presumed). Absent: digital_nomad (a nomad visa was legislated in 2023 but no page read shows it operating), self_employed (Expat.com: Peru has no specific freelancer visa, only temporary worker), job_seeker (none found). Reread 2026-12: perugestiona.pe investor visa page (fetched) gives S/500,000 and permanent residence after 3 consecutive years as investor, worker, researcher or religious",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -48289,7 +48298,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Senegal visa residency' (2026, fetched 2026-12): a residence card from the DPETV tied to a purpose of stay (salaried work, family, study or living on own means); no separate retirement or digital nomad visa, proof of means such as pension statements may be asked, no fixed minimum income published; work needs an employer filed contract approved by the labour directorate. passive_income: living on own means card, no amount published, thresholds null (tier C), leads_to_pr false. work_permit: leads_to_pr false (no PR). study: presumed (rule). A search excerpt (Cyril Jarnias) names an investor permit from about XOF 100 million (at 613.072635 per USD, USD 163,115, the only figure) that the Rio Times page does not confirm: investor stored with min_investment 163,115, leads_to_pr false, tier C. The same excerpt gives a retiree permit near USD 1,200 a month, unconfirmed and not stored. ECOWAS free movement depends on nationality and is not stored. Absent: digital_nomad, self_employed, retirement, job_seeker",
+     "source": "Rio Times 'Senegal visa residency' (2026, fetched 2026-12): a residence card from the DPETV tied to a purpose of stay (salaried work, family, study or living on own means); no separate retirement or digital nomad visa, proof of means such as pension statements may be asked, no fixed minimum income published; work needs an employer filed contract approved by the labour directorate. passive_income: living on own means card, no amount published, thresholds null (tier C), leads_to_pr false. work_permit: leads_to_pr false (no PR). study: presumed (rule). A search excerpt (Cyril Jarnias) names an investor permit from about XOF 100 million (at 613.072635 per USD, USD 163,115, the only figure) that the Rio Times page does not confirm: investor stored with min_investment 163,115, leads_to_pr false, tier C. The same excerpt gives a retiree permit near USD 1,200 a month, unconfirmed and not stored. ECOWAS free movement depends on nationality and is not stored. Absent: digital_nomad, self_employed, retirement, job_seeker. Reread 2026-12: Rio Times 'Retire in Senegal' (2026-12-02, fetched) finds no retirement visa and no official income threshold",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -55197,7 +55206,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "USCIS EB-5 and 'Permanent Workers' pages and E-2 page (all fetched 2026-12); Fragomen 'EB-5 reauthorization' (2022-03-11, fetched 2026-12); Fredrikson 'Gold Card' alert (fetched 2026-12). investor: EB-5 USD 800,000 in a targeted employment area (USD 1,050,000 otherwise), must create 10 jobs, gives a green card (leads_to_pr true). A USD 1,000,000 'Gold Card' (I-140G, USD 15,000 fee, Executive Order 14351) opened 2025-12 but a tracker marks it in litigation and its PR status was not confirmed on a page, so not stored. E-2 treaty investor is a 2 year renewable visa open only to nationals of treaty countries (so it depends on nationality), no PR route, not stored as a separate route. work_permit: employer petitions (H-1B and employment green cards) lead to PR via EB-2 and EB-3 but need a sponsoring employer and DOL certification, stored with no threshold, leads_to_pr true. study: F-1 student visa, no threshold, no PR (general knowledge, no page read). Absent: digital_nomad, retirement, passive_income (no US visa exists for these, B1/B2 visitors may not work and cannot stay long), self_employed (no freelance visa; O-1 and E-2 need specific status), job_seeker (none). USCIS EB page lists no such types. Nationality bans (Proclamation 10998, signed 2025-12-16, in force 2026-01-01; Boundless travel ban page updated 2026-12-09, https://www.boundless.com/blog/trump-new-travel-ban-countries, fetched 2026-12): full suspension for 19 countries and Palestinian Authority documents (all visas), partial for 20 (immigrant visas and B, F, M, J; Turkmenistan immigrant only; some work visas still issued with short validity). So the investor and the green card work_permit entry exclude both lists, study excludes both except TM, and the second work_permit entry (temporary employer petition visas, no PR) excludes the full list only. The separate 75 country immigrant visa pause was vacated by a court on 2026-08-21 (appeal pending). EB-5 amounts adjust for inflation on 2027-01-01 by statute; the new figures were not published by 2026-12-23 (search), so USD 800,000 stands.",
+     "source": "USCIS EB-5 and 'Permanent Workers' pages and E-2 page (all fetched 2026-12); Fragomen 'EB-5 reauthorization' (2022-03-11, fetched 2026-12); Fredrikson 'Gold Card' alert (fetched 2026-12). investor: EB-5 USD 800,000 in a targeted employment area (USD 1,050,000 otherwise), must create 10 jobs, gives a green card (leads_to_pr true). A USD 1,000,000 'Gold Card' (I-140G, USD 15,000 fee, Executive Order 14351) opened 2025-12 but a tracker marks it in litigation and its PR status was not confirmed on a page, so not stored. E-2 treaty investor is a 2 year renewable visa open only to nationals of treaty countries (so it depends on nationality), no PR route, not stored as a separate route. work_permit: employer petitions (H-1B and employment green cards) lead to PR via EB-2 and EB-3 but need a sponsoring employer and DOL certification, stored with no threshold, leads_to_pr true. study: F-1 student visa, no threshold, no PR (general knowledge, no page read). Absent: digital_nomad, retirement, passive_income (no US visa exists for these, B1/B2 visitors may not work and cannot stay long), self_employed (no freelance visa; O-1 and E-2 need specific status), job_seeker (none). USCIS EB page lists no such types. Nationality bans (Proclamation 10998, signed 2025-12-16, in force 2026-01-01; Boundless travel ban page updated 2026-12-09, https://www.boundless.com/blog/trump-new-travel-ban-countries, fetched 2026-12): full suspension for 19 countries and Palestinian Authority documents (all visas), partial for 20 (immigrant visas and B, F, M, J; Turkmenistan immigrant only; some work visas still issued with short validity). So the investor and the green card work_permit entry exclude both lists, study excludes both except TM, and the second work_permit entry (temporary employer petition visas, no PR) excludes the full list only. The separate 75 country immigrant visa pause was vacated by a court on 2026-08-21 (appeal pending). EB-5 amounts adjust for inflation on 2027-01-01 by statute; the new figures were not published by 2026-12-23 (search), so USD 800,000 stands. Exclusion lists checked against the text of Proclamation 10998 (The American Presidency Project, presidency.ucsb.edu, fetched 2026-12)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -56423,7 +56432,7 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "IMI Daily 'Venezuela's residency options as the Maduro era ends' (2026-01-03, fetched 2026-12): investor visa gives Transeúnte status that converts to Residente after 2 consecutive years, 'effectively permanent residency valid for five years'; Rio Times 'Venezuela visa residency' (2026-09-21, fetched): the 2004 Foreigners and Migration Law has permanent migrants who may remain indefinitely, with no years given. VisaAtlas rentista page (fetched) says the rentista route 'does not lead to permanent residency', so the claim is from one commercial page and contradicted in part, tier C. Renewal of Residente status after 5 years is not confirmed as of right",
+     "source": "IMI Daily 'Venezuela's residency options as the Maduro era ends' (2026-01-03, fetched 2026-12): investor visa gives Transeúnte status that converts to Residente after 2 consecutive years, 'effectively permanent residency valid for five years'; Rio Times 'Venezuela visa residency' (2026-09-21, fetched): the 2004 Foreigners and Migration Law has permanent migrants who may remain indefinitely, with no years given. VisaAtlas rentista page (fetched) says the rentista route 'does not lead to permanent residency', so the claim is from one commercial page and contradicted in part, tier C. Renewal of Residente status after 5 years is not confirmed as of right. venezuelaproductivaautomotriz.com 'Residencia permanente para extranjeros' (fetched 2026-12, not SAIME): any temporary resident (transeunte) who served the required stay may ask to change status, years not given",
      "tier": "C"
     },
     "pr_years": {
@@ -58165,7 +58174,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "dirco.gov.za Australia mission 'Business visa (new business)' (fetched 2026-12), dirco.gov.za Ottawa 'Retired person's visa' (fetched 2026-12), Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12) and Rio Times 'Retire in South Africa' (fetched 2026-12), Rio Times 'South Africa remote work visa 2026' (2026-10-14, fetched 2026-12, citing PMG reply NW296 of 2026-04-02). ZAR 17.721962 per USD, x-rates.com historical table https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22 (Dec 22, 2026 17:00 UTC, fetched 2026-12). digital_nomad: remote work visa, gross income R650,796 a year (R54,233 a month, USD 3,060), foreign employer or foreign source, stay up to 3 years, no PR by itself (the earlier R1,000,000 rule was lowered in October 2024). retirement: retired person visa, R37,000 a month (USD 2,088), pension, annuity or net worth giving that income; the page gives no age; section 27(e) gives retirees permanent residence on the same R37,000 benchmark, so leads_to_pr true. passive_income: financially independent permanent residence (section 27(f)), net worth R12,000,000 (USD 677,126) plus a R120,000 levy, grants PR directly, so leads_to_pr true. investor: business visa, R5,000,000 (USD 282,136) in cash certified by a SAICA or SAIPA accountant, at least 60% South African staff; the PR version under section 27(b) is also R5,000,000 with five jobs (Rio Times), so leads_to_pr true. work_permit: critical skills (up to 5 years, listed occupation) and general work visa (contract length, up to 5 years), five years leads to PR; labour ministry confirmation needed for the general visa. study presumed (rule). Absent: self_employed (the business visa is the only owner route and is stored as investor) and job_seeker (no page names one)",
+     "source": "dirco.gov.za Australia mission 'Business visa (new business)' (fetched 2026-12), dirco.gov.za Ottawa 'Retired person's visa' (fetched 2026-12), Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12) and Rio Times 'Retire in South Africa' (fetched 2026-12), Rio Times 'South Africa remote work visa 2026' (2026-10-14, fetched 2026-12, citing PMG reply NW296 of 2026-04-02). ZAR 17.721962 per USD, x-rates.com historical table https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22 (Dec 22, 2026 17:00 UTC, fetched 2026-12). digital_nomad: remote work visa, gross income R650,796 a year (R54,233 a month, USD 3,060), foreign employer or foreign source, stay up to 3 years, no PR by itself (the earlier R1,000,000 rule was lowered in October 2024). retirement: retired person visa, R37,000 a month (USD 2,088), pension, annuity or net worth giving that income; the page gives no age; section 27(e) gives retirees permanent residence on the same R37,000 benchmark, so leads_to_pr true. passive_income: financially independent permanent residence (section 27(f)), net worth R12,000,000 (USD 677,126) plus a R120,000 levy, grants PR directly, so leads_to_pr true. investor: business visa, R5,000,000 (USD 282,136) in cash certified by a SAICA or SAIPA accountant, at least 60% South African staff; the PR version under section 27(b) is also R5,000,000 with five jobs (Rio Times), so leads_to_pr true. work_permit: critical skills (up to 5 years, listed occupation) and general work visa (contract length, up to 5 years), five years leads to PR; labour ministry confirmation needed for the general visa. study presumed (rule). Absent: self_employed (the business visa is the only owner route and is stored as investor) and job_seeker (no page names one). Reread 2026-12: businessnewssouthafrica.co.za visa comparison (reviewed 2026-09-29, fetched) confirms the R5,000,000 business capital and says the gazetted remote work figure is R650,976 (the Home Affairs checklist prints R650,796, stored); it says no permanent residence is published for the remote work visa",
      "tier": "B"
     },
     "sanctions_daily_life": {
