@@ -68,6 +68,35 @@ class RealDataTest(unittest.TestCase):
                             record["source"], re.I)]
         self.assertEqual(bad, [])
 
+    def test_general_knowledge_is_tier_c(self):
+        bad = [f"{code}.{key}" for code, c in self.countries.items()
+               for key in ("climate", "coast", "mountains", "conflict_risk")
+               if "general knowledge" in c["facts"][key]["source"].lower() and c["facts"][key]["tier"] != "C"]
+        self.assertEqual(bad, [])
+
+    def test_mountains_follow_the_highest_point(self):
+        bad = []
+        for code, c in self.countries.items():
+            record = c["facts"]["mountains"]
+            m = re.search(r"highest point ([\d,]+) m$", record["source"])
+            if not m or record["value"] != (int(m.group(1).replace(",", "")) > 1500) or record["tier"] != "C":
+                bad.append(code)
+        self.assertEqual(bad, [])
+
+    def test_direct_grants_store_zero_only_when_open_to_ordinary_applicants(self):
+        zeros = sorted(c for c, v in self.countries.items() if data.fact(v, "pr_years") == 0)
+        self.assertEqual(zeros, ["AU", "CA", "NZ", "US", "UY"])
+
+    def test_corrected_languages_and_routes(self):
+        spoken = {(c, x["code"]): x for c in ("US", "IL", "SS") for x in data.fact(self.countries[c], "languages")}
+        self.assertTrue(spoken["US", "en"]["official"])
+        self.assertFalse(spoken["IL", "ar"]["official"])
+        self.assertEqual(spoken["SS", "en"]["share"], 0.15)
+        route = {(c, r["type"]): r for c in ("LS", "ID") for r in data.fact(self.countries[c], "residence_routes")}
+        self.assertIsNone(route["LS", "investor"]["min_income_usd_month"])
+        self.assertEqual(route["ID", "retirement"]["min_income_usd_month"], 3000)
+        self.assertEqual(route["ID", "retirement"]["min_age"], 55)
+
     def test_sources_md_names_every_source(self):
         rows = "\n".join(line for line in SOURCES.read_text(encoding="utf-8").splitlines()
                          if line.startswith("|"))

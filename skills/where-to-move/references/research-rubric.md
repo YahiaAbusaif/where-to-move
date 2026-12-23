@@ -13,7 +13,7 @@ For the maintainer. Every research batch and every deep dive uses these definiti
 ## Legal facts
 
 - `pr_path`: true (bool) when a foreigner can get permanent or indefinite residence by living there, after a period or directly through a route. A title renewed as of right, without re-meeting the conditions that earned it, counts (for example France's or Morocco's 10-year carte de résident). A permit whose renewal needs the investment, job or income kept does not count (for example a golden visa).
-- `pr_years`: whole years of legal residence before an ordinary resident (a worker, or anyone living there on a general permit) can apply. When an ordinary path exists, store its wait, even if a narrow group (retirees, investors) can get permanent residence directly; name that direct route in `source`, and its `leads_to_pr` carries it. 0 when a direct grant is open to ordinary applicants, as in skilled migration to Canada, or when no ordinary path exists and the only path is a narrow direct one. Null when `pr_path` is false, or when no page states a wait.
+- `pr_years`: whole years of legal residence before an ordinary resident (a worker, or anyone living there on a general permit) can apply. When an ordinary path exists, store its wait, even if a narrow group (retirees, investors) can get permanent residence directly; name that direct route in `source`, and its `leads_to_pr` carries it. 0 only when a direct grant is open to ordinary applicants, as in skilled migration to Canada, Australia or New Zealand. Null when the only path is a narrow one (investors, experts, listed nationalities), when `pr_path` is false, or when no page states a wait.
 - `naturalization_years`: whole years of residence for ordinary naturalization, not by marriage, descent or investment. Null when ordinary residents cannot naturalize or are practically never granted it.
 - `dual_citizenship`: can someone who naturalizes keep their old citizenship? `yes` generally. `restricted` only for some nationalities, by exemption or at discretion. `no` must renounce.
 - `residence_routes`: a list with one object per route a foreigner can apply for. Leave out types that do not exist. Allowed `type` values (8): `digital_nomad`, `self_employed`, `retirement`, `passive_income`, `investor`, `job_seeker`, `work_permit`, `study`. Each object has `type`, `min_income_usd_month`, `min_funds_usd`, `min_investment_usd`, `min_age`, `leads_to_pr` (bool) and `excluded_nationalities` (list, may be empty).
@@ -32,7 +32,7 @@ For the maintainer. Every research batch and every deep dive uses these definiti
   - 2: skilled foreigners get work permits routinely and English or another major international language is common at work.
   - 1: possible, but with sponsorship hurdles or the local language required.
   - 0: largely closed (quotas, nationals first, or a very weak formal market).
-- `conflict_risk`: tier B (UCDP, ACLED or reputable news).
+- `conflict_risk`: tier B when a page was read (UCDP, ACLED or reputable news), tier C from general knowledge.
   - `active_war`: armed conflict with over 1,000 deaths in the last 12 months on its territory.
   - `tension`: a smaller armed conflict, a war that ended within 3 years, or a serious open border or territorial conflict.
   - `none`: otherwise.
@@ -62,12 +62,12 @@ For the maintainer. Every research batch and every deep dive uses these definiti
 
 ## Geography and zones
 
-- `climate`: a non-empty list of every type present in a city of over 100,000 people: `cold`, `mild`, `warm_hot`. Tier B (Köppen classification).
+- `climate`: a non-empty list of every type present in a city of over 100,000 people: `cold`, `mild`, `warm_hot`. Tier C from general knowledge of the Köppen classes, tier B when a climate table was read.
   - `cold`: coldest month average below 0 °C.
   - `mild`: coldest month 0 to 18 °C and warmest below 25 °C.
   - `warm_hot`: warmest month 25 °C or above, or tropical.
-- `coast`: true (bool) when the country has a sea coast. Tier B.
-- `mountains`: true (bool) when it has mountains with peaks over 1,500 m. Tier B.
+- `coast`: true (bool) when the country has a sea coast. Tier C, general knowledge.
+- `mountains`: true (bool) when its highest point is over 1,500 m, from Wikipedia's list of elevation extremes by country. Tier C.
 - `short_stay_zone`: `schengen` for countries applying the Schengen rules in full, `ca4` for Guatemala, El Salvador, Honduras and Nicaragua, null otherwise. Tier A.
 
 ## Batch procedure

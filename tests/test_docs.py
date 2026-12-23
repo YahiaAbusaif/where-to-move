@@ -104,6 +104,20 @@ class DocsTest(unittest.TestCase):
         self.assertIn("tools.merge_facts", text)
         self.assertIn("tools.coverage", text)
 
+    def test_rubric_tiers_and_direct_grants_match_the_data(self):
+        text = (REFS / "research-rubric.md").read_text(encoding="utf-8")
+        entry = {k: line for k, line in re.findall(r"^- `(\w+)`: (.+)$", text, re.M)}
+        for key in ("climate", "coast", "mountains", "conflict_risk"):
+            self.assertIn("tier c", entry[key].lower(), key)
+        self.assertIn("highest point", entry["mountains"])
+        self.assertIn("0 only when a direct grant is open to ordinary applicants", entry["pr_years"])
+        self.assertIn("Null when the only path is a narrow one", entry["pr_years"])
+
+    def test_sources_md_does_not_call_general_knowledge_tier_b(self):
+        text = (helpers.SKILL_DIR / "data" / "SOURCES.md").read_text(encoding="utf-8")
+        self.assertNotIn("marked tier B", text)
+        self.assertIn("List_of_elevation_extremes_by_country", text)
+
     def test_maintaining_data_names_every_refresh_module(self):
         text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
         for module in ("wikidata", "worldbank", "oecd", "owid"):
