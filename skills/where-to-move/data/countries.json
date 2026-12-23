@@ -1425,7 +1425,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Fragomen 'Albania new single permit' (read 2026-12, dated Jan 2022): Unique Permit digital mobile worker 1 year renewable then 2 and 5 years, income not stated so min_income is null; job search permit 1 year; investors, self-employed, retirees, students listed. imidaily.com Albania pensioners page (read 2026-12): pension income ALL 1,200,000/year, about USD 14345/year. Rate: 1 USD=83.65 ALL (Bank of Albania official rate of 22 Dec 2026, https://bankofalbania.org/Markets/Official_exchange_rate, fetched 2026-12), 5 years to PR, no work. Investor amount unknown, null. The permit rules date from 2022 and the digital nomad income figure was not found, so the tier is C. imidaily.com Albania digital nomad page https://www.imidaily.com/albania-digital-nomad-visa/ (fetched 2026-12): Law 79/2021 sets no fixed minimum income; consultants cite about EUR 9,800 a year as a benchmark, not law. Investor: https://www.imidaily.com/albania-unique-permit-for-investors/ (fetched 2026-12) says there is no minimum investment but the holder must take an active part in the business; reports of higher thresholds for permanent residence conflict",
+     "source": "Fragomen 'Albania new single permit' (read 2026-12, dated Jan 2022): Unique Permit digital mobile worker 1 year renewable then 2 and 5 years, income not stated so min_income is null; job search permit 1 year; investors, self-employed, retirees, students listed. imidaily.com Albania pensioners page (read 2026-12): pension income ALL 1,200,000/year, about USD 14345/year. Rate: 1 USD=83.65 ALL (Bank of Albania official rate of 22 Dec 2026, https://bankofalbania.org/Markets/Official_exchange_rate, fetched 2026-12), 5 years to PR, no work. The permit rules date from 2022 and the digital nomad income figure was not found, so the tier is C. imidaily.com Albania digital nomad page https://www.imidaily.com/albania-digital-nomad-visa/ (fetched 2026-12): Law 79/2021 sets no fixed minimum income; consultants cite about EUR 9,800 a year as a benchmark, not law. Investor: https://www.imidaily.com/albania-unique-permit-for-investors/ (fetched 2026-12) says there is no minimum investment but the holder must take an active part in the business; reports of higher thresholds for permanent residence conflict",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -1805,7 +1805,7 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Search excerpt of the US State Department 2026 Angola Investment Climate Statement, fetch failed: state.gov report page (403) and state.gov PDF (403). Excerpt: foreign and domestic private entities can establish and own businesses without a local shareholder, with majority limits only in oil and gas (49 percent) and shipping",
+     "source": "GTAI 'Angola Investitionsrecht' (gtai.de/de/trade/angola/recht/investitionsrecht-2021002, fetched 2026-12): since the 2018 Private Investment Law foreign investors need no local partner and there is no minimum investment; some sectors are reserved to the state (power distribution, post, ports, airports, rail)",
      "tier": "B"
     },
     "climate": {
@@ -1878,7 +1878,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search excerpt of the US State Department 2026 Angola Investment Climate Statement, fetch failed: state.gov report page (403) and state.gov PDF 701264_2026-Angola-Investment-Climate-Statement.pdf (403). Excerpt: all land belongs to the state, foreigners may hold land through acquisition or lease under the 2004 Land Law, transfers usually create leasehold rights rather than ownership",
+     "source": "Chambers 'Investing In 2026: Angola' (chambers.com, fetched 2026-12): acquiring real estate counts as foreign investment only when integrated in a private investment project; all land is state owned and rights are surface or lease rights (search excerpts of DLA Piper and legal guides)",
      "tier": "B"
     },
     "forests": {
@@ -2439,7 +2439,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Argentina official procedure pages argentina.gob.ar/node/38331 and /node/152615 (rentista and pensionado, 5 SMVM, 'residencia temporaria hasta 3 años', no date shown), Disposición 1732/2023 (Art 2 and 5, five SMVM, argentina.gob.ar/normativa/nacional/norma-384788), Papelea 'inversionista' procedure page (updated 2025-03-06, fetched), Rio Times 'Argentina residency for foreigners 2026' (updated 2026-11-08, fetched), Argentina Visa Law digital nomad page (fetched). FX: xe.com and x-rates.com tables for 2026-12-22, 1 USD = 1,626.79 ARS (x-rates). retirement: pensionado, pension of 5 SMVM a month, SMVM ARS 406,400 from 2026-12-01 (Resolution 4/2026, Canal26 2026-11-30, search excerpt), so ARS 2,032,000 = USD 1,249, leads_to_pr true (temporary residence counts toward PR, Rio Times). passive_income: rentista, same 5 SMVM from assets (USD 1,249), leads_to_pr true. investor: inversionista, ARS 1,500,000 in a productive activity = USD 922 (figure not updated since 2017 per guides, still on the procedure page), leads_to_pr true. digital_nomad: transitory 180 days plus one extension, no fixed income minimum (Argentina Visa Law: 'no fixed dollar minimum'), only nationals visa-exempt for tourism (the others excluded, from data/visa-matrix.csv), no published minimum, so the threshold stays null, does not count toward PR, leads_to_pr false. work_permit and study: presumed (rule). Absent: self_employed (no separate route found on pages read, autónomo work sits under the work category), job_seeker (none found). Mercosur residence agreement (nationals of UY BR PY BO CL PE EC CO VE GY SR get 2 year temporary residence with no income test and PR after 2 years) depends on nationality and is not stored as a route",
+     "source": "Argentina official procedure pages argentina.gob.ar/node/38331 and /node/152615 (rentista and pensionado, 5 SMVM, 'residencia temporaria hasta 3 años', no date shown), Disposición 1732/2023 (Art 2 and 5, five SMVM, argentina.gob.ar/normativa/nacional/norma-384788), Papelea 'inversionista' procedure page (updated 2025-03-06, fetched), Rio Times 'Argentina residency for foreigners 2026' (updated 2026-11-08, fetched), Argentina Visa Law digital nomad page (fetched). FX: x-rates.com tables for 2026-12-22, 1 USD = 1,626.79 ARS (x-rates). retirement: pensionado, pension of 5 SMVM a month, SMVM ARS 406,400 from 2026-12-01 (Resolution 4/2026, Canal26 2026-11-30, search excerpt), so ARS 2,032,000 = USD 1,249, leads_to_pr true (temporary residence counts toward PR, Rio Times). passive_income: rentista, same 5 SMVM from assets (USD 1,249), leads_to_pr true. investor: inversionista, ARS 1,500,000 in a productive activity = USD 922 (figure not updated since 2017 per guides, still on the procedure page), leads_to_pr true. digital_nomad: transitory 180 days plus one extension, no fixed income minimum (Argentina Visa Law: 'no fixed dollar minimum'), only nationals visa-exempt for tourism (the others excluded, from data/visa-matrix.csv), no published minimum, so the threshold stays null, does not count toward PR, leads_to_pr false. work_permit and study: presumed (rule). Absent: self_employed (no separate route found on pages read, autónomo work sits under the work category), job_seeker (none found). Mercosur residence agreement (nationals of UY BR PY BO CL PE EC CO VE GY SR get 2 year temporary residence with no income test and PR after 2 years) depends on nationality and is not stored as a route",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -5645,9 +5645,9 @@
      "tier": "C"
     },
     "pr_years": {
-     "value": 0,
+     "value": 10,
      "date": "2026-12",
-     "source": "wheretoemigrate.io Burundi (fetched 2026-12): a permanent residence visa tied to investment and durable employment; migrantiq.com 'Burundi permanent residency' (last verified 2026-05-29, fetched 2026-12): long term residence after a qualifying period (years not stated), 4 to 12 months processing; a search excerpt says certified investment under the Investment Code (Law 1/19 of 2021) is one path and needs 6 months of residence. Commercial pages only, no official CGM page read (migration.gov.bi not reached), so tier C. Years 0 because the investment path grants it directly after about 6 months; whether the investment must be kept is not stated",
+     "source": "visaatlas.org 'Burundi permanent resident visa' (fetched 2026-12): one ground is ten continuous years of residence with investments; expat guides (search excerpts) give 5 to 10 years, discretionary. No official CGM page read. The direct route: a certified investment grants it after about 6 months (wheretoemigrate.io, migrantiq.com), carried by the investor route",
      "tier": "C"
     },
     "religion_shares": {
@@ -5676,7 +5676,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -5708,7 +5708,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "wheretoemigrate.io Burundi (fetched 2026-12, routes list), migrantiq.com (fetched 2026-12), search excerpts of the 2026 state.gov Investment Climate Statement (fetch 403) and luckynomads.io. USD as published. work_permit: ordinary establishment visa for salaried work, 2 years; the work permit comes from the Ministry of Labour; leads_to_pr false (no page says time counts). self_employed: the same establishment visa for self employment, refundable bank deposit USD 1,500 (excerpt of the state.gov 2026 report, which also gives a two year renewable residence visa at USD 500), so min_funds 1,500. investor: permanent resident visa through a certified investment, USD 50,000 minimum initial foreign investment per the 2021 state.gov report excerpt (older, to be checked); leads_to_pr true. study: EAC student visa and DRC student visa listed. digital_nomad, retirement, passive_income, job_seeker absent: no page names them. EAC citizens (Kenya, Rwanda, South Sudan, Tanzania, Uganda) have regional movement rights depending on nationality, not stored as a route",
+     "source": "wheretoemigrate.io Burundi (fetched 2026-12, routes list), migrantiq.com (fetched 2026-12), search excerpts of the 2026 state.gov Investment Climate Statement (fetch 403) and luckynomads.io. USD as published. work_permit: ordinary establishment visa for salaried work, 2 years; the work permit comes from the Ministry of Labour; leads_to_pr false (no page says time counts). self_employed: the same establishment visa for self employment, refundable bank deposit USD 1,500 (excerpt of the state.gov 2026 report, which also gives a two year renewable residence visa at USD 500), so min_funds 1,500. investor: permanent resident visa through a certified investment, USD 50,000 minimum initial foreign investment per the 2021 state.gov report excerpt (older, to be checked); leads_to_pr true. study: EAC student visa and DRC student visa listed. digital_nomad, retirement, passive_income, job_seeker absent: no page names them. EAC citizens (Kenya, Rwanda, South Sudan, Tanzania, Uganda) have regional movement rights depending on nationality, not stored as a route. work_permit leads_to_pr true: permanent residence is reachable after years of legal residence (see pr_years)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -7076,8 +7076,8 @@
     "naturalization_years": {
      "value": 6,
      "date": "2026-12",
-     "source": "Conflict. Wikipedia 'Bahamian nationality law' (fetched 2026-12): a minimum of 6 years of residence, minister decides on language, character and security. A Henley search excerpt says permanent residents can apply for citizenship after 10 years of PR. No official page read. 6 is the lowest statutory figure, tier C",
-     "tier": "C"
+     "source": "Wikipedia 'Bahamian nationality law' (fetched 2026-12): a minimum of 6 years of residence, 12 months immediately before applying, minister decides on language, character and security; permanent residence is not named as a prerequisite, so 6 total from arrival. A Henley search excerpt instead says 10 years after permanent residence (not confirmed on a fetched page)",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 83.5,
@@ -7136,6 +7136,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -7155,7 +7164,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched), Stamped Nomad BEATS page (fetched) and Chambers 'Economic permanent residency in the Bahamas' (chambers.com, fetched 2026-12). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years, grants a permanent residence certificate; Chambers says it is lifelong but revocable and the holder 'must maintain ownership of the residence for a minimum of 10 years', so the title depends on the kept investment, leads_to_pr false. retirement: annual residence permit for retirees and the financially independent, renewable yearly, no work, no fee or income threshold given on the page, leads_to_pr false. digital_nomad: BEATS (USD 1,000 permit fee, no income minimum, 12 months, renewable to 3 years, no PR) per Stamped Nomad, but Rio Times says it was not listed on Immigration Department pages as of 2026-12-17, so not stored. work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, leads_to_pr true, no threshold. study: presumed (rule), no page read. Absent: passive_income, self_employed, job_seeker, no page read",
+     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched), Stamped Nomad BEATS page (fetched) and Chambers 'Economic permanent residency in the Bahamas' (chambers.com, fetched 2026-12). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years, grants a permanent residence certificate; Chambers says it is lifelong but revocable and the holder 'must maintain ownership of the residence for a minimum of 10 years', so the title depends on the kept investment, leads_to_pr false. retirement: annual residence permit for retirees and the financially independent, renewable yearly, no work, no fee or income threshold given on the page, leads_to_pr false. digital_nomad: BEATS (USD 1,000 permit fee, no income minimum, 12 months, renewable to 3 years, no PR) per Stamped Nomad, stored with null thresholds (July 2026 listings describe it as current, search excerpts 2026-12; Rio Times says it was not listed on Immigration Department pages as of 2026-12-17). work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, leads_to_pr true, no threshold. study: presumed (rule), no page read. Absent: passive_income, self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -10489,7 +10498,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Cameroonian nationality law' (fetched 2026-12): general requirement five years of residence; no separate PR step. Official 1968 Nationality Code not read",
+     "source": "Wikipedia 'Cameroonian nationality law' (fetched 2026-12): general requirement five years of residence; no separate PR step. Official 1968 Nationality Code not read. 5 total from arrival",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -11669,7 +11678,7 @@
     "collapsed_services": {
      "value": true,
      "date": "2026-12",
-     "source": "Cuba. PBS NewsHour 2026-05-14 (fetched 2026-12): grid collapse cut power to all eastern provinces, outages in Havana lasted 24 consecutive hours, hospitals cancelled surgeries, minister calls the situation critical, Cuba makes about 40% of the fuel it needs. Al Jazeera 2026-09-19 and 2026-08-03 (search excerpts, fetch failed): at least the sixth nationwide blackout of 2026 and the 12th since late 2024, three collapses in nine days in July; Reuters via search: daily blackouts of 4 hours or more in Havana. The state cannot keep power running in the capital for long periods",
+     "source": "Cuba. PBS NewsHour 2026-05-14 (fetched 2026-12): grid collapse cut power to all eastern provinces, outages in Havana lasted 24 consecutive hours, hospitals cancelled surgeries, minister calls the situation critical, Cuba makes about 40% of the fuel it needs. Al Jazeera 2026-09-19 and 2026-08-03 (search excerpts, fetch failed): at least the sixth nationwide blackout of 2026 and the 12th since late 2024, three collapses in nine days in July; Reuters via search: daily blackouts of 4 hours or more in Havana. The state cannot keep power running in the capital for long periods. Last three months (search excerpts 2026-12): grid operator figures of 2026-12-01, 978 MW available against 2,173 MW demand (Rio Times), record cuts in Havana and a further nationwide blackout reported 2026-12-19; power leg",
      "tier": "B"
     },
     "conflict_risk": {
@@ -14070,6 +14079,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -14089,8 +14107,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12) and IMI Daily 'Dominica digital nomad visa' (fetched 2026-12). digital_nomad: Work in Nature visa, at least USD 50,000 over the next 12 months = USD 4,167 a month (or means to support yourself), up to 18 months, USD 100 application plus USD 800 single or USD 1,200 family, no PR or citizenship, leads_to_pr false. work_permit: one year, no fixed fee published, 5 work permits lead to permanent residence at the minister's discretion, leads_to_pr true, no threshold. study: presumed (rule), no page read. Residence permit without a local job exists (EC$800, no income threshold stated), not stored as a separate type. Citizenship by investment (USD 200,000 donation or real estate per Rio Times) grants citizenship, not residence, so no investor route. Absent: retirement, passive_income, self_employed, job_seeker, no page read",
-     "tier": "B"
+     "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12) and IMI Daily 'Dominica digital nomad visa' (fetched 2026-12). digital_nomad: Work in Nature visa, at least USD 50,000 over the next 12 months = USD 4,167 a month (or means to support yourself), up to 18 months, USD 100 application plus USD 800 single or USD 1,200 family, no PR or citizenship, leads_to_pr false. work_permit: one year, no fixed fee published, 5 work permits lead to permanent residence at the minister's discretion, leads_to_pr true, no threshold. study: presumed (rule), no page read. passive_income: the residence permit without a local job (EC$800, no income threshold stated, Rio Times), threshold null, so tier C, leads_to_pr false. Citizenship by investment (USD 200,000 donation or real estate per Rio Times) grants citizenship, not residence, so no investor route. Absent: retirement, self_employed, job_seeker, no page read",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -20483,9 +20501,9 @@
      "tier": "B"
     },
     "pr_years": {
-     "value": 0,
+     "value": 5,
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Guatemala 2026' (2026-09, fetched 2026-12): the pensionado and rentista route 'leads to permanent residence from the start, not a temporary permit that converts later' (Article 33 of Acuerdo IGM-016-2025). Income is re-checked about every 5 years per guides, so permanent status is not an investment or job permit. Search summaries say temporary residents can apply for permanent residence after 5 years. No official IGM page fetched",
+     "source": "RSM Guatemala migration guide (rsm.global/guatemala/es/node/141, fetched 2026-12): permanent residence after 5 years or more of temporary residence (1 year for other Central Americans). The direct route: pensionados and rentistas are permanent from the start (Rio Times 'Retire in Guatemala 2026', Art. 33 of Acuerdo IGM-016-2025), carried by their routes",
      "tier": "B"
     },
     "religion_shares": {
@@ -20531,7 +20549,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -20554,7 +20572,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Guatemala 2026' (published 2026-09-12, fetched 2026-12), Globalization Partners Guatemala page (globalization-partners.com, fetched 2026-12), Consortium Legal 'Working from Guatemala' (2025-10-08, fetched 2026-12) and an EY alert (fetched). retirement and passive_income: the pensionado and rentista category, USD 1,250 a month for the principal applicant plus USD 300 per dependant (Article 33 of Acuerdo IGM-016-2025; the page calls the figure widely reported, not verified with IGM), pension, rental income abroad, dividends and annuities all count, permanent residence from the start, no paid work, leads_to_pr true; both types stored with the same threshold because the page treats them as one category, no minimum age read. work_permit (Globalization Partners): MINTRAB work permit (employer files, electronic platform since 2022-02, about 15 to 20 days) after a temporary residence permit from the Direccion General de Migracion; the page does not say it leads to PR, leads_to_pr false. digital_nomad (Consortium Legal): residence of 1 to 5 years for professionals working for foreign employers, fixed monthly income of at least USD 2,000 (USD 3,000 with dependents, 2,000 stored), no income earned in Guatemala and no local employment relationship; effective 2025-10-08 per the EY alert (no detail). Neither page says it leads to PR, leads_to_pr false (one search excerpt claims PR after 5 years, no page fetched). study: presumed (rule), no page read. Absent: investor (one search excerpt says about USD 100,000, no page fetched), self_employed, job_seeker, because no page read covers them. Tier C: official IGM page not read",
+     "source": "Rio Times 'Retire in Guatemala 2026' (published 2026-09-12, fetched 2026-12), Globalization Partners Guatemala page (globalization-partners.com, fetched 2026-12), Consortium Legal 'Working from Guatemala' (2025-10-08, fetched 2026-12) and an EY alert (fetched). retirement and passive_income: the pensionado and rentista category, USD 1,250 a month for the principal applicant plus USD 300 per dependant (Article 33 of Acuerdo IGM-016-2025; the page calls the figure widely reported, not verified with IGM), pension, rental income abroad, dividends and annuities all count, permanent residence from the start, no paid work, leads_to_pr true; both types stored with the same threshold because the page treats them as one category, no minimum age read. work_permit (Globalization Partners): MINTRAB work permit (employer files, electronic platform since 2022-02, about 15 to 20 days) after a temporary residence permit from the Direccion General de Migracion; the page does not say it leads to PR, leads_to_pr false. digital_nomad (Consortium Legal): residence of 1 to 5 years for professionals working for foreign employers, fixed monthly income of at least USD 2,000 (USD 3,000 with dependents, 2,000 stored), no income earned in Guatemala and no local employment relationship; effective 2025-10-08 per the EY alert (no detail). Neither page says it leads to PR, leads_to_pr false (one search excerpt claims PR after 5 years, no page fetched). study: presumed (rule), no page read. Absent: investor (one search excerpt says about USD 100,000, no page fetched), self_employed, job_seeker, because no page read covers them. Tier C: official IGM page not read. work_permit leads_to_pr true: temporary residence converts to permanent after 5 years (RSM, see pr_years)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -22126,7 +22144,7 @@
     "collapsed_services": {
      "value": true,
      "date": "2026-12",
-     "source": "Haiti. WHO 'Haiti: WHO Health Emergency Appeal 2026' (fetched 2026-12): many health facilities are no longer functional, particularly in Port-au-Prince, 4.9 million people need health assistance. A PAHO figure of 37 to 38% of inpatient facilities functional in metropolitan Port-au-Prince (search excerpt, December 2026, not fetched) and MSF's closure of its emergency centre in the capital (NPR 2025-10-16, search excerpt). UN News 2026-11-17 (fetched): gangs control large areas of the capital, 1.49 million displaced. The state cannot keep hospitals running in the capital",
+     "source": "Haiti. WHO 'Haiti: WHO Health Emergency Appeal 2026' (fetched 2026-12): many health facilities are no longer functional, particularly in Port-au-Prince, 4.9 million people need health assistance. A PAHO figure of 37 to 38% of inpatient facilities functional in metropolitan Port-au-Prince (search excerpt, December 2026, not fetched) and MSF's closure of its emergency centre in the capital (NPR 2025-10-16, search excerpt). UN News 2026-11-17 (fetched): gangs control large areas of the capital, 1.49 million displaced. The state cannot keep hospitals running in the capital. Last three months (search excerpts 2026-12): PAHO data show 38% of inpatient facilities in metropolitan Port-au-Prince fully functional as of October 2026 and MSF says several major hospitals remain closed, the General Hospital reopened only partially on 2026-12-02 (jamaica-gleaner.com 2026-12-04), so the hospital leg still stands",
      "tier": "B"
     },
     "conflict_risk": {
@@ -32954,7 +32972,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "igm.gov.md digital nomad page (read 2026-12): income of 18 times the forecast average salary over 6 months (3 salaries a month), no MDL amount on the page. incorpore.md 'Digital nomad in Moldova' (read 2026-12): MDL 52,200/month in 2026, about EUR 2,700 (about USD 2,781), up to 2 years, effective 2025-09-20 (Law 144/2025); Global Citizen Solutions says the time counts toward PR. incorpore.md 'Moldova investor residence' updated 2026-12-02 (read 2026-12): investor permit needs shares worth at least 30 forecast average salaries, about MDL 522,000 (about USD 27,809). Rate: 1 USD=18.7706 MDL (National Bank of Moldova official rate of 23 Dec 2026, https://www.bnm.md/en/content/official-exchange-rates, fetched 2026-12), or 1 created job; 2 years, longer for more investment, PR link not stated. invest.gov.md remote work page: no local work. Work permit (D/AM visa) and study exist, amounts not found. Absent: self-employed (business goes through the investor shareholder route), retirement, passive income, job seeker (no such permit found in igm.gov.md, invest.gov.md or incorpore.md pages read). Tier C because PR link and the average-salary base were not read officially. work_permit and investor lead to permanent residence: temporary residence of five years qualifies (https://www.legal500.com/intelligence/moldova/immigration/new-legislation-on-foreigners-stay-in-moldova), and the inspectorate exclusions (https://old.igm.gov.md/en/?p=127460, both fetched 2026-12) do not name ordinary workers or investors, though IT specialists and posted workers are excluded from the shorter route",
+     "source": "igm.gov.md digital nomad page (read 2026-12): income of 18 times the forecast average salary over 6 months (3 salaries a month), no MDL amount on the page. incorpore.md 'Digital nomad in Moldova' (read 2026-12): MDL 52,200/month in 2026, about EUR 2,700 (about USD 2,781), up to 2 years, effective 2025-09-20 (Law 144/2025); Global Citizen Solutions says the time counts toward PR. incorpore.md 'Moldova investor residence' updated 2026-12-02 (read 2026-12): investor permit needs shares worth at least 30 forecast average salaries, about MDL 522,000 (about USD 27,809). Rate: 1 USD=18.7706 MDL (National Bank of Moldova official rate of 23 Dec 2026, https://www.bnm.md/en/content/official-exchange-rates, fetched 2026-12), or 1 created job; 2 years, longer for more investment. invest.gov.md remote work page: no local work. Work permit (D/AM visa) and study exist, amounts not found. Absent: self-employed (business goes through the investor shareholder route), retirement, passive income, job seeker (no such permit found in igm.gov.md, invest.gov.md or incorpore.md pages read). Tier C because the average-salary base were not read officially. work_permit and investor lead to permanent residence: temporary residence of five years qualifies (https://www.legal500.com/intelligence/moldova/immigration/new-legislation-on-foreigners-stay-in-moldova), and the inspectorate exclusions (https://old.igm.gov.md/en/?p=127460, both fetched 2026-12) do not name ordinary workers or investors, though IT specialists and posted workers are excluded from the shorter route",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -37673,7 +37691,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Mozambican nationality law' (fetched 2026-12): naturalisation needs five years of residence, Portuguese and means of support. rewireabroad.com Mozambique (data dated 2026-12-18, fetched 2026-12) says it is rarely applied after five years and the usual practice is ten, highly discretionary; no page shows grants are practically nil, so the legal figure stays. No PR step",
+     "source": "Wikipedia 'Mozambican nationality law' (fetched 2026-12): naturalisation needs five years of residence, Portuguese and means of support. rewireabroad.com Mozambique (data dated 2026-12-18, fetched 2026-12) says it is rarely applied after five years and the usual practice is ten, highly discretionary; no page shows grants are practically nil, so the legal figure stays. No PR step. 5 total from arrival",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -38598,7 +38616,7 @@
     "pr_years": {
      "value": 0,
      "date": "2026-12",
-     "source": "Rio Times 'Nigeria visa residency' (fetched 2026-12): permanent residence categories are spouses of citizens, investors, highly skilled immigrants and retirees, with no years of residence stated. Fragomen 'Nigeria new indefinite CERPAC card' (2023-06-05, fetched 2026-12): a non-renewable 'Brown' CERPAC with no end date for foreign investors, experts and people of African descent. Direct grant, so 0 years; official NIS pages (immigration.gov.ng) were empty. The Brown card needs no renewal, so it counts",
+     "source": "Rio Times 'Nigeria visa residency' (fetched 2026-12): permanent residence categories are spouses of citizens, investors, highly skilled immigrants and retirees, with no years of residence stated. Fragomen 'Nigeria new indefinite CERPAC card' (2023-06-05, fetched 2026-12): a non-renewable 'Brown' CERPAC with no end date for foreign investors, experts and people of African descent. Direct grant, so 0 years; official NIS pages (immigration.gov.ng) were empty. The Brown card needs no renewal, so it counts. A further search (2026-12) found no residence period that leads an ordinary worker to permanent residence, only the investment and narrow category routes, so 0 (direct grant)",
      "tier": "B"
     },
     "religion_shares": {
@@ -43586,7 +43604,7 @@
     "pr_years": {
      "value": 2,
      "date": "2026-12",
-     "source": "Rio Times 'Paraguay visa residency' (2026, fetched 2026-12), VisaAtlas 'Paraguay permanent residence' (fetched) and IMI Daily 'Paraguay ties long-term residency to active income' (published 2026-07-12, updated 2026-11-18, fetched): Law 6984/2022 gives a temporary permit of up to 2 years, and permanent residence is a change of category filed in the 3 months before the temporary card expires, so 2 years (none for the Investor Pass, which grants permanent residence directly). DNM Resolution 407/2026 asks for proof of income at that stage. Permanent residence is cancelled only after over 3 years of unjustified absence, so it is renewed as of right. No official DNM page fetched, B",
+     "source": "Rio Times 'Paraguay visa residency' (2026, fetched 2026-12), VisaAtlas 'Paraguay permanent residence' (fetched) and IMI Daily 'Paraguay ties long-term residency to active income' (published 2026-07-12, updated 2026-11-18, fetched): Law 6984/2022 gives a temporary permit of up to 2 years, and permanent residence is a change of category filed in the 3 months before the temporary card expires, so 2 years (none for the Investor Pass, which grants permanent residence directly). DNM Resolution 407/2026 asks for proof of income at that stage. Permanent residence is cancelled only after over 3 years of unjustified absence, so it is renewed as of right. No official DNM page fetched, B. The direct route is the Investor Pass (stored as investor, permanent residence at once)",
      "tier": "B"
     },
     "religion_shares": {
@@ -44532,7 +44550,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Zunic Law Serbia 2026 article (read 2026-12): single permit merging residence and work, up to 3 years; the Government may define digital nomad, investor and innovator categories by special act but no guidelines exist, so no digital nomad route is listed. Freelance and company founders get temporary residence as self-employed. Work, self-employed and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. Owning real estate is a ground for temporary residence, stored as investor with no amount: Zunic Law https://zuniclaw.com/en/temporary-residence-serbia-real-estate/ (fetched 2026-12) says there is no official minimum value, the owner must live there, and buying needs reciprocity with the home country. Investor condition: the applicant must buy and live in a property, which needs reciprocity with the home country",
+     "source": "Zunic Law Serbia 2026 article (read 2026-12): single permit merging residence and work, up to 3 years; the Government may define digital nomad, investor and innovator categories by special act but no guidelines exist, so no digital nomad route is listed. Freelance and company founders get temporary residence as self-employed. Work, self-employed and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. Owning real estate is a ground for temporary residence, stored as investor with no amount: Zunic Law https://zuniclaw.com/en/temporary-residence-serbia-real-estate/ (fetched 2026-12) says there is no official minimum value, the owner must live there, and buying needs reciprocity with the home country.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -45915,7 +45933,7 @@
     "naturalization_years": {
      "value": 15,
      "date": "2026-12",
-     "source": "Wikipedia 'Seychellois nationality law' (fetched 2026-12): naturalisation typically needs fifteen years of residence and an 80% test; the investor route needs eleven (libertymundo.com) and is not ordinary naturalisation. No PR step",
+     "source": "Wikipedia 'Seychellois nationality law' (fetched 2026-12): naturalisation typically needs fifteen years of residence and an 80% test; the investor route needs eleven (libertymundo.com) and is not ordinary naturalisation. No PR step. 15 total from arrival",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -56301,7 +56319,7 @@
     "collapsed_services": {
      "value": true,
      "date": "2026-12",
-     "source": "Caracas specific legs: Monitor Ciudad 'Radiografía ciudadana de los servicios públicos' via Eldiario (2026-09-12, fetched 2026-12): water in the Caracas metro area is unavailable about 60% of the time on average; La Patilla (2026-03-09, fetched): most Caracas households do not receive potable water consistently and rely on tanker trucks. The value rests on the water leg, Caracas power is comparatively spared, and a national generation deficit of about 2,000 MW (Eldiario) and rationing up to 12 hours a day elsewhere (El Estimulo 2026-12-12, fetched) add to it. Hospital data for Caracas is thin (El Pitazo 403), so no hospital leg",
+     "source": "Caracas specific legs: Monitor Ciudad 'Radiografía ciudadana de los servicios públicos' via Eldiario (2026-09-12, fetched 2026-12): water in the Caracas metro area is unavailable about 60% of the time on average; La Patilla (2026-03-09, fetched): most Caracas households do not receive potable water consistently and rely on tanker trucks. The value rests on the water leg, Caracas power is comparatively spared, and a national generation deficit of about 2,000 MW (Eldiario) and rationing up to 12 hours a day elsewhere (El Estimulo 2026-12-12, fetched) add to it. Hospital data for Caracas is thin (El Pitazo 403), so no hospital leg. Last three months (search excerpts 2026-12): a Tuy II system failure cut water to five Greater Caracas municipalities (Eldiario 2026-10-19) on top of the September survey; no sign of recovery found",
      "tier": "B"
     },
     "conflict_risk": {
