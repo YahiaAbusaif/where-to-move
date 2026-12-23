@@ -20,7 +20,7 @@ IMPORTED_KEYS = frozenset({
     "cpi", "homicide_rate", "inflation_pct", "unemployment_pct",
     "currency_change_5y_pct", "political_stability_pct", "wgi_rule_of_law",
     "tax_revenue_pct_gdp", "cost_single_usd", "healthcare_index",
-    "schools_index", "utilities_index", "forests",
+    "schools_index", "utilities_index", "forests", "religion_shares",
 })
 RESEARCHED_KEYS = frozenset(FACT_SPECS) - IMPORTED_KEYS
 

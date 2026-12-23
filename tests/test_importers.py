@@ -385,6 +385,54 @@ class OwidTests(unittest.TestCase):
                 owid.parse_owid_csv(text)
 
 
+RELIGION_INDEX = {"AAA": "AA", "BBB": "BB", "CCC": "CC"}
+
+
+class OwidReligionTests(unittest.TestCase):
+    def build(self):
+        got = owid.parse_religion_csv(owid_text("religion.csv"))
+        return owid.build_religion_facts(got, RELIGION_INDEX, "2026-12")
+
+    def test_latest_year_rounded_and_small_faiths_dropped(self):
+        batch, _ = self.build()
+        self.assertEqual(batch["countries"]["AA"]["facts"]["religion_shares"], {
+            "value": {"christian": 0.2, "muslim": 0.75, "buddhist": 0.01,
+                      "other": 0.01, "none": 0.03},
+            "date": "2026-12", "tier": "B", "data_year": 2020,
+            "source": "Pew Research Center (2025), via Our World in Data, data year 2020, "
+                      "https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"})
+
+    def test_row_without_numbers_is_skipped(self):
+        batch, _ = self.build()
+        fact = batch["countries"]["BB"]["facts"]["religion_shares"]
+        self.assertEqual((fact["data_year"], fact["value"]), (2010, {"christian": 0.6, "none": 0.4}))
+
+    def test_bad_total_is_not_written_and_is_reported(self):
+        batch, rejected = self.build()
+        self.assertNotIn("CC", batch["countries"])
+        self.assertEqual(rejected, [("CC", 2020, 0.6)])
+
+    def test_regions_and_unknown_codes_are_skipped(self):
+        batch, _ = self.build()
+        self.assertEqual(sorted(batch["countries"]), ["AA", "BB"])
+
+    def test_missing_column_raises(self):
+        text = owid_text("religion.csv").replace("share__religion_jews", "jews")
+        for bad in (text, "", "<!DOCTYPE html>", owid_text("religion.csv").splitlines()[0]):
+            with self.assertRaises(ValueError):
+                owid.parse_religion_csv(bad)
+
+    def test_main_writes_nothing_without_the_expected_columns(self):
+        texts = {"homicide-rate-unodc": owid_text("homicide.csv"),
+                 "ti-corruption-perception-index": owid_text("cpi.csv"),
+                 "share-of-population-by-religious-affiliation": "entity,code,year,x\nA,AAA,2020,1\n"}
+        with mock.patch.object(owid, "fetch_csv", texts.__getitem__), \
+                mock.patch.object(common, "write_data") as write:
+            with self.assertRaises(ValueError):
+                owid.main()
+        write.assert_not_called()
+
+
 OECD = pathlib.Path(__file__).parent / "fixtures" / "oecd"
 OECD_INDEX = {"FIN": "FI", "JPN": "JP", "NOR": "NO"}
 

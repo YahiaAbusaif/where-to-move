@@ -14,7 +14,9 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `tax_revenue_pct_gdp`, other countries | [World Bank](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS); [IMF](https://www.imf.org) country reports (KW OM ME XK); Taiwan finance ministry, reported by Taipei Times (TW) | World Bank CC BY 4.0, others cited as facts | data 2016 to 2025 |
 | `cost_single_usd`, tier C | Model of this repo: a 2,500 USD US budget times the [World Bank](https://data.worldbank.org/indicator/PA.NUS.PRVT.PP) consumer price level. GDP price level for BG BI IR LR SY ZW. TW uses GDP figures from [Wikipedia](https://en.wikipedia.org/wiki/Economy_of_Taiwan) | CC BY 4.0 (World Bank), CC BY-SA 4.0 (Wikipedia) | data 2021 to 2025 |
 | Single gaps in the statistics above (AD KG LI MO TW XK) | National offices, central banks and others, named per fact | cited as facts | read 2026-12 |
-| `religious_restrictions`, `religion_shares` | [Pew Research Center](https://www.pewresearch.org); shares also from national censuses and, for AF and HT, CIA estimates. Many were written from memory and say so | cited as facts, CIA public domain | read 2026-12 |
+| `religion_shares`, 187 countries | [Pew Research Center](https://www.pewresearch.org) (2025), via [Our World in Data](https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation) | CC BY 4.0 (Our World in Data), Pew figures cited as facts | data 2020 |
+| `religion_shares`, the other 12 (AD AG DM KN LI MC MH NR PW SM TV VA), tier C | General knowledge, no page read | this repo (MIT) | written 2026-12 |
+| `religious_restrictions` | [Pew Research Center](https://www.pewresearch.org) Government Restrictions Index 2022: 133 countries read from the published table, 66 written from memory and tier C | cited as facts | data 2022 |
 | `conflict_risk` | [UCDP](https://ucdp.uu.se) (often via Our World in Data), [ACLED](https://acleddata.com), CFR and news, named per fact; some from general knowledge | cited as facts | read 2026-12 |
 | `short_stay_zone` | [European Commission](https://home-affairs.ec.europa.eu) Schengen pages; CA-4 agreement as described on Wikipedia | cited as facts | read 2026-12 |
 | Residence, permanent residence, citizenship, property and business rules | Official pages, law firms, Visa Atlas, news and guides, named per fact | cited as facts | read 2026-12 |
@@ -40,6 +42,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `schools_index`: AD BB BO BS BZ CU CV DJ ER GQ GW KP LI LY MC MV NR SM SO SR ST SY TM TW VA VE
 - `utilities_index`: TW VA XK
 - `forests`: HK VA XK
+- `religion_shares`: none
 
 ## Limits
 

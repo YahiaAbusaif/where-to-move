@@ -486,15 +486,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.74,
-      "christian": 0.12,
-      "hindu": 0.07,
-      "buddhist": 0.02,
-      "other": 0.03
+      "christian": 0.14,
+      "muslim": 0.73,
+      "hindu": 0.12
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -814,11 +813,12 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99
+      "muslim": 1.0
      },
      "date": "2026-12",
-     "source": "Pew Research and CIA estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -1355,14 +1355,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.55,
-      "christian": 0.2,
-      "none": 0.15,
-      "other": 0.1
+      "christian": 0.18,
+      "muslim": 0.75,
+      "none": 0.08
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -1680,13 +1680,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.94,
-      "none": 0.03,
-      "other": 0.02
+      "christian": 0.97,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Armenia 2011 census (Armenian Apostolic 92.5%) and Pew-type estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -1977,12 +1978,13 @@
     "religion_shares": {
      "value": {
       "christian": 0.93,
-      "none": 0.04,
-      "other": 0.02
+      "other": 0.01,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -2269,13 +2271,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.79,
-      "none": 0.19,
-      "other": 0.02
+      "christian": 0.88,
+      "muslim": 0.01,
+      "other": 0.01,
+      "none": 0.09
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -2688,13 +2692,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.64,
+      "christian": 0.68,
       "muslim": 0.08,
-      "none": 0.27
+      "other": 0.01,
+      "none": 0.22
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -3001,16 +3007,17 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.44,
-      "none": 0.39,
-      "muslim": 0.03,
+      "christian": 0.47,
+      "muslim": 0.04,
       "hindu": 0.03,
-      "buddhist": 0.02,
-      "other": 0.02
+      "buddhist": 0.03,
+      "other": 0.01,
+      "none": 0.42
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -3283,12 +3290,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.97,
-      "christian": 0.02
+      "muslim": 0.95,
+      "none": 0.05
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -3585,14 +3593,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.51,
-      "christian": 0.46,
-      "none": 0.02,
-      "other": 0.01
+      "christian": 0.45,
+      "muslim": 0.54,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -3872,13 +3881,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.75,
-      "none": 0.21,
-      "other": 0.04
+      "christian": 0.77,
+      "muslim": 0.01,
+      "other": 0.01,
+      "none": 0.2
      },
      "date": "2026-12",
-     "source": "Pew Research Center and Barbados census, about 75% Christian and 21% no religion, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -4161,8 +4172,9 @@
       "buddhist": 0.01
      },
      "date": "2026-12",
-     "source": "Bangladesh 2022 census (Muslim 91.1%, Hindu 7.95%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -4448,13 +4460,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.56,
+      "christian": 0.51,
       "muslim": 0.07,
-      "none": 0.34
+      "other": 0.03,
+      "none": 0.39
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -4759,13 +4773,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.64,
-      "christian": 0.26,
-      "other": 0.09
+      "christian": 0.28,
+      "muslim": 0.67,
+      "other": 0.04,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -5039,14 +5055,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.75,
-      "muslim": 0.11,
-      "none": 0.12,
-      "other": 0.02
+      "christian": 0.79,
+      "muslim": 0.1,
+      "none": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -5353,15 +5369,15 @@
     },
     "religion_shares": {
      "value": {
+      "christian": 0.14,
       "muslim": 0.74,
-      "christian": 0.1,
-      "hindu": 0.1,
-      "buddhist": 0.03,
-      "other": 0.03
+      "hindu": 0.11,
+      "other": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -5655,14 +5671,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.93,
-      "muslim": 0.04,
-      "other": 0.02,
+      "christian": 0.95,
+      "muslim": 0.03,
+      "other": 0.01,
       "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -5945,14 +5962,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.52,
-      "muslim": 0.27,
-      "other": 0.19,
-      "none": 0.02
+      "christian": 0.53,
+      "muslim": 0.31,
+      "other": 0.1,
+      "none": 0.05
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -6235,14 +6253,16 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.8,
-      "christian": 0.08,
-      "buddhist": 0.07,
-      "other": 0.04
+      "christian": 0.07,
+      "muslim": 0.82,
+      "hindu": 0.01,
+      "buddhist": 0.06,
+      "other": 0.03
      },
      "date": "2026-12",
-     "source": "Brunei 2021 census and Pew estimates (Muslim about 80%, Christian about 8%, Buddhist about 7%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -6518,13 +6538,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.94,
-      "none": 0.04,
-      "other": 0.02
+      "christian": 0.89,
+      "other": 0.01,
+      "none": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -6798,13 +6819,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.86,
-      "none": 0.09,
-      "other": 0.05
+      "christian": 0.81,
+      "other": 0.06,
+      "none": 0.13
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -7103,13 +7125,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.92,
-      "none": 0.06,
-      "other": 0.02
+      "christian": 0.98,
+      "none": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research Center, about 92% Christian, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -7406,13 +7428,15 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.75,
+      "christian": 0.01,
       "hindu": 0.23,
-      "muslim": 0.01
+      "buddhist": 0.75,
+      "other": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -7679,13 +7703,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.79,
-      "none": 0.15,
-      "other": 0.04
+      "christian": 0.82,
+      "other": 0.02,
+      "none": 0.15
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -7979,13 +8004,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.72,
-      "none": 0.25,
-      "other": 0.02
+      "christian": 0.85,
+      "other": 0.01,
+      "none": 0.14
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -8263,13 +8289,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.78,
-      "none": 0.15,
-      "other": 0.07
+      "christian": 0.74,
+      "other": 0.09,
+      "none": 0.16
      },
      "date": "2026-12",
-     "source": "Belize census 2010 and Pew, about 76% Christian and 15% no religion, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -8549,15 +8576,17 @@
     "religion_shares": {
      "value": {
       "christian": 0.53,
-      "none": 0.35,
+      "jewish": 0.01,
       "muslim": 0.05,
       "hindu": 0.02,
-      "buddhist": 0.01,
-      "other": 0.02
+      "buddhist": 0.02,
+      "other": 0.03,
+      "none": 0.35
      },
      "date": "2026-12",
-     "source": "Statistics Canada 2021 census (53% Christian, 35% no religion, 5% Muslim, 2% Hindu), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -8851,13 +8880,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.93,
-      "muslim": 0.02,
-      "other": 0.05
+      "christian": 0.96,
+      "muslim": 0.01,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -9126,13 +9157,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.85,
-      "muslim": 0.1,
-      "other": 0.05
+      "christian": 0.91,
+      "muslim": 0.06,
+      "other": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -9397,13 +9429,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "muslim": 0.03,
-      "other": 0.07
+      "christian": 0.92,
+      "muslim": 0.01,
+      "other": 0.01,
+      "none": 0.05
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -9685,14 +9719,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.6,
+      "christian": 0.62,
       "muslim": 0.06,
-      "none": 0.31,
-      "other": 0.02
+      "hindu": 0.01,
+      "buddhist": 0.01,
+      "none": 0.31
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -9974,13 +10010,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.42,
-      "christian": 0.39,
-      "other": 0.19
+      "christian": 0.45,
+      "muslim": 0.46,
+      "other": 0.03,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -10251,13 +10289,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.7,
-      "none": 0.27,
-      "other": 0.03
+      "christian": 0.68,
+      "other": 0.01,
+      "none": 0.3
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -10553,12 +10592,14 @@
     "religion_shares": {
      "value": {
       "christian": 0.7,
-      "muslim": 0.24,
-      "other": 0.06
+      "muslim": 0.25,
+      "other": 0.03,
+      "none": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -10827,15 +10868,16 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.52,
-      "other": 0.22,
-      "buddhist": 0.18,
-      "christian": 0.05,
-      "muslim": 0.02
+      "christian": 0.02,
+      "muslim": 0.02,
+      "buddhist": 0.04,
+      "other": 0.03,
+      "none": 0.9
      },
      "date": "2026-12",
-     "source": "Pew Research Center 2010 to 2020 estimates (unaffiliated about 52%, folk religion about 22%, Buddhist about 18%, Christian about 5%, Muslim about 2%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -11116,13 +11158,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.92,
-      "none": 0.06,
-      "other": 0.02
+      "christian": 0.86,
+      "other": 0.04,
+      "none": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -11533,13 +11576,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.86,
-      "none": 0.13,
-      "other": 0.01
+      "christian": 0.88,
+      "other": 0.02,
+      "none": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research Center and national surveys, about 70% Catholic, 14% Protestant, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -11816,13 +11860,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.6,
-      "none": 0.25,
-      "other": 0.15
+      "christian": 0.61,
+      "other": 0.17,
+      "none": 0.22
      },
      "date": "2026-12",
-     "source": "Pew Research Center 2010 estimates (about 59% Christian, 23% unaffiliated, 17% folk religions such as Santeria), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -12083,13 +12128,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "none": 0.05,
-      "other": 0.05
+      "christian": 0.78,
+      "other": 0.01,
+      "none": 0.21
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -12391,14 +12437,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.89,
-      "muslim": 0.02,
-      "none": 0.05,
-      "other": 0.04
+      "christian": 0.68,
+      "muslim": 0.24,
+      "buddhist": 0.01,
+      "none": 0.07
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -12711,13 +12758,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.3,
-      "none": 0.66,
-      "other": 0.03
+      "christian": 0.26,
+      "none": 0.73
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -13199,13 +13246,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.5,
+      "christian": 0.56,
       "muslim": 0.07,
-      "none": 0.41
+      "none": 0.36
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -13511,12 +13559,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.97,
-      "christian": 0.02
+      "christian": 0.01,
+      "muslim": 0.98,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -13796,13 +13846,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.72,
-      "muslim": 0.05,
-      "none": 0.22
+      "christian": 0.77,
+      "muslim": 0.04,
+      "buddhist": 0.01,
+      "other": 0.01,
+      "none": 0.17
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -14354,12 +14407,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "none": 0.12
+      "christian": 0.78,
+      "other": 0.03,
+      "none": 0.2
      },
      "date": "2026-12",
-     "source": "Pew Research Center, about 88% Christian and 12% no religion, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -14659,12 +14714,12 @@
     "religion_shares": {
      "value": {
       "muslim": 0.98,
-      "christian": 0.01,
       "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -14947,13 +15002,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.91,
-      "none": 0.07,
-      "other": 0.02
+      "christian": 0.89,
+      "other": 0.03,
+      "none": 0.08
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -15262,13 +15318,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.32,
-      "none": 0.58,
-      "other": 0.09
+      "christian": 0.53,
+      "muslim": 0.01,
+      "other": 0.03,
+      "none": 0.44
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -15575,12 +15633,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.9,
-      "christian": 0.1
+      "christian": 0.05,
+      "muslim": 0.95
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -15860,12 +15919,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.63,
-      "muslim": 0.36
+      "christian": 0.47,
+      "muslim": 0.52,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -16134,14 +16196,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.6,
-      "none": 0.33,
+      "christian": 0.69,
       "muslim": 0.04,
-      "other": 0.03
+      "none": 0.26
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -16464,13 +16526,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.63,
-      "muslim": 0.34,
-      "other": 0.03
+      "christian": 0.62,
+      "muslim": 0.36,
+      "other": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -16751,13 +16814,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.66,
+      "christian": 0.72,
       "muslim": 0.02,
-      "none": 0.31
+      "other": 0.01,
+      "none": 0.25
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -17038,14 +17103,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.64,
-      "hindu": 0.28,
+      "christian": 0.7,
       "muslim": 0.06,
-      "other": 0.01
+      "hindu": 0.24
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -17338,12 +17403,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.95,
-      "other": 0.04
+      "christian": 0.99,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -17612,14 +17678,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.48,
+      "christian": 0.46,
+      "jewish": 0.01,
       "muslim": 0.09,
-      "none": 0.4,
-      "other": 0.02
+      "buddhist": 0.01,
+      "none": 0.43
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -17915,13 +17983,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.82,
-      "muslim": 0.1,
-      "other": 0.08
+      "christian": 0.84,
+      "muslim": 0.09,
+      "other": 0.02,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -18183,15 +18253,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.46,
-      "muslim": 0.07,
-      "none": 0.38,
+      "christian": 0.49,
+      "muslim": 0.06,
       "hindu": 0.02,
-      "other": 0.03
+      "other": 0.01,
+      "none": 0.4
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -18471,13 +18542,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "none": 0.07,
-      "other": 0.05
+      "christian": 0.87,
+      "other": 0.06,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research Center and national census, about 88% Christian, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -18753,13 +18825,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.87,
-      "muslim": 0.11,
+      "christian": 0.88,
+      "muslim": 0.1,
       "none": 0.01
      },
      "date": "2026-12",
-     "source": "Georgia 2014 census (Orthodox 83.4%, Muslim 10.7%, Armenian Apostolic 2.9%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -19066,12 +19139,13 @@
      "value": {
       "christian": 0.71,
       "muslim": 0.2,
-      "other": 0.07,
-      "none": 0.02
+      "other": 0.08,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -19368,13 +19442,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.95,
-      "christian": 0.04,
-      "other": 0.01
+      "christian": 0.03,
+      "muslim": 0.97
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -19655,13 +19729,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.85,
-      "christian": 0.1,
-      "other": 0.05
+      "christian": 0.12,
+      "muslim": 0.87,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -19940,13 +20015,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "muslim": 0.05,
-      "other": 0.07
+      "christian": 0.89,
+      "muslim": 0.04,
+      "other": 0.02,
+      "none": 0.05
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -20215,14 +20292,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "none": 0.06,
-      "muslim": 0.03,
-      "other": 0.01
+      "christian": 0.89,
+      "muslim": 0.05,
+      "other": 0.01,
+      "none": 0.05
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -20547,13 +20625,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.95,
-      "none": 0.04,
-      "other": 0.01
+      "christian": 0.92,
+      "other": 0.02,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research Center, about 95% Christian, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -20852,13 +20931,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.45,
-      "christian": 0.2,
-      "other": 0.35
+      "christian": 0.22,
+      "muslim": 0.56,
+      "other": 0.11,
+      "none": 0.12
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -21119,15 +21200,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.64,
-      "hindu": 0.25,
+      "christian": 0.66,
       "muslim": 0.07,
-      "none": 0.02,
-      "other": 0.02
+      "hindu": 0.23,
+      "other": 0.01,
+      "none": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -21404,15 +21486,15 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.56,
-      "buddhist": 0.14,
-      "christian": 0.12,
-      "muslim": 0.04,
-      "other": 0.13
+      "christian": 0.19,
+      "buddhist": 0.08,
+      "other": 0.01,
+      "none": 0.71
      },
      "date": "2026-12",
-     "source": "Pew Research Center 2010 to 2020 estimates (folk religion and unaffiliated about 56%, Buddhist about 14%, Christian about 12%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -21715,13 +21797,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.93,
-      "none": 0.06,
-      "other": 0.01
+      "christian": 0.88,
+      "other": 0.02,
+      "none": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research Center, about 93% Christian, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -22017,14 +22100,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
+      "christian": 0.91,
       "muslim": 0.01,
-      "none": 0.07,
-      "other": 0.04
+      "other": 0.01,
+      "none": 0.07
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -22317,13 +22401,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.86,
-      "none": 0.1,
-      "other": 0.04
+      "christian": 0.89,
+      "other": 0.02,
+      "none": 0.09
      },
      "date": "2026-12",
-     "source": "Pew Research Center and CIA estimates, about 86% Christian, with Vodou widely practised, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -22585,13 +22670,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.7,
-      "none": 0.27,
-      "other": 0.03
+      "christian": 0.72,
+      "none": 0.27
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -22880,13 +22965,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.87,
       "christian": 0.1,
-      "hindu": 0.02
+      "muslim": 0.87,
+      "hindu": 0.02,
+      "buddhist": 0.01
      },
      "date": "2026-12",
-     "source": "Indonesia 2010 census and Pew 2020 estimates (Muslim about 87%, Christian about 10%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -23189,14 +23276,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.76,
-      "none": 0.14,
+      "christian": 0.81,
       "muslim": 0.02,
-      "other": 0.03
+      "hindu": 0.01,
+      "other": 0.01,
+      "none": 0.16
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -23510,15 +23599,16 @@
     },
     "religion_shares": {
      "value": {
-      "jewish": 0.73,
-      "muslim": 0.18,
       "christian": 0.02,
-      "none": 0.05,
-      "other": 0.02
+      "jewish": 0.77,
+      "muslim": 0.15,
+      "other": 0.02,
+      "none": 0.04
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -23790,14 +23880,16 @@
     },
     "religion_shares": {
      "value": {
-      "hindu": 0.79,
-      "muslim": 0.15,
       "christian": 0.02,
+      "muslim": 0.15,
+      "hindu": 0.79,
+      "buddhist": 0.01,
       "other": 0.03
      },
      "date": "2026-12",
-     "source": "India 2011 census (Hindu 79.8%, Muslim 14.2%, Christian 2.3%, Sikh 1.7%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -24089,13 +24181,12 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.97,
-      "christian": 0.01,
-      "other": 0.02
+      "muslim": 0.99
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -24377,12 +24468,12 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99,
-      "other": 0.01
+      "muslim": 1.0
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -24650,13 +24741,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.72,
-      "none": 0.25,
-      "other": 0.03
+      "christian": 0.75,
+      "muslim": 0.01,
+      "buddhist": 0.01,
+      "other": 0.02,
+      "none": 0.2
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -25038,14 +25132,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.75,
-      "none": 0.18,
-      "muslim": 0.05,
-      "other": 0.02
+      "christian": 0.8,
+      "muslim": 0.04,
+      "buddhist": 0.01,
+      "other": 0.01,
+      "none": 0.13
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -25352,13 +25448,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.7,
-      "none": 0.22,
-      "other": 0.08
+      "christian": 0.69,
+      "other": 0.08,
+      "none": 0.24
      },
      "date": "2026-12",
-     "source": "Pew Research Center and census 2011, about 70% Christian and 22% no religion, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -25644,13 +25741,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.97,
-      "christian": 0.02,
-      "other": 0.01
+      "christian": 0.03,
+      "muslim": 0.97
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -25945,14 +26042,15 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.57,
-      "buddhist": 0.36,
+      "christian": 0.02,
+      "buddhist": 0.37,
       "other": 0.03,
-      "christian": 0.02
+      "none": 0.57
      },
      "date": "2026-12",
-     "source": "Pew Research Center 2010 to 2020 estimates (unaffiliated about 57%, Buddhist about 36%, Christian about 2%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -26421,14 +26519,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.85,
+      "christian": 0.86,
       "muslim": 0.11,
-      "none": 0.02,
-      "other": 0.02
+      "other": 0.02,
+      "none": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -26746,13 +26845,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.9,
-      "christian": 0.07,
-      "none": 0.02
+      "christian": 0.06,
+      "muslim": 0.92,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Kyrgyzstan 2009 census and Pew-type estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -27028,12 +27129,13 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.97,
-      "muslim": 0.02
+      "muslim": 0.02,
+      "buddhist": 0.97
      },
      "date": "2026-12",
-     "source": "Cambodia 2019 census (Buddhist about 97%, Muslim about 2%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -27293,12 +27395,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.96,
-      "other": 0.03
+      "christian": 0.98,
+      "other": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -27566,12 +27669,14 @@
     },
     "religion_shares": {
      "value": {
+      "christian": 0.01,
       "muslim": 0.98,
-      "christian": 0.02
+      "other": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -28072,13 +28177,14 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.73,
+      "buddhist": 0.02,
       "other": 0.25,
-      "buddhist": 0.02
+      "none": 0.73
      },
      "date": "2026-12",
-     "source": "Wikipedia 'Religion in North Korea' (fetched 2026-12): US State Dept 2020 estimate agnostic 58%, atheist 15%, Chondoist 13%, shamanist 12%, Buddhist 1.5%; no official statistics",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -28308,13 +28414,14 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.56,
-      "christian": 0.28,
-      "buddhist": 0.16
+      "christian": 0.32,
+      "buddhist": 0.19,
+      "none": 0.48
      },
      "date": "2026-12",
-     "source": "Korea 2015 census (no religion 56.1%, Christian 27.6%, Buddhist 15.5%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -28623,15 +28730,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.75,
-      "christian": 0.12,
-      "hindu": 0.08,
-      "buddhist": 0.03,
-      "other": 0.02
+      "christian": 0.11,
+      "muslim": 0.8,
+      "hindu": 0.09
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -28913,13 +29019,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.7,
-      "christian": 0.2,
-      "none": 0.09
+      "christian": 0.19,
+      "muslim": 0.78,
+      "none": 0.03
      },
      "date": "2026-12",
-     "source": "Kazakhstan 2021 census (Muslim 69.3%, Christian 17.2%) and Pew-type estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -29201,13 +29308,14 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.65,
-      "other": 0.31,
-      "christian": 0.02
+      "christian": 0.02,
+      "buddhist": 0.64,
+      "other": 0.34
      },
      "date": "2026-12",
-     "source": "Laos 2015 census and Pew estimates (Buddhist about 65%, folk or animist about 31%, Christian about 2%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -29508,13 +29616,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.64,
-      "christian": 0.31,
-      "other": 0.05
+      "christian": 0.28,
+      "muslim": 0.68,
+      "other": 0.04
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -29776,13 +29885,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "none": 0.06,
-      "other": 0.04
+      "christian": 0.92,
+      "other": 0.02,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research Center and national census, about 90% Christian, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -30292,14 +30402,15 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.7,
-      "hindu": 0.13,
+      "christian": 0.06,
       "muslim": 0.1,
-      "christian": 0.07
+      "hindu": 0.15,
+      "buddhist": 0.7
      },
      "date": "2026-12",
-     "source": "Sri Lanka 2012 census (Buddhist 70.2%, Hindu 12.6%, Muslim 9.7%, Christian 7.4%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -30586,12 +30697,14 @@
     "religion_shares": {
      "value": {
       "christian": 0.85,
-      "muslim": 0.12,
-      "other": 0.03
+      "muslim": 0.13,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -30867,13 +30980,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "none": 0.02,
-      "other": 0.07
+      "christian": 0.97,
+      "other": 0.01,
+      "none": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -31160,13 +31274,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "none": 0.1,
-      "other": 0.02
+      "christian": 0.92,
+      "other": 0.01,
+      "none": 0.07
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -31465,14 +31580,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.65,
-      "none": 0.27,
-      "muslim": 0.05,
-      "other": 0.03
+      "christian": 0.66,
+      "muslim": 0.02,
+      "other": 0.06,
+      "none": 0.25
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -31753,13 +31869,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.75,
-      "none": 0.22,
-      "other": 0.03
+      "christian": 0.77,
+      "muslim": 0.01,
+      "other": 0.05,
+      "none": 0.17
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -32159,12 +32277,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.97,
-      "christian": 0.03
+      "christian": 0.01,
+      "muslim": 0.99
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -32437,12 +32556,12 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99,
-      "other": 0.01
+      "muslim": 1.0
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -33002,12 +33121,12 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.95,
-      "none": 0.03
+      "christian": 1.0
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -33308,13 +33427,14 @@
     "religion_shares": {
      "value": {
       "christian": 0.76,
-      "muslim": 0.19,
-      "none": 0.03,
-      "other": 0.02
+      "muslim": 0.21,
+      "other": 0.02,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -33602,14 +33722,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.85,
-      "none": 0.07,
-      "muslim": 0.03,
-      "other": 0.05
+      "christian": 0.74,
+      "muslim": 0.01,
+      "other": 0.02,
+      "none": 0.22
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -34166,13 +34287,13 @@
     "religion_shares": {
      "value": {
       "christian": 0.65,
-      "muslim": 0.33,
-      "none": 0.01,
-      "other": 0.01
+      "muslim": 0.35,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -34611,13 +34732,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.94,
       "christian": 0.03,
-      "other": 0.03
+      "muslim": 0.94,
+      "other": 0.01,
+      "none": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -34882,14 +35005,15 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.88,
       "christian": 0.06,
-      "muslim": 0.04,
-      "hindu": 0.01
+      "muslim": 0.03,
+      "buddhist": 0.89,
+      "other": 0.01
      },
      "date": "2026-12",
-     "source": "Myanmar 2014 census (Buddhist 87.9%, Christian 6.2%, Muslim 4.3%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -35133,14 +35257,16 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.52,
-      "none": 0.41,
-      "muslim": 0.03,
-      "other": 0.03
+      "christian": 0.01,
+      "muslim": 0.04,
+      "buddhist": 0.51,
+      "other": 0.03,
+      "none": 0.41
      },
      "date": "2026-12",
-     "source": "Mongolia 2020 census (Buddhist 51.7%, no religion 40.6%, Muslim 3.2%, shamanist 2.5%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -35412,14 +35538,15 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.59,
-      "buddhist": 0.17,
-      "christian": 0.07,
-      "other": 0.17
+      "christian": 0.1,
+      "buddhist": 0.2,
+      "other": 0.02,
+      "none": 0.68
      },
      "date": "2026-12",
-     "source": "Macao 2021 census and Pew estimates (no religion about 59%, Buddhism about 17%, Christian about 7%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -35699,8 +35826,9 @@
       "muslim": 0.99
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -35982,13 +36110,15 @@
     "religion_shares": {
      "value": {
       "christian": 0.89,
-      "none": 0.05,
-      "muslim": 0.03,
-      "other": 0.03
+      "muslim": 0.04,
+      "hindu": 0.01,
+      "buddhist": 0.01,
+      "none": 0.05
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -36310,13 +36440,15 @@
     },
     "religion_shares": {
      "value": {
-      "hindu": 0.48,
       "christian": 0.33,
-      "muslim": 0.17
+      "muslim": 0.18,
+      "hindu": 0.48,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -36619,11 +36751,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99
+      "christian": 0.02,
+      "muslim": 0.94,
+      "hindu": 0.03,
+      "buddhist": 0.01
      },
      "date": "2026-12",
-     "source": "Constitution (Sunni Islam state religion) and Pew estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -36902,14 +37038,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.77,
-      "muslim": 0.14,
-      "other": 0.07,
-      "none": 0.02
+      "christian": 0.87,
+      "muslim": 0.12,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -37199,13 +37335,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.91,
-      "none": 0.08,
-      "other": 0.01
+      "christian": 0.89,
+      "none": 0.11
      },
      "date": "2026-12",
-     "source": "INEGI 2020 census (about 78% Catholic, 11% Protestant or evangelical, 8% no religion), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -37522,15 +37658,17 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.64,
-      "buddhist": 0.19,
       "christian": 0.09,
+      "muslim": 0.64,
       "hindu": 0.06,
-      "other": 0.02
+      "buddhist": 0.19,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Malaysia 2020 census (Islam 63.5%, Buddhism 18.7%, Christianity 9.1%, Hinduism 6.1%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -37861,14 +37999,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.62,
+      "christian": 0.61,
       "muslim": 0.19,
-      "none": 0.14,
-      "other": 0.05
+      "other": 0.05,
+      "none": 0.14
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -38179,12 +38318,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.97,
-      "none": 0.02
+      "christian": 0.91,
+      "other": 0.04,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -38497,11 +38638,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99
+      "christian": 0.01,
+      "muslim": 0.98,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -38788,13 +38932,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.53,
-      "christian": 0.45,
-      "other": 0.02
+      "christian": 0.43,
+      "muslim": 0.56
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -39074,13 +39218,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "none": 0.1,
-      "other": 0.02
+      "christian": 0.85,
+      "other": 0.02,
+      "none": 0.13
      },
      "date": "2026-12",
-     "source": "Pew Research Center, about 88% Christian, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -39375,13 +39520,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.38,
-      "none": 0.55,
-      "muslim": 0.05
+      "christian": 0.35,
+      "muslim": 0.06,
+      "hindu": 0.01,
+      "other": 0.04,
+      "none": 0.54
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -39675,14 +39823,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.68,
+      "christian": 0.71,
       "muslim": 0.04,
-      "none": 0.25,
-      "other": 0.03
+      "buddhist": 0.01,
+      "other": 0.01,
+      "none": 0.22
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -39963,15 +40113,16 @@
     },
     "religion_shares": {
      "value": {
+      "christian": 0.02,
+      "muslim": 0.05,
       "hindu": 0.81,
       "buddhist": 0.08,
-      "muslim": 0.05,
-      "other": 0.04,
-      "christian": 0.02
+      "other": 0.04
      },
      "date": "2026-12",
-     "source": "Nepal 2021 census (Hindu 81.2%, Buddhist 8.2%, Muslim 5.1%, Kirat 3.2%, Christian 1.8%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -40502,16 +40653,17 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.51,
-      "christian": 0.32,
+      "christian": 0.4,
+      "muslim": 0.01,
       "hindu": 0.03,
-      "muslim": 0.02,
       "buddhist": 0.01,
-      "other": 0.02
+      "other": 0.03,
+      "none": 0.51
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -40811,15 +40963,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.86,
-      "hindu": 0.06,
-      "christian": 0.05,
-      "buddhist": 0.01,
-      "other": 0.02
+      "christian": 0.08,
+      "muslim": 0.82,
+      "hindu": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -41103,14 +41254,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.89,
-      "none": 0.07,
-      "muslim": 0.02,
-      "other": 0.02
+      "christian": 0.91,
+      "other": 0.02,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research Center and Panama census, about 85% Catholic or Protestant, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -41576,13 +41727,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.91,
-      "none": 0.07,
-      "other": 0.02
+      "christian": 0.94,
+      "none": 0.05
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -41881,13 +42032,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.96,
-      "other": 0.03,
-      "none": 0.01
+      "christian": 0.99,
+      "other": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -42169,13 +42320,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.92,
+      "christian": 0.91,
       "muslim": 0.06,
-      "none": 0.01
+      "other": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research Center and Philippine 2020 census (Christian about 92%, Muslim about 6%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -42511,13 +42663,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.96,
-      "hindu": 0.02,
-      "christian": 0.02
+      "christian": 0.01,
+      "muslim": 0.97,
+      "hindu": 0.02
      },
      "date": "2026-12",
-     "source": "Pakistan 2017 census (Muslim 96.5%, Hindu 2.1%, Christian 1.3%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -42795,13 +42948,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "none": 0.1,
-      "other": 0.02
+      "christian": 0.91,
+      "none": 0.09
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -43061,13 +43214,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.9,
-      "jewish": 0.08,
-      "christian": 0.02
+      "christian": 0.01,
+      "muslim": 0.99
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -43307,14 +43460,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.8,
-      "none": 0.15,
-      "muslim": 0.01,
-      "other": 0.03
+      "christian": 0.85,
+      "none": 0.14
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -43902,13 +44054,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.96,
-      "none": 0.02,
-      "other": 0.02
+      "christian": 0.94,
+      "other": 0.02,
+      "none": 0.04
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -44213,15 +44366,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.65,
-      "christian": 0.14,
-      "hindu": 0.14,
-      "buddhist": 0.03,
-      "other": 0.04
+      "christian": 0.13,
+      "muslim": 0.76,
+      "hindu": 0.11
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -44505,13 +44657,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.93,
-      "none": 0.03,
-      "other": 0.04
+      "christian": 0.99,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -44809,14 +44961,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.91,
-      "muslim": 0.03,
-      "none": 0.05,
-      "other": 0.01
+      "christian": 0.92,
+      "muslim": 0.04,
+      "none": 0.04
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -45102,14 +45254,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.68,
-      "muslim": 0.1,
-      "none": 0.18,
-      "other": 0.04
+      "christian": 0.7,
+      "muslim": 0.08,
+      "other": 0.01,
+      "none": 0.2
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -45394,14 +45547,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.93,
+      "christian": 0.97,
       "muslim": 0.02,
-      "none": 0.03,
-      "other": 0.02
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -45701,14 +45854,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.93,
       "christian": 0.04,
-      "hindu": 0.02,
-      "other": 0.01
+      "muslim": 0.93,
+      "hindu": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -46019,12 +46172,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.97,
-      "other": 0.02
+      "christian": 0.95,
+      "other": 0.04
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -46306,15 +46460,17 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.89,
-      "hindu": 0.02,
-      "muslim": 0.02,
-      "none": 0.03,
-      "other": 0.04
+      "christian": 0.94,
+      "muslim": 0.01,
+      "hindu": 0.01,
+      "buddhist": 0.01,
+      "other": 0.01,
+      "none": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -46604,14 +46760,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.91,
-      "christian": 0.05,
-      "other": 0.03,
+      "muslim": 0.99,
       "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -46888,13 +47043,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.55,
+      "christian": 0.61,
       "muslim": 0.08,
-      "none": 0.35
+      "buddhist": 0.01,
+      "other": 0.01,
+      "none": 0.29
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -47189,16 +47347,17 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.31,
       "christian": 0.19,
       "muslim": 0.16,
-      "none": 0.2,
       "hindu": 0.05,
-      "other": 0.09
+      "buddhist": 0.31,
+      "other": 0.09,
+      "none": 0.2
      },
      "date": "2026-12",
-     "source": "Singapore Census 2020 (Buddhism 31.1%, no religion 20%, Christianity 18.9%, Islam 15.6%, Taoism 8.8%, Hinduism 5.0%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -47496,13 +47655,14 @@
     "religion_shares": {
      "value": {
       "christian": 0.65,
-      "none": 0.3,
-      "muslim": 0.04,
-      "other": 0.01
+      "muslim": 0.02,
+      "other": 0.01,
+      "none": 0.32
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -47789,13 +47949,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.68,
-      "none": 0.25,
-      "other": 0.07
+      "christian": 0.74,
+      "other": 0.01,
+      "none": 0.25
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -48080,13 +48241,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.78,
       "christian": 0.2,
-      "other": 0.02
+      "muslim": 0.8
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -48639,13 +48800,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.95,
-      "christian": 0.04,
-      "other": 0.01
+      "christian": 0.02,
+      "muslim": 0.98
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -48915,11 +49076,12 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99
+      "muslim": 1.0
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -49204,15 +49366,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.5,
+      "christian": 0.53,
+      "muslim": 0.13,
       "hindu": 0.22,
-      "muslim": 0.14,
-      "none": 0.06,
-      "other": 0.08
+      "other": 0.03,
+      "none": 0.08
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -49491,14 +49654,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.6,
-      "other": 0.33,
+      "christian": 0.61,
       "muslim": 0.06,
-      "none": 0.01
+      "other": 0.33
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -49762,13 +49925,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "none": 0.05,
-      "other": 0.05
+      "christian": 0.84,
+      "other": 0.06,
+      "none": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -50034,13 +50198,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "none": 0.09,
-      "other": 0.01
+      "christian": 0.87,
+      "other": 0.01,
+      "none": 0.12
      },
      "date": "2026-12",
-     "source": "Pew Research Center, about 91% Christian, 8% unaffiliated, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -50334,13 +50499,14 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.93,
-      "christian": 0.03,
-      "other": 0.04
+      "christian": 0.04,
+      "muslim": 0.94,
+      "none": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -50601,14 +50767,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.88,
-      "muslim": 0.02,
-      "other": 0.07,
-      "none": 0.03
+      "christian": 0.93,
+      "none": 0.06
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -50905,13 +51070,15 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.55,
-      "christian": 0.4,
-      "other": 0.05
+      "christian": 0.39,
+      "muslim": 0.56,
+      "other": 0.02,
+      "none": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -51176,14 +51343,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.43,
-      "muslim": 0.14,
-      "other": 0.36,
-      "none": 0.07
+      "christian": 0.57,
+      "muslim": 0.16,
+      "other": 0.19,
+      "none": 0.08
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -51459,13 +51627,14 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.92,
+      "christian": 0.01,
       "muslim": 0.05,
-      "none": 0.01
+      "buddhist": 0.94
      },
      "date": "2026-12",
-     "source": "Pew Research Center 2020 estimates (Buddhist about 92%, Muslim about 5%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -51774,13 +51943,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.96,
-      "christian": 0.02,
-      "other": 0.01
+      "christian": 0.01,
+      "muslim": 0.99
      },
      "date": "2026-12",
-     "source": "Pew Research and national estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -52053,11 +52222,12 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.98
+      "christian": 1.0
      },
      "date": "2026-12",
-     "source": "Timor-Leste 2015 census (Catholic about 97%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -52304,12 +52474,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.93,
-      "christian": 0.06
+      "christian": 0.06,
+      "muslim": 0.94
      },
      "date": "2026-12",
-     "source": "Pew Research and national estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -52576,12 +52747,12 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99,
-      "other": 0.01
+      "muslim": 0.99
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -52867,12 +53038,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.97,
-      "other": 0.02
+      "christian": 0.98,
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -53175,12 +53348,12 @@
     "religion_shares": {
      "value": {
       "muslim": 0.97,
-      "none": 0.02,
-      "other": 0.01
+      "none": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -53632,15 +53805,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.63,
-      "hindu": 0.18,
+      "christian": 0.7,
       "muslim": 0.05,
-      "none": 0.06,
-      "other": 0.08
+      "hindu": 0.21,
+      "other": 0.01,
+      "none": 0.02
      },
      "date": "2026-12",
-     "source": "Trinidad and Tobago census 2011 (about 63% Christian, 18% Hindu, 5% Muslim), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -54147,14 +54321,15 @@
     },
     "religion_shares": {
      "value": {
-      "buddhist": 0.35,
-      "none": 0.25,
-      "other": 0.3,
-      "christian": 0.05
+      "christian": 0.06,
+      "buddhist": 0.19,
+      "other": 0.52,
+      "none": 0.23
      },
      "date": "2026-12",
-     "source": "Taiwan Ministry of the Interior and Pew estimates (Buddhism and Taoism folk religion dominant, unaffiliated about 25%, Christian about 5%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -54706,14 +54881,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.61,
-      "muslim": 0.35,
-      "other": 0.03,
-      "none": 0.01
+      "christian": 0.65,
+      "muslim": 0.3,
+      "other": 0.02,
+      "none": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -55013,14 +55189,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.78,
-      "none": 0.16,
-      "muslim": 0.02,
-      "other": 0.04
+      "christian": 0.83,
+      "muslim": 0.01,
+      "none": 0.15
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -55314,12 +55490,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.85,
-      "muslim": 0.14
+      "christian": 0.88,
+      "muslim": 0.11,
+      "other": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -55615,14 +55793,18 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.62,
-      "none": 0.29,
+      "christian": 0.64,
       "jewish": 0.02,
-      "other": 0.07
+      "muslim": 0.01,
+      "hindu": 0.01,
+      "buddhist": 0.01,
+      "other": 0.01,
+      "none": 0.3
      },
      "date": "2026-12",
-     "source": "Pew Research Center Religious Landscape Study 2023-24 (about 62% Christian, 29% unaffiliated, 2% Jewish), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -56187,13 +56369,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.57,
-      "none": 0.4,
-      "other": 0.03
+      "christian": 0.44,
+      "other": 0.03,
+      "none": 0.52
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -56502,12 +56685,15 @@
     },
     "religion_shares": {
      "value": {
+      "christian": 0.03,
       "muslim": 0.96,
-      "christian": 0.03
+      "other": 0.01,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national estimates, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -56946,14 +57132,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.84,
-      "none": 0.08,
-      "hindu": 0.02,
-      "other": 0.06
+      "christian": 0.86,
+      "other": 0.06,
+      "none": 0.08
      },
      "date": "2026-12",
-     "source": "Pew Research Center and national census, about 84% Christian, general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -57210,12 +57396,13 @@
     "religion_shares": {
      "value": {
       "christian": 0.88,
-      "none": 0.1,
-      "other": 0.02
+      "other": 0.02,
+      "none": 0.1
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -57492,14 +57679,15 @@
     },
     "religion_shares": {
      "value": {
-      "none": 0.63,
-      "buddhist": 0.15,
-      "other": 0.13,
-      "christian": 0.08
+      "christian": 0.08,
+      "buddhist": 0.23,
+      "other": 0.01,
+      "none": 0.68
      },
      "date": "2026-12",
-     "source": "Vietnam 2019 census and Pew estimates (most unaffiliated or folk religion, Buddhist about 15%, Christian about 8%), general knowledge, to verify",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -57780,13 +57968,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.9,
-      "other": 0.07,
-      "none": 0.02
+      "christian": 0.84,
+      "other": 0.15,
+      "none": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -58073,12 +58262,13 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.97,
+      "christian": 0.98,
       "other": 0.02
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -58348,13 +58538,13 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.93,
       "christian": 0.06,
-      "other": 0.01
+      "muslim": 0.94
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "some",
@@ -58611,12 +58801,12 @@
     },
     "religion_shares": {
      "value": {
-      "muslim": 0.99,
-      "other": 0.01
+      "muslim": 1.0
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "high",
@@ -58922,14 +59112,16 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.8,
-      "none": 0.15,
+      "christian": 0.85,
       "muslim": 0.02,
-      "other": 0.03
+      "hindu": 0.01,
+      "other": 0.09,
+      "none": 0.03
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -59243,13 +59435,14 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.95,
-      "other": 0.02,
-      "none": 0.02
+      "christian": 0.98,
+      "muslim": 0.01,
+      "other": 0.01
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",
@@ -59604,13 +59797,15 @@
     },
     "religion_shares": {
      "value": {
-      "christian": 0.85,
-      "none": 0.1,
-      "other": 0.05
+      "christian": 0.87,
+      "muslim": 0.01,
+      "other": 0.02,
+      "none": 0.11
      },
      "date": "2026-12",
-     "source": "Pew Research and national statistics, approximate from memory",
-     "tier": "C"
+     "tier": "B",
+     "data_year": 2020,
+     "source": "Pew Research Center (2025), via Our World in Data, data year 2020, https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation"
     },
     "religious_restrictions": {
      "value": "none",

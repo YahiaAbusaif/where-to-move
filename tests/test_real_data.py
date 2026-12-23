@@ -28,6 +28,10 @@ class RealDataTest(unittest.TestCase):
                    for code, c in self.countries.items()}
         self.assertEqual({k: v for k, v in missing.items() if v}, {})
 
+    def test_every_country_has_religion_shares(self):
+        self.assertEqual([c for c, v in self.countries.items()
+                          if "religion_shares" not in v.get("facts", {})], [])
+
     def test_no_numbeo_or_heritage_sources(self):
         bad = [f"{code}.{key}" for code, c in self.countries.items()
                for key, record in c.get("facts", {}).items()

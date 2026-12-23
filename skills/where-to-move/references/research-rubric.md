@@ -1,6 +1,6 @@
 # Research rubric
 
-For the maintainer. Every research batch and every deep dive uses these definitions. One entry per researched key. Imported keys (`cpi`, `homicide_rate`, `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `political_stability_pct`, `wgi_rule_of_law`, `tax_revenue_pct_gdp`, `cost_single_usd`, `healthcare_index`, `schools_index`, `utilities_index`, `forests`) come from importers. A batch never carries them.
+For the maintainer. Every research batch and every deep dive uses these definitions. One entry per researched key. Imported keys (`cpi`, `homicide_rate`, `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `political_stability_pct`, `wgi_rule_of_law`, `tax_revenue_pct_gdp`, `cost_single_usd`, `healthcare_index`, `schools_index`, `utilities_index`, `forests`, `religion_shares`) come from importers. A batch never carries them.
 
 ## Rules for every fact
 
@@ -47,7 +47,7 @@ For the maintainer. Every research batch and every deep dive uses these definiti
 ## Culture, religion and language
 
 - `culture_regions`: a non-empty list from the 10 regions, primary first: `western`, `eastern_european`, `middle_eastern_arab`, `east_asian`, `southeast_asian`, `south_asian`, `latin_american`, `african`, `caucasus_central_asian`, `oceanian`. The primary is the region most residents would name. Add a second only when much of daily life comes from it.
-- `religion_shares`: an object of faith to share (0 to 1), rounded to 0.01. Faiths: `muslim`, `christian`, `jewish`, `hindu`, `buddhist`, `none`, `other`. List a faith only when above 0.01. Use the latest census (tier A) or Pew Research estimates (tier B).
+- `religion_shares`: imported from Pew Research Center (2025) via Our World in Data, so a batch never carries it. An object of faith to share (0 to 1), rounded to 0.01. Faiths: `muslim`, `christian`, `jewish`, `hindu`, `buddhist`, `none`, `other`. A faith is listed when its share is at least 0.01. Countries the table lacks keep a tier C estimate.
 - `worship_access`: an object with one entry for each of `muslim`, `christian`, `jewish`, `hindu`, `buddhist`. Values:
   - `many`: places of worship in every major city.
   - `some`: the capital and a few cities.
@@ -75,7 +75,7 @@ For the maintainer. Every research batch and every deep dive uses these definiti
 Batches are defined in `tools/batches.json`. A batch file lives in `research/<B>.json` (git-ignored).
 
 1. Run `python -m tools.coverage --batch <B>`. It lists the countries and the researched keys each lacks.
-2. For each country, research the legal facts first on official immigration and nationality pages, checking the opposite, then the rest. Aim for 3 to 6 searches per country. Seed facts from plan 1 are replaced. A tier A or B seed source may be reused after reading it again.
+2. For each country, research the legal facts first on official immigration and nationality pages, checking the opposite, then the rest. Aim for 3 to 6 searches per country. A batch replaces the researched facts a country already has.
 3. Write `research/<B>.json` with every researched key for every country, and `date` the current month. Shape:
 
    ```json

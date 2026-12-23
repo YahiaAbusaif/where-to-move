@@ -48,6 +48,11 @@ class ToolsTests(unittest.TestCase):
         self.assertEqual(len(problems), 1)
         self.assertEqual(new, self.doc)
 
+    def test_research_merge_rejects_religion_shares(self):
+        batch = {"countries": {"AA": {"facts": {"religion_shares": fact({"muslim": 1})}}}}
+        _, _, problems = merge(self.doc, self.langs, batch, "research")
+        self.assertTrue(any("imported" in p or "researched" in p for p in problems), problems)
+
     def test_import_merge_rejects_researched_key(self):
         batch = {"countries": {"AA": {"facts": {"residence_routes": fact([])}}}}
         new, _, problems = merge(self.doc, self.langs, batch, "import")
