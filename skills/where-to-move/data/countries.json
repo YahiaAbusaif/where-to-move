@@ -6143,7 +6143,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Pebbles 'Brunei citizenship' (fetched 2026-12) shows only the RP/EP (resident permit and entry permit) system. expatfocus.com Brunei residency (403) and visafalcon.com (404) failed, no immigration page was read. work_permit: employment pass sponsored by an employer, thresholds unknown (null), leads_to_pr False, permanent residence is only for family and descent (see pr_path). Absent: digital_nomad, retirement, passive_income, self_employed, investor, job_seeker (no page read on any of them, so absence is unconfirmed). study: presumed (rule), no page read.",
+     "source": "Pebbles 'Brunei citizenship' (fetched 2026-12) shows only the RP/EP (resident permit and entry permit) system. expatfocus.com Brunei residency (403) and visafalcon.com (404) failed, no immigration page was read. work_permit: employment pass sponsored by an employer, thresholds unknown (null), leads_to_pr False, permanent residence is only for family and descent (see pr_path). The same visaatlas page names a Long-Term Pass, 'up to five years with multiple entry for eligible family members, contributing businesses and investors', with no eligibility terms, amount or steps, so no investor entry is stored: it does not show that an ordinary investor can apply. Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (no page read on any of them) and investor (the pass above has no published terms). study: presumed (rule), no page read.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -36277,7 +36277,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Visa Atlas 'Maldives' (fetched 2026-12, verified 2026-06): Work Visa employer-sponsored; Resident Visa for eligible family members of citizens and qualifying Corporate Resident Visa investors (IMI Daily 'Maldives corporate resident visa' https://www.imidaily.com/maldives-corporate-resident-visa, fetched 2026-12: USD 250,000 fixed deposit for 5 years or approved real estate, or USD 1,000,000 direct investment; lowest 250000 stored with the page's minimum annual income of USD 114,000 = USD 9,500 a month, tier C; the page calls the status permanent residency on approval, but it needs the investment kept and 183 days a year, so leads_to_pr False under the PR rule; the official one.gov.mv service page https://one.gov.mv/services/6481758a-ad94-0147-7517-0507cfeedc33 (fetched 2026-12) still takes applications and renewals). IMI Daily (fetched 2026-12): a real-estate investor visa (about USD 250,000 in other sources, 5-year renewable, announced 2025-07 with Henley and Partners) had no published amount or launch date, so not stored separately. The government is only considering a remote work visa. Absent: digital_nomad (not launched), self_employed, retirement, passive_income, job_seeker. study: presumed (rule), no page read.",
+     "source": "Visa Atlas 'Maldives' (fetched 2026-12, verified 2026-06): Work Visa employer-sponsored; Resident Visa for eligible family members of citizens and qualifying Corporate Resident Visa investors (IMI Daily 'Maldives corporate resident visa' https://www.imidaily.com/maldives-corporate-resident-visa, fetched 2026-12: USD 250,000 fixed deposit for 5 years or approved real estate, or USD 1,000,000 direct investment; lowest 250000 stored with the page's minimum annual income of USD 114,000 = USD 9,500 a month, tier C; the page calls the status permanent residency on approval, but it needs the investment kept and 183 days a year, so leads_to_pr False under the PR rule; the official one.gov.mv service page https://one.gov.mv/services/6481758a-ad94-0147-7517-0507cfeedc33 (fetched 2026-12) says its service is to 'apply for, renew, or manage Business Visas and Corporate Resident Visas'; it states no investment, income or validity terms). IMI Daily (fetched 2026-12): a real-estate investor visa (about USD 250,000 in other sources, 5-year renewable, announced 2025-07 with Henley and Partners) had no published amount or launch date, so not stored separately. The government is only considering a remote work visa. Absent: digital_nomad (not launched), self_employed, retirement, passive_income, job_seeker. study: presumed (rule), no page read.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -37135,7 +37135,7 @@
       {
        "type": "retirement",
        "min_income_usd_month": null,
-       "min_funds_usd": 151746,
+       "min_funds_usd": 135746,
        "min_investment_usd": null,
        "min_age": 50,
        "leads_to_pr": false,
@@ -37144,7 +37144,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 184746,
+       "min_funds_usd": 152246,
        "min_investment_usd": null,
        "min_age": 21,
        "leads_to_pr": false,
@@ -37153,52 +37153,7 @@
       {
        "type": "retirement",
        "min_income_usd_month": null,
-       "min_funds_usd": 293935,
-       "min_investment_usd": null,
-       "min_age": 25,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": 293935,
-       "min_investment_usd": null,
-       "min_age": 25,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "retirement",
-       "min_income_usd_month": null,
-       "min_funds_usd": 740211,
-       "min_investment_usd": null,
-       "min_age": 25,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": 740211,
-       "min_investment_usd": null,
-       "min_age": 25,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "retirement",
-       "min_income_usd_month": null,
-       "min_funds_usd": 1526884,
-       "min_investment_usd": null,
-       "min_age": 25,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": 1526884,
+       "min_funds_usd": 218935,
        "min_investment_usd": null,
        "min_age": 25,
        "leads_to_pr": false,
@@ -37242,7 +37197,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 1 EUR=MYR 4.4636=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds = USD 32,000 deposit plus the RM 500,000 home (USD 119,746) = USD 151,746, age 50, and passive_income funds = USD 65,000 deposit plus the same home = USD 184,746, age 21 (SEZ tiers, the cheapest; a home purchase is compulsory). asialifestylemagazine.com 'MM2H 2026 requirements, tiers, deposits' https://www.asialifestylemagazine.com/mm2h-2026-requirements-tiers-deposits-how-to-apply/ (fetched 2026-12) gives all four: Silver USD 150,000 deposit, home RM 600,000, fee RM 1,000; Gold USD 500,000, RM 1,000,000, fee RM 3,000; Platinum USD 1,000,000, RM 2,000,000, fee RM 200,000; age 25; SEZ fee not stated. Each stored as deposit plus home plus fee, for retirement and passive_income: USD 293,935, 740,211 and 1,526,884. State price floors can raise the home price (Kuala Lumpur RM 1,000,000). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC paused new applications for November 2026 and search summaries of law firm alerts say they resumed on 2026-12-01 under the new thresholds. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,746 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,493, income RM 40,000 a month = USD 9,580 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,899), compulsory, so stored funds = deposit plus fee RM 1,200,000 = USD 287,391, up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
+     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 1 EUR=MYR 4.4636=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. The same page (fetched 2026-12) says MOTAC allows up to 50% of the fixed deposit to be withdrawn for a home purchase once the pass is approved, as a general rule with no tier excluded (SEZ is not named separately), so each figure is deposit plus home plus fee minus half the deposit. A home purchase is compulsory. Stored, lowest tier: retirement SEZ age 50 (32,000 + 119,746 - 16,000 = USD 135,746) and passive_income SEZ age 21 (65,000 + 119,746 - 32,500 = USD 152,246), SEZ fee not stated; plus retirement Silver, which opens ages 25 to 49 (150,000 + RM 601,000 for home and fee = 143,935, - 75,000 = USD 218,935). Not stored as entries, being dearer: Silver for passive_income (USD 218,935), Gold USD 490,211 (deposit 500,000, home RM 1,000,000, fee RM 3,000) and Platinum USD 1,026,884 (deposit 1,000,000, home RM 2,000,000, fee RM 200,000), age 25. State price floors can raise the home price (Kuala Lumpur RM 1,000,000). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC paused new applications for November 2026 and search summaries of law firm alerts say they resumed on 2026-12-01 under the new thresholds. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,746 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,493, income RM 40,000 a month = USD 9,580 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,899), compulsory, so stored funds = deposit plus fee RM 1,200,000 = USD 287,391, up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -46468,7 +46423,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1 EUR=SGD 1.3909=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,304, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR; EDB 'Changes to Global Investor Programme' (official, fetched 2026-12, from 2023-03-15): Option A at least S$10 million invested in a Singapore business (USD 7,685,671), Option B S$25 million in a select fund, needs a business track record. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,857) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; the S$100,000 is money raised from investors, not the applicant's own, so no threshold is stored (tier C): the condition is outside funding, an incubator or one of the other endorsements. The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found). Tier B",
+     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1 EUR=SGD 1.3909=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,304, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR; EDB 'Changes to Global Investor Programme' (official, fetched 2026-12, from 2023-03-15): Option A at least S$10 million invested in a Singapore business (USD 7,685,671), Option B S$25 million in a select fund, needs a business track record. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,857) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; the S$100,000 is money raised from investors, not the applicant's own, so no threshold is stored (tier C): the condition is outside funding, an incubator or one of the other endorsements. The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -51359,7 +51314,7 @@
     "naturalization_years": {
      "value": 9,
      "date": "2026-12",
-     "source": "Wikipedia 'Turkmenistani nationality law' (fetched 2026-12): 7 years of permanent residence, language, lawful livelihood, oath; Imidaily agrees (7 consecutive years of permanent residence). Total 9 from arrival: 2 years to permanent residence (pr_years, tier C) plus 7 years as a permanent resident",
+     "source": "Wikipedia 'Turkmenistani nationality law' (fetched 2026-12): 7 years of permanent residence, language, lawful livelihood, oath; Imidaily agrees (7 consecutive years of permanent residence). Total 9 from arrival: 2 years to permanent residence on the investor route (see pr_path) plus 7 years as a permanent resident",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -51372,13 +51327,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Imidaily 'Turkmenistan residence permit for investors' (fetched 2026-12): permanent residence after 2 years of continuous residence. Visa Atlas (fetched 2026-12) says the standard 5-year permit does not lead to permanent residence, and the two pages conflict; Wikipedia (fetched 2026-12) confirms a permanent residence status exists (naturalisation after 7 years of it). Tier C because of the conflict and no official page. work_permit leads_to_pr stays False (no page shows a worker route to permanent residence; search results of 2026-12 call work permits temporary and permanent residence rare, by decree or through investment), pr_path True stands on the investor route alone, so pr_years 2 is that narrow route's wait",
+     "source": "Imidaily 'Turkmenistan residence permit for investors' (fetched 2026-12): permanent residence after 2 years of continuous residence. Visa Atlas (fetched 2026-12) says the standard 5-year permit does not lead to permanent residence, and the two pages conflict; Wikipedia (fetched 2026-12) confirms a permanent residence status exists (naturalisation after 7 years of it). Tier C because of the conflict and no official page. work_permit leads_to_pr stays False (no page shows a worker route to permanent residence; search results of 2026-12 call work permits temporary and permanent residence rare, by decree or through investment), pr_path True stands on the investor route alone. pr_years null: there is no ordinary path, and the investor route is a two year wait, not a direct grant",
      "tier": "C"
     },
     "pr_years": {
-     "value": 2,
+     "value": null,
      "date": "2026-12",
-     "source": "Imidaily 'Turkmenistan residence permit for investors' (fetched 2026-12): permanent residence after 2 years of continuous residence. Visa Atlas (fetched 2026-12) says the standard 5-year permit does not lead to permanent residence, and the two pages conflict; Wikipedia (fetched 2026-12) confirms a permanent residence status exists (naturalisation after 7 years of it). Tier C because of the conflict and no official page. work_permit leads_to_pr stays False (no page shows a worker route to permanent residence; search results of 2026-12 call work permits temporary and permanent residence rare, by decree or through investment), pr_path True stands on the investor route alone, so pr_years 2 is that narrow route's wait",
+     "source": "Imidaily 'Turkmenistan residence permit for investors' (fetched 2026-12): permanent residence after 2 years of continuous residence. Visa Atlas (fetched 2026-12) says the standard 5-year permit does not lead to permanent residence, and the two pages conflict; Wikipedia (fetched 2026-12) confirms a permanent residence status exists (naturalisation after 7 years of it). Tier C because of the conflict and no official page. work_permit leads_to_pr stays False (no page shows a worker route to permanent residence; search results of 2026-12 call work permits temporary and permanent residence rare, by decree or through investment), pr_path True stands on the investor route alone. pr_years null: there is no ordinary path, and the investor route is a two year wait, not a direct grant",
      "tier": "C"
     },
     "religion_shares": {
