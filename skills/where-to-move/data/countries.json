@@ -1416,7 +1416,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Fragomen 'Albania new single permit' (read 2026-12, dated Jan 2022): Unique Permit digital mobile worker 1 year renewable then 2 and 5 years, income not stated so min_income is null; job search permit 1 year; investors, self-employed, retirees, students listed. imidaily.com Albania pensioners page (read 2026-12): pension income ALL 1,200,000/year, about USD 14345/year. Rate: 1 USD=83.65 ALL (Bank of Albania official rate of 22 Dec 2026, https://bankofalbania.org/Markets/Official_exchange_rate, fetched 2026-12), 5 years to PR, no work. Investor amount unknown, null. The permit rules date from 2022 and the digital nomad income figure was not found, so the tier is C. imidaily.com Albania digital nomad page https://www.imidaily.com/albania-digital-nomad-visa/ (fetched 2026-12): Law 79/2021 sets no fixed minimum income; consultants cite about EUR 9,800 a year as a benchmark, not law",
+     "source": "Fragomen 'Albania new single permit' (read 2026-12, dated Jan 2022): Unique Permit digital mobile worker 1 year renewable then 2 and 5 years, income not stated so min_income is null; job search permit 1 year; investors, self-employed, retirees, students listed. imidaily.com Albania pensioners page (read 2026-12): pension income ALL 1,200,000/year, about USD 14345/year. Rate: 1 USD=83.65 ALL (Bank of Albania official rate of 22 Dec 2026, https://bankofalbania.org/Markets/Official_exchange_rate, fetched 2026-12), 5 years to PR, no work. Investor amount unknown, null. The permit rules date from 2022 and the digital nomad income figure was not found, so the tier is C. imidaily.com Albania digital nomad page https://www.imidaily.com/albania-digital-nomad-visa/ (fetched 2026-12): Law 79/2021 sets no fixed minimum income; consultants cite about EUR 9,800 a year as a benchmark, not law. Investor: https://www.imidaily.com/albania-unique-permit-for-investors/ (fetched 2026-12) says there is no minimum investment but the holder must take an active part in the business; reports of higher thresholds for permanent residence conflict",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -3510,7 +3510,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "sps.gov.ba (read 2026-12): temporary residence grounds include employment, work without permit for company founders, education, real estate ownership, nursing home, humanitarian; no income threshold stated. Real estate ownership route has no threshold stated, so investor is listed with null and time may not count. No digital nomad, retirement, passive income or job seeker visa found.",
+     "source": "sps.gov.ba (read 2026-12): temporary residence grounds include employment, work without permit for company founders, education, real estate ownership, nursing home, humanitarian; no income threshold stated. Real estate ownership route has no threshold stated, so investor is listed with null and time may not count. No digital nomad, retirement, passive income or job seeker visa found. Investor condition: the applicant must own real estate in Bosnia and Herzegovina, which foreigners can buy only with reciprocity; sps.gov.ba https://sps.gov.ba/en/information-for-foreigners/stay-of-aliens-in-bih/ (fetched 2026-12) states no minimum value",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -4883,9 +4883,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": 10,
      "date": "2026-12",
-     "source": "Wikipedia 'Bulgarian nationality law' (read 2026-12): 5 years of permanent or long-term residence, Bulgarian language; investor citizenship abolished March 2022",
+     "source": "Wikipedia Bulgarian nationality law https://en.wikipedia.org/wiki/Bulgarian_nationality_law (fetched 2026-12): at least 5 years holding a permanent or long-term residence permit, which itself takes 5 years, total 10 from arrival; language requirement; investor citizenship abolished March 2022",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -7860,7 +7860,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 221966,
+       "min_investment_usd": 223192,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -7894,7 +7894,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): temporary permits 1 to 2 years for employment (work permit), business (founder, shareholder or registered individual entrepreneur with real activity, no fixed amount, income judged against the subsistence minimum), education (full-time), family; permanent residence after 7 consecutive years on a temporary permit. imidaily.com 'Belarus investor residence' (read 2026-12): 15,000 basic units, BYN 675,000, about USD 221,966 (Rate: 1 USD=3.041 BYN, Belarusian Currency and Stock Exchange trading of 16 Dec 2026 as reported by charter97.org, search excerpt; nbrb.by did not answer and no rate for 22 or 23 Dec was found), 183 days a year in country. Absent: digital nomad, retirement, passive income and job seeker (the vlolawfirm guide does not list them, none found). No official page read, so tier C",
+     "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): temporary permits 1 to 2 years for employment (work permit), business (founder, shareholder or registered individual entrepreneur with real activity, no fixed amount, income judged against the subsistence minimum), education (full-time), family; permanent residence after 7 consecutive years on a temporary permit. imidaily.com 'Belarus investor residence' (read 2026-12): 15,000 basic units, BYN 675,000, about USD 223,192 (Rate: 1 USD=3.0243 BYN, National Bank of Belarus official rate of 23 Dec 2026 as shown by https://myfin.by/bank/kursy_valjut_nbrb/usd/23-12-2026, fetched 2026-12), 183 days a year in country. Absent: digital nomad, retirement, passive income and job seeker (the vlolawfirm guide does not list them, none found). No official page read, so tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -12668,10 +12668,19 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 3281154,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "CzechInvest Digital Nomad Programme page (read 2026-12): fast track for remote IT and marketing specialists of 12 nationalities only (Australia, Brazil, Canada, Israel, Japan, Mexico, New Zealand, Singapore, South Korea, Taiwan, UK, US), as a foreign employee (long-term visa 'other') or freelancer with a trade licence (visa for business); excluded_nationalities holds every other country. Fragomen (read 2026-12): income at least 1.5 times average annual gross pay, employer with 50+ employees, 3 years IT experience or STEM degree, 1 year visa then 2 year permit. citizenremote.com 2026-03-05 (read 2026-12): about CZK 69,000/month. Rate: 1 CZK=0.0437487 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). imidaily.com Czechia page July 2026 (read 2026-12): PR after 5 years. mzv.gov.cz business page (read 2026-12): trade licence or company extract, funds required, no amount; the amount is on the next page. Employee card, Blue Card and study permits exist (amounts not read). Absent: retirement, passive income, investor, job seeker (not in the mzv, CzechInvest or imidaily pages read; no such permit found). mzv.gov.cz financial means page https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/financial_means.html (fetched 2026-12): long-term visa for business needs at least CZK 156,500 (50 times the existential minimum), stored as self_employed min_funds; the trade licence is activated only once the visa is held",
+     "source": "CzechInvest Digital Nomad Programme page (read 2026-12): fast track for remote IT and marketing specialists of 12 nationalities only (Australia, Brazil, Canada, Israel, Japan, Mexico, New Zealand, Singapore, South Korea, Taiwan, UK, US), as a foreign employee (long-term visa 'other') or freelancer with a trade licence (visa for business); excluded_nationalities holds every other country. Fragomen (read 2026-12): income at least 1.5 times average annual gross pay, employer with 50+ employees, 3 years IT experience or STEM degree, 1 year visa then 2 year permit. citizenremote.com 2026-03-05 (read 2026-12): about CZK 69,000/month. Rate: 1 CZK=0.0437487 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). imidaily.com Czechia page July 2026 (read 2026-12): PR after 5 years. mzv.gov.cz business page (read 2026-12): trade licence or company extract, funds required, no amount; the amount is on the next page. Employee card, Blue Card and study permits exist (amounts not read). Absent: retirement, passive income, job seeker (not in the mzv, CzechInvest or imidaily pages read; no such permit found). mzv.gov.cz financial means page https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/financial_means.html (fetched 2026-12): long-term visa for business needs at least CZK 156,500 (50 times the existential minimum), stored as self_employed min_funds; the trade licence is activated only once the visa is held. CzechInvest long-term residence for investing https://czechinvest.gov.cz/en/For-Investors/Visa-Support/Long-Term-Residence-for-the-Purpose-of-Investing (fetched 2026-12): at least CZK 75,000,000 invested (up to 60 percent may be other assets) and at least 20 new jobs, for business people; the page is silent on permanent residence, which follows 5 years of residence. Rate: 1 CZK=0.0437487 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -14938,7 +14947,7 @@
     "naturalization_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "Wikipedia Estonian nationality law https://en.wikipedia.org/wiki/Estonian_nationality_law (fetched 2026-12): at least 8 years of legal residence, the last 5 on a permanent basis",
+     "source": "Wikipedia Estonian nationality law https://en.wikipedia.org/wiki/Estonian_nationality_law (fetched 2026-12): total 8 years of legal residence from arrival, the last 5 of them permanent",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -22246,9 +22255,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 8,
+     "value": 11,
      "date": "2026-12",
-     "source": "asylumineurope.org Hungary and Wikipedia Hungarian nationality law via search summary, immigrantinvest page (read 2026-12): 8 years of residence (page FAQ says 11 years counting the first 3 temporary years), Hungarian exam",
+     "source": "ECRE asylumineurope.org Hungary naturalisation https://asylumineurope.org/reports/country/hungary/content-international-protection/status-and-residence/naturalisation/ (fetched 2026-12): 8 years of continuous residence that count only while the person has a permanent address, which follows permanent residence (3 years), total 11 from arrival; dailynewshungary.com agrees",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -31289,18 +31298,115 @@
        "min_income_usd_month": 1316,
        "min_funds_usd": null,
        "min_investment_usd": null,
-       "min_age": null,
+       "min_age": 65,
        "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "passive_income",
-       "min_income_usd_month": 2501,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AF",
+        "AM",
+        "AO",
+        "AZ",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BO",
+        "BT",
+        "BW",
+        "BY",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CI",
+        "CM",
+        "CN",
+        "CU",
+        "CV",
+        "DJ",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "GA",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GW",
+        "GY",
+        "HT",
+        "ID",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "KE",
+        "KG",
+        "KH",
+        "KM",
+        "KP",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MG",
+        "ML",
+        "MM",
+        "MN",
+        "MR",
+        "MV",
+        "MW",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NP",
+        "NR",
+        "OM",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "QA",
+        "RU",
+        "RW",
+        "SA",
+        "SD",
+        "SL",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TM",
+        "TN",
+        "TR",
+        "TZ",
+        "UG",
+        "UZ",
+        "VN",
+        "VU",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
       },
       {
        "type": "investor",
@@ -31327,7 +31433,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "PMLP remote work visa https://www.pmlp.gov.lv/en/getting-long-term-visa-remote-work (fetched 2026-12): 2.5 times the previous year average gross wage, employer or own business in an OECD state, 1 year, no work for Latvian employers. The page still prints EUR 3,192.50, a superseded wage; the 2025 average is EUR 1,815 (stat.gov.lv, search excerpt), so EUR 4,537.50 a month. PMLP necessary subsistence from 1 April 2026 https://www.pmlp.gov.lv/en/necessary-subsistence-0 (fetched 2026-12): pensioners EUR 1,231 a month (retirement), three minimum wages EUR 2,340 for the independent means permit (passive_income, imidaily.com https://www.imidaily.com/latvia-independent-means-residence/, fetched 2026-12: income from outside the Latvian labour market, permanent residence after 5 years), sector based employment at least EUR 1,815 (work_permit; EU Blue Card EUR 2,723). Investor: company share capital EUR 50,000 (small company) or EUR 100,000 plus EUR 10,000 to the state budget (Cobalt https://www.cobalt.legal/news-cases/new-immigration-law-latvia-employers-investors-temporary-residence-holders/, fetched 2026-12); real estate and bank deposit routes ended 15 September 2026. No self_employed entry: self-employment and individual merchant permits were abolished on 15 September 2026 (Fragomen https://www.fragomen.com/insights/latvia-wide-ranging-reforms-include-changing-temporary-residence-permit-grant-periods-ending-two-residence-by-investment-pathways.html, fetched 2026-12). Russians: no employment or remote work visas (PMLP https://www.pmlp.gov.lv/en/restrictions-issuing-visas-citizens-belarus-and-russian-federation, fetched 2026-12). Russians and Belarusians: barred from the investment permit (eurointegration https://www.eurointegration.com.ua/rus/news/2026/06/19/7240007/, fetched 2026-12). Study permit exists. No job seeker visa found. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "PMLP remote work visa https://www.pmlp.gov.lv/en/getting-long-term-visa-remote-work (fetched 2026-12): 2.5 times the previous year average gross wage, employer or own business in an OECD state, 1 year, no work for Latvian employers. The page still prints EUR 3,192.50, a superseded wage; the 2025 average is EUR 1,815 (stat.gov.lv, search excerpt), so EUR 4,537.50 a month. PMLP necessary subsistence from 1 April 2026 https://www.pmlp.gov.lv/en/necessary-subsistence-0 (fetched 2026-12): pensioners EUR 1,231 a month (retirement), sector based employment at least EUR 1,815 (work_permit; EU Blue Card EUR 2,723). Investor: company share capital EUR 50,000 (small company) or EUR 100,000 plus EUR 10,000 to the state budget (Cobalt https://www.cobalt.legal/news-cases/new-immigration-law-latvia-employers-investors-temporary-residence-holders/, fetched 2026-12); real estate and bank deposit routes ended 15 September 2026. No self_employed entry: self-employment and individual merchant permits were abolished on 15 September 2026 (Fragomen https://www.fragomen.com/insights/latvia-wide-ranging-reforms-include-changing-temporary-residence-permit-grant-periods-ending-two-residence-by-investment-pathways.html, fetched 2026-12). Russians: no employment or remote work visas (PMLP https://www.pmlp.gov.lv/en/restrictions-issuing-visas-citizens-belarus-and-russian-federation, fetched 2026-12). Russians and Belarusians: barred from the investment permit (eurointegration https://www.eurointegration.com.ua/rus/news/2026/06/19/7240007/, fetched 2026-12). Study permit exists. No job seeker visa found. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). No passive_income entry: the PMLP figure of EUR 2,340 belongs to Section 23(1) Clause 29, which is the real estate permit (Immigration Law https://likumi.lv/ta/en/en/id/68522-immigration-law, fetched 2026-12, property worth at least EUR 250,000), a route ended 15 September 2026. retirement is Clause 26 of the same law: only foreigners who may enter Latvia under a visa waiver and have reached the Latvian pension age (65, per nbc.lv https://nbc.lv/en/blog/vnzh-latvia-65-plus-bez-investiciy-2026/, fetched 2026-12), so excluded_nationalities holds the passports the visa matrix marks visa required for Latvia, RU and BY among them",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -32389,13 +32495,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "General Inspectorate for Migration https://igm.gov.md/en/?p=127460 (search excerpt: permanent residence after 5 years of temporary residence, 3 for spouses of citizens); excerpt, fetch failed: that page and invest.gov.md (both fetched 2026-12, silent on years). Global Citizen Solutions Moldova 2026 agrees",
+     "source": "Legal500 on Law 200/2010 https://www.legal500.com/intelligence/moldova/immigration/new-legislation-on-foreigners-stay-in-moldova (fetched 2026-12): permanent residence after holding temporary residence continuously for five years. The migration inspectorate page https://old.igm.gov.md/en/?p=127460 (fetched 2026-12) says at least 3 years, with a spouse of a citizen as its example, and lists exclusions (students, IT specialists, posted workers and others); the longer general figure is kept",
      "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "General Inspectorate for Migration https://igm.gov.md/en/?p=127460 (search excerpt: permanent residence after 5 years of temporary residence, 3 for spouses of citizens); excerpt, fetch failed: that page and invest.gov.md (both fetched 2026-12, silent on years). Global Citizen Solutions Moldova 2026 agrees",
+     "source": "Legal500 on Law 200/2010 https://www.legal500.com/intelligence/moldova/immigration/new-legislation-on-foreigners-stay-in-moldova (fetched 2026-12): permanent residence after holding temporary residence continuously for five years. The migration inspectorate page https://old.igm.gov.md/en/?p=127460 (fetched 2026-12) says at least 3 years, with a spouse of a citizen as its example, and lists exclusions (students, IT specialists, posted workers and others); the longer general figure is kept",
      "tier": "B"
     },
     "religion_shares": {
@@ -32430,7 +32536,7 @@
        "min_funds_usd": null,
        "min_investment_usd": 27809,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -32439,7 +32545,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -32453,7 +32559,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "igm.gov.md digital nomad page (read 2026-12): income of 18 times the forecast average salary over 6 months (3 salaries a month), no MDL amount on the page. incorpore.md 'Digital nomad in Moldova' (read 2026-12): MDL 52,200/month in 2026, about EUR 2,700 (about USD 2,781), up to 2 years, effective 2025-09-20 (Law 144/2025); Global Citizen Solutions says the time counts toward PR. incorpore.md 'Moldova investor residence' updated 2026-12-02 (read 2026-12): investor permit needs shares worth at least 30 forecast average salaries, about MDL 522,000 (about USD 27,809). Rate: 1 USD=18.7706 MDL (National Bank of Moldova official rate of 23 Dec 2026, https://www.bnm.md/en/content/official-exchange-rates, fetched 2026-12), or 1 created job; 2 years, longer for more investment, PR link not stated. invest.gov.md remote work page: no local work. Work permit (D/AM visa) and study exist, amounts not found. Absent: self-employed (business goes through the investor shareholder route), retirement, passive income, job seeker (no such permit found in igm.gov.md, invest.gov.md or incorpore.md pages read). Tier C because PR link and the average-salary base were not read officially",
+     "source": "igm.gov.md digital nomad page (read 2026-12): income of 18 times the forecast average salary over 6 months (3 salaries a month), no MDL amount on the page. incorpore.md 'Digital nomad in Moldova' (read 2026-12): MDL 52,200/month in 2026, about EUR 2,700 (about USD 2,781), up to 2 years, effective 2025-09-20 (Law 144/2025); Global Citizen Solutions says the time counts toward PR. incorpore.md 'Moldova investor residence' updated 2026-12-02 (read 2026-12): investor permit needs shares worth at least 30 forecast average salaries, about MDL 522,000 (about USD 27,809). Rate: 1 USD=18.7706 MDL (National Bank of Moldova official rate of 23 Dec 2026, https://www.bnm.md/en/content/official-exchange-rates, fetched 2026-12), or 1 created job; 2 years, longer for more investment, PR link not stated. invest.gov.md remote work page: no local work. Work permit (D/AM visa) and study exist, amounts not found. Absent: self-employed (business goes through the investor shareholder route), retirement, passive income, job seeker (no such permit found in igm.gov.md, invest.gov.md or incorpore.md pages read). Tier C because PR link and the average-salary base were not read officially. work_permit and investor lead to permanent residence: temporary residence of five years qualifies (https://www.legal500.com/intelligence/moldova/immigration/new-legislation-on-foreigners-stay-in-moldova), and the inspectorate exclusions (https://old.igm.gov.md/en/?p=127460, both fetched 2026-12) do not name ordinary workers or investors, though IT specialists and posted workers are excluded from the shorter route",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -33761,7 +33867,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "imidaily.com investor page (read 2026-12): temporary residence for founders and managers of a company (founding capital EUR 5,000, 1 year renewable), property route for EU or OECD residents buying property of at least EUR 40,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)) that cannot lead to PR. No digital nomad visa found (sources conflict, none official). Work permit and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. The founding capital of EUR 5,000 is stored for self_employed. The property route is only for EU or OECD residents, so excluded_nationalities holds the other countries",
+     "source": "imidaily.com investor page (read 2026-12): temporary residence for founders and managers of a company (founding capital EUR 5,000, 1 year renewable), property route for EU or OECD residents buying property of at least EUR 40,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)) that cannot lead to PR. No digital nomad visa found (sources conflict, none official). Work permit and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. The founding capital of EUR 5,000 is stored for self_employed. The property route is only for EU or OECD residents, so excluded_nationalities holds the other countries. The nationality list stands in for residents: the route is for residents of EU and OECD countries, and the engine can only filter by nationality",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -43793,7 +43899,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Zunic Law Serbia 2026 article (read 2026-12): single permit merging residence and work, up to 3 years; the Government may define digital nomad, investor and innovator categories by special act but no guidelines exist, so no digital nomad route is listed. Freelance and company founders get temporary residence as self-employed. Work, self-employed and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. Owning real estate is a ground for temporary residence, stored as investor with no amount: Zunic Law https://zuniclaw.com/en/temporary-residence-serbia-real-estate/ (fetched 2026-12) says there is no official minimum value, the owner must live there, and buying needs reciprocity with the home country",
+     "source": "Zunic Law Serbia 2026 article (read 2026-12): single permit merging residence and work, up to 3 years; the Government may define digital nomad, investor and innovator categories by special act but no guidelines exist, so no digital nomad route is listed. Freelance and company founders get temporary residence as self-employed. Work, self-employed and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. Owning real estate is a ground for temporary residence, stored as investor with no amount: Zunic Law https://zuniclaw.com/en/temporary-residence-serbia-real-estate/ (fetched 2026-12) says there is no official minimum value, the owner must live there, and buying needs reciprocity with the home country. Investor condition: the applicant must buy and live in a property, which needs reciprocity with the home country",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -43998,9 +44104,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": 6,
      "date": "2026-12",
-     "source": "Wikipedia 'Russian nationality law' (read 2026-12): over 5 years of residence on a residence permit, Russian language, legal income; law 138-FZ in force since 2023-10-26; Lidings 2026-06-30: criminal record certificate and certificates from every other state of citizenship required, duty RUB 50,000",
+     "source": "gw2ru.com https://www.gw2ru.com/plan-your-trip/246295-how-to-get-russian-citizenship-in-2026 (fetched 2026-12): 5 years counted from the date of the residence permit (permanent), which itself takes about 1 year on a temporary permit, total 6 from arrival. Wikipedia Russian nationality law (fetched 2026-12) agrees on 5 years holding a residence permit; language and legal income required",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -44042,15 +44148,6 @@
     "residence_routes": {
      "value": [
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -44079,7 +44176,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "gw2ru.com 'Temporary residence permit Russia 2026' (read 2026-12): quota RVP (3,802 permits in 2026, 500 Moscow, Russian exams), non-quota grounds (Decree 702 traditional values, Decree 883 scientists and athletes from 2026-04, compatriots, marriage of 3 years, military service, education RVPO); RVP valid 3 years, PR can be sought after about 8 to 12 months on it. Stamped Nomad (read 2026-12): 'Time to live in Russia' service opened 2026-04-15 for highly qualified specialists, remote workers with real credentials may be considered, no income threshold, 1 year pre-approval then business visa and TRP or PRP; used here as the digital_nomad type with null thresholds. Fragomen 2023-01-18 (read 2026-12): investor PRP from RUB 30,000,000 into a company or RUB 15,000,000 in socially significant projects (about USD 181,242. Rate: 1 USD=82.7624 RUB, Bank of Russia official rate of 23 Dec 2026, https://www.cbr.ru/eng/currency_base/daily/, fetched 2026-12). Work (HQS) and study permits exist. Absent: self-employed, retirement, passive income and job seeker (no such permit in any page read; Russian digital nomad visa sites conflict and are unofficial)",
+     "source": "gw2ru.com 'Temporary residence permit Russia 2026' (read 2026-12): quota RVP (3,802 permits in 2026, 500 Moscow, Russian exams), non-quota grounds (Decree 702 traditional values, Decree 883 scientists and athletes from 2026-04, compatriots, marriage of 3 years, military service, education RVPO); RVP valid 3 years, PR can be sought after about 8 to 12 months on it. No digital_nomad entry: the 'Time to live in Russia' service is for highly qualified specialists with expertise and often an employer, not a permit for remote workers with foreign income (https://www.stampednomad.com/digital-nomad-news/russias-time-to-live-in-russia-targets-skilled-nomads, fetched 2026-12). Fragomen 2023-01-18 (read 2026-12): investor PRP from RUB 30,000,000 into a company or RUB 15,000,000 in socially significant projects (about USD 181,242. Rate: 1 USD=82.7624 RUB, Bank of Russia official rate of 23 Dec 2026, https://www.cbr.ru/eng/currency_base/daily/, fetched 2026-12). Work (HQS) and study permits exist. Absent: self-employed, retirement, passive income and job seeker (no such permit in any page read; Russian digital nomad visa sites conflict and are unofficial)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -46604,9 +46701,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 8,
+     "value": 13,
      "date": "2026-12",
-     "source": "asylumineurope.org Slovakia naturalisation page and Wikipedia 'Slovak nationality law' (read 2026-12): 8 years of continuous permanent residence, Slovak language exam",
+     "source": "Wikipedia Slovak nationality law https://en.wikipedia.org/wiki/Slovak_nationality_law (fetched 2026-12): 8 years of continuous permanent residence, which itself takes 5 years, total 13 from arrival; Slovak language exam",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -47156,9 +47253,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 30,
+     "value": 20,
      "date": "2026-12",
-     "source": "imidaily.com 'San Marino elective residency' https://www.imidaily.com/san-marino-elective-residency/ (read 2026-12): about 30 years continuous legal residence, among Europe's most restrictive. Total from arrival. Wikipedia https://en.wikipedia.org/wiki/San_Marino_nationality_law (fetched 2026-12) says 20 years; a 20-year amendment appears as a proposal in search excerpts and Law 27/2026 is reported to remove only renunciation, so 30 is kept at tier C (council pages are PDFs, not opened; milanofinanza.it returned 403)",
+     "source": "Wikipedia San Marino nationality law https://en.wikipedia.org/wiki/San_Marino_nationality_law (fetched 2026-12): 20 years with a residence permit, total from arrival. imidaily.com says about 30, the figure of the original 2000 law; search excerpts report a 2025 to 2026 bill setting 20 and an amendment to restore 30 whose result was not found; council pages are PDFs and were not opened",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -53166,7 +53263,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Kyiv Post 'Ukraine citizenship in 2026' (read 2026-12): 5 years of continuous legal residence with an immigration permit, B1 Ukrainian, constitution and history test, legal income",
+     "source": "Kyiv Post 'Ukraine citizenship in 2026' (read 2026-12): 5 years of continuous legal residence with an immigration permit, B1 Ukrainian, constitution and history test, legal income. Total from arrival: Art. 9 of the citizenship law https://kodeksy.com.ua/pro_gromadyanstvo_ukraini/statja-9.htm (fetched 2026-12, may be outdated) asks for 5 years of lawful continuous residence and lists the immigration permit as a separate condition, not as the start of the count",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -56147,7 +56244,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "News summary of Law No. 10/L-023 published 6 May 2026 (search result, 2026-12): 5 years continuous residence after obtaining permanent residence, which itself takes 5 years, so 10; refworld text not read. Total from arrival. Wikipedia https://en.wikipedia.org/wiki/Kosovan_nationality_law (fetched 2026-12) says at least 5 years of residence without saying which kind; the Law 10/L-023 text is a PDF and was not opened",
+     "source": "News summary of Law No. 10/L-023 published 6 May 2026 (search result, 2026-12): 5 years continuous residence after obtaining permanent residence, which itself takes 5 years, so 10; refworld text not read. Total from arrival. Wikipedia https://en.wikipedia.org/wiki/Kosovan_nationality_law (fetched 2026-12) says at least 5 years of residence without saying which kind; the Law 10/L-023 text is a PDF and was not opened. refworld.org PDF of Law 10/L-023 returned 403 on 2026-12",
      "tier": "C"
     },
     "political_stability_pct": {
