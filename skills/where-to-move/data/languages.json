@@ -1,4 +1,16 @@
 {
+ "aa": {
+  "name": "Afar",
+  "family": "afro_asiatic",
+  "branch": "cushitic",
+  "script": "latin"
+ },
+ "af": {
+  "name": "Afrikaans",
+  "family": "indo_european",
+  "branch": "germanic",
+  "script": "latin"
+ },
  "ak": {
   "name": "Akan",
   "family": "niger_congo",
@@ -41,11 +53,23 @@
   "branch": "slavic",
   "script": "cyrillic"
  },
+ "bem": {
+  "name": "Bemba",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "bg": {
   "name": "Bulgarian",
   "family": "indo_european",
   "branch": "slavic",
   "script": "cyrillic"
+ },
+ "bho": {
+  "name": "Bhojpuri",
+  "family": "indo_european",
+  "branch": "indo_aryan",
+  "script": "devanagari"
  },
  "bi": {
   "name": "Bislama",
@@ -69,6 +93,12 @@
   "name": "Bosnian",
   "family": "indo_european",
   "branch": "slavic",
+  "script": "latin"
+ },
+ "bwg": {
+  "name": "Barwe (Chibarwe)",
+  "family": "niger_congo",
+  "branch": "bantu",
   "script": "latin"
  },
  "ca": {
@@ -95,6 +125,12 @@
   "branch": "slavic",
   "script": "latin"
  },
+ "crs": {
+  "name": "Seychellois Creole",
+  "family": "indo_european",
+  "branch": "romance",
+  "script": "latin"
+ },
  "cs": {
   "name": "Czech",
   "family": "indo_european",
@@ -111,6 +147,12 @@
   "name": "German",
   "family": "indo_european",
   "branch": "germanic",
+  "script": "latin"
+ },
+ "din": {
+  "name": "Dinka",
+  "family": "nilo_saharan",
+  "branch": "nilotic",
   "script": "latin"
  },
  "dje": {
@@ -275,6 +317,12 @@
   "branch": "indo_aryan",
   "script": "latin"
  },
+ "hio": {
+  "name": "Tshwa (Koisan)",
+  "family": "khoe_kwadi",
+  "branch": "khoe",
+  "script": "latin"
+ },
  "hns": {
   "name": "Sarnami Hindustani",
   "family": "indo_european",
@@ -310,6 +358,12 @@
   "family": "indo_european",
   "branch": "armenian",
   "script": "armenian"
+ },
+ "hz": {
+  "name": "Herero",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
  },
  "id": {
   "name": "Indonesian",
@@ -359,10 +413,22 @@
   "branch": "kartvelian",
   "script": "georgian"
  },
+ "kam": {
+  "name": "Kamba",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "kbp": {
   "name": "Kabiye",
   "family": "niger_congo",
   "branch": "gur",
+  "script": "latin"
+ },
+ "kck": {
+  "name": "Kalanga",
+  "family": "niger_congo",
+  "branch": "bantu",
   "script": "latin"
  },
  "kea": {
@@ -377,11 +443,23 @@
   "branch": "bantu",
   "script": "latin"
  },
+ "ki": {
+  "name": "Kikuyu",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "kk": {
   "name": "Kazakh",
   "family": "turkic",
   "branch": "kipchak",
   "script": "cyrillic"
+ },
+ "kln": {
+  "name": "Kalenjin",
+  "family": "nilo_saharan",
+  "branch": "nilotic",
+  "script": "latin"
  },
  "km": {
   "name": "Khmer",
@@ -449,6 +527,12 @@
   "branch": "germanic",
   "script": "latin"
  },
+ "lg": {
+  "name": "Luganda",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "ln": {
   "name": "Lingala",
   "family": "niger_congo",
@@ -473,6 +557,18 @@
   "branch": "bantu",
   "script": "latin"
  },
+ "luo": {
+  "name": "Luo",
+  "family": "nilo_saharan",
+  "branch": "nilotic",
+  "script": "latin"
+ },
+ "luy": {
+  "name": "Luhya",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "lv": {
   "name": "Latvian",
   "family": "indo_european",
@@ -489,6 +585,12 @@
   "name": "Mende",
   "family": "niger_congo",
   "branch": "mande",
+  "script": "latin"
+ },
+ "mfe": {
+  "name": "Mauritian Creole",
+  "family": "indo_european",
+  "branch": "romance",
   "script": "latin"
  },
  "mg": {
@@ -563,11 +665,35 @@
   "branch": "malayo_polynesian",
   "script": "latin"
  },
+ "naq": {
+  "name": "Khoekhoe",
+  "family": "khoe_kwadi",
+  "branch": "khoe",
+  "script": "latin"
+ },
+ "nd": {
+  "name": "North Ndebele",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "ndc": {
+  "name": "Ndau",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "ne": {
   "name": "Nepali",
   "family": "indo_european",
   "branch": "indo_aryan",
   "script": "devanagari"
+ },
+ "ng": {
+  "name": "Ndonga (Oshiwambo)",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
  },
  "nl": {
   "name": "Dutch",
@@ -575,10 +701,52 @@
   "branch": "germanic",
   "script": "latin"
  },
+ "nmq": {
+  "name": "Nambya",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "no": {
   "name": "Norwegian",
   "family": "indo_european",
   "branch": "germanic",
+  "script": "latin"
+ },
+ "nr": {
+  "name": "South Ndebele",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "nso": {
+  "name": "Northern Sotho",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "nus": {
+  "name": "Nuer",
+  "family": "nilo_saharan",
+  "branch": "nilotic",
+  "script": "latin"
+ },
+ "ny": {
+  "name": "Chichewa",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "nyn": {
+  "name": "Nyankore",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "om": {
+  "name": "Oromo",
+  "family": "afro_asiatic",
+  "branch": "cushitic",
   "script": "latin"
  },
  "pa": {
@@ -591,6 +759,12 @@
   "name": "Palauan",
   "family": "austronesian",
   "branch": "malayo_polynesian",
+  "script": "latin"
+ },
+ "pga": {
+  "name": "Juba Arabic",
+  "family": "afro_asiatic",
+  "branch": "semitic",
   "script": "latin"
  },
  "pis": {
@@ -641,6 +815,12 @@
   "branch": "romance",
   "script": "latin"
  },
+ "rn": {
+  "name": "Kirundi",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "ro": {
   "name": "Romanian",
   "family": "indo_european",
@@ -653,11 +833,23 @@
   "branch": "slavic",
   "script": "cyrillic"
  },
+ "rw": {
+  "name": "Kinyarwanda",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "sd": {
   "name": "Sindhi",
   "family": "indo_european",
   "branch": "indo_aryan",
   "script": "arabic"
+ },
+ "seh": {
+  "name": "Sena",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
  },
  "sg": {
   "name": "Sango",
@@ -689,6 +881,12 @@
   "branch": "malayo_polynesian",
   "script": "latin"
  },
+ "sn": {
+  "name": "Shona",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "so": {
   "name": "Somali",
   "family": "afro_asiatic",
@@ -711,6 +909,24 @@
   "name": "Sranan Tongo",
   "family": "indo_european",
   "branch": "germanic",
+  "script": "latin"
+ },
+ "ss": {
+  "name": "Swati",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "st": {
+  "name": "Southern Sotho",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "suk": {
+  "name": "Sukuma",
+  "family": "niger_congo",
+  "branch": "bantu",
   "script": "latin"
  },
  "sus": {
@@ -767,6 +983,18 @@
   "branch": "tai",
   "script": "thai"
  },
+ "ti": {
+  "name": "Tigrinya",
+  "family": "afro_asiatic",
+  "branch": "semitic",
+  "script": "ethiopic"
+ },
+ "tig": {
+  "name": "Tigre",
+  "family": "afro_asiatic",
+  "branch": "semitic",
+  "script": "ethiopic"
+ },
  "tk": {
   "name": "Turkmen",
   "family": "turkic",
@@ -779,10 +1007,22 @@
   "branch": "philippine",
   "script": "latin"
  },
+ "tn": {
+  "name": "Tswana",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "to": {
   "name": "Tongan",
   "family": "austronesian",
   "branch": "malayo_polynesian",
+  "script": "latin"
+ },
+ "toi": {
+  "name": "Tonga (Zambia)",
+  "family": "niger_congo",
+  "branch": "bantu",
   "script": "latin"
  },
  "tpi": {
@@ -797,11 +1037,23 @@
   "branch": "oghuz",
   "script": "latin"
  },
+ "ts": {
+  "name": "Tsonga",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "tsj": {
   "name": "Tshangla",
   "family": "sino_tibetan",
   "branch": "tibetic",
   "script": "tibetan"
+ },
+ "tum": {
+  "name": "Tumbuka",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
  },
  "tvl": {
   "name": "Tuvaluan",
@@ -833,16 +1085,40 @@
   "branch": "karluk",
   "script": "latin"
  },
+ "ve": {
+  "name": "Venda",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "vi": {
   "name": "Vietnamese",
   "family": "austroasiatic",
   "branch": "vietic",
   "script": "latin"
  },
+ "vmw": {
+  "name": "Emakhuwa",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "wo": {
   "name": "Wolof",
   "family": "niger_congo",
   "branch": "atlantic",
+  "script": "latin"
+ },
+ "xh": {
+  "name": "Xhosa",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
+ "yao": {
+  "name": "Yao",
+  "family": "niger_congo",
+  "branch": "bantu",
   "script": "latin"
  },
  "yap": {
@@ -863,6 +1139,12 @@
   "branch": "sinitic",
   "script": "han"
  },
+ "zdj": {
+  "name": "Ngazidja Comorian",
+  "family": "niger_congo",
+  "branch": "bantu",
+  "script": "latin"
+ },
  "zgh": {
   "name": "Tamazight",
   "family": "afro_asiatic",
@@ -874,6 +1156,12 @@
   "family": "sino_tibetan",
   "branch": "sinitic",
   "script": "han"
+ },
+ "zib": {
+  "name": "Zimbabwe Sign Language",
+  "family": "sign",
+  "branch": "sign",
+  "script": "latin"
  },
  "zu": {
   "name": "Zulu",
