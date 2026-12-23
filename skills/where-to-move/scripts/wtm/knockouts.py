@@ -4,7 +4,7 @@ from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score
 from .scoring import SERVICE_FACTS, _capital, entry_for, household_multiplier, score_category
-from .visa import ENTRY_RANK
+from .visa import ENTRY_RANK, may_live_in
 
 ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
 AGE_TOP = {"under_30": 29, "30_44": 44, "45_59": 59, "60_plus": 120}
@@ -185,10 +185,14 @@ MUST_CHECKS = {
 
 
 OWN_PASSPORT_PASSES = ("entry", "residence", "citizenship")
+FREE_MOVEMENT_PASSES = ("residence", "jobs")
 
 
 def must_fail(key, code, country, answers, ctx):
-    if key in OWN_PASSPORT_PASSES and code in answers.get("nationalities", []):
+    passports = answers.get("nationalities", [])
+    if key in OWN_PASSPORT_PASSES and code in passports:
+        return None
+    if key in FREE_MOVEMENT_PASSES and may_live_in(ctx.free_movement, passports, code):
         return None
     return MUST_CHECKS[key](code, country, answers, ctx)
 
@@ -240,11 +244,23 @@ def _route_result(route, answers):
     return "no"
 
 
-def residence_gate(code, country, answers):
-    if answers.get("stay") == "short_visits" or code in answers.get("nationalities", []):
-        return True, []
-    if code in answers.get("spouse_nationalities", []):
-        return True, ["family-route"]
+def _pass_without_route(code, answers, agreements):
+    """Flags when a passport or short visits settle the gate, None when a route must fit."""
+    passports = answers.get("nationalities", [])
+    spouse = answers.get("spouse_nationalities", [])
+    if answers.get("stay") == "short_visits" or code in passports:
+        return []
+    if may_live_in(agreements, passports, code):
+        return ["free-movement"]
+    if code in spouse or may_live_in(agreements, spouse, code):
+        return ["family-route"]
+    return None
+
+
+def residence_gate(code, country, answers, agreements=()):
+    flags = _pass_without_route(code, answers, agreements)
+    if flags is not None:
+        return True, flags
     if not has_fact(country, "residence_routes"):
         return True, ["unknown-route"]
     near = None

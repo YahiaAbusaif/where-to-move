@@ -27,9 +27,30 @@ class RealDataTest(unittest.TestCase):
     def setUpClass(cls):
         doc, cls.languages = common.load_data(common.DATA_DIR)
         cls.countries = doc["countries"]
+        cls.agreements = data.load_free_movement(common.DATA_DIR / "free-movement.json")
+
+    def context(self):
+        matrix = visa.load_visa_matrix(common.DATA_DIR / "visa-matrix.csv")
+        matrix_date = data.load_json(common.DATA_DIR / "visa-matrix.meta.json")["date"]
+        return make_context(self.countries, self.languages, matrix, datetime.date(2026, 12, 23),
+                            matrix_date, self.agreements)
 
     def test_real_data_validates(self):
         self.assertEqual(data.validate(self.countries, self.languages), [])
+
+    def test_free_movement_validates(self):
+        self.assertEqual(data.validate_free_movement(self.agreements, self.countries), [])
+
+    def test_italian_remote_worker_keeps_the_eu(self):
+        answers = data.load_json(PERSONA_DIR / "remote_dev.json")
+        answers.update(nationalities=["IT"], current_country="IT")
+        flags = {r.code: r.flags for r in rank(answers, propose_weights(answers)[0], self.context()).ranked}
+        for code in ("DE", "FR", "NL"):
+            self.assertIn("free-movement", flags.get(code, []), code)
+
+    def test_liechtenstein_is_not_open_to_eu_citizens(self):
+        self.assertFalse(visa.may_live_in(self.agreements, ["IT"], "LI"))
+        self.assertTrue(visa.may_live_in(self.agreements, ["LI"], "AT"))
 
     def test_every_country_has_every_researched_key(self):
         missing = {code: sorted(common.RESEARCHED_KEYS - set(c.get("facts", {})))
@@ -94,9 +115,7 @@ class RealDataTest(unittest.TestCase):
         self.assertEqual(listed, expected)
 
     def test_personas_rank_on_real_data(self):
-        matrix = visa.load_visa_matrix(common.DATA_DIR / "visa-matrix.csv")
-        matrix_date = data.load_json(common.DATA_DIR / "visa-matrix.meta.json")["date"]
-        ctx = make_context(self.countries, self.languages, matrix, datetime.date(2026, 12, 23), matrix_date)
+        ctx = self.context()
         auto = {c for c, _ in knockouts.proposed_exclusions(self.countries)}
         researched_cats = [k for k in CATEGORY_KEYS
                            if CATEGORY_FACTS[k] and set(CATEGORY_FACTS[k]) <= common.RESEARCHED_KEYS]

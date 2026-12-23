@@ -1,4 +1,4 @@
-"""Passport to destination entry levels, from the passport-index visa matrix."""
+"""Passport to destination entry levels, from the passport-index visa matrix, and free movement."""
 
 import csv
 
@@ -54,4 +54,13 @@ def passport_strength(matrix, passport):
         1
         for (p, _dest), level in matrix.items()
         if p == passport and level in ("visa_free", "on_arrival")
+    )
+
+
+def may_live_in(agreements, passports, dest):
+    """True when an agreement lets one of these passports live in another country, dest."""
+    return any(
+        p != dest and p in agreement["from"] and dest in agreement["to"]
+        for agreement in agreements
+        for p in passports
     )

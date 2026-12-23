@@ -71,11 +71,15 @@ def answers(**overrides):
     return a
 
 
-def context(strength=None):
+def free_movement():
+    return data.load_free_movement(helpers.FIXTURES / "free-movement.json")
+
+
+def context(strength=None, agreements=()):
     countries = data.load_countries(helpers.FIXTURES / "countries.json")
     languages = data.load_languages(helpers.FIXTURES / "languages.json")
     matrix = visa.load_visa_matrix(helpers.FIXTURES / "visa.csv")
-    ctx = make_context(countries, languages, matrix, TODAY)
+    ctx = make_context(countries, languages, matrix, TODAY, agreements=agreements)
     if strength is not None:
         ctx.strength = strength
     return ctx

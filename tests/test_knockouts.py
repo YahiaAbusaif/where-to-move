@@ -1,6 +1,6 @@
 import unittest
 
-from tests.scoring_helpers import answers, context, country
+from tests.scoring_helpers import answers, context, country, free_movement
 from wtm.knockouts import must_fail, proposed_exclusions, residence_gate
 
 
@@ -141,6 +141,55 @@ class ResidenceGateThresholdTest(unittest.TestCase):
     def test_all_three_met_passes_without_adding_funds_to_investment(self):
         thresholds = {"min_income_usd_month": 2000, "min_funds_usd": 100000, "min_investment_usd": 100000}
         self.assertEqual(self.gate("investor", thresholds, savings_usd=100000), (True, []))
+
+
+class FreeMovementTest(unittest.TestCase):
+    def setUp(self):
+        self.table = free_movement()
+        self.ctx = context(agreements=self.table)
+
+    def gate(self, code, **kw):
+        a = answers(monthly_income_usd=0, savings_usd=0, **kw)
+        return residence_gate(code, country(residence_routes=[]), a, self.table)
+
+    def test_own_passport_in_the_agreement_passes(self):
+        self.assertEqual(self.gate("BB", nationalities=["AA"]), (True, ["free-movement"]))
+
+    def test_spouse_passport_in_the_agreement_is_a_family_route(self):
+        self.assertEqual(self.gate("BB", spouse_nationalities=["AA"]), (True, ["family-route"]))
+
+    def test_passport_outside_the_agreement_fails(self):
+        self.assertEqual(self.gate("BB", nationalities=["ZZ"]), (False, []))
+
+    def test_destination_outside_the_agreement_fails(self):
+        self.assertEqual(self.gate("DD", nationalities=["AA"]), (False, []))
+
+    def test_one_way_agreement_works_in_its_direction_only(self):
+        self.assertEqual(self.gate("BB", nationalities=["CC"]), (True, ["free-movement"]))
+        self.assertEqual(self.gate("CC", nationalities=["BB"]), (False, []))
+
+    def test_any_of_two_passports_is_enough(self):
+        self.assertEqual(self.gate("BB", nationalities=["ZZ", "AA"]), (True, ["free-movement"]))
+
+    def test_own_country_and_short_visits_get_no_flag(self):
+        self.assertEqual(self.gate("BB", nationalities=["AA", "BB"]), (True, []))
+        self.assertEqual(self.gate("BB", nationalities=["AA"], stay="short_visits"), (True, []))
+
+    def test_no_table_means_no_right(self):
+        a = answers(nationalities=["AA"], monthly_income_usd=0, savings_usd=0)
+        self.assertEqual(residence_gate("BB", country(residence_routes=[]), a), (False, []))
+
+    def test_residence_and_jobs_musts_do_not_remove(self):
+        c = country(pr_path=False, foreign_job_openness=0)
+        for key in ("residence", "jobs"):
+            self.assertIsNone(must_fail(key, "BB", c, answers(nationalities=["AA"]), self.ctx), key)
+            self.assertIsNotNone(must_fail(key, "BB", c, answers(nationalities=["ZZ"]), self.ctx), key)
+            spouse = answers(nationalities=["ZZ"], spouse_nationalities=["AA"])
+            self.assertIsNotNone(must_fail(key, "BB", c, spouse, self.ctx), key)
+
+    def test_other_musts_still_remove(self):
+        c = country(cost_single_usd=9000)
+        self.assertIsNotNone(must_fail("cost", "BB", c, answers(nationalities=["AA"]), self.ctx))
 
 
 class ExclusionsTest(unittest.TestCase):

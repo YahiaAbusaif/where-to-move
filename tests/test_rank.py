@@ -3,7 +3,7 @@ import pathlib
 import tempfile
 import unittest
 
-from tests.scoring_helpers import answers, context
+from tests.scoring_helpers import answers, context, free_movement
 from wtm.constants import CATEGORY_KEYS
 from wtm.rank import facts_used, rank, write_outputs
 from wtm.weights import propose_weights
@@ -147,6 +147,15 @@ class RankTest(unittest.TestCase):
         result = rank(*build(kept_countries=["EE"]))
         self.assertNotIn("EE", [r.code for r in result.removed])
         self.assertIn("kept-by-you", by_code(result, "EE").flags)
+
+    def test_free_movement_keeps_the_country_and_its_scores(self):
+        a, w, ctx = build(nationalities=["AA"], current_country="DD", blacklist=[], monthly_income_usd=0)
+        self.assertIn("BB", [r.code for r in rank(a, w, ctx).removed])
+        before = rank(dict(a, kept_countries=["BB"]), w, ctx)
+        ctx.free_movement = free_movement()
+        row = by_code(rank(a, w, ctx), "BB")
+        self.assertIn("free-movement", row.flags)
+        self.assertEqual(row.scores, by_code(before, "BB").scores)
 
     def test_blacklist_wins_over_kept(self):
         result = rank(*build(kept_countries=["BB"]))

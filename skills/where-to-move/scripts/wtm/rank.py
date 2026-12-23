@@ -128,7 +128,7 @@ def rank(answers, weights, ctx, verified=None, custom=None):
             remove(code, country, "no admission for your passport", ctx.matrix_date or run_date)
             continue
         flags = []
-        passes, gate_flags = residence_gate(code, country, answers)
+        passes, gate_flags = residence_gate(code, country, answers, ctx.free_movement)
         if not passes:
             counts["route_gate"] = counts.get("route_gate", 0) + 1
             remove(

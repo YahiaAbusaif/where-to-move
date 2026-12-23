@@ -22,6 +22,7 @@ class CliTest(unittest.TestCase):
         shutil.copy(helpers.FIXTURES / "countries.json", self.data_dir / "countries.json")
         shutil.copy(helpers.FIXTURES / "languages.json", self.data_dir / "languages.json")
         shutil.copy(helpers.FIXTURES / "visa.csv", self.data_dir / "visa-matrix.csv")
+        shutil.copy(helpers.FIXTURES / "free-movement.json", self.data_dir / "free-movement.json")
         self.ws = root / "relocation-plan"
         self.ws.mkdir()
 
@@ -39,6 +40,27 @@ class CliTest(unittest.TestCase):
         p = self.run_cli("check-data")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("0 problems", p.stdout)
+
+    def test_cli_check_data_reports_missing_free_movement(self):
+        (self.data_dir / "free-movement.json").unlink()
+        p = self.run_cli("check-data")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("free-movement.json is missing", p.stdout)
+
+    def test_cli_check_data_reports_bad_free_movement(self):
+        path = self.data_dir / "free-movement.json"
+        path.write_text(path.read_text(encoding="utf-8").replace('"CC"', '"UK"'), encoding="utf-8")
+        p = self.run_cli("check-data")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("'UK'", p.stdout)
+
+    def test_cli_rank_uses_free_movement(self):
+        self.write_answers(answers(nationalities=["AA"], current_country="DD", monthly_income_usd=0, savings_usd=0,
+                                   importance={k: "nice" for k in CATEGORY_KEYS}))
+        self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
+        p = self.run_cli("rank", str(self.ws))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("free-movement", (self.ws / "ranking.md").read_text(encoding="utf-8"))
 
     def test_cli_weights_all_none_exits_1(self):
         self.write_answers(answers(importance={k: "none" for k in CATEGORY_KEYS}))

@@ -24,7 +24,8 @@ def _load(data_dir, today):
     matrix = visa.load_visa_matrix(data_dir / "visa-matrix.csv")
     meta_path = data_dir / "visa-matrix.meta.json"
     matrix_date = data.load_json(meta_path).get("date", "") if meta_path.exists() else ""
-    return make_context(countries, languages, matrix, today, matrix_date)
+    agreements = _optional_json(data_dir / "free-movement.json") or []
+    return make_context(countries, languages, matrix, today, matrix_date, agreements)
 
 
 def _optional_json(path):
@@ -58,6 +59,11 @@ def cmd_check_data(args):
     countries = data.load_countries(args.data_dir / "countries.json")
     languages = data.load_languages(args.data_dir / "languages.json")
     problems = data.validate(countries, languages)
+    agreements = _optional_json(args.data_dir / "free-movement.json")
+    if agreements is None:
+        problems.append("free-movement.json is missing")
+    else:
+        problems += data.validate_free_movement(agreements, countries)
     for p in problems:
         print(p)
     stale = data.stale_facts(countries, args.today)

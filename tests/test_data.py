@@ -83,6 +83,33 @@ class DataTest(unittest.TestCase):
         self.assertTrue(any("short_stay_zone" in p for p in problems))
         self.assertTrue(any("collapsed_services" in p for p in problems))
 
+    def test_free_movement_fixture_has_no_problems(self):
+        table = data.load_free_movement(helpers.FIXTURES / "free-movement.json")
+        self.assertEqual(data.validate_free_movement(table, self.countries), [])
+
+    def test_free_movement_problems_are_reported(self):
+        good = data.load_free_movement(helpers.FIXTURES / "free-movement.json")[0]
+        for field, bad, word in (
+            ("to", ["AA", "UK"], "UK"),
+            ("from", [], "from"),
+            ("from", "AA", "from"),
+            ("name", "", "name"),
+            ("conditions", None, "conditions"),
+            ("source", "", "source"),
+            ("tier", "D", "tier"),
+            ("date", "2026", "date"),
+        ):
+            problems = data.validate_free_movement([dict(good, **{field: bad})], self.countries)
+            self.assertTrue(any(word in p for p in problems), (field, bad, problems))
+        for field in good:
+            record = {k: v for k, v in good.items() if k != field}
+            problems = data.validate_free_movement([record], self.countries)
+            self.assertTrue(any(f"missing {field}" in p for p in problems), (field, problems))
+
+    def test_free_movement_wrong_shapes_are_reported(self):
+        self.assertTrue(data.validate_free_movement({}, self.countries))
+        self.assertTrue(data.validate_free_movement(["EU"], self.countries))
+
     def test_bom_json_loads(self):
         import json, tempfile, pathlib
 

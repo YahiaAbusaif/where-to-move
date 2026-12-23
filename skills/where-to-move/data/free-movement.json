@@ -1,0 +1,173 @@
+[
+ {
+  "name": "EU, EEA and Switzerland",
+  "from": ["AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IS", "IT", "LI", "LT", "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK"],
+  "to": ["AT", "BE", "BG", "CH", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IS", "IT", "LT", "LU", "LV", "MT", "NL", "NO", "PL", "PT", "RO", "SE", "SI", "SK"],
+  "conditions": "Over 3 months: work, self-employment, study, or enough own means with health insurance. Register with the local authority. Liechtenstein is not a destination here because it gives residence by yearly quota.",
+  "source": "europa.eu Your Europe 'Residence rights', udi.no 'EU/EEA national', sem.admin.ch 'FAQ free movement of persons' and its 2026-01-14 note on Croatia, eda.admin.ch 'EU and EFTA entry and stay' (all read 2026-12); Liechtenstein quotas from Wikipedia 'Freedom of movement for workers in the European Union'",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Common Travel Area",
+  "from": ["GB", "IE"],
+  "to": ["GB", "IE"],
+  "conditions": "British and Irish citizens only, not with a deportation or exclusion order. Family members with another nationality need their own permission.",
+  "source": "gov.uk 'Common Travel Area guidance' (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Trans-Tasman, Australians in New Zealand",
+  "from": ["AU"],
+  "to": ["NZ"],
+  "conditions": "Resident visa given at the border, stay without a time limit. Good character needed.",
+  "source": "immigration.govt.nz 'Australian Resident Visa' (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Trans-Tasman, New Zealanders in Australia",
+  "from": ["NZ"],
+  "to": ["AU"],
+  "conditions": "Special category visa given on arrival, live and work without a time limit. Not with tuberculosis or prison sentences of over 12 months in total.",
+  "source": "Wikipedia 'Special category visa' (read 2026-12); Home Affairs and Parliament pages returned 403",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "Gulf Cooperation Council",
+  "from": ["AE", "BH", "KW", "OM", "QA", "SA"],
+  "to": ["AE", "BH", "KW", "OM", "QA", "SA"],
+  "conditions": "Citizens only, not foreigners who live in a member state. Same treatment as nationals in residence and work. Local registration still applies, and in the UAE the employer gets a work permit.",
+  "source": "Gulf Labour Markets and Migration, abstract of the GCC Economic Agreement of 2001, article 3 (movement and residence); u.ae 'Preparing to work' (residency visa mandatory except for GCC nationals) and 'GCC nationals working in the private sector', updated 2026-10-15 (all read 2026-12)",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Argentina",
+  "from": ["BO", "BR", "CL", "CO", "EC", "GY", "PE", "PY", "SR", "UY", "VE"],
+  "to": ["AR"],
+  "conditions": "For people born in a listed country, or naturalised there for at least 5 years. Residence of 2 years, renewable. No job or income asked on the page.",
+  "source": "argentina.gob.ar node 160224, Mercosur nationals (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Brazil",
+  "from": ["AR", "BO", "CL", "CO", "EC", "PE", "PY", "UY"],
+  "to": ["BR"],
+  "conditions": "Residence by nationality, asked for at the Federal Police. The page read gives no length and no documents: check them.",
+  "source": "gov.br Federal Police, residence by nationality under the Mercosur agreement (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Uruguay",
+  "from": ["AR", "BO", "BR", "CL", "CO", "EC", "GY", "PE", "PY", "SR", "VE"],
+  "to": ["UY"],
+  "conditions": "Permanent residence directly, no job or income asked. Criminal record and vaccination certificates.",
+  "source": "gub.uy 'Residencia legal permanente Mercosur' (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Chile",
+  "from": ["AR", "BO", "BR", "PY", "UY"],
+  "to": ["CL"],
+  "conditions": "Residence of up to 2 years, applied for from abroad. An extension needs proof that the activity in Chile continues.",
+  "source": "serviciomigraciones.cl 'International reciprocity' (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Peru",
+  "from": ["AR", "BO", "BR", "CL", "CO", "EC", "PY", "UY"],
+  "to": ["PE"],
+  "conditions": "Mercosur residence visa, asked for after arrival, with the right to work. The page read gives no length and no income rule: check them.",
+  "source": "newlandchase.com Peru (read 2026-12); the gob.pe page could not be opened, a search excerpt gives the same list",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Ecuador",
+  "from": ["AR", "BO", "BR", "CL", "CO", "PE", "PY", "UY"],
+  "to": ["EC"],
+  "conditions": "Residence of 2 years. Criminal record certificate and lawful means of living.",
+  "source": "gob.ec Mercosur residence visa and newlandchase.com Ecuador (read 2026-12)",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Colombia",
+  "from": ["AR", "BO", "BR", "CL", "EC", "PE", "PY", "UY"],
+  "to": ["CO"],
+  "conditions": "Visa of 2 years, granted once, with an open work permit. Criminal record certificate and a letter that explains the means of living.",
+  "source": "cancilleria.gov.co node 26970 and newlandchase.com Colombia (read 2026-12)",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Paraguay",
+  "from": ["AR", "BO", "BR", "CL", "CO", "EC", "PE", "UY"],
+  "to": ["PY"],
+  "conditions": "Residence of up to 2 years, then a change to permanent. No sponsor. Work starts only once the residence document is issued.",
+  "source": "newlandchase.com Paraguay (read 2026-12)",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "Mercosur residence agreement, Bolivia",
+  "from": ["AR", "BR", "CL", "CO", "EC", "PE", "PY", "UY"],
+  "to": ["BO"],
+  "conditions": "Residence of up to 2 years, asked for after arrival or at a consulate. Criminal record certificates.",
+  "source": "newlandchase.com Bolivia and Rio Times 2026-09-06 (read 2026-12)",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "India and Nepal",
+  "from": ["IN", "NP"],
+  "to": ["IN", "NP"],
+  "conditions": "Live and work without a visa or a time limit. Nepal bars Indians from buying land or running a business in their own name, India asks Nepalis for central bank approval to buy property.",
+  "source": "Wikipedia '1950 Indo-Nepal Treaty of Peace and Friendship', nriinformation.com (updated 2026-11-15), aaptaxlaw.com (2026-12-14), India Immigration and Foreigners (Exemption) Order 2025 (all read 2026-12)",
+  "tier": "B",
+  "date": "2026-12"
+ },
+ {
+  "name": "Bhutanese in India",
+  "from": ["BT"],
+  "to": ["IN"],
+  "conditions": "Stay without a visa when entering over the Bhutan or Nepal border, or with a passport from elsewhere except China, Hong Kong, Macau and Pakistan. The order sets no time limit. The right to work was not confirmed: check it first.",
+  "source": "Gazette of India, Immigration and Foreigners (Exemption) Order 2025, S.O. 3997(E), paragraph 3 (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Compact of Free Association",
+  "from": ["FM", "MH", "PW"],
+  "to": ["US"],
+  "conditions": "Live and work without a time limit as nonimmigrants. Some naturalised citizens are not covered.",
+  "source": "e-verify.gov Compact of Free Association FAQ, doi.gov node 55796, US Code Palau compact section 141 (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "OECS Economic Union",
+  "from": ["AG", "DM", "GD", "KN", "LC", "VC"],
+  "to": ["AG", "DM", "GD", "KN", "LC", "VC"],
+  "conditions": "Indefinite stay, no work permit. Can be refused for a security risk.",
+  "source": "oecs.int FAQ (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ },
+ {
+  "name": "Full free movement of Barbados, Belize, Dominica and Saint Vincent",
+  "from": ["BB", "BZ", "DM", "VC"],
+  "to": ["BB", "BZ", "DM", "VC"],
+  "conditions": "Live and work without a time limit since 2025-10-01. Register, proof of means and a police record may be asked. Can be refused for public safety or if a person would need public support.",
+  "source": "foreign.gov.vc 'CSME free movement' (read 2026-12)",
+  "tier": "A",
+  "date": "2026-12"
+ }
+]

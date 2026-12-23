@@ -8,6 +8,7 @@ from .constants import FACT_SPECS, ROUTE_TYPES, TIERS
 DATE_RE = re.compile(r"^\d{4}-\d{2}$")
 ISO3_RE = re.compile(r"^[A-Z]{3}$")
 LANGUAGE_FIELDS = ("name", "family", "branch", "script")
+AGREEMENT_FIELDS = ("name", "from", "to", "conditions", "source", "tier", "date")
 ROUTE_NUMBERS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd", "min_age")
 
 
@@ -27,6 +28,10 @@ def load_countries(path):
 
 
 def load_languages(path):
+    return load_json(path)
+
+
+def load_free_movement(path):
     return load_json(path)
 
 
@@ -193,4 +198,36 @@ def validate(countries, languages):
                 problems.append(f"{where}: tier '{record['tier']}' must be A, B or C")
             if "value" in record:
                 _check_value(where, record["value"], spec, languages, problems)
+    return problems
+
+
+def validate_free_movement(agreements, countries):
+    if not isinstance(agreements, list):
+        return ["free-movement.json: expected a list"]
+    problems = []
+    for i, record in enumerate(agreements):
+        if not isinstance(record, dict):
+            problems.append(f"free-movement.json[{i}]: expected an agreement record")
+            continue
+        where = f"free-movement.json {record.get('name') or i}"
+        for field in AGREEMENT_FIELDS:
+            if field not in record:
+                problems.append(f"{where}: missing {field}")
+        for field in ("name", "conditions", "source"):
+            if field in record and not (isinstance(record[field], str) and record[field]):
+                problems.append(f"{where}: {field} must be text")
+        for field in ("from", "to"):
+            if field not in record:
+                continue
+            codes = record[field]
+            if not isinstance(codes, list) or not codes:
+                problems.append(f"{where}: {field} must be a non-empty list of country codes")
+                continue
+            for code in codes:
+                if not isinstance(code, str) or code not in countries:
+                    problems.append(f"{where}: {field} has unknown country code {code!r}")
+        if "date" in record and not DATE_RE.match(str(record["date"])):
+            problems.append(f"{where}: date '{record['date']}' must be YYYY-MM")
+        if "tier" in record and record["tier"] not in TIERS:
+            problems.append(f"{where}: tier '{record['tier']}' must be A, B or C")
     return problems

@@ -1,0 +1,20 @@
+[
+ {
+  "name": "Test Union",
+  "from": ["AA", "BB"],
+  "to": ["AA", "BB"],
+  "conditions": "Register within 90 days.",
+  "source": "test",
+  "tier": "A",
+  "date": "2026-02"
+ },
+ {
+  "name": "One way pact",
+  "from": ["CC"],
+  "to": ["BB"],
+  "conditions": "None.",
+  "source": "test",
+  "tier": "B",
+  "date": "2026-02"
+ }
+]

@@ -20,14 +20,15 @@ class Context:
     today: datetime.date
     strength: dict = field(default_factory=dict)
     matrix_date: str = ""
+    free_movement: list = field(default_factory=list)
 
 
-def make_context(countries, languages, matrix, today, matrix_date=""):
+def make_context(countries, languages, matrix, today, matrix_date="", agreements=()):
     strength = {}
     for (passport, _dest), level in matrix.items():
         if level in ("visa_free", "on_arrival"):
             strength[passport] = strength.get(passport, 0) + 1
-    return Context(countries, languages, matrix, today, strength, matrix_date)
+    return Context(countries, languages, matrix, today, strength, matrix_date, list(agreements))
 
 
 def household_multiplier(family):
