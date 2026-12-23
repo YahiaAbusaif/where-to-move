@@ -1174,8 +1174,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own an Albanian shpk 100%; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Deel entity setup Albania https://www.deel.com/blog/entity-setup-albania/ (fetched 2026-12): foreigners can own 100 percent of an Albanian company without local partners",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -1236,7 +1236,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Albanian nationality law' (read 2026-12) and Global Citizen Solutions Albania report: dual citizenship allowed",
+     "source": "Wikipedia 'Albanian nationality law' (read 2026-12) and Global Citizen Solutions Albania report: dual citizenship allowed. Wikipedia Albanian nationality law fetched again 2026-12",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -1248,8 +1248,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Investropa and ownpropertyabroad Albania guides (search results, 2026-12): foreigners can own apartments and houses, not agricultural land as individuals",
-     "tier": "C"
+     "source": "ownpropertyabroad Albania guide https://ownpropertyabroad.com/blog/how-to-buy-property-in-albania (fetched 2026-12): foreigners can buy apartments, houses and urban land; farm land over 1,000 m2 only through an Albanian company",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -1308,9 +1308,9 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": 7,
      "date": "2026-12",
-     "source": "Wikipedia 'Albanian nationality law' (read 2026-12) and Global Citizen Solutions Albania 2026 report: 5 years continuous residence under Law 113/2020. Conflict: tirana.al page (read 2026-12) says 7 years with permanent residence permit, likely older law",
+     "source": "Tirana municipality https://tirana.al/en/article/general-information-on-the-acquisition-of-albanian-citizenship-by-foreigners (fetched 2026-12), citing Law 113/2020: at least 7 years of continuous legal residence and a valid permanent residence permit, total from arrival (imidaily.com pensioner page agrees: 5 years to permanent residence plus 2). Wikipedia says 5 years",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -1362,7 +1362,7 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 1225,
+       "min_income_usd_month": 1195,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -1416,7 +1416,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Fragomen 'Albania new single permit' (read 2026-12, dated Jan 2022): Unique Permit digital mobile worker 1 year renewable then 2 and 5 years, income not stated so min_income is null; job search permit 1 year; investors, self-employed, retirees, students listed. imidaily.com Albania pensioners page (read 2026-12): pension income ALL 1,200,000/year, about USD 14,700/year (1 USD about 82 ALL), 5 years to PR, no work. Investor amount unknown, null. The permit rules date from 2022 and the digital nomad income figure was not found, so the tier is C.",
+     "source": "Fragomen 'Albania new single permit' (read 2026-12, dated Jan 2022): Unique Permit digital mobile worker 1 year renewable then 2 and 5 years, income not stated so min_income is null; job search permit 1 year; investors, self-employed, retirees, students listed. imidaily.com Albania pensioners page (read 2026-12): pension income ALL 1,200,000/year, about USD 14345/year. Rate: 1 USD=83.65 ALL (Bank of Albania official rate of 22 Dec 2026, https://bankofalbania.org/Markets/Official_exchange_rate, fetched 2026-12), 5 years to PR, no work. Investor amount unknown, null. The permit rules date from 2022 and the digital nomad income figure was not found, so the tier is C. imidaily.com Albania digital nomad page https://www.imidaily.com/albania-digital-nomad-visa/ (fetched 2026-12): Law 79/2021 sets no fixed minimum income; consultants cite about EUR 9,800 a year as a benchmark, not law",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -3289,8 +3289,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "SPS page lists company founders working without a work permit; no page read stating 100% ownership",
-     "tier": "C"
+     "source": "Healy Consultants Bosnia and Herzegovina http://www.healyconsultants.com/bosnia-herzegovina-company-registration/ (fetched 2026-12): an LLC can be wholly foreign owned, one shareholder, no government approval",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -3352,8 +3352,8 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search result (2026-12): one guide says allowed, UK government says not recognised with UK; BiH requires a bilateral treaty, so restricted; no official page read",
-     "tier": "C"
+     "source": "OHR Law on Citizenship of BiH https://www.ohr.int/decision-imposing-the-law-on-citizenship-of-bih/ (fetched 2026-12, 1997 text): naturalisation needs renunciation of the former citizenship unless a bilateral agreement provides otherwise, or renunciation is impossible or unreasonable to require",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -3364,8 +3364,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "No page read stated foreign buyer rules; Republika Srpska and Federation have different land rules, reciprocity applies (general knowledge)",
-     "tier": "C"
+     "source": "Prnjavorac law office https://advokat-prnjavorac.com/lawoffice/The-right-of-foreigners-to-real-estate-in-Bosnia-and-Herzegovina.html (fetched 2026-12): foreigners buy only with reciprocity; farm and forest land generally closed; Republika Srpska and Brcko have their own rules",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -3431,7 +3431,7 @@
     "naturalization_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "Search result summaries (2026-12): 8 years residence under the BiH Law on Citizenship Art. 9, conflicting source says 5 temporary plus 5 permanent; no official page read on it",
+     "source": "Law on Citizenship Art. 9. The OHR 1997 text https://www.ohr.int/decision-imposing-the-law-on-citizenship-of-bih/ and Wikipedia Bosnia and Herzegovina nationality law (both fetched 2026-12) say 8 years of registered permanent residence; a 2013 amendment reported in search excerpts cuts this to 3 years of permanent residence, which with 5 years to permanent residence gives the stored total of 8. The amendment text is a PDF and was not opened",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -4748,8 +4748,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept 2026 Bulgaria Investment Climate Statement (search summary, read 2026-12): no legal limits on foreign ownership of firms apart from non-EU agricultural land and security",
-     "tier": "C"
+     "source": "innovires.com buying property in Bulgaria https://www.innovires.com/en/blog/buying-property-bulgaria-foreigner.html (fetched 2026-12): a non-EU buyer can be the sole owner of a single member EOOD, minimum capital EUR 1",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -4823,8 +4823,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search summary of innovires.com and globallawexperts (read 2026-12) and US State Dept 2026 Bulgaria ICS: non-EU individuals can buy flats and buildings but not land (Constitution); land is bought through a Bulgarian EOOD",
-     "tier": "C"
+     "source": "innovires.com buying property in Bulgaria https://www.innovires.com/en/blog/buying-property-bulgaria-foreigner.html (fetched 2026-12): non-EU citizens may buy apartments and buildings but not land in their own name; regulated plots and forest only through a Bulgarian company",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -4928,7 +4928,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 2842,
+       "min_income_usd_month": 2940,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -4937,7 +4937,7 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 682,
+       "min_income_usd_month": 706,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -4957,7 +4957,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 140600,
+       "min_investment_usd": 136643,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -4982,7 +4982,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "innovires.com page updated 2026-12-11 (read 2026-12) and Kinstellar law firm note (read 2026-12): digital nomad permit from 2025-12-20 (law from 2025-07-01), average annual income 50 minimum wages, about EUR 27,500 on the 2025 wage or EUR 31,010 on the 2026 wage; the 2026 figure EUR 2,584/month (USD 2,842 at 1 EUR = 1.10) is used, 1 year plus 1 year, no PR link stated. Retirement: pension right plus subsistence of one minimum wage EUR 620 (USD 682). Freelance permit: 2 years experience, B1 Bulgarian, no amount. Investor D visa: BGN 600,000 real estate (EUR 306,775) or BGN 250,000 company capital in a disadvantaged region (EUR 127,823, USD 140,600) with 5 jobs; larger routes give direct PR. Work permit and Blue Card (no salary figure read), student. No job seeker or passive income permit found",
+     "source": "innovires.com page updated 2026-12-11 (read 2026-12) and Kinstellar law firm note (read 2026-12): digital nomad permit from 2025-12-20 (law from 2025-07-01), average annual income 50 minimum wages, about EUR 27,500 on the 2025 wage or EUR 31,010 on the 2026 wage; the 2027 wage of EUR 660 is used, EUR 33,000 a year or EUR 2,750 a month, 1 year plus 1 year, no PR link stated. Retirement: pension right plus subsistence of one minimum wage, EUR 660 from January 2027. Freelance permit: 2 years experience, B1 Bulgarian, no amount. Investor D visa: BGN 600,000 real estate (EUR 306,775) or BGN 250,000 company capital in a disadvantaged region (EUR 127,823) with 5 jobs; larger routes give direct PR. Work permit and Blue Card (no salary figure read), student. No job seeker or passive income permit found. Minimum wage EUR 660 from 1 January 2027, decree 235 of 29 October 2026 (https://arlettipartners.com/bulgaria-increases-minimum-wage-to-660-from-1-january-2027/, fetched 2026-12). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Rate: 1 BGN=0.546571 USD (fixed 1 EUR = 1.95583 BGN; ECB 22 Dec 2026 1 EUR = 1.069 USD, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -7686,8 +7686,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept 2026 Belarus Investment Climate Statement (search summary, read 2026-12): no statutory cap on foreign ownership but limits imposed case by case; since 2023 authorities can take control of companies with non-resident shareholders",
-     "tier": "C"
+     "source": "GRATA https://gratanet.com/publications/foreign-ownership-restrictions-limitation-of-foreign-investments-and-equity-in-corporations-in-belarus (fetched 2026-12): a foreign investor can own 100 percent of an LLC",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -7747,8 +7747,8 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Search summary of Belarus guides (read 2026-12): dual citizenship not recognised. No official page read",
-     "tier": "C"
+     "source": "Law on Citizenship Art. 14 https://etalonline.by/webnpa/text.asp?RN=H10200136 (fetched 2026-12): naturalisation needs loss of, or an application to end, any foreign citizenship, with exceptions (ethnic Belarusians, former citizens, exceptional merit)",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 0,
@@ -7759,8 +7759,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "General knowledge, to verify: foreigners can own flats and houses but land is leased, not owned. No page read in this session",
-     "tier": "C"
+     "source": "Chambers article on land rights https://chambers.com/articles/land-rights-of-foreign-subjects-in-belarus (fetched 2026-12, written 2020): foreigners can own apartments and buildings; land mostly only by lease",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -7814,10 +7814,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 14,
+     "value": 12,
      "date": "2026-12",
-     "source": "imidaily.com 'Belarus investor residence' and visitworld.today via search (read 2026-12): citizenship needs 7 years of permanent residence, Belarusian or Russian, legal income, renunciation; permanent residence itself needs 7 years on temporary permits (vlolawfirm), so about 14 from arrival; investors and special contributors may be faster",
-     "tier": "C"
+     "source": "Law on Citizenship Art. 14, official text https://etalonline.by/webnpa/text.asp?RN=H10200136 (fetched 2026-12; neg.by dates the cut from 7 to 5 years to 18 June 2021): 5 years continuous residence after a permanent permit, which itself takes 7 years on temporary permits (vlolawfirm.com), total 12 from arrival",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 62.6,
@@ -7860,7 +7860,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 235000,
+       "min_investment_usd": 221966,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -7894,7 +7894,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): temporary permits 1 to 2 years for employment (work permit), business (founder, shareholder or registered individual entrepreneur with real activity, no fixed amount, income judged against the subsistence minimum), education (full-time), family; permanent residence after 7 consecutive years on a temporary permit. imidaily.com 'Belarus investor residence' (read 2026-12): 15,000 basic units, BYN 675,000, listed as USD 235,000, 183 days a year in country. Absent: digital nomad, retirement, passive income and job seeker (the vlolawfirm guide does not list them, none found). No official page read, so tier C",
+     "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): temporary permits 1 to 2 years for employment (work permit), business (founder, shareholder or registered individual entrepreneur with real activity, no fixed amount, income judged against the subsistence minimum), education (full-time), family; permanent residence after 7 consecutive years on a temporary permit. imidaily.com 'Belarus investor residence' (read 2026-12): 15,000 basic units, BYN 675,000, about USD 221,966 (Rate: 1 USD=3.041 BYN, Belarusian Currency and Stock Exchange trading of 16 Dec 2026 as reported by charter97.org, search excerpt; nbrb.by did not answer and no rate for 22 or 23 Dec was found), 183 days a year in country. Absent: digital nomad, retirement, passive income and job seeker (the vlolawfirm guide does not list them, none found). No official page read, so tier C",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -11949,8 +11949,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own a Cypriot company 100%; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Savva and Associates https://www.savvacyprus.com/can-non-eu-national-own-100-percent-cyprus-company/ (fetched 2026-12): a non-EU national may own 100% of a Cyprus company; regulated sectors need a licence",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -12011,8 +12011,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Search result summary of Cyprus naturalisation guides (2026-12): dual citizenship permitted, most applicants keep their passport",
-     "tier": "C"
+     "source": "CC Cyprus dual citizenship page https://www.cccyprus.com/publications/dual-citizenship-in-cyprus (fetched 2026-12): foreigners acquiring Cypriot citizenship need not renounce the earlier one",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -12023,8 +12023,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Chambers Real Estate 2026 Cyprus and Mondaq 'Buying property in Cyprus post golden visa' (search results, 2026-12): non-EU buyers need Council of Ministers approval under Cap. 109, tighter limits proposed but not enacted",
-     "tier": "C"
+     "source": "Cyprus Mail 2026-02-06 https://cyprus-mail.com/2026/02/06/cyprus-plans-tighter-land-purchase-rules-for-non-eu-buyers (fetched 2026-12): non-EU nationals need a district administration permit, limited to one plot of up to 4,000 m2 or up to two units; a bill to tighten this was before parliament",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -12083,10 +12083,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 7,
+     "value": 8,
      "date": "2026-12",
-     "source": "Search result summary of moi.gov.cy naturalisation guidance, KPMG Cyprus and Deloitte Cyprus (2026-12): 7 years legal residence within the last 10 plus the 12 months before applying, some categories shorter; not fully read",
-     "tier": "C"
+     "source": "Sovereign Group https://www.sovereigngroup.com/news/news-and-views/cyprus-increases-requirements-for-naturalisation-but-favours-highly-skilled-professionals and Chambers https://chambers.com/articles/a-clear-path-to-cyprus-citizenship (both fetched 2026-12): after the late 2023 amendment of the Civil Registry Law, 7 years of legal residence within the previous 10 plus the 12 months immediately before applying, total 8. Highly skilled workers have a shorter fast track",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 73.3,
@@ -12102,9 +12102,9 @@
      "tier": "B"
     },
     "pr_years": {
-     "value": 0,
+     "value": 5,
      "date": "2026-12",
-     "source": "Cyprus Mail 'Cyprus residency requirements' 2026-01-28 https://cyprus-mail.com/2026/01/28/cyprus-residency-requirements-visas-permits-and-permanent-residence-explained (read 2026-12): permanent residence directly through investment (EUR 300,000 + VAT) and Category F; non-EU long-term residence after 5 years otherwise",
+     "source": "Cyprus Mail 2026-01-28 https://cyprus-mail.com/2026/01/28/cyprus-residency-requirements-visas-permits-and-permanent-residence-explained (fetched 2026-12): ordinary non-EU long-term residence after 5 years; direct permanent residence exists through investment (EUR 300,000 plus VAT) and Category F",
      "tier": "B"
     },
     "religion_shares": {
@@ -12128,7 +12128,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3850,
+       "min_income_usd_month": 3742,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -12137,7 +12137,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 880,
+       "min_income_usd_month": 852,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -12146,7 +12146,7 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 880,
+       "min_income_usd_month": 852,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -12155,9 +12155,9 @@
       },
       {
        "type": "investor",
-       "min_income_usd_month": 5042,
+       "min_income_usd_month": 4454,
        "min_funds_usd": null,
-       "min_investment_usd": 330000,
+       "min_investment_usd": 320700,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -12174,7 +12174,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 273664,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -12191,8 +12191,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Cyprus Mail 2026-01-28 (read 2026-12): Category F about EUR 9,600/year for the main applicant (historic figure, no work), digital nomad about EUR 3,500/month net, 1 year renewable to 3 years total, permanent residence by buying new property EUR 300,000 + VAT with EUR 50,000/year income, long-term residence after 5 years. Category F stored as passive_income and retirement. Digital nomad permit does not lead to PR. Converted at 1 EUR = 1.10 USD (EUR 300,000 stored as 330,000). The Category F figure is historic and uncertain, so the tier is C. Work permit, self-employed and study permits exist, thresholds not read. No job seeker visa.",
-     "tier": "C"
+     "source": "GK Law Category F page https://gk-lawfirm.com/practice-areas/immigration-law/cyprus-permanent-residency/category-f-visa (fetched 2026-12): secured annual income from abroad of at least EUR 9,568 (plus EUR 4,613 per dependant), no work, a rented home is enough; it is a permanent residence permit, stored as passive_income and retirement. Cyprus Mail 2026-01-28 https://cyprus-mail.com/2026/01/28/cyprus-residency-requirements-visas-permits-and-permanent-residence-explained (fetched 2026-12): digital nomad about EUR 3,500 a month net, 1 year renewable to 3 years, does not lead to PR; permanent residence by buying new property EUR 300,000 plus VAT with EUR 50,000 a year income. EU Immigration Portal self-employed worker Cyprus https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-cyprus_en (fetched 2026-12): the self-employment immigration permit is a permanent permit; category C (business) needs EUR 256,000 unencumbered capital, stored as min_funds; category D (professions) has no fixed amount but needs adequate funds and demand for more practitioners, so it is not open to most; categories A and B need more capital. Work permit and study permit exist, thresholds not read. No job seeker visa found. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -12273,8 +12273,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept Investment Climate Statement Czechia 2024 (search summary, read 2026-12): foreign individuals and entities operate under the same conditions as Czechs; screening only for 10%+ stakes in critical sectors",
-     "tier": "C"
+     "source": "ARROWS law firm https://arws.cz/news-at-arrows/czech-trade-licence-zivnostenske-opravneni (fetched 2026-12): 100 percent foreign ownership of an s.r.o. is permitted, no local director required",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -12418,14 +12418,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summary of ipc.gov.cz, portal.gov.cz and asylumineurope.org Czech pages (read 2026-12): permanent residence after 5 years of continuous residence, A2 Czech",
-     "tier": "C"
+     "source": "portal.gov.cz permanent residence application https://portal.gov.cz/en/sluzby-vs/application-for-permanent-residence-permit-for-thirdcountry-nationals-S7266 (fetched 2026-12): third country nationals after 5 years of continuous residence on a permit, with Czech language exam and proof of funds",
+     "tier": "A"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Search summary of ipc.gov.cz, portal.gov.cz and asylumineurope.org Czech pages (read 2026-12): permanent residence after 5 years of continuous residence, A2 Czech",
-     "tier": "C"
+     "source": "portal.gov.cz permanent residence application https://portal.gov.cz/en/sluzby-vs/application-for-permanent-residence-permit-for-thirdcountry-nationals-S7266 (fetched 2026-12): third country nationals after 5 years of continuous residence on a permit, with Czech language exam and proof of funds",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -12447,17 +12447,205 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3160,
+       "min_income_usd_month": 3019,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AD",
+        "AE",
+        "AF",
+        "AG",
+        "AL",
+        "AM",
+        "AO",
+        "AR",
+        "AT",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BE",
+        "BF",
+        "BG",
+        "BH",
+        "BI",
+        "BJ",
+        "BN",
+        "BO",
+        "BS",
+        "BT",
+        "BW",
+        "BY",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CH",
+        "CI",
+        "CL",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "CY",
+        "CZ",
+        "DE",
+        "DJ",
+        "DK",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EE",
+        "EG",
+        "ER",
+        "ES",
+        "ET",
+        "FI",
+        "FJ",
+        "FM",
+        "FR",
+        "GA",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GR",
+        "GT",
+        "GW",
+        "GY",
+        "HK",
+        "HN",
+        "HR",
+        "HT",
+        "HU",
+        "ID",
+        "IE",
+        "IN",
+        "IQ",
+        "IR",
+        "IS",
+        "IT",
+        "JM",
+        "JO",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LC",
+        "LI",
+        "LK",
+        "LR",
+        "LS",
+        "LT",
+        "LU",
+        "LV",
+        "LY",
+        "MA",
+        "MC",
+        "MD",
+        "ME",
+        "MG",
+        "MH",
+        "MK",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MT",
+        "MU",
+        "MV",
+        "MW",
+        "MY",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NI",
+        "NL",
+        "NO",
+        "NP",
+        "NR",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PH",
+        "PK",
+        "PL",
+        "PS",
+        "PT",
+        "PW",
+        "PY",
+        "QA",
+        "RO",
+        "RS",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SE",
+        "SI",
+        "SK",
+        "SL",
+        "SM",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TR",
+        "TT",
+        "TV",
+        "TZ",
+        "UA",
+        "UG",
+        "UY",
+        "UZ",
+        "VA",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "XK",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
       },
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 5500,
+       "min_funds_usd": 6847,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -12483,7 +12671,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "CzechInvest Digital Nomad Programme page (read 2026-12): fast track for remote IT and marketing specialists of 12 nationalities only (Australia, Brazil, Canada, Israel, Japan, Mexico, New Zealand, Singapore, South Korea, Taiwan, UK, US), as a foreign employee (long-term visa 'other') or freelancer with a trade licence (visa for business); excluded_nationalities cannot express an allow list, so it is empty. Fragomen (read 2026-12): income at least 1.5 times average annual gross pay, employer with 50+ employees, 3 years IT experience or STEM degree, 1 year visa then 2 year permit. citizenremote.com 2026-03-05 (read 2026-12): about CZK 69,000/month (USD 3,160 at about 24 CZK/EUR and 1 EUR = 1.10). imidaily.com Czechia page July 2026 (read 2026-12): freelancers on the zivno route should show savings of about EUR 5,000 to 6,000 (USD 5,500), PR after 5 years. mzv.gov.cz business page (read 2026-12): trade licence or company extract, funds required, no amount; ipc.gov.cz proof of funds page timed out. Employee card, Blue Card and study permits exist (amounts not read). Absent: retirement, passive income, investor, job seeker (not in the mzv, CzechInvest or imidaily pages read; no such permit found)",
+     "source": "CzechInvest Digital Nomad Programme page (read 2026-12): fast track for remote IT and marketing specialists of 12 nationalities only (Australia, Brazil, Canada, Israel, Japan, Mexico, New Zealand, Singapore, South Korea, Taiwan, UK, US), as a foreign employee (long-term visa 'other') or freelancer with a trade licence (visa for business); excluded_nationalities holds every other country. Fragomen (read 2026-12): income at least 1.5 times average annual gross pay, employer with 50+ employees, 3 years IT experience or STEM degree, 1 year visa then 2 year permit. citizenremote.com 2026-03-05 (read 2026-12): about CZK 69,000/month. Rate: 1 CZK=0.0437487 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). imidaily.com Czechia page July 2026 (read 2026-12): PR after 5 years. mzv.gov.cz business page (read 2026-12): trade licence or company extract, funds required, no amount; the amount is on the next page. Employee card, Blue Card and study permits exist (amounts not read). Absent: retirement, passive income, investor, job seeker (not in the mzv, CzechInvest or imidaily pages read; no such permit found). mzv.gov.cz financial means page https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/financial_means.html (fetched 2026-12): long-term visa for business needs at least CZK 156,500 (50 times the existential minimum), stored as self_employed min_funds; the trade licence is activated only once the visa is held",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -14614,8 +14802,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "State Dept Investment Climate pages for Estonia (search summary, read 2026-12): foreign investors treated like local ones, licences only in a few sectors",
-     "tier": "C"
+     "source": "Eesti Firma company formation https://www.eestifirma.ee/en/service/company-formation/ (fetched 2026-12): 100 percent foreign ownership, no local shareholder, board members need not live in Estonia",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -14676,8 +14864,8 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Riigi Teataja Citizenship Act consolidated text in force 2025-07-06 (search summary, read 2026-12): an Estonian citizen may not hold another citizenship at the same time; naturalised applicants must give up the old one",
-     "tier": "C"
+     "source": "Wikipedia Estonian nationality law https://en.wikipedia.org/wiki/Estonian_nationality_law (fetched 2026-12): multiple citizenship is not permitted for naturalised citizens",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -14688,7 +14876,7 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Search summary of globalpropertyguide, investropa and law firm pages (read 2026-12): no restriction on flats; limits only for agricultural and forest land over 10 ha, small islands and the Russian border zone. Jan 2026 interior ministry proposal to bar Russians and Belarusians without permanent residence is not enacted",
+     "source": "Search summary of globalpropertyguide, investropa and law firm pages (read 2026-12): no restriction on flats; limits only for agricultural and forest land over 10 ha, small islands and the Russian border zone.. united24media https://united24media.com/world/estonia-bans-property-sales-to-russians-and-belarusians-without-residency-to-block-spy-bases-25330 (fetched 2026-12): the government approved on 17 December 2026 a ban on purchases by Russian and Belarusian citizens without a long term residence permit (reported to start 1 January 2027); other nationalities are not covered",
      "tier": "C"
     },
     "forests": {
@@ -14750,8 +14938,8 @@
     "naturalization_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "Search summary of Riigi Teataja Citizenship Act and immigrantinvest/relocate.me guides (read 2026-12): 8 years of residence, the last 5 on a permanent basis, Estonian language and constitution exams. politsei.ee page not reached (one source says 10 years)",
-     "tier": "C"
+     "source": "Wikipedia Estonian nationality law https://en.wikipedia.org/wiki/Estonian_nationality_law (fetched 2026-12): at least 8 years of legal residence, the last 5 on a permanent basis",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 81.2,
@@ -14792,30 +14980,39 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 4950,
+       "min_income_usd_month": 4810,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "BY",
+        "RU"
+       ]
       },
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 17600,
+       "min_funds_usd": 17104,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "BY",
+        "RU"
+       ]
       },
       {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 71500,
+       "min_investment_usd": 69485,
        "min_age": null,
        "leads_to_pr": true,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "BY",
+        "RU"
+       ]
       },
       {
        "type": "work_permit",
@@ -14824,7 +15021,10 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "BY",
+        "RU"
+       ]
       },
       {
        "type": "study",
@@ -14833,11 +15033,13 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "RU"
+       ]
       }
      ],
      "date": "2026-12",
-     "source": "Jobbatical guide updated 2026-12-01 and e-Residency FAQ via search summary (read 2026-12): digital nomad visa needs EUR 4,500 gross/month (about USD 4,950 at 1 EUR = 1.10), long-stay visa not a residence permit, no PR route. EU Immigration Portal 'Self-employed worker Estonia' (read 2026-12): enterprise permit with EUR 16,000 capital (about USD 17,600), not for start-ups, up to 5 years, leads to long-term residence after 5 years. Expat Focus via search: EUR 65,000 for company route (about USD 71,500). Employment permit page politsei.ee listed, not read. No retirement, passive income or job seeker permit found",
+     "source": "Jobbatical guide updated 2026-12-01 and e-Residency FAQ via search summary (read 2026-12): digital nomad visa needs EUR 4,500 gross/month . Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12);, long-stay visa not a residence permit, no PR route. EU Immigration Portal 'Self-employed worker Estonia' (read 2026-12): enterprise permit with EUR 16,000 capital , not for start-ups, up to 5 years, leads to long-term residence after 5 years. Expat Focus via search: EUR 65,000 for company route. Employment permit page politsei.ee listed, not read. No retirement, passive income or job seeker permit found. Excluded nationalities: Government sanction regulation https://www.riigiteataja.ee/public-api/api/v1/en/akt/512012023001/blob-html (fetched 2026-12, the consolidated text shown is the 2022 version, renewed since): Russians get no visas and no temporary residence permit for study, employment or business; Belarusians get no visa for teleworking or business and no permit for employment or business, with narrow exemptions. Russian study ban confirmed by 2026 news excerpts",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -15471,8 +15673,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own 100% of an SL with an NIE; stated in guides but no page read stating it in this session",
-     "tier": "C"
+     "source": "LAWANTS LLC in Spain 2026 guide https://www.lawants.com/en/llc-spain/ (fetched 2026-12): no general requirement for a Spanish shareholder, foreigners may own 100% of an SL",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -15660,7 +15862,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3135,
+       "min_income_usd_month": 3047,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -15669,7 +15871,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 2640,
+       "min_income_usd_month": 2566,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -15678,7 +15880,7 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 2640,
+       "min_income_usd_month": 2566,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -15714,7 +15916,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Spain exteriores.gob.es consulate digital nomad visa page (read 2026-12, no figures); Global Citizen Solutions Spain DNV page: EUR 2,850/month (200% SMI, 2026); Pellicer Heredia non-lucrative page: EUR 28,800/year (400% IPREM, 2026), no work allowed, long-term residence after 5 years. Golden visa abolished by Organic Law 1/2025, new applications ended 3 April 2025 (idealista.com 2025-04-04, KPMG flash alert 2025-008), so no investor route; the entrepreneur visa is listed as self_employed. No general job seeker visa (only for some graduates). Converted at 1 EUR = 1.10 USD. Non-lucrative visa listed as both passive_income and retirement (no separate retirement visa). Self-employed and work-permit thresholds not read.",
+     "source": "Spain exteriores.gob.es consulate digital nomad visa page (read 2026-12, no figures); Global Citizen Solutions Spain DNV page: EUR 2,850/month (200% SMI, 2026); Pellicer Heredia non-lucrative page: EUR 28,800/year (400% IPREM, 2026), no work allowed, long-term residence after 5 years. Golden visa abolished by Organic Law 1/2025, new applications ended 3 April 2025 (idealista.com 2025-04-04, KPMG flash alert 2025-008), so no investor route; the entrepreneur visa is listed as self_employed. No general job seeker visa (only for some graduates). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Non-lucrative visa listed as both passive_income and retirement (no separate retirement visa). Self-employed and work-permit thresholds not read.",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -19559,8 +19761,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own an IKE company 100%; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Hawksford starting a business in Greece https://www.hawksford.com/corporate-services/greece/starting-a-business (fetched 2026-12): an IKE allows 100% foreign ownership by a single member, no local partner, the manager need not reside in Greece",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -19620,8 +19822,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Greece does not require renunciation; Global Citizen Solutions Greece pages read but did not address it",
-     "tier": "C"
+     "source": "Wikipedia Greek nationality law https://en.wikipedia.org/wiki/Greek_nationality_law (fetched 2026-12): Greece allows its citizens to hold foreign citizenship alongside Greek citizenship",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -19632,8 +19834,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Chambers Real Estate 2026 Greece and Henley/Investropa guides (search results, 2026-12): non-EU buyers need prior authorisation in border and military zones (Law 1892/1990), elsewhere free",
-     "tier": "C"
+     "source": "Elxis buying a home in border regions in Greece https://elxis.com/buying-a-home-in-border-regions-in-greece/ (fetched 2026-12): buyers from outside the EU and EFTA need a permit in border regions; areas of military interest need a permit for every buyer. Elsewhere no permit is named",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -19732,26 +19934,8 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3850,
+       "min_income_usd_month": 3742,
        "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "passive_income",
-       "min_income_usd_month": 3850,
-       "min_funds_usd": 138600,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "retirement",
-       "min_income_usd_month": 3850,
-       "min_funds_usd": 138600,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -19761,7 +19945,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 275000,
+       "min_investment_usd": 267250,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -19792,10 +19976,46 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 3742,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": 134694,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 3742,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": 134694,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "IBA 'Greek golden visa after 2024-2026 overhaul' https://www.ibanet.org/the-greek-golden-visa-after-2024-2026-overhaul (read 2026-12): EUR 800,000 in Attica, Thessaloniki, Mykonos, Santorini and big islands, EUR 400,000 elsewhere, EUR 250,000 for conversion or listed building, 5 years renewable; golden visa permit counts toward long-term residence per Global Citizen Solutions. Lowest figure EUR 250,000 stored. remoteworkeurope.eu Greece DNV page: EUR 3,500/month net, 12 month visa then 2 year permit. FIP visa (GCS page): EUR 3,500/month and EUR 126,000 savings, 3 year permit, no work, no age limit, listed as passive_income and retirement. Converted at 1 EUR = 1.10 USD. No general job seeker visa. Work permit and self-employed thresholds not read. Search summaries said DNV applications abroad only from Feb 2026 (Law 5275/2026), not verified.",
+     "source": "IBA 'Greek golden visa after 2024-2026 overhaul' https://www.ibanet.org/the-greek-golden-visa-after-2024-2026-overhaul (read 2026-12): EUR 800,000 in Attica, Thessaloniki, Mykonos, Santorini and big islands, EUR 400,000 elsewhere, EUR 250,000 for conversion or listed building, 5 years renewable; golden visa permit counts toward long-term residence per Global Citizen Solutions. Lowest figure EUR 250,000 stored. remoteworkeurope.eu Greece DNV page: EUR 3,500/month net, 12 month visa then 2 year permit. FIP visa (GCS page): EUR 3,500/month and EUR 126,000 savings, 3 year permit, no work, no age limit, listed as passive_income and retirement. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). No general job seeker visa. Work permit and self-employed thresholds not read. Search summaries said DNV applications abroad only from Feb 2026 (Law 5275/2026), not verified. The FIP visa needs either EUR 3,500 a month or EUR 126,000 in savings (GCS page fetched 2026-12), so income and savings are stored as separate entries",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -21328,8 +21548,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own a d.o.o. 100%; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Chambers Corporate and Commercial 2026 Croatia https://chambers.com/practice-guides/guides/corporate-commercial-2026/croatia/law-and-practice (fetched 2026-12): a single shareholder and director suffice for a d.o.o., no nationality or residence requirement; sensitive sectors are screened",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -21473,14 +21693,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summary of mup.gov.hr and asylumineurope.org long-term residence pages (2026-12): 5 years of temporary stay. mup.gov.hr permanent stay page https://mup.gov.hr/aliens-281621/stay-and-work/permanent-stay/281682 (read 2026-12) lists only 3 to 4 year categories for family and returnees, general 5 year rule not stated there",
-     "tier": "C"
+     "source": "Croatian Ministry of the Interior permanent stay page https://mup.gov.hr/aliens-281621/stay-and-work/permanent-stay/281682 (fetched 2026-12): long-term residence after an uninterrupted 5 years before the application",
+     "tier": "A"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Search summary of mup.gov.hr and asylumineurope.org long-term residence pages (2026-12): 5 years of temporary stay. mup.gov.hr permanent stay page https://mup.gov.hr/aliens-281621/stay-and-work/permanent-stay/281682 (read 2026-12) lists only 3 to 4 year categories for family and returnees, general 5 year rule not stated there",
-     "tier": "C"
+     "source": "Croatian Ministry of the Interior permanent stay page https://mup.gov.hr/aliens-281621/stay-and-work/permanent-stay/281682 (fetched 2026-12): long-term residence after an uninterrupted 5 years before the application",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -21502,15 +21722,6 @@
     "residence_routes": {
      "value": [
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": 3985,
-       "min_funds_usd": 47817,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -21523,7 +21734,7 @@
        "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 28376,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -21536,10 +21747,28 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": 3872,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": 46469,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "mup.gov.hr digital nomad page https://mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-digital-nomads/286833 (read 2026-12): income EUR 3,622.50/month or savings EUR 43,470 for 12 months (EUR 65,205 for 18), up to 18 months, non-renewable, non-EU only, no PR. Converted at 1 EUR = 1.10 USD. No passive income, retirement, investor or job seeker visa found in this session. Work permit (incl. EU Blue Card), self-employed (own company) and study permits exist, thresholds not read.",
+     "source": "mup.gov.hr digital nomad page https://mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-digital-nomads/286833 (read 2026-12): income EUR 3,622.50/month or savings EUR 43,470 for 12 months (EUR 65,205 for 18), up to 18 months, non-renewable, non-EU only, no PR. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). No passive income, retirement, investor or job seeker visa found in this session. Work permit (incl. EU Blue Card), self-employed (own company) and study permits exist, thresholds not read. The digital nomad permit needs the income or the savings, so two entries. EU Immigration Portal self-employed worker Croatia https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-croatia_en (fetched 2026-12): own company or more than 51 percent of one, at least HRK 200,000 invested (EUR 26,545 at the fixed 7.5345 HRK per EUR), three Croatian employees at the average wage, and own pay of 1.5 times the average wage",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -21887,8 +22116,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept Investment Climate Statement Hungary (search summary, read 2026-12): foreigners can set up businesses; approval only for strategic sectors and a COVID-era screening decree",
-     "tier": "C"
+     "source": "Daily News Hungary Kft guide https://dailynewshungary.com/expanding-into-hungary-2026-kft/ (fetched 2026-12): 100 percent foreign ownership, no local resident director required",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -21962,8 +22191,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search summary of ExpatFocus, Ecovis and dailynewshungary pages (read 2026-12): non-EU buyers need a government permit (about 30 days, HUF 50,000 to 65,000); agricultural land and heritage property not allowed",
-     "tier": "C"
+     "source": "Hungary Unlocked https://hungaryunlocked.com/buying-property-hungary-foreigner/ (fetched 2026-12), citing Act LXXVIII of 1993: buyers from outside the EEA and Switzerland need a county government office permit; farmland and forest are closed to them",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -22061,8 +22290,8 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3300,
-       "min_funds_usd": 11000,
+       "min_income_usd_month": 3207,
+       "min_funds_usd": 10690,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -22072,16 +22301,7 @@
        "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 8500,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "investor",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": 275000,
+       "min_investment_usd": 8749,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -22106,7 +22326,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "immigrantinvest.com page 2026-10-29 (read 2026-12): White Card digital nomad needs about EUR 3,000/month (USD 3,300 at 1 EUR = 1.10) and EUR 10,000 savings (USD 11,000), does not lead to PR; business permit needs company capital HUF 3,000,000 (about EUR 7,700, USD 8,500), no PR; employment permit becomes PR after 3 years. Search summary of imidaily.com and OIF pages: guest investor permit needs EUR 250,000 in a real estate fund (USD 275,000), introduced 2024, draft bill of Nov 2026 would stop new applications from 2027-01-01 (not yet adopted, so kept). oif.gov.hu factsheet returned 404. No retirement, passive income or job seeker permit found",
+     "source": "immigrantinvest.com page 2026-10-29 (read 2026-12): White Card digital nomad needs about EUR 3,000/month and EUR 10,000 savings. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12);, does not lead to PR; business permit needs company capital HUF 3,000,000 (Rate: 1 HUF=0.00291638 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)), no PR; employment permit becomes PR after 3 years. Search summary of imidaily.com and OIF pages: guest investor permit needed EUR 250,000 in a real estate fund. oif.gov.hu factsheet returned 404. No retirement, passive income or job seeker permit found. No investor entry: a bill submitted to the National Assembly in November 2026 ends new guest investor visas and permits from 1 January 2027, only applications paid by 31 December 2026 are processed (getgoldenvisa.com https://getgoldenvisa.com/hungary-submits-bill-to-abolish-its-golden-visa, fetched 2026-12)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -24359,8 +24579,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own an Italian srl 100% via a partita IVA or company; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Healy Consultants Italy company registration https://www.healyconsultants.com/italy-company-registration/ (fetched 2026-12): an SRL can be 100% foreign owned, no local partner, sponsor or resident director required. Non-EU founders without a residence permit are subject to reciprocity (Art. 16 Preleggi)",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -24421,8 +24641,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Immigrant Invest 'How to get dual and multiple citizenship in Italy' (search result, 2026-12): naturalized citizens need not renounce",
-     "tier": "C"
+     "source": "Wikipedia Italian nationality law https://en.wikipedia.org/wiki/Italian_nationality_law (fetched 2026-12): under Law 91/1992 people who acquire Italian citizenship need not give up the earlier one; the 2025 reform (Law 74/2025) limits citizenship by descent, not by residence",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -24433,8 +24653,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Mondaq 'Condition of reciprocity in Italy' and esteri.it reciprocity page (search results, 2026-12): non-EU buyers need reciprocity with their country unless they hold a residence permit; uncertain classification",
-     "tier": "C"
+     "source": "Legal500 condition of reciprocity in Italy https://www.legal500.com/intelligence/italy/real-estate-and-construction/condition-of-reciprocity-in-italy (fetched 2026-12): non-EU citizens may buy only if their country grants Italians the same right, unless they hold an Italian permit for work, self-employment, family, protection or study",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -24533,7 +24753,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 2567,
+       "min_income_usd_month": 2494,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -24542,7 +24762,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 2842,
+       "min_income_usd_month": 2762,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -24551,7 +24771,7 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 2842,
+       "min_income_usd_month": 2762,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -24562,7 +24782,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 275000,
+       "min_investment_usd": 267250,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -24596,7 +24816,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "italyhandbook.com DNV 2026 page (read 2026-12): about EUR 28,000/year, degree or 5 years experience, applications at consulates since March 2026, counts to long-term residence after 5 years. Legal500 elective residence permit article (read 2026-12): no statutory threshold, consulates expect about EUR 31,000/year, no work allowed, 1 year validity, counts to long-term residence. Fragomen investor visa article (read 2026-12): startup EUR 250,000, company EUR 500,000, philanthropy EUR 1,000,000, bonds EUR 2,000,000, 2+3 years, PR after 5 years. No general job seeker visa. Work permit and self-employment are quota based (decreto flussi), thresholds not read; study permit exists. Converted at 1 EUR = 1.10 USD. Elective residence is listed as passive_income and retirement.",
+     "source": "italyhandbook.com DNV 2026 page (read 2026-12): about EUR 28,000/year, degree or 5 years experience, applications at consulates since March 2026, counts to long-term residence after 5 years. Legal500 elective residence permit article (read 2026-12): no statutory threshold, consulates expect about EUR 31,000/year, no work allowed, 1 year validity, counts to long-term residence. Fragomen investor visa article (read 2026-12): startup EUR 250,000, company EUR 500,000, philanthropy EUR 1,000,000, bonds EUR 2,000,000, 2+3 years, PR after 5 years. No general job seeker visa. Work permit and self-employment are quota based (decreto flussi), thresholds not read; study permit exists. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Elective residence is listed as passive_income and retirement. italyhandbook.com elective residence income page (fetched 2026-12): about EUR 31,000 a year in passive income for one person. Self-employment (lavoro autonomo) is quota based under the decreto flussi; no amount was read for it",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -30270,8 +30490,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "State Dept Investment Climate Lithuania (search summary, read 2026-12): no limits on foreign ownership except security and defence sectors",
-     "tier": "C"
+     "source": "Healy Consultants Lithuania company registration https://www.healyconsultants.com/lithuania-company-registration/ (fetched 2026-12): a UAB needs one shareholder and one director of any nationality, no resident director",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -30344,8 +30564,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Search summary of globalpropertyguide, elra.eu and LRT 2026-02-24 (read 2026-12): non-EU individuals can buy flats and houses; agricultural land restricted. Russian citizens without a residence permit barred from buying real estate",
-     "tier": "C"
+     "source": "ELRA Lithuania limitations to foreigners https://www.elra.eu/contact-point-contribution/lithuania/limitations-to-foreigners-10/ (fetched 2026-12): buildings and apartments have no special limits for foreigners; land, especially farm and forest land, is limited to persons meeting the EU, NATO, EEA or OECD criteria. Russian citizens without a Lithuanian residence permit are barred from acquiring property",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -30411,8 +30631,8 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Search summary of 2019 EMN 'Pathways to citizenship' and Wikipedia Lithuanian nationality law (read 2026-12): 10 years residence with permanent residence right. Wikipedia page gives no figure and the EMN pdf was not opened, so tier C",
-     "tier": "C"
+     "source": "LRT report https://www.lrt.lt/en/news-in-english/19/2811290/no-guarantees-or-deadlines-foreigners-wait-years-for-lithuanian-citizenship (fetched 2026-12): naturalisation usually requires at least 10 years of legal continuous residence, shorter for spouses. Total from arrival",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 82.0,
@@ -30464,7 +30684,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 15400,
+       "min_investment_usd": 14966,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -30489,7 +30709,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Deloitte Lithuania 'TRP for business and work purposes' dated 2020-03-03 (read 2026-12, salary figures outdated): Start-up Visa has no capital requirement, 1 year extendable twice (remoteworkeurope.eu 2026 says 2 years plus 3, fee EUR 220), needs Startup Lithuania/Versli Lietuva approval; shareholder/CEO permit needs company equity EUR 28,000 with the applicant investing at least EUR 14,000 (USD 15,400 at 1 EUR = 1.10), a third of the capital, full-time staff, 2 years. EU Immigration Portal Lithuania pages dated 2025-04-01 (read 2026-12): work permits up to 2 years, PR after 5 years, no amounts. LRT 2026-11-03: inside-Lithuania applications limited since 2026-11-01. Study funds EUR 577/month 2026. Absent: digital nomad (remoteworkeurope.eu 'Lithuania non-EU remote workers', read 2026-12: no official digital nomad visa in 2026, the EUR 5,460 figure is an extrapolation); retirement, passive income and job seeker: the remoteworkeurope and Deloitte pages do not list them, none found. Business thresholds come from a 2020 page, so tier C",
+     "source": "Deloitte Lithuania 'TRP for business and work purposes' dated 2020-03-03 (read 2026-12, salary figures outdated): Start-up Visa has no capital requirement, 1 year extendable twice (remoteworkeurope.eu 2026 says 2 years plus 3, fee EUR 220), needs Startup Lithuania/Versli Lietuva approval; shareholder/CEO permit needs company equity EUR 28,000 with the applicant investing at least EUR 14,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)), a third of the capital, full-time staff, 2 years. EU Immigration Portal Lithuania pages dated 2025-04-01 (read 2026-12): work permits up to 2 years, PR after 5 years, no amounts. LRT 2026-11-03: inside-Lithuania applications limited since 2026-11-01. Study funds EUR 577/month 2026. Absent: digital nomad (remoteworkeurope.eu 'Lithuania non-EU remote workers', read 2026-12: no official digital nomad visa in 2026, the EUR 5,460 figure is an extrapolation); retirement, passive income and job seeker: the remoteworkeurope and Deloitte pages do not list them, none found. Business thresholds come from a 2020 page, so tier C. imidaily.com Lithuania business residence permit https://www.imidaily.com/lithuania-business-residence-permit/ (fetched 2026-12): applicant invests at least EUR 14,000 and holds a third of a company with EUR 28,000 equity that has traded 6 months and pays full time EU or permanent resident staff at least twice the average wage in total",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -30868,8 +31088,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept Investment Climate pages for Latvia (search summary, read 2026-12): any foreign investor may establish and own a company; approval only for significant stakes in energy, telecoms and media",
-     "tier": "C"
+     "source": "Healy Consultants Latvia company registration https://www.healyconsultants.com/latvia-company-registration/ (fetched 2026-12): an SIA needs one shareholder and one director of any nationality, no local partner",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -30942,8 +31162,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Search summary of globalcitizensolutions.com, globalpropertyguide and elra.eu (read 2026-12): non-EU buyers can buy flats and houses, not agricultural or forest land. Since 2025-07-03 Russian and Belarusian citizens are barred from buying real estate (nationality ban, not applied to others)",
-     "tier": "C"
+     "source": "Global Citizen Solutions buying property in Latvia https://www.globalcitizensolutions.com/buying-property-in-latvia/ (fetched 2026-12): non-EU buyers can buy apartments and residential buildings; agricultural and forest land are limited. Russian and Belarusian citizens are barred from buying real estate since 2025-07-03 (search excerpt), a nationality ban not applied to others",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -31004,7 +31224,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "immigrantinvest.com page (read 2026-12): citizenship after about 10 years of legal residence; Latvian Citizenship Law text via search summary requires 5 years of permanent residence registered in Latvia. pmlp.gov.lv naturalization page read but held no requirements",
+     "source": "immigrantinvest.com page (read 2026-12): citizenship after about 10 years of legal residence; Latvian Citizenship Law text via search summary requires 5 years of permanent residence registered in Latvia. pmlp.gov.lv naturalization page read but held no requirements. Total from arrival",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -31045,8 +31265,8 @@
     "residence_routes": {
      "value": [
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": 4620,
+       "type": "study",
+       "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -31054,8 +31274,28 @@
        "excluded_nationalities": []
       },
       {
-       "type": "self_employed",
-       "min_income_usd_month": 2209,
+       "type": "digital_nomad",
+       "min_income_usd_month": 4851,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": [
+        "RU"
+       ]
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1316,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 2501,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -31066,32 +31306,28 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 55000,
+       "min_investment_usd": 53450,
        "min_age": null,
        "leads_to_pr": true,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "BY",
+        "RU"
+       ]
       },
       {
        "type": "work_permit",
-       "min_income_usd_month": 1997,
+       "min_income_usd_month": 1940,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "study",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "RU"
+       ]
       }
      ],
      "date": "2026-12",
-     "source": "immigrantinvest.com page 2026-10-02 (read 2026-12): digital nomad needs 2.5 times average wage, about EUR 4,200/month (USD 4,620 at 1 EUR = 1.10) plus 6 months history, 1 year renewable once; investor business route EUR 50,000 (USD 55,000), real estate and deposit routes removed 2026-09-15, fund route EUR 150,000 not yet open; work permit at least average wage EUR 1,815/month (USD 1,997); Blue Card 1.5 times average; study EUR 740/month funds. EU Immigration Portal self-employed Latvia via search summary: income about EUR 2,008/month (USD 2,209), possibly outdated. No retirement, passive income or job seeker permit found",
+     "source": "PMLP remote work visa https://www.pmlp.gov.lv/en/getting-long-term-visa-remote-work (fetched 2026-12): 2.5 times the previous year average gross wage, employer or own business in an OECD state, 1 year, no work for Latvian employers. The page still prints EUR 3,192.50, a superseded wage; the 2025 average is EUR 1,815 (stat.gov.lv, search excerpt), so EUR 4,537.50 a month. PMLP necessary subsistence from 1 April 2026 https://www.pmlp.gov.lv/en/necessary-subsistence-0 (fetched 2026-12): pensioners EUR 1,231 a month (retirement), three minimum wages EUR 2,340 for the independent means permit (passive_income, imidaily.com https://www.imidaily.com/latvia-independent-means-residence/, fetched 2026-12: income from outside the Latvian labour market, permanent residence after 5 years), sector based employment at least EUR 1,815 (work_permit; EU Blue Card EUR 2,723). Investor: company share capital EUR 50,000 (small company) or EUR 100,000 plus EUR 10,000 to the state budget (Cobalt https://www.cobalt.legal/news-cases/new-immigration-law-latvia-employers-investors-temporary-residence-holders/, fetched 2026-12); real estate and bank deposit routes ended 15 September 2026. No self_employed entry: self-employment and individual merchant permits were abolished on 15 September 2026 (Fragomen https://www.fragomen.com/insights/latvia-wide-ranging-reforms-include-changing-temporary-residence-permit-grant-periods-ending-two-residence-by-investment-pathways.html, fetched 2026-12). Russians: no employment or remote work visas (PMLP https://www.pmlp.gov.lv/en/restrictions-issuing-visas-citizens-belarus-and-russian-federation, fetched 2026-12). Russians and Belarusians: barred from the investment permit (eurointegration https://www.eurointegration.com.ua/rus/news/2026/06/19/7240007/, fetched 2026-12). Study permit exists. No job seeker visa found. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -32005,8 +32241,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept 2026 Moldova Investment Climate Statement (search summary, read 2026-12): wholly foreign-owned companies may be set up",
-     "tier": "C"
+     "source": "Healy Consultants Moldova https://www.healyconsultants.com/moldova-company-registration/ (fetched 2026-12): no restrictions on foreign investment, an LLC needs one shareholder of any nationality",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -32078,8 +32314,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "US State Dept 2026 Moldova ICS (search summary, read 2026-12) and ceelegalmatters: foreigners may own flats, houses and urban land; agricultural and forest land barred even through foreign-owned companies",
-     "tier": "C"
+     "source": "ceelegalmatters (search excerpt: foreigners can freely buy apartments, houses and urban land, not farm or forest land); excerpt, fetch failed: ceelegalmatters.com (403, two pages), globalpropertyguide.com (403)",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -32153,14 +32389,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Global Citizen Solutions Moldova 2026 report dated 2026-11-20 (read 2026-12): about 5 years to PR. igm.gov.md right-to-stay and permanent residence pages read but held no conditions, so tier C",
-     "tier": "C"
+     "source": "General Inspectorate for Migration https://igm.gov.md/en/?p=127460 (search excerpt: permanent residence after 5 years of temporary residence, 3 for spouses of citizens); excerpt, fetch failed: that page and invest.gov.md (both fetched 2026-12, silent on years). Global Citizen Solutions Moldova 2026 agrees",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Global Citizen Solutions Moldova 2026 report dated 2026-11-20 (read 2026-12): about 5 years to PR. igm.gov.md right-to-stay and permanent residence pages read but held no conditions, so tier C",
-     "tier": "C"
+     "source": "General Inspectorate for Migration https://igm.gov.md/en/?p=127460 (search excerpt: permanent residence after 5 years of temporary residence, 3 for spouses of citizens); excerpt, fetch failed: that page and invest.gov.md (both fetched 2026-12, silent on years). Global Citizen Solutions Moldova 2026 agrees",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -32181,7 +32417,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 2970,
+       "min_income_usd_month": 2781,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -32192,7 +32428,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 28200,
+       "min_investment_usd": 27809,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -32217,7 +32453,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "igm.gov.md digital nomad page (read 2026-12): income of 18 times the forecast average salary over 6 months (3 salaries a month), no MDL amount on the page. incorpore.md 'Digital nomad in Moldova' (read 2026-12): MDL 52,200/month in 2026, about EUR 2,700 (USD 2,970 at 1 EUR = 1.10), up to 2 years, effective 2025-09-20 (Law 144/2025); Global Citizen Solutions says the time counts toward PR. incorpore.md 'Moldova investor residence' updated 2026-12-02 (read 2026-12): investor permit needs shares worth at least 30 forecast average salaries, about MDL 522,000 (USD 28,200 at 18.5 MDL/USD per logos-pres.md), or 1 created job; 2 years, longer for more investment, PR link not stated. invest.gov.md remote work page: no local work. Work permit (D/AM visa) and study exist, amounts not found. Absent: self-employed (business goes through the investor shareholder route), retirement, passive income, job seeker (no such permit found in igm.gov.md, invest.gov.md or incorpore.md pages read). Tier C because PR link and the average-salary base were not read officially",
+     "source": "igm.gov.md digital nomad page (read 2026-12): income of 18 times the forecast average salary over 6 months (3 salaries a month), no MDL amount on the page. incorpore.md 'Digital nomad in Moldova' (read 2026-12): MDL 52,200/month in 2026, about EUR 2,700 (about USD 2,781), up to 2 years, effective 2025-09-20 (Law 144/2025); Global Citizen Solutions says the time counts toward PR. incorpore.md 'Moldova investor residence' updated 2026-12-02 (read 2026-12): investor permit needs shares worth at least 30 forecast average salaries, about MDL 522,000 (about USD 27,809). Rate: 1 USD=18.7706 MDL (National Bank of Moldova official rate of 23 Dec 2026, https://www.bnm.md/en/content/official-exchange-rates, fetched 2026-12), or 1 created job; 2 years, longer for more investment, PR link not stated. invest.gov.md remote work page: no local work. Work permit (D/AM visa) and study exist, amounts not found. Absent: self-employed (business goes through the investor shareholder route), retirement, passive income, job seeker (no such permit found in igm.gov.md, invest.gov.md or incorpore.md pages read). Tier C because PR link and the average-salary base were not read officially",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -32299,8 +32535,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own a Montenegrin d.o.o. 100%; stated in guides, but new rules (BDK Advokati, read 2026-12) require 3 employees for owner-director residence; no page read stating ownership",
-     "tier": "C"
+     "source": "Hawksford Montenegro company types https://www.hawksford.com/global-business-set-up/comparison-of-the-types-of-companies-in-montenegro (fetched 2026-12): a DOO may be set up by one or more foreign shareholders, foreign investors may establish and own companies; regulated activities need licences",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -32373,8 +32609,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search result summaries (2026-12): foreigners cannot buy agricultural land, forests or property within 1 km of the border",
-     "tier": "C"
+     "source": "expat.com Montenegro property guide https://www.expat.com/en/guide/europe/montenegro/39518-how-to-buy-property-in-montenegro.html (fetched 2026-12): foreigners can buy most homes but not farm or forest land (except up to 5,000 m2 with a house), islands, the 1 km land border zone or listed monuments",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -32481,7 +32717,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 1460,
+       "min_income_usd_month": 1443,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -32492,7 +32728,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 165000,
+       "min_investment_usd": 160350,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -32526,7 +32762,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "BDK Advokati 'Montenegro adopts amendments to the Foreigners Act' https://bdkadvokati.com/montenegro-adopts-amendments-to-the-foreigners-act (read 2026-12): in force 17 January 2026, property-based residence needs property worth EUR 150,000 (stored as 165,000 USD at 1 EUR = 1.10 USD), IT and healthcare workers get integrated permits. Digital nomad permit: Fragomen 2023 alert (read 2026-12) gives 2 years extendable to 4, no income stated; Nomad Watch (search result) about USD 1,460/month, other sites EUR 1,350 to 1,800, conflicting, and the programme was reported to end in 2026, so the tier is C. No retirement, passive income or job seeker visa found.",
+     "source": "BDK Advokati 'Montenegro adopts amendments to the Foreigners Act' https://bdkadvokati.com/montenegro-adopts-amendments-to-the-foreigners-act (read 2026-12): in force 17 January 2026, property-based residence needs property worth EUR 150,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)), IT and healthcare workers get integrated permits. Digital nomad permit: Fragomen 2023 alert (read 2026-12) gives 2 years extendable to 4, no income stated; Nomad Watch (search result) about USD 1,460/month, other sites EUR 1,350 to 1,800, conflicting, and the programme was reported to end in 2026, so the tier is C. No retirement, passive income or job seeker visa found. Of the conflicting digital nomad figures the lowest, about EUR 1,350 a month, is stored. BDK https://bdkadvokati.com/montenegro-adopts-amendments-to-the-foreigners-act (fetched 2026-12): a company owner-director or registered entrepreneur can extend the permit only if at least EUR 5,000 in taxes and contributions was paid in the previous year, a renewal condition not stored as a threshold",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -33149,8 +33385,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "imidaily.com (read 2026-12) describes foreign founders of a ДОО/ДООЕЛ (EUR 5,000 capital); no page read stating 100% ownership",
-     "tier": "C"
+     "source": "Multilaw North Macedonia real estate guide https://multilaw.com/Multilaw/RealEstate/Real_Estate_Guide_Macedonia.aspx (fetched 2026-12): foreigners are not restricted from holding shares in domestic companies; imidaily.com describes foreign founders of a DOO or DOOEL",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -33208,10 +33444,10 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Nationality law of North Macedonia' (read 2026-12): dual nationality permitted but naturalising applicants must show release from previous citizenship; unclear, tier C",
-     "tier": "C"
+     "source": "Wikipedia nationality law of North Macedonia https://en.wikipedia.org/wiki/Nationality_law_of_North_Macedonia (fetched 2026-12): naturalisation needs release from the foreign citizenship or proof it will be granted",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -33222,8 +33458,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "No page read stated foreign buyer rules (searches 2026-12 returned none); reciprocity applies to land in general knowledge",
-     "tier": "C"
+     "source": "Multilaw North Macedonia real estate guide https://multilaw.com/Multilaw/RealEstate/Real_Estate_Guide_Macedonia.aspx (fetched 2026-12): EU and OECD citizens own buildings and building land like locals, others only on reciprocity; farm land only by lease",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -33334,16 +33570,173 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 44000,
+       "min_investment_usd": 42760,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AD",
+        "AE",
+        "AF",
+        "AG",
+        "AL",
+        "AM",
+        "AO",
+        "AR",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BN",
+        "BO",
+        "BR",
+        "BS",
+        "BT",
+        "BW",
+        "BY",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CI",
+        "CM",
+        "CN",
+        "CU",
+        "CV",
+        "DJ",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GT",
+        "GW",
+        "GY",
+        "HK",
+        "HN",
+        "HT",
+        "ID",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LC",
+        "LI",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MC",
+        "MD",
+        "ME",
+        "MG",
+        "MH",
+        "MK",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MU",
+        "MV",
+        "MW",
+        "MY",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NI",
+        "NP",
+        "NR",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "PW",
+        "PY",
+        "QA",
+        "RS",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SG",
+        "SL",
+        "SM",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TT",
+        "TV",
+        "TW",
+        "TZ",
+        "UA",
+        "UG",
+        "UY",
+        "UZ",
+        "VA",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "XK",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
       },
       {
        "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 5345,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -33368,7 +33761,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "imidaily.com investor page (read 2026-12): temporary residence for founders and managers of a company (founding capital EUR 5,000, 1 year renewable), property route for EU or OECD residents buying property of at least EUR 40,000 (stored as 44,000 USD at 1 EUR = 1.10 USD) that cannot lead to PR. No digital nomad visa found (sources conflict, none official). Work permit and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found.",
+     "source": "imidaily.com investor page (read 2026-12): temporary residence for founders and managers of a company (founding capital EUR 5,000, 1 year renewable), property route for EU or OECD residents buying property of at least EUR 40,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)) that cannot lead to PR. No digital nomad visa found (sources conflict, none official). Work permit and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. The founding capital of EUR 5,000 is stored for self_employed. The property route is only for EU or OECD residents, so excluded_nationalities holds the other countries",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -34792,8 +35185,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own a Maltese company 100%; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Global Citizen Solutions Malta company formation https://www.globalcitizensolutions.com/malta-company-formation/ (fetched 2026-12): non-residents can own 100% of the shares, no general nationality requirement for a private limited company",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -34865,8 +35258,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "mtca.gov.mt non-resident property acquisition FAQ and ccmalta.com AIP guides (search results, 2026-12): non-EU buyers need an AIP permit, one property, minimum value, own residence only",
-     "tier": "C"
+     "source": "CC Malta AIP permit page https://ccmalta.com/publications/buying-property-in-malta-aip-permit (fetched 2026-12): non-EU buyers need an Acquisition of Immovable Property permit, residential use only, no letting or division, generally one property outside Special Designated Areas",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -34944,9 +35337,9 @@
      "tier": "B"
     },
     "pr_years": {
-     "value": 0,
+     "value": 5,
      "date": "2026-12",
-     "source": "Legal500 'Malta residency and citizenship, three key reforms 2026-2027' https://www.legal500.com/intelligence/malta/immigration/malta-residency-and-citizenship-three-key-reforms-for-2026-2027 (read 2026-12): Malta Permanent Residence Programme grants permanent residence directly for a contribution and property; ordinary long-term residence is 5 years (identita.gov.mt long-term residence page, search snippet)",
+     "source": "Legal500 'Malta residency and citizenship, three key reforms 2026-2027' https://www.legal500.com/intelligence/malta/immigration/malta-residency-and-citizenship-three-key-reforms-for-2026-2027 (read 2026-12): Malta Permanent Residence Programme grants permanent residence directly for a contribution and property; ordinary long-term residence is 5 years (identita.gov.mt long-term residence page, search snippet). Direct permanent residence through the Malta Permanent Residence Programme is a separate route",
      "tier": "B"
     },
     "religion_shares": {
@@ -34970,7 +35363,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3850,
+       "min_income_usd_month": 3742,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -34980,16 +35373,16 @@
       {
        "type": "investor",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": 124300,
+       "min_funds_usd": 534500,
+       "min_investment_usd": 120797,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": 15400,
+       "min_income_usd_month": 20786,
+       "min_funds_usd": 14966,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -34997,8 +35390,8 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": null,
-       "min_funds_usd": 15400,
+       "min_income_usd_month": 8908,
+       "min_funds_usd": 14966,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -35033,7 +35426,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Residency Malta Agency Nomad eligibility page https://nomad.residencymalta.gov.mt/nomad-eligibility/ (read 2026-12): EUR 42,000 gross/year (EUR 3,500/month), non-EU only, time on the permit does not count to citizenship (search summary). Investor: Malta Permanent Residence Programme, Legal500 MPRP 2026 article (read 2026-12): administration fee EUR 60,000 + government contribution EUR 37,000 + donation EUR 2,000 = EUR 99,000, plus either property purchase of at least EUR 375,000 or rent of at least EUR 14,000/year; stored min_investment is the cheapest option, 99,000 + 14,000 = EUR 113,000 = USD 124,300. Passive income and retirement: Individual Tax Programme Rules 2026 (Legal Notice 195/2026, in force 1 Jan 2027, so stored as the regime for someone moving now), Forvis Mazars Malta and Deloitte Malta pages (read 2026-12): 15% on foreign income, qualifying property owned at EUR 700,000 or rented at EUR 14,000/year, minimum tax EUR 35,000 (Global Resident, EU/EEA/Swiss) or EUR 15,000 (Retired Pensioner, pension at least 75% of income received in Malta) or EUR 20,000 (UN Pensioner); stored min_funds is the annual rent EUR 14,000 = USD 15,400 (rent is the cheapest qualifying option; tax floors are in this text, no income or age floor is stated so those are null). Old Global Residence, Residence and Malta Retirement programmes close to new applicants 31 Dec 2026, existing status kept to 31 Dec 2031. Rates at 1 EUR = 1.10 USD. identita.gov.mt long-term residence page (search snippet): 5 years. No job seeker visa. Converted at 1 EUR = 1.10 USD. Work permit (single permit), self-employed and study permits exist, thresholds not read.",
+     "source": "Residency Malta Agency nomad eligibility https://nomad.residencymalta.gov.mt/nomad-eligibility/ (fetched 2026-12): EUR 42,000 gross a year, non-EU only, permit time does not lead to long-term residence. CC Malta MPRP 2026 https://ccmalta.com/publications/malta-permanent-residence-programme-mprp-2026-requirements-costs-timeline (fetched 2026-12): administration fee EUR 60,000 plus contribution EUR 37,000 plus donation EUR 2,000, and rent of at least EUR 14,000 a year or purchase of at least EUR 375,000; min_investment is EUR 113,000 (fees plus one year rent); capital of at least EUR 500,000 (EUR 150,000 liquid) or EUR 650,000 (EUR 75,000 liquid), min_funds is EUR 500,000. Individual Tax Programme Rules 2026, in force 1 Jan 2027 (Forvis Mazars https://www.forvismazars.com/mt/en/services/tax/fiscal-aids-and-other-incentives/personal-tax-programmes-other-fiscal-incentives/malta-s-new-individual-tax-programme-rules and Deloitte https://www.deloitte.com/mt/en/services/tax/perspectives/tax-alerts/2026/individual-tax-programme-rules-2026.html, both fetched 2026-12): these are tax residence statuses for the wealthy. Global Resident (third country nationals) minimum tax EUR 35,000 a year, stored as passive_income; Retired Pensioner minimum tax EUR 15,000, pension at least 75% of chargeable income and all received in Malta, stored as retirement; qualifying home owned at EUR 700,000 or rented at EUR 14,000 a year. min_income is not a published floor: it is the tax base that the minimum tax equals at the 15% rate (EUR 233,333 and EUR 100,000 a year), an estimate, so the tier is C. min_funds on these two is one year of the minimum rent. Old programmes close to new applicants 31 Dec 2026. No job seeker visa. Work permit, self-employed and study permits exist, thresholds not read. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -41240,8 +41633,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept Investment Climate Statement Poland (search summary, read 2026-12): foreign firms have broad market access; non-EU ownership caps only in air transport, broadcasting, airports and seaports. One-person sp. z o.o. allowed",
-     "tier": "C"
+     "source": "Chambers Doing Business In 2026 Poland https://chambers.com/practice-guides/guides/doing-business-in-2026/poland/law-and-practice (fetched 2026-12): foreigners without a Polish residence title may invest through a limited liability company, which may have a single shareholder; strategic sectors are screened",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -41303,8 +41696,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Search summary of Expat Focus, Wise and Fragomen Poland citizenship guides (read 2026-12): Poland does not require renouncing the old nationality",
-     "tier": "C"
+     "source": "Wikipedia Polish nationality law https://en.wikipedia.org/wiki/Polish_nationality_law (fetched 2026-12): holding another citizenship is tolerated and there is no penalty for possessing it; naturalisation does not require renunciation",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -41407,7 +41800,7 @@
      "value": [
       {
        "type": "self_employed",
-       "min_income_usd_month": 210,
+       "min_income_usd_month": 187,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -41434,7 +41827,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12): business-activity temporary permit, up to 3 years, income at least PLN 776 net/month for a single person, about USD 210 at 1 PLN = 0.27 USD, company conditions; temporary permits count toward the 5 years for long-term residence. remoteworkeurope.eu 'Poland remote worker visa options' (read 2026-12): Poland has no digital nomad visa, Poland Business Harbour is suspended per gov.pl, business permit (art. 142) needs a business with income 12 times the voivodeship average wage or 2 full-time staff, and non-EU people can register a sole proprietorship only in listed statuses (PR, EU long-term, CEIDG continuation). Search summary of EU portal and Chambers/Legal500 guides: work permit and EU Blue Card (150% of average wage, amount not read so min_income null), study permit. Absent: digital nomad (above), retirement, passive income, investor and job seeker (not covered by the pages read, no such permit found); startup permit not covered by the page read",
+     "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12): business-activity temporary permit, up to 3 years, income at least PLN 776 net/month for a single person, Rate: 1 PLN=0.241102 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12), company conditions; temporary permits count toward the 5 years for long-term residence. remoteworkeurope.eu 'Poland remote worker visa options' (read 2026-12): Poland has no digital nomad visa, Poland Business Harbour is suspended per gov.pl, business permit (art. 142) needs a business with income 12 times the voivodeship average wage or 2 full-time staff, and non-EU people can register a sole proprietorship only in listed statuses (PR, EU long-term, CEIDG continuation). Search summary of EU portal and Chambers/Legal500 guides: work permit and EU Blue Card (150% of average wage, amount not read so min_income null), study permit. Absent: digital nomad (above), retirement, passive income, investor and job seeker (not covered by the pages read, no such permit found); startup permit not covered by the page read. The same page (fetched 2026-12) adds that the business must have had income of 12 times the voivodeship average monthly wage in the last year or two qualifying employees, or show it has the means or is taking steps to meet that later",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -41740,8 +42133,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "LVP Advogados https://www.lvpadvogados.com/portuguese-corporate-law-can-foreigners-own-100-of-a-portuguese-company (fetched 2026-12): foreign individuals and companies can own 100% of a Portuguese company without a Portuguese shareholder",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -41801,8 +42194,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Portugal has long allowed dual nationality; not confirmed on a page in this session",
-     "tier": "C"
+     "source": "Wikipedia Portuguese nationality law https://en.wikipedia.org/wiki/Portuguese_nationality_law (fetched 2026-12): multiple citizenship is tolerated since the 1981 law and renunciation is not required to acquire Portuguese citizenship",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -41813,8 +42206,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "General knowledge, to verify",
-     "tier": "C"
+     "source": "Sovereign Group Portugal property ownership page https://www.sovereigngroup.com/news/news-and-views/portugal-property-ownership-benefits-and-requirements/ (fetched 2026-12): full foreign ownership of residential and commercial property, no nationality restrictions; non-residents need a tax number, non-EU a fiscal representative",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -41906,8 +42299,8 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 4048,
-       "min_funds_usd": 12144,
+       "min_income_usd_month": 4148,
+       "min_funds_usd": 12443,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -41915,8 +42308,8 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 1012,
-       "min_funds_usd": 12144,
+       "min_income_usd_month": 1037,
+       "min_funds_usd": 12443,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -41924,8 +42317,8 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 1012,
-       "min_funds_usd": 12144,
+       "min_income_usd_month": 1037,
+       "min_funds_usd": 12443,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -41935,7 +42328,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 550000,
+       "min_investment_usd": 534500,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -41969,7 +42362,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Global Citizen Solutions Portugal D8/D7 page (read 2026-12): D8 EUR 3,680/month (4x minimum wage EUR 920, 2026), D7 EUR 920/month, savings EUR 11,040 for both, PR after 5 years; The Portugal News and Immigrant Invest: 2027 D7 EUR 970 and D8 EUR 3,880 proposed. Golden visa: GCS golden visa page (read 2026-12): fund EUR 500,000, real estate route ended 7 Oct 2023; investor route leads to PR after 5 years. Job seeker visa abolished Oct 2025, skilled work-seeking visa not yet in effect (Fragomen 2026-01-26), so no job_seeker. Converted at 1 EUR = 1.10 USD. D7 serves retirees (no age limit) so retirement is listed with the same thresholds. Work-permit, self-employed thresholds not read.",
+     "source": "Global Citizen Solutions Portugal D8/D7 page (read 2026-12): D8 EUR 3,680/month (4x minimum wage EUR 920, 2026), D7 EUR 920/month, savings EUR 11,040 for both, PR after 5 years; The Portugal News and Immigrant Invest: 2027 D7 EUR 970 and D8 EUR 3,880 proposed. Golden visa: GCS golden visa page (read 2026-12): fund EUR 500,000, real estate route ended 7 Oct 2023; investor route leads to PR after 5 years. Job seeker visa abolished Oct 2025, skilled work-seeking visa not yet in effect (Fragomen 2026-01-26), so no job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). D7 serves retirees (no age limit) so retirement is listed with the same thresholds. Work-permit, self-employed thresholds not read. From January 2027 the figures follow the EUR 970 minimum wage approved by the Council of Ministers on 16 Dec 2026 (Forbes Portugal https://www.forbespt.com/governo-aprova-aumento-do-salario-minimo-nacional-para-970-euros-em-2027/, fetched 2026-12): D7 EUR 970/month, D8 EUR 3,880/month, savings of 12 minimum wages EUR 11,640; 2026 figures were EUR 920, 3,680 and 11,040",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -42894,8 +43287,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept Investment Climate Romania (search summary, read 2026-12): no limit on foreign participation, wholly foreign-owned companies allowed",
-     "tier": "C"
+     "source": "Hawksford Romania https://www.hawksford.com/corporate-services/romania/starting-a-business (fetched 2026-12): foreigners may own 100 percent of an SRL",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -42969,8 +43362,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Search summary of Legal500, Chambers 2024 and investropa (read 2026-12): non-EU buyers may buy flats and buildings but land only under reciprocity treaties; land is bought through a Romanian company",
-     "tier": "C"
+     "source": "Multilaw Romania real estate guide https://multilaw.com/Multilaw/Multilaw/RealEstate/Real_Estate_Guide_Romania.aspx (fetched 2026-12): foreigners from outside the EU and EEA can acquire land only under conditions set by bilateral treaties; shares in land owning companies are open",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -43066,7 +43459,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 6040,
+       "min_income_usd_month": 5752,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -43075,7 +43468,7 @@
       },
       {
        "type": "self_employed",
-       "min_income_usd_month": 1760,
+       "min_income_usd_month": 1710,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -43084,9 +43477,9 @@
       },
       {
        "type": "investor",
-       "min_income_usd_month": 550,
+       "min_income_usd_month": 534,
        "min_funds_usd": null,
-       "min_investment_usd": 55000,
+       "min_investment_usd": 53450,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -43111,7 +43504,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "imidaily.com 'Romania digital nomad visa' updated 2026-11-27 and living-abroad.org (verified 2026-06-22) (read 2026-12): digital nomad income is 3 times the INS average gross monthly salary for each of the last 6 months. INS October 2026 average gross salary RON 9,594 (economica.net, published 2026-12-11), so 3x = RON 28,782, about EUR 5,490 at 5.24 RON/EUR (rate from living-abroad.org June 2026), USD 6,040 at 1 EUR = 1.10; renewal needs only 1x. Time counts toward long-term residence under art. 71 OUG 194/2002 (5 years), IGI practice unconfirmed; A2 Romanian needed from 2027-01-01. imidaily.com self-employed page (read 2026-12): professional activity about EUR 1,600/month (USD 1,760); commercial route EUR 50,000 to 70,000 capital (USD 55,000) with 10 to 15 jobs and EUR 500 to 700/month (USD 550). Work permit, Blue Card and study exist (amounts not read). expatfocus.com returned 403. No retirement, passive income or job seeker permit found in the pages read",
+     "source": "imidaily.com 'Romania digital nomad visa' updated 2026-11-27 and living-abroad.org (verified 2026-06-22) (read 2026-12): digital nomad income is 3 times the INS average gross monthly salary for each of the last 6 months. INS October 2026 average gross salary RON 9,594 (economica.net, published 2026-12-11), so 3x = RON 28,782, Rate: 1 RON=0.19985 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12); renewal needs only 1x. Time counts toward long-term residence under art. 71 OUG 194/2002 (5 years), IGI practice unconfirmed; A2 Romanian needed from 2027-01-01. imidaily.com self-employed page (read 2026-12): professional activity about EUR 1,600/month. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12);; commercial route EUR 50,000 to 70,000 capital  with 10 to 15 jobs and EUR 500 to 700/month. Work permit, Blue Card and study exist (amounts not read). expatfocus.com returned 403. No retirement, passive income or job seeker permit found in the pages read",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -43193,8 +43586,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own a Serbian d.o.o. 100%; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Commenda Serbia LLC https://www.commenda.io/llc-registration/serbia (fetched 2026-12): foreigners can hold 100 percent without a local partner or resident director",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -43252,10 +43645,10 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "no",
      "date": "2026-12",
-     "source": "No page read stated the rule (ECRE Serbia page read 2026-12 silent); sources say renunciation is nominally required but not enforced, spousal route allows dual",
-     "tier": "C"
+     "source": "Wikipedia Serbian nationality law https://en.wikipedia.org/wiki/Serbian_nationality_law (fetched 2026-12): ordinary naturalisation needs release from any previous nationality or proof it will be granted; exceptions cover spouses and emigrants",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -43321,7 +43714,7 @@
     "naturalization_years": {
      "value": 6,
      "date": "2026-12",
-     "source": "Search result summaries of Global Citizen Solutions and Immigrant Invest Serbia citizenship pages (2026-12): about 3 years temporary plus 3 years permanent residence; ECRE page read 2026-12 gave no figure and welcometoserbia.gov.rs failed (503)",
+     "source": "Search result summaries of Global Citizen Solutions and Immigrant Invest Serbia citizenship pages (2026-12): about 3 years temporary plus 3 years permanent residence; ECRE page read 2026-12 gave no figure and welcometoserbia.gov.rs failed (503). Wikipedia https://en.wikipedia.org/wiki/Serbian_nationality_law (fetched 2026-12) says at least 3 years of permanent residence, which itself needs 3 years of temporary residence; welcometoserbia.gov.rs citizenship page returned 503",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -43388,11 +43781,20 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Zunic Law Serbia 2026 article (read 2026-12): single permit merging residence and work, up to 3 years; the Government may define digital nomad, investor and innovator categories by special act but no guidelines exist, so no digital nomad route is listed. Real estate ownership is an existing ground without a threshold, not listed. Freelance and company founders get temporary residence as self-employed. Work, self-employed and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found.",
-     "tier": "B"
+     "source": "Zunic Law Serbia 2026 article (read 2026-12): single permit merging residence and work, up to 3 years; the Government may define digital nomad, investor and innovator categories by special act but no guidelines exist, so no digital nomad route is listed. Freelance and company founders get temporary residence as self-employed. Work, self-employed and study permits exist, thresholds not read. No retirement, passive income or job seeker visa found. Owning real estate is a ground for temporary residence, stored as investor with no amount: Zunic Law https://zuniclaw.com/en/temporary-residence-serbia-real-estate/ (fetched 2026-12) says there is no official minimum value, the owner must live there, and buying needs reciprocity with the home country",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -43473,8 +43875,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "State Dept ICS for Russia found only as a 2015 report (search summary, read 2026-12): strategic sector approval, media cap 20%. Current rules not read; foreign-owned LLCs are allowed but unfriendly-state owners need approvals, so tier C",
-     "tier": "C"
+     "source": "GRATA https://gratanet.com/publications/foreign-ownership-restrictions-limitation-of-foreign-investments-and-equity-in-corporations-in-russia (fetched 2026-12): foreigners may own 100 percent of an LLC outside certain industries; some deals by unfriendly-state owners need government approval",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -43548,8 +43950,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "General knowledge, to verify: foreigners can buy flats and houses but not agricultural land or border territories; 'unfriendly state' nationals face extra approvals. No page read in this session, so tier C (search for ICS 2015 only)",
-     "tier": "C"
+     "source": "vlolawfirm https://vlolawfirm.com/guides/how-to-buy-real-estate-in-russia-as-a-foreigner (fetched 2026-12): flats and most urban land may be bought; no farm land, no land in border territories",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -43652,7 +44054,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 187500,
+       "min_investment_usd": 181242,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -43677,7 +44079,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "gw2ru.com 'Temporary residence permit Russia 2026' (read 2026-12): quota RVP (3,802 permits in 2026, 500 Moscow, Russian exams), non-quota grounds (Decree 702 traditional values, Decree 883 scientists and athletes from 2026-04, compatriots, marriage of 3 years, military service, education RVPO); RVP valid 3 years, PR can be sought after about 8 to 12 months on it. Stamped Nomad (read 2026-12): 'Time to live in Russia' service opened 2026-04-15 for highly qualified specialists, remote workers with real credentials may be considered, no income threshold, 1 year pre-approval then business visa and TRP or PRP; used here as the digital_nomad type with null thresholds. Fragomen 2023-01-18 (read 2026-12): investor PRP from RUB 30,000,000 into a company or RUB 15,000,000 in socially significant projects (about USD 187,500 at 1 USD = 80 RUB, rate assumed). Work (HQS) and study permits exist. Absent: self-employed, retirement, passive income and job seeker (no such permit in any page read; Russian digital nomad visa sites conflict and are unofficial)",
+     "source": "gw2ru.com 'Temporary residence permit Russia 2026' (read 2026-12): quota RVP (3,802 permits in 2026, 500 Moscow, Russian exams), non-quota grounds (Decree 702 traditional values, Decree 883 scientists and athletes from 2026-04, compatriots, marriage of 3 years, military service, education RVPO); RVP valid 3 years, PR can be sought after about 8 to 12 months on it. Stamped Nomad (read 2026-12): 'Time to live in Russia' service opened 2026-04-15 for highly qualified specialists, remote workers with real credentials may be considered, no income threshold, 1 year pre-approval then business visa and TRP or PRP; used here as the digital_nomad type with null thresholds. Fragomen 2023-01-18 (read 2026-12): investor PRP from RUB 30,000,000 into a company or RUB 15,000,000 in socially significant projects (about USD 181,242. Rate: 1 USD=82.7624 RUB, Bank of Russia official rate of 23 Dec 2026, https://www.cbr.ru/eng/currency_base/daily/, fetched 2026-12). Work (HQS) and study permits exist. Absent: self-employed, retirement, passive income and job seeker (no such permit in any page read; Russian digital nomad visa sites conflict and are unofficial)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -45782,8 +46184,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Foreigners can own a d.o.o. 100%; stated in guides, no page read in this session",
-     "tier": "C"
+     "source": "Commenda Slovenia LLC registration https://www.commenda.io/llc-registration/how-to-do-llc-company-registration-in-slovenia (fetched 2026-12, citing SPOT): any nationality can own 100 percent, no residency required",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -45857,8 +46259,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "e-uprava.gov.si reciprocity pages and gov.si 2023-01-31 reciprocity news (search results, 2026-12): non-EU buyers need a reciprocity decision from the Ministry of Justice",
-     "tier": "C"
+     "source": "gov.si reciprocity news https://gov.si/en/news/2023-01-31-innovations-in-the-procedure-of-establishing-reciprocity and e-uprava reciprocity page (both fetched 2026-12): buyers from EU candidate countries and others outside the statutory exceptions need reciprocity, confirmed by the Ministry of Justice",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -45930,14 +46332,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Slovenia permanent residence after 5 years of temporary residence is the EU long-term residence standard; gov.si and ECRE pages not read on this (search found none)",
-     "tier": "C"
+     "source": "EU Immigration Portal employed worker Slovenia https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-slovenia_en (fetched 2026-12): permanent residence permit after 5 continuous years on temporary residence permits",
+     "tier": "A"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Slovenia permanent residence after 5 years of temporary residence is the EU long-term residence standard; gov.si and ECRE pages not read on this (search found none)",
-     "tier": "C"
+     "source": "EU Immigration Portal employed worker Slovenia https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-slovenia_en (fetched 2026-12): permanent residence permit after 5 continuous years on temporary residence permits",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -45960,7 +46362,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3738,
+       "min_income_usd_month": 3632,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -45969,15 +46371,6 @@
       },
       {
        "type": "work_permit",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
@@ -45996,7 +46389,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "gov.si digital nomad permit page https://www.gov.si/en/news/2025-11-21-temporary-residence-permit-for-digital-nomads/ (read 2026-12): twice the average net salary, up to 1 year, not extendable, non-EU only; remoteworkeurope.eu 2026: about EUR 3,398/month. Time on it not stated to count toward PR. Converted at 1 EUR = 1.10 USD. No passive income, retirement, investor or job seeker visa found in this session. Work permit (incl. EU Blue Card), self-employed and study permits exist, thresholds not read.",
+     "source": "gov.si digital nomad permit page https://www.gov.si/en/news/2025-11-21-temporary-residence-permit-for-digital-nomads/ (read 2026-12): twice the average net salary, up to 1 year, not extendable, non-EU only; remoteworkeurope.eu 2026: about EUR 3,398/month. Time on it not stated to count toward PR. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). No passive income, retirement, investor or job seeker visa found in this session. Work permit (incl. EU Blue Card), study permits exist, thresholds not read. No self_employed entry: gov.si https://www.gov.si/en/topics/employment-and-work-of-foreign-nationals/ (fetched 2026-12) lets third country nationals self-employ only after one year of legal residence, except regulated professions, so a newcomer cannot use it",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -46078,8 +46471,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept Investment Climate Slovakia (search summary, read 2026-12): foreign and domestic private entities may establish and own businesses; s.r.o. needs EUR 5,000 capital",
-     "tier": "C"
+     "source": "Commenda Slovakia LLC https://www.commenda.io/llc-registration/slovakia (fetched 2026-12): an s.r.o. can be fully foreign owned, no local shareholder or director mandated",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -46141,7 +46534,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Slovak nationality law' (read 2026-12) only says Slovak citizens lose citizenship when they voluntarily take another; it does not say naturalised persons must renounce. A search summary of guides conflicts (one says no renunciation). mzv.sk citizenship page returned 403 and the asylumineurope page was silent, so tier C",
+     "source": "Wikipedia 'Slovak nationality law' (read 2026-12) only says Slovak citizens lose citizenship when they voluntarily take another; it does not say naturalised persons must renounce. A search summary of guides conflicts (one says no renunciation). mzv.sk citizenship page returned 403 and the asylumineurope page was silent, so tier C. slovensko.sk citizenship page https://www.slovensko.sk/en/life-situation/life-situation/_information-on-granting-slovak/ (fetched 2026-12) states no renunciation requirement either way",
      "tier": "C"
     },
     "foreign_job_openness": {
@@ -46153,8 +46546,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Search summary of CMS, globalpropertyguide, IOM Slovakia and DLA Piper (read 2026-12): non-EU buyers can buy flats and houses without residence; agricultural and forest land needs reciprocity (Act 140/2014)",
-     "tier": "C"
+     "source": "CMS 20 questions for real estate investors Slovakia https://cms.law/en/svk/legal-updates/slovak-republic-20-questions-for-real-estate-investors (fetched 2026-12): foreign individuals may own real estate, except farm and forest land outside built up areas and specially protected property",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -46226,14 +46619,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Search summary of IOM Slovakia (mic.iom.sk) and expat guides (read 2026-12): permanent residence after 5 years of continuous temporary residence; A2 Slovak exam since 2025-07-15",
-     "tier": "C"
+     "source": "AKMV law firm long-term residence https://www.akmv.sk/en/long-term-residence-permit-in-slovakia/ (fetched 2026-12): five years of lawful continuous temporary residence immediately before the application",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Search summary of IOM Slovakia (mic.iom.sk) and expat guides (read 2026-12): permanent residence after 5 years of continuous temporary residence; A2 Slovak exam since 2025-07-15",
-     "tier": "C"
+     "source": "AKMV law firm long-term residence https://www.akmv.sk/en/long-term-residence-permit-in-slovakia/ (fetched 2026-12): five years of lawful continuous temporary residence immediately before the application",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -46256,7 +46649,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 3247,
+       "min_funds_usd": 3156,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -46282,7 +46675,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "EU Immigration Portal 'Self-employed worker Slovakia' (read 2026-12): temporary residence for business up to 3 years, renewable; first application needs proof of funds for living costs and a separate business bank balance, no amount; if not yet authorised to do business, renewal needs 10 times the statutory life minimum in the business account. Life minimum EUR 295.22 from 2026-07-01 (employment.gov.sk, Measure 155/2026, search summary), so EUR 2,952, USD 3,247 at 1 EUR = 1.10. Economy ministry page (read 2026-12): since 2025-07-01 business residence applications only at embassies abroad, business plan required, ministry judges economic benefit; trade licence EUR 7 to 22. PR after 5 years of continuous residence. EU portal 'Employed worker Slovakia' (read 2026-12): single permit after vacancy test, 60 day protective period after job loss, no Blue Card figure, so work_permit has no amount. Study permit exists. Absent: digital nomad and remote work (not on the EU portal or Interior pages), investor, retirement, passive income (no such permit in the pages read), job seeker (only the 60-day protective period after losing a job, not a visa)",
+     "source": "EU Immigration Portal 'Self-employed worker Slovakia' (read 2026-12): temporary residence for business up to 3 years, renewable; first application needs proof of funds for living costs and a separate business bank balance, no amount; if not yet authorised to do business, renewal needs 10 times the statutory life minimum in the business account. Life minimum EUR 295.22 from 2026-07-01 (employment.gov.sk, Measure 155/2026, search summary), so EUR 2,952. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Economy ministry page (read 2026-12): since 2025-07-01 business residence applications only at embassies abroad, business plan required, ministry judges economic benefit; trade licence EUR 7 to 22. PR after 5 years of continuous residence. EU portal 'Employed worker Slovakia' (read 2026-12): single permit after vacancy test, 60 day protective period after job loss, no Blue Card figure, so work_permit has no amount. Study permit exists. Absent: digital nomad and remote work (not on the EU portal or Interior pages), investor, retirement, passive income (no such permit in the pages read), job seeker (only the 60-day protective period after losing a job, not a visa)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -46649,8 +47042,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "esteri.sm (read 2026-12) lists registered residence to establish a business; no page read stating 100% ownership",
-     "tier": "C"
+     "source": "imidaily.com San Marino entrepreneur residency https://www.imidaily.com/program-updates/san-marino-eases-hiring-rule-for-entrepreneur-residency-locks-in-e10000-flat-tax-floor (fetched 2026-12): the entrepreneur must hold at least 51 percent of the company, so full ownership meets it; no local partner is named",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -46703,8 +47096,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "San Marino permits dual citizenship in general knowledge; no page read stated it",
-     "tier": "C"
+     "source": "Wikipedia San Marino nationality law https://en.wikipedia.org/wiki/San_Marino_nationality_law (fetched 2026-12): a 2026 amendment removed the renunciation requirement and allows dual citizenship",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -46713,10 +47106,10 @@
      "tier": "C"
     },
     "foreign_property": {
-     "value": "free",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Immigrant Invest and HAR San Marino guides (search result, 2026-12): foreigners can legally buy property; no page read in full",
-     "tier": "C"
+     "source": "UINL notaries property guide https://uinl.org/tool-for-citizens/buying-property-in-europe/buying-property-in-san-marino/ (fetched 2026-12): non-Sammarinese buyers need authorisation from the Council of the Twelve, otherwise the purchase is void",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -46765,8 +47158,8 @@
     "naturalization_years": {
      "value": 30,
      "date": "2026-12",
-     "source": "imidaily.com 'San Marino elective residency' https://www.imidaily.com/san-marino-elective-residency/ (read 2026-12): about 30 years continuous legal residence, among Europe's most restrictive",
-     "tier": "B"
+     "source": "imidaily.com 'San Marino elective residency' https://www.imidaily.com/san-marino-elective-residency/ (read 2026-12): about 30 years continuous legal residence, among Europe's most restrictive. Total from arrival. Wikipedia https://en.wikipedia.org/wiki/San_Marino_nationality_law (fetched 2026-12) says 20 years; a 20-year amendment appears as a proposal in search excerpts and Law 27/2026 is reported to remove only renunciation, so 30 is kept at tier C (council pages are PDFs, not opened; milanofinanza.it returned 403)",
+     "tier": "C"
     },
     "political_stability_pct": {
      "value": 90.6,
@@ -46809,14 +47202,14 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 550000,
+       "min_investment_usd": 534500,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 12726,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -46852,8 +47245,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "esteri.sm (read 2026-12): elective residence for those who make a property or financial investment, atypical tax residence for foreigners earning income abroad (no public sector work, health insurance), pensioners' atypical residence only for EU, Swiss and specified nationals (not listed), registered residence for business founders, stay permits for work, education. imidaily.com (read 2026-12): elective needs property of EUR 500,000 or bonds of EUR 600,000 (stored as 550,000 USD at 1 EUR = 1.10 USD). Atypical residence thresholds not stated, so null. No digital nomad or job seeker visa found.",
-     "tier": "B"
+     "source": "esteri.sm (read 2026-12): elective residence for those who make a property or financial investment, atypical tax residence for foreigners earning income abroad (no public sector work, health insurance), pensioners' atypical residence only for EU, Swiss and specified nationals (not listed), registered residence for business founders, stay permits for work, education. imidaily.com (read 2026-12): elective needs property of EUR 500,000 or bonds of EUR 600,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)). Atypical residence thresholds not stated, so null. No digital nomad or job seeker visa found. imidaily.com atypical tax residence https://www.imidaily.com/san-marino-atypical-tax-residence/ (fetched 2026-12): 7 percent tax on foreign income with a EUR 10,000 yearly minimum. It is a status for the wealthy, so passive_income min_income is not a published floor but the tax base the minimum equals (EUR 142,857 a year), an estimate, so the tier is C. A business founder must hold at least 51 percent and hire locally (imidaily.com), not stored as a threshold",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -52644,8 +53037,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "US State Dept 2026 Ukraine Investment Climate Statement (search summary, read 2026-12): national treatment with few exceptions; aggressor-state nationals barred",
-     "tier": "C"
+     "source": "Healy Consultants Ukraine https://www.healyconsultants.com/ukraine-company-registration/ (fetched 2026-12): an LLC needs only one shareholder and no investment approval, but a Ukrainian resident manager is needed; aggressor-state nationals are barred",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -52718,8 +53111,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "US State Dept 2026 Ukraine ICS (search summary, read 2026-12): national treatment, foreigners barred from agricultural land, aggressor-state nationals barred from acquiring property. Flat and house purchase not confirmed on a page, so tier C",
-     "tier": "C"
+     "source": "Legal500 Ukraine real estate guide https://www.legal500.com/guides/chapter/ukraine-real-estate/ (fetched 2026-12): foreigners own flats and houses like citizens; no farm land; persons linked to the aggressor state and sanctioned persons excluded",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -52786,13 +53179,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Pravda Dop and Peterka Partners summaries via search (read 2026-12): permanent residence by immigration permit and for employment routes; the 5 year figure was not confirmed on any page read, so tier C",
+     "source": "Pravda Dop and Peterka Partners summaries via search (read 2026-12): permanent residence by immigration permit and for employment routes; the 5 year figure was not confirmed on any page read, so tier C. Also fetched 2026-12: visaatlas.org/visas/ukraine/permanent-residence-permit (gives no years); sud.ua returned 403",
      "tier": "C"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Pravda Dop and Peterka Partners summaries via search (read 2026-12): permanent residence by immigration permit and for employment routes; the 5 year figure was not confirmed on any page read, so tier C",
+     "source": "Pravda Dop and Peterka Partners summaries via search (read 2026-12): permanent residence by immigration permit and for employment routes; the 5 year figure was not confirmed on any page read, so tier C. Also fetched 2026-12: visaatlas.org/visas/ukraine/permanent-residence-permit (gives no years); sud.ua returned 403",
      "tier": "C"
     },
     "religion_shares": {
@@ -54094,8 +54487,8 @@
     "business_without_partner": {
      "value": false,
      "date": "2026-12",
-     "source": "General knowledge: no private business sector open to foreigners; no page read",
-     "tier": "C"
+     "source": "techround https://techround.co.uk/business/how-start-business-vatican-city/ (fetched 2026-12): launching a business inside the Vatican walls is unlikely; businesses there are run by or tied to the Church",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -54134,7 +54527,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Vatican citizenship is temporary and does not require renouncing another nationality in general knowledge; Wikipedia page read 2026-12 does not state it",
+     "source": "Vatican citizenship is temporary and does not require renouncing another nationality in general knowledge; Wikipedia page read 2026-12 does not state it. Wikipedia Vatican citizenship (fetched 2026-12) does not address it and Vatican nationality law page returned 404",
      "tier": "C"
     },
     "foreign_job_openness": {
@@ -54146,8 +54539,8 @@
     "foreign_property": {
      "value": "no",
      "date": "2026-12",
-     "source": "General knowledge: no private property market for foreigners; no page read",
-     "tier": "C"
+     "source": "har.com Vatican City FAQ (search excerpt: foreigners cannot buy, all property belongs to the Holy See); excerpt, fetch failed: https://www.har.com/globalproperties/vatican-city/faqs (403), Wikipedia Vatican citizenship (fetched 2026-12, silent)",
+     "tier": "B"
     },
     "homicide_rate": {
      "value": 0.0,
@@ -55621,8 +56014,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "mpb.rks-gov.net (read 2026-12) lists business owners as a work ground; no page read stating 100% ownership",
-     "tier": "C"
+     "source": "US State Department 2019 Kosovo Investment Climate Statement via ecoi.net https://www.ecoi.net/en/document/2031863.html (fetched 2026-12): foreign firms have the same privileges as local ones, no domestic partner required",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -55684,8 +56077,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Kosovo allows dual citizenship in general knowledge; no page read stated it",
-     "tier": "C"
+     "source": "Wikipedia Kosovan nationality law https://en.wikipedia.org/wiki/Kosovan_nationality_law (fetched 2026-12): dual citizenship permitted",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -55694,10 +56087,10 @@
      "tier": "C"
     },
     "foreign_property": {
-     "value": "free",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "No page read stated foreign buyer rules; general knowledge only",
-     "tier": "C"
+     "source": "ybcase Kosovo property guide https://ybcase.com/en/company-services/real-estate/kupit-nedvizimost-v-kosovo (fetched 2026-12): EU buyers are treated like locals, others buy only if reciprocity is established case by case",
+     "tier": "B"
     },
     "homicide_rate": {
      "value": 1.89,
@@ -55754,7 +56147,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "News summary of Law No. 10/L-023 published 6 May 2026 (search result, 2026-12): 5 years continuous residence after obtaining permanent residence, which itself takes 5 years, so 10; refworld text not read",
+     "source": "News summary of Law No. 10/L-023 published 6 May 2026 (search result, 2026-12): 5 years continuous residence after obtaining permanent residence, which itself takes 5 years, so 10; refworld text not read. Total from arrival. Wikipedia https://en.wikipedia.org/wiki/Kosovan_nationality_law (fetched 2026-12) says at least 5 years of residence without saying which kind; the Law 10/L-023 text is a PDF and was not opened",
      "tier": "C"
     },
     "political_stability_pct": {
@@ -55767,14 +56160,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "PwC Tax Summaries Kosovo 'Other issues' (search result, 2026-12): permanent permit after 5 continuous years on a temporary permit; mpb.rks-gov.net temporary residence page read 2026-12 does not state it",
-     "tier": "C"
+     "source": "PwC Tax Summaries Kosovo 'Other issues' (search result, 2026-12): permanent permit after 5 continuous years on a temporary permit; mpb.rks-gov.net temporary residence page read 2026-12 does not state it; excerpt, fetch failed: pwc.com (403), mpb.rks-gov.net temporary residence page (silent)",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "PwC Tax Summaries Kosovo 'Other issues' (search result, 2026-12): permanent permit after 5 continuous years on a temporary permit; mpb.rks-gov.net temporary residence page read 2026-12 does not state it",
-     "tier": "C"
+     "source": "PwC Tax Summaries Kosovo 'Other issues' (search result, 2026-12): permanent permit after 5 continuous years on a temporary permit; mpb.rks-gov.net temporary residence page read 2026-12 does not state it; excerpt, fetch failed: pwc.com (403), mpb.rks-gov.net temporary residence page (silent)",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
