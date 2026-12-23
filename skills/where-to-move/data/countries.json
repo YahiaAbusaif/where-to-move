@@ -71,8 +71,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "globalpropertyguide.com and wise.com Andorra buying guides (search): non-resident foreigners need government authorisation",
-     "tier": "C"
+     "source": "Chambers Real Estate 2026 Andorra https://chambers.com/practice-guides/guides/real-estate-2026/andorra/law-and-practice (fetched 2026-12): foreign investors need prior government authorisation, with limits on number of units.",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -147,15 +147,15 @@
      "data_year": 2025
     },
     "pr_path": {
-     "value": true,
+     "value": false,
      "date": "2026-12",
-     "source": "Andorra permanent residence about 7 years (active residence) per expatfocus.com and andorra-solutions.com, 10 years per an older 2018 forum post. Two reads failed: the consellgeneral.ad Law 9/2012 PDF (search listing only, not read) and Govern d'Andorra immigration pages (not retrieved)",
+     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12): no direct permanent residency; permits are renewed 2, 2, 3 then 10 years, and permanent residency can be sought only after 20 years. Other commercial guides speak of about 7 years (a 10 year card, search excerpts).",
      "tier": "C"
     },
     "pr_years": {
-     "value": 7,
+     "value": null,
      "date": "2026-12",
-     "source": "Andorra permanent residence about 7 years (active residence) per expatfocus.com and andorra-solutions.com, 10 years per an older 2018 forum post. Two reads failed: the consellgeneral.ad Law 9/2012 PDF (search listing only, not read) and Govern d'Andorra immigration pages (not retrieved)",
+     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12): no ordinary permanent residence status.",
      "tier": "C"
     },
     "religion_shares": {
@@ -180,7 +180,7 @@
        "type": "passive_income",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 1069000,
+       "min_investment_usd": 427600,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -223,7 +223,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Law 2/2026 (bdo.es, expatfocus.com, imidaily.com, privateclientoffice.ad, andorimo.com, andorraway.com): passive residence EUR 1,000,000 in Andorran assets, or EUR 400,000 through the Housing Fund, plus a EUR 50,000 AFA fee, quota 200 permits in 2026, no right to work. Active residence (self-employed) quota 200, EUR 50,000 payment. Digital nomad D.3 permit (andorrainsiders.com, andorra-solutions.com, search): income 300% of the Andorran minimum wage, EUR 54,912 a year in 2026 = EUR 4,576 a month (an older guide says EUR 4,129), foreign clients only, 2 years, 90 days a year in Andorra. Absent: retirement (passive route), investor (same route), job_seeker. study: presumed (rule), no page read. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "IMI Daily https://www.imidaily.com/program-updates/andorra-passive-residency-quota-december-2026/ (fetched 2026-12): passive residence EUR 1,000,000 in Andorran assets or EUR 400,000 through the Housing Fund (stored, lowest), EUR 50,000 non-refundable fee, 200 new permits, 90 days presence; active (self-employed) residence needs over 34% of a company and EUR 50,000. Digital nomad 300% of the minimum wage, EUR 54,912 a year in 2026 (andorrainsiders and andorra-solutions, search excerpts). Work permit is quota based; study presumed (rule). Absent: retirement and investor (the passive route), job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -9341,8 +9341,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "kmu.admin.ch 'Setting up a company as a citizen of a third state' and swissfirma / my-swiss-company (search): foreigners may own 100% of a GmbH or AG, at least one signatory resident in Switzerland is required",
-     "tier": "C"
+     "source": "Goldblum https://goldblum.ch/knowledgebase/swiss-gmbh-formation/ (fetched 2026-12): a foreigner may own 100% of a GmbH; at least one authorised representative must live in Switzerland, and a hired resident manager satisfies this.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -9402,7 +9402,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "SEM / ch.ch: Switzerland allows dual nationality",
+     "source": "SEM dual nationality https://www.sem.admin.ch/en/dual-nationality (fetched 2026-12): allowed without restriction since 1 Jan 1992.",
      "tier": "A"
     },
     "foreign_job_openness": {
@@ -9414,8 +9414,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Federal Office of Justice Lex Koller FAQ https://www.bj.admin.ch/dam/en/sd-web/4c4DJ25jQFCr/faq-lex-koller-e.pdf and Eversheds Sutherland May 2026 note: permit needed for second homes; B permit holders only main residence",
-     "tier": "A"
+     "source": "Eversheds Sutherland Legal Compass Switzerland May 2026 https://www.eversheds-sutherland.com/en/switzerland/insights/legal-compass-real-estate-may-2026 (fetched 2026-12): Lex Koller; a resident third-country B holder may buy a main home, others need authorisation. A draft of 15 Apr 2026 to require authorisation again for B holders is not law.",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -9555,6 +9555,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -9565,7 +9574,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "SEM non-EU/EFTA FAQ and ch.ch (search): self-employment of economic interest allowed; quotas for work permits. Fragomen, ch.ch and ge.ch (search): non-EU retirees need age 55, no gainful activity, special personal ties and sufficient means, but no fixed CHF amount exists (cantonal discretion), so min_funds is null. Absent: digital_nomad, passive_income (same permit), investor, job_seeker.",
+     "source": "Non-EU/EFTA nationals apply to the canton, ch.ch https://www.ch.ch/en/retirement-or-study-switzerland (fetched 2026-12, also study). Work permits are under quotas and self-employment needs an overall economic interest (SEM FAQ and kmu.admin.ch, excerpts); no salary or capital figure. Retirement: age 55, special personal ties, means lasting for life with no fixed amount, no work, Geneva canton https://www.ge.ch/en/applying-residence-permit-without-gainful-activity/permit-without-activity-third-country-national (fetched 2026-12). passive_income: lump-sum taxation permit for third-country nationals, no work, significant cantonal fiscal interest, no published minimum, Geneva canton https://www.ge.ch/en/applying-residence-permit-without-gainful-activity/lump-sum-taxation-permit-third-country-national (fetched 2026-12). Whether retiree and lump-sum years count to the C permit was not confirmed (kept false). Absent: digital_nomad, investor (no such permit), job_seeker (only a search period after Swiss studies).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -13154,8 +13163,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "legaldesk.dk 'Starting a business in Denmark as a foreign citizen' (search excerpt): 100% foreign ownership allowed, DKK 20,000 capital",
-     "tier": "C"
+     "source": "Njord law firm https://www.njordlaw.com/corporate-law/guide-doing-business-denmark/corporate-framework-business-denmark (fetched 2026-12): no restrictions on foreign ownership; legaldesk https://legaldesk.dk/erhverv/selskabsstiftelse/starting-a-business-in-denmark-as-a-foreign-citizen (fetched 2026-12): owner need not live in Denmark.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -13215,8 +13224,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "um.dk dual citizenship page (search excerpt): allowed since 1 Sep 2015",
-     "tier": "C"
+     "source": "Wikipedia Danish nationality law https://en.wikipedia.org/wiki/Danish_nationality_law (fetched 2026-12): no renunciation since 1 Sep 2015.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -13227,8 +13236,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "um.dk 'Foreign citizens acquisition of property in Denmark' (search excerpt): non-EU buyers need Civil Affairs permission",
-     "tier": "C"
+     "source": "Ministry of Foreign Affairs https://um.dk/en/travel-and-residence/family-abd-legal-issues/foreign-citizens-acquisition-of-property-in-denmark/ (fetched 2026-12): non-EU buyers need permanent residence or 5 years in Denmark, else Ministry of Justice permission.",
+     "tier": "A"
     },
     "forests": {
      "value": false,
@@ -13284,8 +13293,8 @@
     "naturalization_years": {
      "value": 9,
      "date": "2026-12",
-     "source": "lifeindenmark.borger.dk and um.dk citizenship pages (search excerpts): 9 years continuous residence",
-     "tier": "C"
+     "source": "lifeindenmark conditions for citizenship https://lifeindenmark.borger.dk/settle-in-denmark/danish-citizenship/conditions-for-foreign-citizens--acquisition-of-danish-citizenship (fetched 2026-12): 9 years continuous residence total, including at least 2 years on a permanent permit.",
+     "tier": "A"
     },
     "political_stability_pct": {
      "value": 79.5,
@@ -13297,14 +13306,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "nyidanmark.dk Permanent residence page: 8 years (4 if all supplementary conditions met) https://www.nyidanmark.dk/de-DE/You-want-to-apply/Permanent-residence-permit/Permanent-residence",
-     "tier": "A"
+     "source": "excerpt, fetch failed: https://www.nyidanmark.dk/de-DE/You-want-to-apply/Permanent-residence-permit/Permanent-residence and https://nyidanmark.dk/en-GB/You-want-to-apply/Permanent-residence-permit/Permanent-residence (connection timeouts). Danish Immigration Service: at least 8 years of uninterrupted legal residence, 4 if all supplementary requirements are met.",
+     "tier": "B"
     },
     "pr_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "nyidanmark.dk Permanent residence page: 8 years (4 if all supplementary conditions met) https://www.nyidanmark.dk/de-DE/You-want-to-apply/Permanent-residence-permit/Permanent-residence",
-     "tier": "A"
+     "source": "excerpt, fetch failed: https://www.nyidanmark.dk/de-DE/You-want-to-apply/Permanent-residence-permit/Permanent-residence and https://nyidanmark.dk/en-GB/You-want-to-apply/Permanent-residence-permit/Permanent-residence (connection timeouts). Danish Immigration Service: at least 8 years of uninterrupted legal residence, 4 if all supplementary requirements are met.",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -13326,7 +13335,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 5315,
+       "min_income_usd_month": 5505,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -13343,15 +13352,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "job_seeker",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -13362,7 +13362,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "nyidanmark.dk and Deloitte (search): supplementary pay limit DKK 446,000 a year in 2026 (DKK 37,167 a month), ordinary DKK 552,000. Start-up Denmark and Greencard from general knowledge, thresholds not found. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 DKK=0.142997 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Supplementary Pay Limit DKK 462,000 a year from 1 Jan 2027 (DKK 446,000 in 2026), KPMG https://kpmg.com/dk/en/insights/mobility/danish-immigration-updates-requirements-updates-2027.html (fetched 2026-12); a collective agreement scheme at DKK 333,000 from 2027 is only for nationals of listed countries and is not stored. Self-employment and Start-up Denmark (innovative company approved by a panel), no capital figure (nyidanmark, excerpt). study: presumed (rule). Absent: digital_nomad, retirement, passive_income, investor, job_seeker (only a 6 month search permit after losing a Danish job; the Greencard scheme ended). Rate: 1 DKK=0.142997 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -16090,8 +16090,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "prh.fi limited liability company page (search excerpt): no nationality requirement for shareholders",
-     "tier": "C"
+     "source": "suomi.fi permits for non-EU citizens https://www.suomi.fi/company/starting-a-business/foreign-entrepreneurs/guide/licenses-and-notifications-required-of-foreign-entrepreneurs/permits-and-notifications-for-non-eu-citizens (fetched 2026-12): a non-EU founder runs an own limited company on an entrepreneur permit, no local partner required by the page.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -16151,8 +16151,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "migri.fi Finnish citizenship pages and expat-finland.com (search): multiple citizenship accepted since 1 Jun 2003, no need to give up citizenship",
-     "tier": "C"
+     "source": "Wikipedia Finnish nationality law https://en.wikipedia.org/wiki/Finnish_nationality_law (fetched 2026-12): no renunciation needed if the other state allows keeping it.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -16163,8 +16163,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Finnish Government and Borenius (search excerpts): non-EU/EEA buyers need Ministry of Defence permit, refusals in 2025",
-     "tier": "C"
+     "source": "Castren and Snellman https://www.castren.fi/special-features-of-real-estate-transactions-in-finland-formal-requirements-permit-requirements-and-pre-emption-rights/ (fetched 2026-12): non-EU/EEA buyers generally need a Ministry of Defence permit for real estate; Russians and Belarusians barred since 2025.",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -16225,7 +16225,7 @@
     "naturalization_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "Corporate Immigration Partners (citing Finnish Government): residence period 5 to 8 years https://corporateimmigrationpartners.com/finland-new-citizenship-requirements-and-timelines/",
+     "source": "Corporate Immigration Partners https://corporateimmigrationpartners.com/finland-new-citizenship-requirements-and-timelines/ (fetched 2026-12): 8 years (was 5) from 1 Oct 2024; Wikipedia Finnish nationality law agrees.",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -16238,14 +16238,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "valtioneuvosto.fi and migri.fi 'Stricter conditions for permanent residence permits as of 8 January' (search excerpt)",
-     "tier": "C"
+     "source": "Vialto Partners https://vialtopartners.com/regional-alerts/finland-immigration-changes-to-the-aliens-act-and-the-citizenship-act (fetched 2026-12): permanent permit, rules in force 8 Jan 2026.",
+     "tier": "B"
     },
     "pr_years": {
      "value": 6,
      "date": "2026-12",
-     "source": "valtioneuvosto.fi / migri.fi (search excerpt), in force 8 Jan 2026: 6 years continuous residence plus Finnish or Swedish and 2 years of work; 4 years if income above EUR 40,000",
-     "tier": "C"
+     "source": "Vialto Partners https://vialtopartners.com/regional-alerts/finland-immigration-changes-to-the-aliens-act-and-the-citizenship-act (fetched 2026-12): 6 years continuous residence with tested Finnish or Swedish and 2 years of work since 8 Jan 2026 (was 4); 4 years with EUR 40,000 income, a masters degree or strong language plus 3 years of work.",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -16286,7 +16286,7 @@
       {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 10262,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -16294,7 +16294,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "migri.fi income requirement page (search): employed person EUR 1,600 gross a month in 2026, specialist EUR 3,937. Entrepreneur permit and student means not found. Absent: digital_nomad, retirement, passive_income, investor, job_seeker (not found). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Employed person minimum EUR 1,600 gross a month in 2026 (migri.fi, excerpt, fetch failed with 403). Entrepreneur and start-up entrepreneur permits, no fixed capital, suomi.fi https://www.suomi.fi/company/starting-a-business/foreign-entrepreneurs/guide/licenses-and-notifications-required-of-foreign-entrepreneurs/permits-and-notifications-for-non-eu-citizens (fetched 2026-12). Study: EUR 9,600 for a year or more, University of Turku https://utu.fi/en/study-at-utu/financial-matters-degree-students (fetched 2026-12). Absent: digital_nomad (no such visa), retirement and passive_income (no permit for independent means found), investor (none found), job_seeker (only a search period after studies or research in Finland). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -16956,8 +16956,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "entreprendre.service-public.gouv.fr 'Can a foreigner set up a company in France?': nationality does not bar ownership, a non-EU founder needs a suitable residence permit (search excerpt)",
-     "tier": "C"
+     "source": "entreprendre.service-public https://entreprendre.service-public.gouv.fr/vosdroits/F22494?lang=en (fetched 2026-12): a foreigner can set up a company, no local partner named; managing it in France needs a suitable residence permit.",
+     "tier": "A"
     },
     "climate": {
      "value": [
@@ -17017,8 +17017,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Search excerpts (integrationfrance.fr): France does not require renunciation",
-     "tier": "C"
+     "source": "Wikipedia French nationality law https://en.wikipedia.org/wiki/French_nationality_law (fetched 2026-12): another nationality does not affect French nationality.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -17086,8 +17086,8 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "integrationfrance.fr and service-public.gouv.fr naturalisation excerpts: 5 years habitual residence, B2 French from 1 Jan 2026",
-     "tier": "C"
+     "source": "Wikipedia French nationality law https://en.wikipedia.org/wiki/French_nationality_law (fetched 2026-12): 5 years of residence, B2 French; the government decides.",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 64.0,
@@ -17099,14 +17099,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "EU long-term resident after 5 years (European Commission page, no read recorded); carte de résident, service-public.gouv.fr (search excerpt)",
-     "tier": "C"
+     "source": "justice.fr EU long-term resident card https://www.justice.fr/fiche/carte-resident-longue-duree-ue-etranger-france-5-ans (fetched 2026-12): 10 year long-term card, renewable; visitor, employee, entrepreneur and talent cards count.",
+     "tier": "A"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "service-public.gouv.fr 'Long-term resident card-UE' and '10-year resident card' (read via search): 5 years of regular residence",
-     "tier": "C"
+     "source": "justice.fr EU long-term resident card https://www.justice.fr/fiche/carte-resident-longue-duree-ue-etranger-france-5-ans (fetched 2026-12): 5 years of regular uninterrupted residence (Blue Card holders 2 years in France after 3 elsewhere).",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -17151,7 +17151,25 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 1606,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "investor",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": 320700,
+       "min_age": null,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -17165,7 +17183,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "expatica.com and connexionfrance.com (search): long-stay visitor visa income about EUR 18,023 a year (EUR 1,502 a month), sources conflict (EUR 1,843 gross cited elsewhere), no work allowed, refine with consulates; used for passive_income (retirement uses same visa). Talent passport and employee permits from general knowledge, thresholds not found. digital_nomad: not an official route (sources say consulates tolerate remote workers on the visitor visa), so omitted. Absent: investor (talent economic project not read), job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Visitor card for retirees and people with own means: EUR 18,023.34 net a year single, no work, service-public https://www.service-public.gouv.fr/particuliers/vosdroits/F302?lang=en (fetched 2026-12). Visitor, employee, entrepreneur and talent time counts to the 5 year card, student not listed, justice.fr EU long-term resident card https://www.justice.fr/fiche/carte-resident-longue-duree-ue-etranger-france-5-ans (fetched 2026-12). Investor: talent economic investor EUR 300,000, Business France https://welcome.businessfrance.fr/en/setting-up-a-business/recruiting-international-talent/visas-and-residence-permits/status-of-foreign-company-directors/talent-economic-investor-status/ (fetched 2026-12). Self-employed: entrepreneur or liberal profession card, no fixed capital (null); the talent business creator track asks EUR 30,000, Business France https://welcome.businessfrance.fr/en/setting-up-a-business/recruiting-international-talent/visas-and-residence-permits/status-of-foreign-company-directors/talent-business-creators/ (fetched 2026-12). Work permits: ordinary employee card has no single floor (talent salaried EUR 39,582 a year). study: presumed (rule). Absent: digital_nomad (no such visa), job_seeker (only after studies in France). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -17514,8 +17532,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "gov.uk 'Appoint directors and company secretaries' and company formation agents (search excerpts): non-residents may be sole director and shareholder",
-     "tier": "C"
+     "source": "gov.uk appoint directors https://www.gov.uk/limited-company-formation/appoint-directors-and-company-secretaries (fetched 2026-12): a single director is enough and need not live in the UK.",
+     "tier": "A"
     },
     "climate": {
      "value": [
@@ -17587,8 +17605,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "davidsonmorris.com and osborneslaw.com (search excerpts): no legal restriction on foreign buyers, 2% non-resident SDLT surcharge",
-     "tier": "C"
+     "source": "Knight Frank https://www.knightfrank.co.uk/residential/guides/buying/overseas-investors-uk (fetched 2026-12): no restrictions on overseas ownership; 2% surcharge in England and Northern Ireland.",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -17639,7 +17657,7 @@
     "naturalization_years": {
      "value": 11,
      "date": "2026-12",
-     "source": "gov.uk 'Becoming a British citizen' (read): ILR then usually 12 months before applying, so default 10 + 1 = 11 (5+1 = 6 before 27 Jan 2027). The earned settlement pages (gov.uk response, speech, clydeco) say nothing on citizenship timing, so 11 is inferred",
+     "source": "gov.uk Becoming a British citizen https://www.gov.uk/becoming-a-british-citizen (fetched 2026-12): usually 12 months after indefinite leave, so total 10 + 1 = 11 on the default route. No announced change to citizenship timing was found.",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -17652,13 +17670,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "gov.uk 'Home Secretary unveils new rules for migrants settling in the UK' (2 Nov 2026, read): new default 10 years, 5 for earners above GBP 50,271 and some public service workers, 3 for the highest earners; davidsonmorris.com and clydeco.com (Dec 2026, read): takes effect 27 Jan 2027 for Skilled Workers (HC 791), other routes later. Old value 5",
-     "tier": "A"
+     "source": "davidsonmorris https://www.davidsonmorris.com/uk-earned-settlement-update-new-rules-from-january-2027/ (fetched 2026-12): indefinite leave to remain; Skilled Worker 10 years from 27 Jan 2027.",
+     "tier": "B"
     },
     "pr_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "davidsonmorris.com 'UK earned settlement update: new rules from January 2027' (read, 10 Dec 2026) and clydeco.com (Dec 2026, read): 10-year default from 27 Jan 2027 for Skilled Workers under HC 791, applications before that decided under old rules; other routes undated. Exceptions 5 (above GBP 50,271, some public service workers) and 3 (highest earners) per gov.uk 2 Nov 2026 news story. Old value 5",
+     "source": "davidsonmorris https://www.davidsonmorris.com/uk-earned-settlement-update-new-rules-from-january-2027/ (fetched 2026-12): 10-year default for Skilled Workers from 27 Jan 2027 (HC 791, laid 10 Dec 2026), was 5; 5 years stays for pay of at least GBP 50,271 and some public service and transitional groups. Other routes unchanged until later rules (Innovator Founder 3).",
      "tier": "B"
     },
     "religion_shares": {
@@ -17702,7 +17720,7 @@
       {
        "type": "job_seeker",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 1624,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -17711,7 +17729,7 @@
       {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 13843,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -17719,7 +17737,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "gov.uk salary review and davidsonmorris.com (search): Skilled Worker general GBP 41,700, reduced GBP 33,400 for ISL/new entrants (GBP 2,783 a month). Innovator Founder and High Potential Individual from general knowledge, funds not found. Absent: digital_nomad, retirement, passive_income, investor (closed). Rate: 1 GBP=1.27857 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Skilled Worker GBP 41,700, reduced GBP 33,400 a year (not for health or education), https://www.gov.uk/skilled-worker-visa/your-job (fetched 2026-12). Self-employed: Innovator Founder, endorsed business, no fixed investment, settlement after 3 years, https://www.gov.uk/innovator-founder-visa (fetched 2026-12). job_seeker: High Potential Individual, graduates of listed universities only, GBP 1,270 savings, no settlement, https://www.gov.uk/high-potential-individual-visa/how-much-it-costs (fetched 2026-12). Study: GBP 1,203 a month outside London for up to 9 months, https://www.gov.uk/student-visa/money (fetched 2026-12). Absent: digital_nomad, retirement, passive_income, investor (no such route open; from general knowledge, the investor visa closed in 2022). Rate: 1 GBP=1.27857 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -22475,8 +22493,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "CRO leaflet 17 and Companies Act s137 (search excerpts): no ownership limit, non-EEA director needs EEA resident director or EUR 25,000 bond",
-     "tier": "C"
+     "source": "Computershare https://www.computershare.com/ie/insights/entity-solutions/director-residency-and-non-resident-director-bond-ireland (fetched 2026-12): one EEA resident director or a EUR 25,000 bond; no local partner or owner required (no ownership limit, search excerpts).",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -22536,8 +22554,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "expatfocus.com Ireland citizenship excerpt: dual nationality permitted",
-     "tier": "C"
+     "source": "Wikipedia Irish nationality law https://en.wikipedia.org/wiki/Irish_nationality_law (fetched 2026-12): another nationality may be held.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -22548,8 +22566,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "McCann FitzGerald ICLG Real Estate 2025 (search excerpt): no direct legal restrictions on ownership by non-residents; globallawexperts.com agrees",
-     "tier": "C"
+     "source": "Taxes for Expats https://www.taxesforexpats.com/country-guides/ireland/buying-property-in-ireland.html (fetched 2026-12): no restriction by nationality, no permit.",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -22605,8 +22623,8 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "irishimmigration.ie 'Become an Irish citizen by naturalisation': 1825 days reckonable residence https://www.irishimmigration.ie/how-to-become-a-citizen/become-an-irish-citizen-by-naturalisation/",
-     "tier": "A"
+     "source": "Wikipedia Irish nationality law https://en.wikipedia.org/wiki/Irish_nationality_law (fetched 2026-12): 5 of the previous 9 years, the last year continuous; the official page agrees (1825 reckonable days, earlier research).",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 78.7,
@@ -22618,14 +22636,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Stamp 4 / Long Term Residence after 5 years, aaptaxlaw.com Stamp 4 page excerpt",
-     "tier": "C"
+     "source": "asylumineurope Ireland long-term residence https://asylumineurope.org/reports/country/republic-ireland/content-international-protection/status-and-residence/long-term-residence/ (fetched 2026-12): Stamp 4 long-term residency.",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Stamp 4 / Long Term Residence after 5 years, aaptaxlaw.com Stamp 4 page excerpt",
-     "tier": "C"
+     "source": "asylumineurope Ireland long-term residence https://asylumineurope.org/reports/country/republic-ireland/content-international-protection/status-and-residence/long-term-residence/ (fetched 2026-12): after at least 5 years on a work-based permission.",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -22656,6 +22674,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "work_permit",
+       "min_income_usd_month": 2912,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": 53450,
@@ -22674,9 +22701,18 @@
        "excluded_nationalities": []
       },
       {
+       "type": "retirement",
+       "min_income_usd_month": 4454,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 10690,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -22684,8 +22720,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "enterprise.gov.ie (search): General Employment Permit EUR 36,605 a year from 1 Mar 2026 (EUR 3,050 a month), Critical Skills EUR 40,904. irishimmigration.ie STEP page and guidelines (search): Start-up Entrepreneur Programme needs EUR 50,000 funding. irishimmigration.ie 'I want to retire to Ireland' (search): Stamp 0 individual income EUR 50,000 a year (EUR 4,167 a month) plus lump sum, no work, not reckonable for PR. Absent: investor (programme closed, not re-read), digital_nomad, job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
-     "tier": "C"
+     "source": "General Employment Permit EUR 36,605 a year from 1 Mar 2026; the second work entry is the EUR 32,691 rate for care and meat or horticulture workers only; MHC https://www.mhc.ie/latest/insights/minimum-annual-remuneration-thresholds-for-employment-permits (fetched 2026-12). STEP: EUR 50,000 funding, long-term residence after 5 years, https://www.roundfunded.com/en/visa/ireland (fetched 2026-12). Stamp 0 (retirees and independent means): EUR 50,000 a year each plus a lump sum, no work, Lewis Silkin https://www.lewissilkin.com/en/insights/2025/08/07/stamp-0irelands-visa-for-retirees-or-persons-of-independent-means (fetched 2026-12); it does not count to long-term residence (irishimmigration.ie, excerpt, fetch refused). Study: EUR 10,000 for a year (excerpts). Absent: digital_nomad, investor (programme closed), job_seeker (graduate permission only after Irish study). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -23927,8 +23963,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "stjornarradid.is non-resident investment act and hawksford (search excerpts): foreign ownership allowed except fishing, energy; founder residence rules conflict",
-     "tier": "C"
+     "source": "Hawksford https://www.hawksford.com/global-business-set-up/comparison-of-iceland-company-structures (fetched 2026-12): an ehf may be 100% foreign owned. Management is listed as EEA resident (the page is unclear for directors).",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -23988,7 +24024,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia Icelandic nationality law: multiple nationality allowed since 2003",
+     "source": "Wikipedia Icelandic nationality law https://en.wikipedia.org/wiki/Icelandic_nationality_law (fetched 2026-12): multiple nationality allowed since 2003.",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -24000,8 +24036,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "government.is 'Foreign nationals real property rights' (search excerpt): non-EEA need ministry permission",
-     "tier": "C"
+     "source": "VLO law firm https://vlolawfirm.com/guides/how-to-buy-real-estate-in-iceland-as-a-foreigner (fetched 2026-12): non-EEA buyers need Minister of Justice permission unless permanent residents for 5 years.",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -24057,7 +24093,7 @@
     "naturalization_years": {
      "value": 7,
      "date": "2026-12",
-     "source": "Wikipedia Icelandic nationality law (read 2026-12): more than 7 years, A2 Icelandic",
+     "source": "Wikipedia Icelandic nationality law https://en.wikipedia.org/wiki/Icelandic_nationality_law (fetched 2026-12): more than 7 years, A2 Icelandic.",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -24070,14 +24106,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "island.is Permanent residence permit page: 4 years continuous on a qualifying permit https://island.is/en/permanent-residence-permit",
-     "tier": "A"
+     "source": "Commoner Law https://commoner-law.com/en/iceland/immigration-pathways/permanent-residency (fetched 2026-12): permanent residence after 4 years; island.is (excerpt) agrees.",
+     "tier": "B"
     },
     "pr_years": {
      "value": 4,
      "date": "2026-12",
-     "source": "island.is Permanent residence permit page: 4 years continuous on a qualifying permit https://island.is/en/permanent-residence-permit",
-     "tier": "A"
+     "source": "Commoner Law https://commoner-law.com/en/iceland/immigration-pathways/permanent-residency (fetched 2026-12): at least 4 years on a qualifying permit. A government bill of 27 Oct 2026 would raise it to 6, not passed, no start date, eiglaw https://eiglaw.com/iceland-government-approves-major-residence-permit-bill/ (fetched 2026-12).",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -24126,8 +24162,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "island.is long-term visa for remote workers: ISK 1,000,000 a month (single), 90 to 180 days, no PR; specialist permit has no fixed salary (collective agreement applies). Absent: self_employed, retirement, passive_income, investor, job_seeker. Rate: 1 ISK=0.00786029 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
-     "tier": "A"
+     "source": "Remote worker long-term visa: ISK 1,000,000 a month single, up to 180 days, no permanent residence, IMI Daily https://www.imidaily.com/europe/iceland-digital-nomad-visa/ (fetched 2026-12). Work permits (specialist and shortage) have no fixed salary; they and study are from island.is excerpts (fetch refused). Absent: self_employed (only those exempt from a work permit may run a business), retirement, passive_income, investor (no such permit found), job_seeker (only after an Icelandic degree). Rate: 1 ISK=0.00786029 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -29033,8 +29069,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge. Two reads failed: a search for Liechtenstein GmbH foreign ownership returned only general investment guides (lexmundi, chambers), and llv.li had no company ownership page",
-     "tier": "C"
+     "source": "Chambers Doing Business 2026 Liechtenstein https://chambers.com/practice-guides/guides/doing-business-in-2026/liechtenstein/law-and-practice (fetched 2026-12): no general foreign investment screening; https://gpg-pdf.chambers.com/Doing-Business-In-2026/579/ (fetched 2026-12): without a licensed manager one board member must be a licensed fiduciary, lawyer or auditor.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -29080,7 +29116,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia Liechtenstein nationality law: renunciation required since 2008",
+     "source": "Wikipedia Liechtenstein nationality law https://en.wikipedia.org/wiki/Liechtenstein_nationality_law (fetched 2026-12): previous nationalities must be renounced since 2008.",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -29092,8 +29128,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "llv.li land transfer pages and globallawexperts.com (search): non-EEA and non-residents need government approval",
-     "tier": "C"
+     "source": "Chambers Doing Business 2026 Liechtenstein https://chambers.com/practice-guides/guides/doing-business-in-2026/liechtenstein/law-and-practice (fetched 2026-12): property transfers need approval and a legitimate interest.",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -29135,7 +29171,7 @@
     "naturalization_years": {
      "value": 30,
      "date": "2026-12",
-     "source": "Wikipedia Liechtenstein nationality law (read 2026-12): ordinary route 10 years but needs a municipal vote and is rarely granted; the facilitated route needs 30 years",
+     "source": "Wikipedia Liechtenstein nationality law https://en.wikipedia.org/wiki/Liechtenstein_nationality_law (fetched 2026-12): the ordinary route (10 years) needs a municipal vote and is highly unlikely to succeed; facilitated naturalisation needs 30 years.",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -29148,13 +29184,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Liechtenstein settlement permit C, 10 years assumed. Two reads failed: llv.li 'Residing in Liechtenstein' (read, lists permit types but not the C permit years) and the llv.li permanent residence page (404)",
+     "source": "VLO law firm FAQ https://vlolawfirm.com/faq/liechtenstein-immigration (fetched 2026-12): settlement permit C. Official llv.li pages fetched do not reach the rule.",
      "tier": "C"
     },
     "pr_years": {
-     "value": 10,
+     "value": 5,
      "date": "2026-12",
-     "source": "Liechtenstein settlement permit C, 10 years assumed. Two reads failed: llv.li 'Residing in Liechtenstein' (read, lists permit types but not the C permit years) and the llv.li permanent residence page (404)",
+     "source": "VLO law firm FAQ https://vlolawfirm.com/faq/liechtenstein-immigration (fetched 2026-12): C permit after 5 years of continuous lawful residence. Single commercial source (visaatlas excerpt agrees); it does not say it applies to non-EEA nationals. Was an assumed 10. llv.li permanent residence and residing pages fetched, rule not shown.",
      "tier": "C"
     },
     "religion_shares": {
@@ -29186,6 +29222,24 @@
        "excluded_nationalities": []
       },
       {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -29196,7 +29250,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "llv.li 'Residing in Liechtenstein' (search): permits for non-EEA are very restrictive, a cap of at least 16 non-employed permits a year. study: presumed (rule), no page read. Absent: all other types, no route found for non-EEA.",
+     "source": "llv.li residing page https://www.llv.li/en/national-administration/migration-and-passport-office/residing-in-liechtenstein (fetched 2026-12): B permits with and without gainful employment and short permits for study, quota based and very restrictive. Third-country nationals apply directly (no lottery) for residence without employment, with enough means and no work, no amount published (llv.li excerpt); stored as retirement and passive_income, whether it counts to the C permit was not confirmed. Absent: digital_nomad, self_employed, investor, job_seeker (no such route found).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -30420,8 +30474,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "guichet.public.lu SARL page (read via search): one shareholder allowed, no nationality limit on managers; non-EU manager needs a self-employed stay authorisation filed with the business permit",
-     "tier": "C"
+     "source": "VLO law firm https://vlolawfirm.com/long-tail-qa/luxembourg-foreigner-own-company (fetched 2026-12): 100% foreign ownership, no local partner; the business permit attaches to the manager.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -30481,8 +30535,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "guichet.public.lu / search excerpt: dual nationality allowed since 2009",
-     "tier": "C"
+     "source": "Expatica https://www.expatica.com/lu/moving/visas/dual-citizenship-luxembourg-2174520/ (fetched 2026-12): allowed since 2009.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -30493,8 +30547,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "globalpropertyguide.com and luxtoday.lu (search excerpts): no nationality restrictions",
-     "tier": "C"
+     "source": "Luxtoday https://luxtoday.lu/en/knowledge/how-to-buy-property-in-luxembourg-as-a-foreigner (fetched 2026-12): no nationality restrictions, no authorisation.",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -30565,7 +30619,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "guichet.public.lu naturalisation page: 5 years legal residence https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/apres-5-ans/citoyen-UE/naturalisation",
+     "source": "guichet.public.lu naturalisation page https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/apres-5-ans/citoyen-UE/naturalisation (fetched 2026-12): at least 5 years legal residence, the last year uninterrupted.",
      "tier": "A"
     },
     "political_stability_pct": {
@@ -30578,14 +30632,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "EU long-term residence after 5 years (European Commission page via search)",
-     "tier": "C"
+     "source": "European Commission EU immigration portal, employed worker Luxembourg https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-luxembourg_en (fetched 2026-12): long-term resident status after five years of uninterrupted legal residence.",
+     "tier": "A"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "European Commission long-term residents page (search excerpt)",
-     "tier": "C"
+     "source": "European Commission EU immigration portal, employed worker Luxembourg https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-luxembourg_en (fetched 2026-12): five years.",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -30644,7 +30698,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Arendt / Vialto (search): EU Blue Card EUR 65,652 a year from 3 Mar 2026; ordinary salaried permit has no stated floor so null. guichet.public.lu private reasons permit page (read): own resources assessed against the monthly social minimum wage for an unskilled worker, EUR 2,771.33 gross since 1 Jun 2026 (Pixie, FEDIL June 2026 parameters and PwC Luxembourg social parameters, via search); work only as ancillary with permit. imidaily.com: Luxembourg has no investor residence permit ('no investment requirement'), so investor is absent. Self-employed authorisation from guichet.public.lu SARL / business permit pages. Absent: digital_nomad, retirement (private reasons covers it), job_seeker (only after studies). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "guichet.public.lu private reasons page https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/raisons-privees/sejour-raisons-privees.html (fetched 2026-12): own resources measured against the unskilled minimum wage, but the self-sufficient case only counts work income from another EU/Schengen country or a pension from a Luxembourg or EU/Schengen social security body (a condition the engine cannot model; family-ties applicants use the lower REVIS amount). EUR 2,771.33 gross since 1 Jun 2026 is from FEDIL/PwC parameters (search excerpt). Work, self-employed and study permits carry no published floor (ordinary salaried). Absent: investor (abolished from 5 Dec 2026, law of 18 Nov 2026, IMI Daily and EMN excerpts), digital_nomad, retirement (private reasons covers it), job_seeker (only after studies). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -31648,8 +31702,8 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia Monegasque nationality law and immigrantinvest.com (search): prior nationality must be renounced, one source conflicts",
-     "tier": "C"
+     "source": "Wikipedia Monegasque nationality law https://en.wikipedia.org/wiki/Mon%C3%A9gasque_nationality_law (fetched 2026-12): naturalisation requires renouncing the foreign nationality.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -31660,8 +31714,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "expatica.com and wise.com Monaco buying guides (search): foreigners buy freely, no residency needed",
-     "tier": "C"
+     "source": "Expatica https://www.expatica.com/global/housing/buying/buying-property-in-monaco-2175031/ (fetched 2026-12): open to foreigners, no residency needed; some public housing reserved for nationals.",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -31715,8 +31769,8 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "monservicepublic.gouv.mc and Monegasque decree text (search): 10 years habitual residence after age 18; granted at the Prince's discretion, rarely",
-     "tier": "C"
+     "source": "Wikipedia Monegasque nationality law https://en.wikipedia.org/wiki/Mon%C3%A9gasque_nationality_law (fetched 2026-12): 10 continuous years from age 18, granted by the Prince, rarely.",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 87.6,
@@ -31728,14 +31782,14 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "Monaco cards are renewable (ordinary, privileged 10 years); a 'permanent residence' reading comes only from commercial guides. Two reads failed: globalcitizensolutions.com excerpt (unverified) and the monservicepublic.gouv.mc residence pages (not retrieved)",
-     "tier": "C"
+     "source": "monservicepublic.gouv.mc residence permit page https://monservicepublic.gouv.mc/en/themes/nationality-and-residency/residency/residents/the-residence-permit (fetched 2026-12): temporary (1 year), ordinary (3 years), privileged (10 years) cards; none is permanent.",
+     "tier": "A"
     },
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Monaco cards are renewable (ordinary, privileged 10 years); a 'permanent residence' reading comes only from commercial guides. Two reads failed: globalcitizensolutions.com excerpt (unverified) and the monservicepublic.gouv.mc residence pages (not retrieved)",
-     "tier": "C"
+     "source": "monservicepublic.gouv.mc residence permit page https://monservicepublic.gouv.mc/en/themes/nationality-and-residency/residency/residents/the-residence-permit (fetched 2026-12): no permanent status; the longest is the 10 year privileged card after 10 years.",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -31759,6 +31813,15 @@
        "type": "passive_income",
        "min_income_usd_month": null,
        "min_funds_usd": 534500,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -31793,7 +31856,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "expatica.com and montecarlo-realestate.com (search): EUR 500,000 bank deposit or proven income, plus housing; Absent: digital_nomad, retirement (covered by passive route), investor, job_seeker. study: presumed (rule), no page read. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Categories from https://monservicepublic.gouv.mc/en/themes/nationality-and-residency/residency/new-entrants/how-to-apply-for-a-residence-permit (fetched 2026-12): employee, self-employed or director, business creator, retired (proof of pension), supported person, others with a Monaco bank reference; no published amount, it depends on the bank. EUR 500,000 deposit is a commercial figure (expatica, montecarlo-realestate excerpts). Study: students give proof of status (same page). Absent: digital_nomad, investor, job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -37947,8 +38010,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "lawandmore.eu Dutch BV with foreign shareholders (search): no nationality or residence rule for BV shareholders",
-     "tier": "C"
+     "source": "Holdwise https://holdwise.nl/en/blog/dutch-bv-non-resident-owner (fetched 2026-12): no Dutch shareholder, director or partner needed.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -38130,6 +38193,15 @@
        "excluded_nationalities": []
       },
       {
+       "type": "work_permit",
+       "min_income_usd_month": 3337,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -38158,7 +38230,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IND via Deloitte NL (search): highly skilled migrant 2026 EUR 4,357 under 30, EUR 5,942 aged 30+, reduced EUR 3,122; EUR 4,357 used. Self-employed permit uses a points test, no money threshold found; start-up permit 1 year. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "IND required amounts https://ind.nl/en/required-amounts-income-requirements (fetched 2026-12): highly skilled migrant 2026 EUR 4,357 under 30, EUR 5,942 aged 30 and over; reduced EUR 3,122 only during the orientation year or within 3 years of graduating, a doctorate or a research permit (second entry, a condition the engine cannot model; age limit also not modelled). 2027 amounts not published on the page. Job seeker is the orientation year for recent graduates of Dutch or ranked universities. Self-employed uses a points test with no published money floor. Absent: investor (foreign investor scheme abolished April 2024, IND news, excerpt), digital_nomad, retirement, passive_income (no such permit found; US and Japanese treaty entrepreneurs are nationality specific). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -38240,8 +38312,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Deloitte / Legal 500 doing business in Norway (search): no shareholder residency or nationality rule, half the board must live in the EEA, Switzerland or UK",
-     "tier": "C"
+     "source": "Commenda https://www.commenda.io/norway/business-setup (fetched 2026-12): 100% foreign ownership. At least half the board must live in the EEA, Switzerland or UK (search excerpt), which a resident founder meets.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -38314,8 +38386,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "altinn.info concession page and globallawexperts.com (search): residential purchases open to foreigners, concession rules for some rural land apply to everyone",
-     "tier": "C"
+     "source": "VLO law firm https://vlolawfirm.com/insights/norway-real-estate-guide (fetched 2026-12): foreigners buy most property without approval; concession rules for farm and forest land.",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -38364,8 +38436,8 @@
     "naturalization_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "UDI citizenship pages (search): 8 of the past 11 years, 6 of 10 with sufficient income (change listed 5 Dec 2025)",
-     "tier": "C"
+     "source": "Wikipedia Norwegian nationality law https://en.wikipedia.org/wiki/Norwegian_nationality_law (fetched 2026-12): 8 of the previous 11 years.",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 84.5,
@@ -38377,14 +38449,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "UDI permanent residence pages (search): 3 years continuous residence for most work permits",
-     "tier": "C"
+     "source": "UDI https://www.udi.no/en/word-definitions/calculating-the-residence-period-for-permanent-residence-permits/ (fetched 2026-12): permanent residence after 3 years for work and most permits.",
+     "tier": "A"
     },
     "pr_years": {
      "value": 3,
      "date": "2026-12",
-     "source": "UDI 'The residence period for permanent residence permits' (search): 3 years, 5 for some groups",
-     "tier": "C"
+     "source": "UDI https://www.udi.no/en/word-definitions/calculating-the-residence-period-for-permanent-residence-permits/ (fetched 2026-12): three years (five for protection and humanitarian groups).",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -38407,7 +38479,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 4388,
+       "min_income_usd_month": 4580,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -38424,18 +38496,9 @@
        "excluded_nationalities": []
       },
       {
-       "type": "job_seeker",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 17167,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -38443,7 +38506,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "UDI 'New salary levels from 1 Sep 2025' via search: bachelor-level NOK 522,600 a year (NOK 43,550 a month); a revision from 1 May 2026 exists but the amount was not found. Skilled job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 NOK=0.100764 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "UDI pay and working conditions https://www.udi.no/en/word-definitions/pay-and-working-conditions-in-norway/ (fetched 2026-12): bachelor level NOK 545,400 a year (master 624,700), lower pay accepted if documented as normal. UDI study permit https://www.udi.no/en/want-to-apply/studies/studietillatelse/ (fetched 2026-12): NOK 170,368 for the academic year, study time does not count to permanent residence. Self-employed has no published money floor (UDI, search excerpt). Absent: job_seeker (UDI job seeker permit https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/ is only for people who studied or did research in Norway), digital_nomad, retirement, passive_income, investor. Rate: 1 NOK=0.100764 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -45049,8 +45112,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge. Two reads failed: business-sweden.com 'Starting a private limited liability company' PDF (unreadable) and a Deloitte / Business Sweden search (covers only managing director EEA residency and a Swedish representative)",
-     "tier": "C"
+     "source": "Commenda https://www.commenda.io/sweden/business-setup (fetched 2026-12): 100% foreign ownership; at least half the board must live in the EEA, which a resident founder meets.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -45111,8 +45174,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Migrationsverket 'What Swedish citizenship means' (search): Sweden allows dual and multiple citizenship",
-     "tier": "C"
+     "source": "Wikipedia Swedish nationality law https://en.wikipedia.org/wiki/Swedish_nationality_law (fetched 2026-12): permitted without restriction since 2001.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -45186,14 +45249,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Migrationsverket special requirements for permanent residence permits (search excerpt, 2026): employees can be granted a permanent permit after 4 years of the last 7; Fragomen (June 2026): most work permit holders still need 4. Note: the 12 Jul 2026 changes (migrationsverket.se news and sulf.se / ki.se) concern long-term resident status and protection grounds, not ordinary work permit holders",
-     "tier": "C"
+     "source": "Migrationsverket work permit extension https://www.migrationsverket.se/en/you-want-to-extend/work/employee-or-self-employed/employees.html (fetched 2026-12): permanent residence after at least four years on a work permit.",
+     "tier": "A"
     },
     "pr_years": {
      "value": 4,
      "date": "2026-12",
-     "source": "Same: 4 years with a work permit within the last 7 (Aliens Act ch. 5 s. 5); 3 for researchers, doctoral students and EU Blue Card. The 12 Jul 2026 change does not apply to ordinary work permit holders",
-     "tier": "C"
+     "source": "Migrationsverket work permit extension https://www.migrationsverket.se/en/you-want-to-extend/work/employee-or-self-employed/employees.html (fetched 2026-12): four years with a work permit, worked four of the last seven.",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -45225,7 +45288,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 18995,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -45234,7 +45297,7 @@
       {
        "type": "job_seeker",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 1235,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -45243,7 +45306,7 @@
       {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 10121,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -45251,7 +45314,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Migrationsverket 'New rules for work permits from 1 June 2026': salary at least 90% of median, SEK 34,470 a month. Business owner, highly qualified job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 SEK=0.0949758 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Work: at least SEK 34,470 a month, Migrationsverket salary requirements https://www.migrationsverket.se/en/word-explanations/salary-requirements-for-a-work-permit.html (fetched 2026-12). Migrationsverket self-employment https://www.migrationsverket.se/English/Private-individuals/Working-in-Sweden/Self-employment.html (fetched 2026-12): SEK 200,000 in the bank for the applicant. Migrationsverket look for work or start a business https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html (fetched 2026-12): advanced degree holders, SEK 13,000 for each month applied for (one month stored). Migrationsverket higher education https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education.html (fetched 2026-12): SEK 10,656 a month in 2026 (10 month academic year stored). Absent: digital_nomad, retirement, passive_income, investor (no such permit found). Rate: 1 SEK=0.0949758 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "A"
     },
     "sanctions_daily_life": {
