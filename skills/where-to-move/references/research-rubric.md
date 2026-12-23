@@ -21,7 +21,7 @@ For the maintainer. Every research batch and every deep dive uses these definiti
   - Monthly income is for a single applicant. Funds are one sum.
   - `min_age` is a whole number or null. `leads_to_pr` is true when time on this route counts toward permanent residence.
   - `excluded_nationalities` are ISO2 codes named on the official page.
-  - Every threshold on an entry must be met, so alternatives (income or savings) are separate entries.
+  - Every money threshold on an entry must be met, so alternatives (income or savings) are separate entries.
   - An unknown threshold is null, and then the fact's tier is C.
 - `foreign_property`: `free` means a foreigner can buy a home in their own name. `restricted` means some types or areas only, a permit, or only through a company or leasehold. `no` means not allowed.
 - `business_without_partner`: true (bool) when a foreigner can own 100% of an ordinary small business (a consultancy, a café) without a local partner or sponsor.

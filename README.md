@@ -30,9 +30,9 @@ Then ask something like "help me decide where to move". The ranking script needs
 
 ## Data
 
-- Full cached facts cover 8 countries for now (Portugal, Netherlands, Georgia, Japan, Uruguay, UAE, Malaysia, Morocco); every other country has its name, capital and visa data, and is listed as "not enough data yet". More countries are coming.
+- Cached facts cover all 199 countries. Some statistics are missing and many facts are estimates.
 - Each fact has its source, date and a tier: A official, B law firms and reputable news, C aggregators and estimates.
-- Sources and licenses: [`skills/where-to-move/data/SOURCES.md`](skills/where-to-move/data/SOURCES.md).
+- Sources, licenses, known gaps and limits: [`skills/where-to-move/data/SOURCES.md`](skills/where-to-move/data/SOURCES.md).
 
 ## License
 

@@ -115,6 +115,17 @@ class DocsTest(unittest.TestCase):
         self.assertNotIn("can list both", text)
         self.assertNotIn("Put the data year in the source", text)
 
+    def test_intake_asks_again_above_the_top_money_bands(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        for options, values in (
+            ("5,000 to 8,000 · 8,000 to 15,000 · 15,000 to 45,000 · Over 45,000",
+             "5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / null"),
+            ("250,000 to 500,000 · 500,000 to 1,000,000 · 1,000,000 to 3,000,000 · Over 3,000,000",
+             "250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / null"),
+        ):
+            self.assertIn(f"Options: {options}\n", text)
+            self.assertIn(f"Values: {values}.", text)
+
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
         self.assertIn("research-rubric.md", text)

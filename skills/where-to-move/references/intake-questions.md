@@ -45,9 +45,15 @@ Ask in this order. Each choice question lists its options in the `Options:` line
 - Savings you could put into the move (USD) → `savings_usd`, `savings_band_max`
   Options: Under 10,000 · 10,000 to 50,000 · 50,000 to 250,000 · Over 250,000
   Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / null.
+- Only after "Over 250,000": How much savings, more exactly? → `savings_usd`, `savings_band_max`
+  Options: 250,000 to 500,000 · 500,000 to 1,000,000 · 1,000,000 to 3,000,000 · Over 3,000,000
+  Values: 250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / null.
 - Monthly net income (USD; "other" for the exact figure) → `monthly_income_usd`, `income_band_max`
   Options: Under 1,500 · 1,500 to 3,000 · 3,000 to 5,000 · Over 5,000
   Values: 1000 / 1500, 1500 / 3000, 3000 / 5000, 5000 / null.
+- Only after "Over 5,000": What is your monthly net income, more exactly? → `monthly_income_usd`, `income_band_max`
+  Options: 5,000 to 8,000 · 8,000 to 15,000 · 15,000 to 45,000 · Over 45,000
+  Values: 5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / null.
 - Why do you want to move? (multiple) → `why_move`
   Options: Better climate · Cheaper living · Better infrastructure and services (power, water, internet) · Rule of law without corruption
   Values: `climate`, `cost`, `services`, `rule_of_law`. Other reasons are noted in `STATUS.md`, not here.

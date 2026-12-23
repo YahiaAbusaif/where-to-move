@@ -1,19 +1,52 @@
 # Sources
 
-Every source behind the cached data, with its license and date. Facts in `countries.json` name their own source, tier and date.
+Where the cached data comes from. Each fact in `countries.json` names its own source, date and tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. "Read" is the month the value was taken. "Data" is the year it describes.
 
 | Data | Source | License | Date |
 | :--- | :--- | :--- | :--- |
-| Visa levels by passport (`visa-matrix.csv`) | [imorte/passport-index-data](https://github.com/imorte/passport-index-data), the maintained successor of [ilyankou/passport-index-dataset](https://github.com/ilyankou/passport-index-dataset), file `passport-index-tidy-iso2.csv`, commit `842d43c` | MIT (`LICENSE-passport-index.txt`) | 2026-02 |
-| Country names, capitals and coordinates | [Wikidata](https://www.wikidata.org) (ISO 3166-1 alpha-2, capital, coordinates) | CC0 | 2026-12 |
-| Corruption Perceptions Index 2025 (`cpi`) | [Transparency International](https://www.transparency.org/en/cpi/2025) | CC BY-ND 4.0 (scores cited as facts) | 2026-02 |
-| Inflation, unemployment (`inflation_pct`, `unemployment_pct`) | World Bank WDI (FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS) | CC BY 4.0 | 2026-12 |
-| Political stability (`political_stability_pct`) | World Bank Worldwide Governance Indicators 2025, score 0 to 100 (GOV_WGI_PV_SC) | CC BY 4.0 | 2026-12 |
-| Homicide rate (`homicide_rate`) | UNODC, via [Our World in Data](https://ourworldindata.org/grapher/homicide-rate-unodc) | CC BY 4.0 | 2026-12 |
-| Exchange rates (`currency_change_5y_pct`) | IMF representative rates; National Bank of Georgia official rates; UK consular rates (Morocco cross rate) | public statistics | 2026-12 |
-| Tax revenue (`tax_revenue_pct_gdp`) | OECD Revenue Statistics 2026 country notes (Portugal, Netherlands); Heritage Foundation 2026 Index of Economic Freedom (others) | cited as facts | 2026-01 to 2026-12 |
-| Cost of living (`cost_single_usd`) | Numbeo city pages (single person without rent plus 1 bedroom outside centre), tier C | cited as facts | 2026-12 |
-| Religion shares | CIA World Factbook (public domain) and Pew Research estimates, rounded | public domain / cited | 2026-12 |
-| Residence, citizenship and route rules | Official immigration pages where read, otherwise law firm notes and guides (tier B or C, named per fact) | cited as facts | 2026-02 to 2026-12 |
-| Judgment facts (service indices, worship access, culture regions, job openness) | Estimates for the seed dataset, tier C, to be verified in deep dives | this repo (MIT) | 2026-12 |
-| Language families, branches and scripts (`languages.json`) | General linguistic classification, compiled for this repo | this repo (MIT) | 2026-12 |
+| Visa level by passport (`visa-matrix.csv`), tier C | [imorte/passport-index-data](https://github.com/imorte/passport-index-data), successor of [ilyankou/passport-index-dataset](https://github.com/ilyankou/passport-index-dataset), commit `842d43c` | MIT (`LICENSE-passport-index.txt`) | 2026-02 |
+| Country names, capitals, coordinates, ISO codes | [Wikidata](https://www.wikidata.org) | CC0 | read 2026-12 |
+| `cpi` | [Transparency International](https://www.transparency.org/en/cpi) Corruption Perceptions Index, via [Our World in Data](https://ourworldindata.org) | CC BY-ND 4.0, scores unchanged | data 2024 (BN 2020) |
+| `homicide_rate` | [UNODC](https://dataunodc.un.org), via [Our World in Data](https://ourworldindata.org) | CC BY 4.0 | data 1994 to 2025 |
+| `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `healthcare_index`, `schools_index`, `utilities_index`, `forests` | [World Bank indicators](https://data.worldbank.org) | CC BY 4.0 | data 2011 to 2025 |
+| `political_stability_pct`, `wgi_rule_of_law` | [World Bank Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | CC BY 4.0 | data 2025 |
+| `tax_revenue_pct_gdp`, 139 countries | [OECD Global Revenue Statistics](https://www.oecd.org/en/data/datasets/global-revenue-statistics-database.html) | CC BY 4.0 | data 2016 to 2025 |
+| `tax_revenue_pct_gdp`, other countries | [World Bank](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS); [IMF](https://www.imf.org) country reports (KW OM ME XK); Taiwan finance ministry, reported by Taipei Times (TW) | World Bank CC BY 4.0, others cited as facts | data 2016 to 2025 |
+| `cost_single_usd`, tier C | Model of this repo: a 2,500 USD US budget times the [World Bank](https://data.worldbank.org/indicator/PA.NUS.PRVT.PP) consumer price level. GDP price level for BG BI IR LR SY ZW. TW uses GDP figures from [Wikipedia](https://en.wikipedia.org/wiki/Economy_of_Taiwan) | CC BY 4.0 (World Bank), CC BY-SA 4.0 (Wikipedia) | data 2021 to 2025 |
+| Single gaps in the statistics above (AD KG LI MO TW XK) | National offices, central banks and others, named per fact | cited as facts | read 2026-12 |
+| `religious_restrictions`, `religion_shares` | [Pew Research Center](https://www.pewresearch.org); shares also from national censuses and, for AF and HT, CIA estimates. Many were written from memory and say so | cited as facts, CIA public domain | read 2026-12 |
+| `conflict_risk` | [UCDP](https://ucdp.uu.se) (often via Our World in Data), [ACLED](https://acleddata.com), CFR and news, named per fact; some from general knowledge | cited as facts | read 2026-12 |
+| `short_stay_zone` | [European Commission](https://home-affairs.ec.europa.eu) Schengen pages; CA-4 agreement as described on Wikipedia | cited as facts | read 2026-12 |
+| Residence, permanent residence, citizenship, property and business rules | Official pages, law firms, Visa Atlas, news and guides, named per fact | cited as facts | read 2026-12 |
+| Many of the rules above, `conflict_risk` entries and others | [Wikipedia](https://www.wikipedia.org), named per fact | CC BY-SA 4.0 | read 2026-12 |
+| `climate`, `coast`, `mountains` | General knowledge of geography and the Koeppen climate classes, no page read (one climate fact cites Wikipedia) | this repo (MIT) | written 2026-12 |
+| `culture_regions`, `languages`, `worship_access`, `transport_index`, `foreign_job_openness`, and most of `collapsed_services` and `sanctions_daily_life` | General knowledge, no page read. The rest of the last two name news and other pages | this repo (MIT) | written 2026-12 |
+| Language families, branches and scripts (`languages.json`) | Compiled from general knowledge, following [Glottolog](https://glottolog.org) families, not checked entry by entry | Glottolog CC BY 4.0 | written 2026-12 |
+
+## Known gaps
+
+Statistics still missing, by two letter country code. Every other kind of fact has an entry for all 199 countries, though some say unknown and many do not come from a page.
+
+- `cpi`: AD AG BZ FM KI KN LI MC MH MO NR PS PW SM TO TV VA WS
+- `homicide_rate`: BF BJ CD CF CG CI DJ GA GM GN GQ KM KP LA LY MG ML NR SD SN SO TD TG TW
+- `inflation_pct`: CU ER KP MC MH SO TM VA
+- `unemployment_pct`: AG DM FM GD KI KN LI MC MH NR PW SC SM TV VA
+- `currency_change_5y_pct`: CU KP PS TM VA
+- `political_stability_pct`: TW VA
+- `wgi_rule_of_law`: TW VA
+- `tax_revenue_pct_gdp`: BJ BN DJ DM DZ ER HT IR KM KP LY MC PS QA SS ST SY TM TV VA VE YE
+- `cost_single_usd`: AF CU GN KP LI MC MM PS SO TM VA VE YE
+- `healthcare_index`: HK LI MO TW VA XK
+- `schools_index`: AD BB BO BS BZ CU CV DJ ER GQ GW KP LI LY MC MV NR SM SO SR ST SY TM TW VA VE
+- `utilities_index`: TW VA XK
+- `forests`: HK VA XK
+
+## Limits
+
+- Tax mixes measures. OECD figures are total tax with social contributions. World Bank figures (33 countries) are central government tax without them, so those countries look lower taxed. OM also leaves out oil and gas taxes.
+- `healthcare_index` measures how much of the population essential services cover, not whether care is free.
+- `cost_single_usd` is a model from price levels, not a survey. Seven countries (BG BI IR LR SY TW ZW) use the GDP price level instead. SY and ZW describe 2021.
+- `currency_change_5y_pct` is corrected for changes of currency.
+- Some statistics are years old. The ranking flags any that are more than 5 years old.
+- Tier C legal facts rest on excerpts, single commercial pages or unknown amounts. Check them live before relying on them.
+- "General knowledge" facts were not checked against a source, even where marked tier B.
