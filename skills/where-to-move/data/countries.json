@@ -2544,8 +2544,8 @@
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "expatica.com Austria settlement permit page and migration.gv.at (read 2026-12)",
-     "tier": "B"
+     "source": "expatica.com Austria settlement permit page (search excerpt) and migration.gv.at",
+     "tier": "C"
     },
     "religion_shares": {
      "value": {
@@ -5164,8 +5164,8 @@
     "pr_years": {
      "value": null,
      "date": "2026-12",
-     "source": "Search summaries of NPRA golden residency coverage, Gulf News and Global Citizen Solutions (read 2026-12): the Golden Residency is a 10-year renewable visa and not a path to nationality; no indefinite permit for ordinary residents",
-     "tier": "C"
+     "source": "Null because pr_path is false. commoner-law.com 'Golden Residency Visa in Bahrain (2026 Legal Guide)' (fetched 2026-12): 10-year renewable visa under Resolution 3/2022, 'residency, not citizenship'; Gulf News 2025-11 (fetched) calls it 'lifetime residency' without renewal terms. The visa is tied to property, salary or pension categories. Search summaries of NPRA golden residency coverage and Global Citizen Solutions agree there is no indefinite permit for ordinary residents",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -16181,8 +16181,8 @@
     "pr_years": {
      "value": 6,
      "date": "2026-12",
-     "source": "valtioneuvosto.fi / migri.fi, in force 8 Jan 2026: 6 years continuous residence plus Finnish or Swedish and 2 years of work; 4 years if income above EUR 40,000",
-     "tier": "A"
+     "source": "valtioneuvosto.fi / migri.fi (search excerpt), in force 8 Jan 2026: 6 years continuous residence plus Finnish or Swedish and 2 years of work; 4 years if income above EUR 40,000",
+     "tier": "C"
     },
     "religion_shares": {
      "value": {
@@ -17036,8 +17036,8 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "EU long-term resident after 5 years (European Commission page); carte de résident, service-public.gouv.fr",
-     "tier": "B"
+     "source": "EU long-term resident after 5 years (European Commission page, no read recorded); carte de résident, service-public.gouv.fr (search excerpt)",
+     "tier": "C"
     },
     "pr_years": {
      "value": 5,
@@ -51236,8 +51236,8 @@
     "pr_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "Search summaries of invest.gov.tr residence permit guide, IMI Daily and legit.ng (read 2026-12): long-term residence permit under Law 6458 arts 42 to 45 after 8 years of uninterrupted residence, indefinite validity, no social aid in the last 3 years, student years count half. The goc.gov.tr page returned HTTP 500",
-     "tier": "C"
+     "source": "invest.gov.tr 'Obtaining a residence permit' (fetched 2026-12, official): long-term residence permit after 8 years of continuous residence, 'issued indefinitely, no extension application required', no social aid in last 3 years. Search summaries of IMI Daily and legit.ng place it under Law 6458 arts 42 to 45 and add that student years count half. The goc.gov.tr page returned HTTP 500",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
