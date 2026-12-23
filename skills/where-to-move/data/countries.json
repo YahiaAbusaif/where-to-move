@@ -494,7 +494,7 @@
       },
       {
        "type": "self_employed",
-       "min_income_usd_month": 8169,
+       "min_income_usd_month": null,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -513,7 +513,7 @@
       {
        "type": "retirement",
        "min_income_usd_month": null,
-       "min_funds_usd": 272300,
+       "min_funds_usd": 272294,
        "min_investment_usd": null,
        "min_age": 55,
        "leads_to_pr": false,
@@ -523,7 +523,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 108900,
+       "min_investment_usd": 108918,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -557,8 +557,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "dubai.ae 'Virtual work residence visa' page (official, fetched 2026-12) and u.ae Dubai virtual working programme (search summary): remote worker income at least USD 3,500 a month, 1 year, renewable, no PR. Rate: 1 USD=AED 3.6725 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: u.ae Golden visa page (updated 2026-07-28, read 2026-12) AED 2,000,000, 10 years; Gulf News (2026-04-29, read 2026-12) and search summaries of Khaleej Times and Gulf Today (2026): Dubai's 2-year property investor visa has no minimum for a sole owner (the AED 750,000 floor was removed) and needs a share of AED 400,000 for each joint owner; the published AED 400,000 share is stored as the lowest investor figure (USD 108,900). It is a property owner's visa, not a passive income visa, so it is stored under investor. retirement (age 55 and, per u.ae, at least 15 years of work, which the data cannot hold): u.ae 'Residence visa for the retired' (fetched 2026-12) annual income AED 180,000 (AED 240,000 when applying from Dubai), or property of AED 1,000,000 plus savings of AED 1,000,000; added.gov.ae retirement visa page (read 2026-12, Abu Dhabi) 5 years, AED 1,000,000 in property, investment or deposit. The two are alternatives, so stored as two entries: income AED 15,000 a month (USD 4,084) and funds AED 1,000,000 (USD 272,300). self_employed: added.gov.ae Green visa for freelancers (fetched 2026-12): MOHRE freelance work permit, bachelor's degree or specialised diploma, self-employment income of AED 360,000 in each of the previous two years (AED 30,000 a month, USD 8,169) or proof of financial solvency for the whole stay (no amount given), 5 years. job_seeker: job exploration permit for skilled applicants; work_permit (employer sponsored) and student visa exist, amounts not read. passive_income: no visa for passive income below retirement age was found. No route leads to PR because PR does not exist",
-     "tier": "B"
+     "source": "dubai.ae 'Virtual work residence visa' page (official, fetched 2026-12) and u.ae Dubai virtual working programme (search summary): remote worker income at least USD 3,500 a month, 1 year, renewable, no PR. Rate: 1 USD=AED 3.6725 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: u.ae Golden visa page (updated 2026-07-28, read 2026-12) AED 2,000,000, 10 years; Gulf News (2026-04-29, read 2026-12) and search summaries of Khaleej Times and Gulf Today (2026): Dubai's 2-year property investor visa has no minimum for a sole owner (the AED 750,000 floor was removed) and needs a share of AED 400,000 for each joint owner; the published AED 400,000 share is stored as the lowest investor figure (USD 108,918). It is a property owner's visa, not a passive income visa, so it is stored under investor. retirement (age 55 and, per u.ae, at least 15 years of work, which the data cannot hold): u.ae 'Residence visa for the retired' (fetched 2026-12) annual income AED 180,000 (AED 240,000 when applying from Dubai), or property of AED 1,000,000 plus savings of AED 1,000,000; added.gov.ae retirement visa page (read 2026-12, Abu Dhabi) 5 years, AED 1,000,000 in property, investment or deposit. The two are alternatives, so stored as two entries: income AED 15,000 a month (USD 4,084) and funds AED 1,000,000 (USD 272,294). self_employed: added.gov.ae Green visa for freelancers (fetched 2026-12): MOHRE freelance work permit, bachelor's degree or specialised diploma, self-employment income of AED 360,000 in each of the previous two years (AED 30,000 a month, USD 8,169) OR proof of financial solvency for the whole stay (no amount given), 5 years. Two ways in (the Green Visa income, or solvency), and the second has no published amount, so self_employed income is null, tier C. Free zone freelance permits with a residence visa are reported to set no minimum (middleeastbriefing.com, not fetched). job_seeker: job exploration permit for skilled applicants; work_permit (employer sponsored) and student visa exist, amounts not read. passive_income: no visa for passive income below retirement age was found. No route leads to PR because PR does not exist",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -21150,7 +21150,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 3829000,
+       "min_investment_usd": 3829412,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -21166,7 +21166,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "ImmD GEP page, TTPS page and New CIES FAQ (official, all fetched 2026-12); rate 7.8341 HKD per USD (x-rates 2026-12-22). work_permit: General Employment Policy, job offer, no quota, 36 months initial stay, counts toward the 7 years. self_employed: ImmD 'Investment as entrepreneurs' https://www.immd.gov.hk/eng/services/visas/investment.html (official, fetched 2026-12): business plan, usually a first degree, a local sponsor, discretionary, no minimum amount (the investment only has to support the business), up to 36 months, counts toward right of abode; not open to mainland Chinese or nationals of Afghanistan, Cuba and North Korea. (Top Talent Pass Category A, HK$2.5 million annual income, is a high earner talent pass and is not stored.) job_seeker: TTPS Categories B and C, degree from an eligible top university (B plus 3 years of experience, C graduates within 5 years, quota), no job offer, 24 months, stay can be extended and counts toward the 7 years (TTPS entrants may apply for right of abode after 7 years, page says). investor: New CIES, HK$30 million net assets for 6 months and HK$30 million in permissible assets = USD 3,829,000, 24 months then 3-year extensions; the FAQ says meeting the financial requirement for 7 years does not itself give permanent residence, so leads_to_pr False. Absent: retirement, passive_income, digital_nomad (no such scheme on the ImmD pages). study: presumed (rule), no page read. Tier C: the entrepreneur entry has no published amount",
+     "source": "ImmD GEP page, TTPS page and New CIES FAQ (official, all fetched 2026-12); rate 7.8341 HKD per USD (x-rates 2026-12-22). work_permit: General Employment Policy, job offer, no quota, 36 months initial stay, counts toward the 7 years. self_employed: ImmD 'Investment as entrepreneurs' https://www.immd.gov.hk/eng/services/visas/investment.html (official, fetched 2026-12): business plan, usually a first degree, a local sponsor, discretionary, no minimum amount (the investment only has to support the business), up to 36 months, counts toward right of abode; not open to mainland Chinese or nationals of Afghanistan, Cuba and North Korea. (Top Talent Pass Category A, HK$2.5 million annual income, is a high earner talent pass and is not stored.) job_seeker: TTPS Categories B and C, degree from an eligible top university (B plus 3 years of experience, C graduates within 5 years, quota), no job offer, 24 months, stay can be extended and counts toward the 7 years (TTPS entrants may apply for right of abode after 7 years, page says). investor: New CIES, HK$30 million net assets for 6 months and HK$30 million in permissible assets = USD 3,829,412, 24 months then 3-year extensions; the FAQ says meeting the financial requirement for 7 years does not itself give permanent residence, so leads_to_pr False. Absent: retirement, passive_income, digital_nomad (no such scheme on the ImmD pages). study: presumed (rule), no page read. Tier C: the entrepreneur entry has no published amount",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -35054,7 +35054,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 1859000,
+       "min_investment_usd": 1858955,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -35079,7 +35079,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IPIM 'Assessment criteria for temporary residency, major investment' https://www.ipim.gov.mo (official, fetched 2026-12) and Wikipedia 'Immigration to Macau' (fetched 2026-12); MOP pegged to HKD, about 8.07 MOP per USD (1.03 x 7.8341 HKD per USD, x-rates 2026-12-22). investor: major investment project, MOP 15,000,000 or above = USD 1,859,000, assessed on industry fit, technology, local jobs, 18 months renewable, 7 years to PR. work_permit: technical personnel and management talent category (Wikipedia, requirements not given), 3 years renewable, counts toward 7 years. The real estate route was discontinued in 2007 (Wikipedia). Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (none on the pages read). study: presumed (rule), no page read.",
+     "source": "IPIM 'Assessment criteria for temporary residency, major investment' https://www.ipim.gov.mo (official, fetched 2026-12) and Wikipedia 'Immigration to Macau' (fetched 2026-12); MOP pegged to HKD, about 8.07 MOP per USD (1.03 x 7.8341 HKD per USD, x-rates 2026-12-22). investor: major investment project, MOP 15,000,000 or above = USD 1,858,955, assessed on industry fit, technology, local jobs, 18 months renewable, 7 years to PR. work_permit: technical personnel and management talent category (Wikipedia, requirements not given), 3 years renewable, counts toward 7 years. The real estate route was discontinued in 2007 (Wikipedia). Absent: digital_nomad, retirement, passive_income, self_employed, job_seeker (none on the pages read). study: presumed (rule), no page read.",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -37127,7 +37127,7 @@
       {
        "type": "retirement",
        "min_income_usd_month": null,
-       "min_funds_usd": 32000,
+       "min_funds_usd": 151746,
        "min_investment_usd": null,
        "min_age": 50,
        "leads_to_pr": false,
@@ -37136,7 +37136,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 65000,
+       "min_funds_usd": 184746,
        "min_investment_usd": null,
        "min_age": 21,
        "leads_to_pr": false,
@@ -37154,7 +37154,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": 9580,
-       "min_funds_usd": 239493,
+       "min_funds_usd": 287391,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -37180,7 +37180,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 1 EUR=MYR 4.4636=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds 32,000 age 50 and passive_income funds 65,000 age 21 (SEZ tiers). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC paused new applications for November 2026 and search summaries of law firm alerts say they resumed on 2026-12-01 under the new thresholds. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,746 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,493, income RM 40,000 a month = USD 9,580 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,899), up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
+     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 1 EUR=MYR 4.4636=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. Stored: retirement funds = USD 32,000 deposit plus the RM 500,000 home (USD 119,746) = USD 151,746, age 50, and passive_income funds = USD 65,000 deposit plus the same home = USD 184,746, age 21 (SEZ tiers, the cheapest; a home purchase is compulsory). The dearer Silver, Gold and Platinum tiers are not stored as entries because their home price floors were not read from a page. digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC paused new applications for November 2026 and search summaries of law firm alerts say they resumed on 2026-12-01 under the new thresholds. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,746 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,493, income RM 40,000 a month = USD 9,580 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,899), compulsory, so stored funds = deposit plus fee RM 1,200,000 = USD 287,391, up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -41436,13 +41436,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Fetches of immigration.gov.ph (404), Wikipedia 'Visa policy of the Philippines' and 'Immigration to the Philippines' (no 13(a) detail) gave no conditions. Wikipedia 'Immigration to the Philippines' (fetched 2026-12) only says Section 13 immigrant visas are for people who wish to become permanent residents. The 13(a) spouse visa starts with a one-year probationary period and quota visas are limited to 50 a year per nationality (general knowledge, to verify). PRA 'SRRV' page (fetched 2026-12) lists permanent residency as a benefit, but the SRRV needs the deposit kept, so it is not counted. Tier C",
+     "source": "Tier C. No ordinary wait applies: the 13(a) one year is a marriage probation, and the only other permanent route found is the quota immigrant visa, capped at 50 a year per nationality (general knowledge, to verify). pr_years null so a near closed door is not scored as a fast one. immigration.gov.ph (404) and two Wikipedia pages gave no conditions. pr_path true on the quota visa",
      "tier": "C"
     },
     "pr_years": {
-     "value": 1,
+     "value": null,
      "date": "2026-12",
-     "source": "Fetches of immigration.gov.ph (404), Wikipedia 'Visa policy of the Philippines' and 'Immigration to the Philippines' (no 13(a) detail) gave no conditions. Wikipedia 'Immigration to the Philippines' (fetched 2026-12) only says Section 13 immigrant visas are for people who wish to become permanent residents. The 13(a) spouse visa starts with a one-year probationary period and quota visas are limited to 50 a year per nationality (general knowledge, to verify). PRA 'SRRV' page (fetched 2026-12) lists permanent residency as a benefit, but the SRRV needs the deposit kept, so it is not counted. Tier C",
+     "source": "Tier C. No ordinary wait applies: the 13(a) one year is a marriage probation, and the only other permanent route found is the quota immigrant visa, capped at 50 a year per nationality (general knowledge, to verify). pr_years null so a near closed door is not scored as a fast one. immigration.gov.ph (404) and two Wikipedia pages gave no conditions",
      "tier": "C"
     },
     "religion_shares": {
@@ -43464,7 +43464,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 200500,
+       "min_investment_usd": 200549,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -43498,7 +43498,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Wego, Qatar Living and Fragomen (2026-02-05) (all fetched 2026-12) and a Business Today (2026-02-05) search summary: property residence from QAR 730,000 (USD 200,500 at 3.64), renewable temporary permit, owner must spend 90 days a year in Qatar; QAR 3.65 million gives PR-type privileges; one report says the PR card route needs about USD 1 million in property plus Arabic. Fragomen 'Qatar long-term residence permit for executives and entrepreneurs' (fetched 2026-12): 10-year residence permits (announced 2026-02), not PR. Executives need a Qatar employment contract (salary QAR 50,000 or 80,000 a month) and existing residency; entrepreneurs need nomination by an approved Qatar business incubator and a bank balance of QAR 36,500 kept for 3 months (USD 10,027 at 3.64), stored as self_employed. PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), freelance visa (none; only the incubator-backed entrepreneur permit), job seeker (none found). Rate 1 USD=QAR 3.64 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). work_permit leads_to_pr False to match pr_path (the PR card can be revoked if income is lost)",
+     "source": "Wego, Qatar Living and Fragomen (2026-02-05) (all fetched 2026-12) and a Business Today (2026-02-05) search summary: property residence from QAR 730,000 (USD 200,549 at 3.64), renewable temporary permit, owner must spend 90 days a year in Qatar; QAR 3.65 million gives PR-type privileges; one report says the PR card route needs about USD 1 million in property plus Arabic. Fragomen 'Qatar long-term residence permit for executives and entrepreneurs' (fetched 2026-12): 10-year residence permits (announced 2026-02), not PR. Executives need a Qatar employment contract (salary QAR 50,000 or 80,000 a month) and existing residency; entrepreneurs need nomination by an approved Qatar business incubator and a bank balance of QAR 36,500 kept for 3 months (USD 10,027 at 3.64), stored as self_employed. PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), freelance visa (none; only the incubator-backed entrepreneur permit), job seeker (none found). Rate 1 USD=QAR 3.64 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). work_permit leads_to_pr False to match pr_path (the PR card can be revoked if income is lost)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -44916,7 +44916,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 1066700,
+       "min_investment_usd": 1066667,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -44925,7 +44925,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 1866700,
+       "min_investment_usd": 1866667,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -44933,7 +44933,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 106700,
+       "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -44942,7 +44942,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 26700,
+       "min_funds_usd": 26667,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -44951,7 +44951,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 213300,
+       "min_funds_usd": 213333,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -44977,8 +44977,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "Centuro Global 'Saudi Premium Residency' https://www.centuroglobal.com/article/saudi-premium-residency/ (fetched 2026-12); rate 1 USD=SAR 3.75 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: Real Estate Owner needs a residential property of at least SAR 4,000,000 (USD 1,066,700), tied to the property, not PR; Investor residency needs SAR 7,000,000 (USD 1,866,700) of capital and 10 jobs within two years and is direct permanent residency (Entrepreneur category 2: SAR 15,000,000, permanent). self_employed: Entrepreneur category 1, licence, at least SAR 400,000 (USD 106,700) invested by an accredited entity, a recommendation letter and 20% ownership, 5 years renewable once, not PR. passive_income: Limited Duration SAR 100,000 a year (USD 26,700) renewable, or Unlimited Duration SAR 800,000 once (USD 213,300) permanent; both ask proof of financial capability (no amount) and are open to any foreigner, so they are the only routes for a person living on their own means. work_permit: employer sponsored work visas; Special Talent residency (salary from SAR 14,000 a month with other conditions) allows permanent residency after 30 months. study: visas exist, amounts not read. All products carry a SAR 4,000 fee except Limited and Unlimited. Absent: digital_nomad, retirement, job_seeker (none found on the page)",
-     "tier": "B"
+     "source": "Centuro Global 'Saudi Premium Residency' https://www.centuroglobal.com/article/saudi-premium-residency/ (fetched 2026-12); rate 1 USD=SAR 3.75 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: Real Estate Owner needs a residential property of at least SAR 4,000,000 (USD 1,066,667), tied to the property, not PR; Investor residency needs SAR 7,000,000 (USD 1,866,667) of capital and 10 jobs within two years and is direct permanent residency (Entrepreneur category 2: SAR 15,000,000, permanent). self_employed: Entrepreneur category 1, licence, at least SAR 400,000 (USD 106,667) invested in the business by an accredited entity, a recommendation letter and 20% ownership, 5 years renewable once, not PR. That money is outside funding and not the applicant's own, so no threshold is stored (tier C): the condition is accredited funding plus a recommendation. passive_income: Limited Duration, a fee of SAR 100,000 a year (USD 26,667), renewable, or Unlimited Duration, a one-time fee of SAR 800,000 (USD 213,333), permanent; the stored funds are these fees; both ask proof of financial capability (no amount) and are open to any foreigner, so they are the only routes for a person living on their own means. work_permit: employer sponsored work visas; Special Talent residency (salary from SAR 14,000 a month with other conditions) allows permanent residency after 30 months. study: visas exist, amounts not read. All products carry a SAR 4,000 fee except Limited and Unlimited. Absent: digital_nomad, retirement, job_seeker (none found on the page)",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -46380,7 +46380,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 76857,
+       "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -46406,8 +46406,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1 EUR=SGD 1.3909=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,304, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR; EDB 'Changes to Global Investor Programme' (official, fetched 2026-12, from 2023-03-15): Option A at least S$10 million invested in a Singapore business (USD 7,685,671), Option B S$25 million in a select fund, needs a business track record. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,857) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; the funding option is the only published amount, so S$100,000 (USD 76,857, raised from investors, not own savings) is stored. The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found). Tier B",
-     "tier": "B"
+     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1 EUR=SGD 1.3909=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,304, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR; EDB 'Changes to Global Investor Programme' (official, fetched 2026-12, from 2023-03-15): Option A at least S$10 million invested in a Singapore business (USD 7,685,671), Option B S$25 million in a select fund, needs a business track record. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,857) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; the S$100,000 is money raised from investors, not the applicant's own, so no threshold is stored (tier C): the condition is outside funding, an incubator or one of the other endorsements. The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found). Tier B",
+     "tier": "C"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -50794,13 +50794,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "ECOI and consular.tj search excerpts (not fetched) describe a permanent residence status of a foreigner under a 1999 decree; old.consular.tj citizenship page fetch failed (timeout) and the Rivermate page (fetched 2026-12) does not cover permanent residence. Years unknown, 5 assumed from the long-term legal residence of 5 years mentioned in the excerpt",
+     "source": "ECOI and consular.tj search excerpts (not fetched) describe a permanent residence status of a foreigner under a 1999 decree; old.consular.tj citizenship page fetch failed (timeout) and the Rivermate page (fetched 2026-12) does not cover permanent residence. Years unknown (see pr_years). Rests on search excerpts only",
      "tier": "C"
     },
     "pr_years": {
-     "value": 5,
+     "value": null,
      "date": "2026-12",
-     "source": "ECOI and consular.tj search excerpts (not fetched) describe a permanent residence status of a foreigner under a 1999 decree; old.consular.tj citizenship page fetch failed (timeout) and the Rivermate page (fetched 2026-12) does not cover permanent residence. Years unknown, 5 assumed from the long-term legal residence of 5 years mentioned in the excerpt",
+     "source": "ECOI and consular.tj search excerpts (not fetched) describe a permanent residence status of a foreigner under a 1999 decree; old.consular.tj citizenship page fetch failed (timeout) and the Rivermate page (fetched 2026-12) does not cover permanent residence. Years unknown, no page states them, so null",
      "tier": "C"
     },
     "religion_shares": {
