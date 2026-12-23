@@ -6,7 +6,7 @@ import unittest
 
 from tests import helpers
 from tools import common
-from wtm import data
+from wtm import data, knockouts
 
 SOURCES = helpers.SKILL_DIR / "data" / "SOURCES.md"
 SKILL = helpers.SKILL_DIR / "SKILL.md"
@@ -35,15 +35,34 @@ class RealDataTest(unittest.TestCase):
     def test_no_numbeo_or_heritage_sources(self):
         bad = [f"{code}.{key}" for code, c in self.countries.items()
                for key, record in c.get("facts", {}).items()
-               if re.search("numbeo|heritage (foundation|index)|index of economic freedom",
+               if re.search(r"numbeo|heritage (foundation|index)|heritage\.org|index of economic freedom",
                             record["source"], re.I)]
         self.assertEqual(bad, [])
 
     def test_sources_md_names_every_source(self):
-        text = SOURCES.read_text(encoding="utf-8")
+        rows = "\n".join(line for line in SOURCES.read_text(encoding="utf-8").splitlines()
+                         if line.startswith("|"))
         for name in ("World Bank", "Our World in Data", "UNODC", "Transparency International",
-                     "OECD", "Wikidata", "Glottolog", "Pew"):
-            self.assertIn(name, text)
+                     "OECD", "Wikidata", "Glottolog", "Pew", "Wikipedia", "UCDP",
+                     "European Commission", "Visa Atlas"):
+            self.assertIn(name, rows)
+
+    def test_top_money_bands_keep_every_route(self):
+        text = (helpers.SKILL_DIR / "references" / "intake-questions.md").read_text(encoding="utf-8")
+        routes = [r for c in self.countries.values() for r in data.fact(c, "residence_routes")]
+        kuwait = [r for r in data.fact(self.countries["KW"], "residence_routes")
+                  if r["type"] == "investor"][0]
+        for floor, key, thresholds in (
+            (3000000, "savings", ("min_funds_usd", "min_investment_usd")),
+            (45000, "income", ("min_income_usd_month",)),
+        ):
+            ceiling = int(re.search(rf"\b{floor} / (\d+)\.", text).group(1))
+            self.assertGreater(ceiling, max(r[k] or 0 for r in routes for k in thresholds))
+            if key == "savings":
+                self.assertGreater(kuwait["min_investment_usd"], floor)
+                answers = {"nationalities": ["BR"], "income_source": "remote_job",
+                           "savings_usd": floor, "savings_band_max": ceiling}
+                self.assertEqual(knockouts._route_result(kuwait, answers), "near")
 
     def test_version_is_0_2_0(self):
         with open(MANIFESTS / "plugin.json", encoding="utf-8") as f:

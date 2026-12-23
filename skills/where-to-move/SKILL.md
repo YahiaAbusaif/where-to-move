@@ -92,7 +92,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 
 ## Data
 
-`data/countries.json` holds cached facts (value, date, source, tier). `data/visa-matrix.csv` is the passport visa table, tier C, dated in `data/visa-matrix.meta.json`. Countries with no facts yet are listed in `ranking.md` under "Not enough data yet"; say so if the person asks about one. They cannot be ranked. Never write facts into the skill's `data/` folder from a conversation. To consider such a country, give it a deep dive and compare it by hand with the ranked ones, marked as outside the ranking. Maintainers: `references/maintaining-data.md`.
+`data/countries.json` holds cached facts (value, date, source, tier). `data/visa-matrix.csv` is the passport visa table, tier C, dated in `data/visa-matrix.meta.json`. Every country has facts, with some gaps (`data/SOURCES.md`); a category with no data scores 5 and is flagged `missing:<category>`. Never write facts into the skill's `data/` folder from a conversation. Maintainers: `references/maintaining-data.md`.
 
 ## Common mistakes
 

@@ -44,21 +44,23 @@ Ask in this order. Each choice question lists its options in the `Options:` line
   Values: the band's ceiling: 1000, 2000, 3500, 6000.
 - Savings you could put into the move (USD) → `savings_usd`, `savings_band_max`
   Options: Under 10,000 · 10,000 to 50,000 · 50,000 to 250,000 · Over 250,000
-  Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / null.
+  Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / 1000000000.
 - Only after "Over 250,000": How much savings, more exactly? → `savings_usd`, `savings_band_max`
   Options: 250,000 to 500,000 · 500,000 to 1,000,000 · 1,000,000 to 3,000,000 · Over 3,000,000
-  Values: 250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / null.
+  Values: 250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / 1000000000.
 - Monthly net income (USD; "other" for the exact figure) → `monthly_income_usd`, `income_band_max`
   Options: Under 1,500 · 1,500 to 3,000 · 3,000 to 5,000 · Over 5,000
-  Values: 1000 / 1500, 1500 / 3000, 3000 / 5000, 5000 / null.
+  Values: 1000 / 1500, 1500 / 3000, 3000 / 5000, 5000 / 1000000.
 - Only after "Over 5,000": What is your monthly net income, more exactly? → `monthly_income_usd`, `income_band_max`
   Options: 5,000 to 8,000 · 8,000 to 15,000 · 15,000 to 45,000 · Over 45,000
-  Values: 5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / null.
+  Values: 5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / 1000000.
 - Why do you want to move? (multiple) → `why_move`
   Options: Better climate · Cheaper living · Better infrastructure and services (power, water, internet) · Rule of law without corruption
   Values: `climate`, `cost`, `services`, `rule_of_law`. Other reasons are noted in `STATUS.md`, not here.
 
 An exact figure typed as "other" sets the value and the `*_band_max` to null. Convert other currencies to USD at today's rate and say which rate you used.
+
+A top band ("Over ...") has a very large maximum that no route reaches, not null. Null means the figure is exact, so the person would count as having only the floor and lose every route that asks for more. With the large maximum such a route stays, flagged `near-threshold`.
 
 ## Screens 5 to 8: importance (4 categories per screen)
 

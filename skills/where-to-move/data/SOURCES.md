@@ -17,9 +17,9 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `religion_shares`, 187 countries | [Pew Research Center](https://www.pewresearch.org) (2025), via [Our World in Data](https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation) | CC BY 4.0 (Our World in Data), Pew figures cited as facts | data 2020 |
 | `religion_shares`, the other 12 (AD AG DM KN LI MC MH NR PW SM TV VA), tier C | General knowledge, no page read | this repo (MIT) | written 2026-12 |
 | `religious_restrictions` | [Pew Research Center](https://www.pewresearch.org) Government Restrictions Index 2022: 133 countries read from the published table, 66 written from memory and tier C | cited as facts | data 2022 |
-| `conflict_risk` | [UCDP](https://ucdp.uu.se) (often via Our World in Data), [ACLED](https://acleddata.com), CFR and news, named per fact; some from general knowledge | cited as facts | read 2026-12 |
+| `conflict_risk` | [UCDP](https://ucdp.uu.se) (often via Our World in Data), [ACLED](https://acleddata.com), CFR and news, named per fact. About half (92 of 199) are from general knowledge | cited as facts | read 2026-12 |
 | `short_stay_zone` | [European Commission](https://home-affairs.ec.europa.eu) Schengen pages; CA-4 agreement as described on Wikipedia | cited as facts | read 2026-12 |
-| Residence, permanent residence, citizenship, property and business rules | Official pages, law firms, Visa Atlas, news and guides, named per fact | cited as facts | read 2026-12 |
+| Residence, permanent residence, citizenship, property and business rules | Official pages, law firms, Visa Atlas, news and guides, named per fact. Where no page settled them, many property (53) and business ownership (78) rules rest on general knowledge | cited as facts | read 2026-12 |
 | Many of the rules above, `conflict_risk` entries and others | [Wikipedia](https://www.wikipedia.org), named per fact | CC BY-SA 4.0 | read 2026-12 |
 | `climate`, `coast`, `mountains` | General knowledge of geography and the Koeppen climate classes, no page read (one climate fact cites Wikipedia) | this repo (MIT) | written 2026-12 |
 | `culture_regions`, `languages`, `worship_access`, `transport_index`, `foreign_job_openness`, and most of `collapsed_services` and `sanctions_daily_life` | General knowledge, no page read. The rest of the last two name news and other pages | this repo (MIT) | written 2026-12 |
@@ -51,5 +51,5 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `cost_single_usd` is a model from price levels, not a survey. Seven countries (BG BI IR LR SY TW ZW) use the GDP price level instead. SY and ZW describe 2021.
 - `currency_change_5y_pct` is corrected for changes of currency.
 - Some statistics are years old. The ranking flags any that are more than 5 years old.
-- Tier C legal facts rest on excerpts, single commercial pages or unknown amounts. Check them live before relying on them.
+- Tier C legal facts rest on excerpts, single commercial pages or unknown amounts, and many property and business rules on general knowledge where no page settled them. Check them live before relying on them.
 - "General knowledge" facts were not checked against a source, even where marked tier B.

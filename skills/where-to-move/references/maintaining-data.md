@@ -35,7 +35,7 @@ python3 -c "import sys; sys.path.insert(0, 'skills/where-to-move/scripts'); from
 ## Update facts
 
 1. Change the value, its `date`, `source` and `tier` together. Never change a value without its date.
-2. Keep each fact's meaning: `tax_revenue_pct_gdp` is total tax revenue including social contributions; `political_stability_pct` is the WGI 0 to 100 score; `cost_single_usd` is a single person's monthly cost including rent in a mid-sized city.
+2. Keep each fact's meaning: `tax_revenue_pct_gdp` is tax revenue as % of GDP. OECD figures include social contributions, the World Bank fallback and OM do not, so those countries look lower taxed; `political_stability_pct` is the WGI 0 to 100 score; `cost_single_usd` is a single person's monthly cost including rent in a mid-sized city.
 3. Judgment facts (`foreign_job_openness`, `worship_access`, `culture_regions`, the four service indices) are tier C unless a source backs them.
 4. Residence routes: official immigration pages are tier A; anything else is C. Researched facts follow `research-rubric.md`.
 5. Add any new language code to `languages.json`.
