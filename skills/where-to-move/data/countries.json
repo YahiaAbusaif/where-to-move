@@ -149,7 +149,7 @@
     "pr_path": {
      "value": false,
      "date": "2026-12",
-     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12): no direct permanent residency; permits are renewed 2, 2, 3 then 10 years, and permanent residency can be sought only after 20 years. Other commercial guides speak of about 7 years (a 10 year card, search excerpts).",
+     "source": "Immigrant Invest https://immigrantinvest.com/blog/residence-permit-in-andorra-for-investment (fetched 2026-12) and Andorra Solutions https://www.andorra-solutions.com/passive-residency-andorra/ (fetched 2026-12): permits run 2, 2, 3 then 10 years, and the 10 year renewals still require the investment, insurance and presence conditions, so they are not permanent residence. Immigrant Invest says there is no direct permanent residency and also mentions applying after 20 years without describing any title; no page describing such a title was found.",
      "tier": "C"
     },
     "pr_years": {
@@ -178,7 +178,16 @@
      "value": [
       {
        "type": "passive_income",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 4892,
+       "min_funds_usd": null,
+       "min_investment_usd": 427600,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 4892,
        "min_funds_usd": null,
        "min_investment_usd": 427600,
        "min_age": null,
@@ -188,7 +197,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 53450,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -223,7 +232,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IMI Daily https://www.imidaily.com/program-updates/andorra-passive-residency-quota-december-2026/ (fetched 2026-12): passive residence EUR 1,000,000 in Andorran assets or EUR 400,000 through the Housing Fund (stored, lowest), EUR 50,000 non-refundable fee, 200 new permits, 90 days presence; active (self-employed) residence needs over 34% of a company and EUR 50,000. Digital nomad 300% of the minimum wage, EUR 54,912 a year in 2026 (andorrainsiders and andorra-solutions, search excerpts). Work permit is quota based; study presumed (rule). Absent: retirement and investor (the passive route), job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "IMI Daily https://www.imidaily.com/program-updates/andorra-passive-residency-quota-december-2026/ (fetched 2026-12): passive residence EUR 1,000,000 in Andorran assets or EUR 400,000 through the Housing Fund (stored, lowest), EUR 50,000 non-refundable fee, 200 new permits, 90 days presence; active (self-employed) residence needs over 34% of a company and pays the EUR 50,000 non-refundable state fee (stored as funds). Passive income over 300% of the minimum wage (EUR 54,912 a year in 2026) is asked, pensions count as passive income, so retirement carries the same thresholds, Andorra Solutions https://www.andorra-solutions.com/passive-residency-andorra/ (fetched 2026-12). Digital nomad 300% of the minimum wage, EUR 54,912 a year in 2026 (andorrainsiders and andorra-solutions, search excerpts). Work permit is quota based; study presumed (rule). Absent: investor (the passive route), job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -9546,17 +9555,8 @@
        "excluded_nationalities": []
       },
       {
-       "type": "retirement",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": 55,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "passive_income",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 41878,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -9574,7 +9574,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Non-EU/EFTA nationals apply to the canton, ch.ch https://www.ch.ch/en/retirement-or-study-switzerland (fetched 2026-12, also study). Work permits are under quotas and self-employment needs an overall economic interest (SEM FAQ and kmu.admin.ch, excerpts); no salary or capital figure. Retirement: age 55, special personal ties, means lasting for life with no fixed amount, no work, Geneva canton https://www.ge.ch/en/applying-residence-permit-without-gainful-activity/permit-without-activity-third-country-national (fetched 2026-12). passive_income: lump-sum taxation permit for third-country nationals, no work, significant cantonal fiscal interest, no published minimum, Geneva canton https://www.ge.ch/en/applying-residence-permit-without-gainful-activity/lump-sum-taxation-permit-third-country-national (fetched 2026-12). Whether retiree and lump-sum years count to the C permit was not confirmed (kept false). Absent: digital_nomad, investor (no such permit), job_seeker (only a search period after Swiss studies).",
+     "source": "Non-EU/EFTA nationals apply to the canton, ch.ch https://www.ch.ch/en/retirement-or-study-switzerland (fetched 2026-12, also study). Work permits are under quotas and self-employment needs an overall economic interest (SEM FAQ and kmu.admin.ch, excerpts); no salary or capital figure. retirement not stored: the 55+ annuitant permit asks for age 55, special personal ties to Switzerland, means assured for life (no amount) and no work in Switzerland or abroad, Geneva canton https://www.ge.ch/en/applying-residence-permit-without-gainful-activity/permit-without-activity-third-country-national (fetched 2026-12); the ties condition shuts out most foreigners. passive_income: lump-sum taxation permit, no work in Switzerland; CHF 434,700 a year (stored as 1/12) is the federal minimum deemed tax base, not an income test, and third-country nationals under 55 generally need at least CHF 200,000 total tax a year, KPMG https://kpmg.com/ch/en/insights/taxes/lump-sum-taxation.html (fetched 2026-12); Geneva canton https://www.ge.ch/en/applying-residence-permit-without-gainful-activity/lump-sum-taxation-permit-third-country-national (fetched 2026-12). Rate: 1 CHF=1.15605 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Whether lump-sum years count to the C permit was not confirmed (kept false). Absent: digital_nomad, investor (no such permit), job_seeker (only a search period after Swiss studies).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -13362,7 +13362,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Supplementary Pay Limit DKK 462,000 a year from 1 Jan 2027 (DKK 446,000 in 2026), KPMG https://kpmg.com/dk/en/insights/mobility/danish-immigration-updates-requirements-updates-2027.html (fetched 2026-12); a collective agreement scheme at DKK 333,000 from 2027 is only for nationals of listed countries and is not stored. Self-employment and Start-up Denmark (innovative company approved by a panel), no capital figure (nyidanmark, excerpt). study: presumed (rule). Absent: digital_nomad, retirement, passive_income, investor, job_seeker (only a 6 month search permit after losing a Danish job; the Greencard scheme ended). Rate: 1 DKK=0.142997 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Supplementary Pay Limit DKK 462,000 a year from 1 Jan 2027 (DKK 446,000 in 2026), KPMG https://kpmg.com/dk/en/insights/mobility/danish-immigration-updates-requirements-updates-2027.html (fetched 2026-12); a collective agreement scheme at DKK 333,000 from 2027 is only for nationals of listed countries and is not stored. The Positive List schemes (listed job titles, updated 1 January and 1 July, same page) have no fixed pay limit, pay must match Danish standards (nyidanmark, excerpt, fetch failed: connection timeouts). Self-employment and Start-up Denmark (innovative company approved by a panel), no capital figure (nyidanmark, excerpt). study: presumed (rule). Absent: digital_nomad, retirement, passive_income, investor, job_seeker (only a 6 month search permit after losing a Danish job; the Greencard scheme ended). Rate: 1 DKK=0.142997 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -17183,7 +17183,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Visitor card for retirees and people with own means: EUR 18,023.34 net a year single, no work, service-public https://www.service-public.gouv.fr/particuliers/vosdroits/F302?lang=en (fetched 2026-12). Visitor, employee, entrepreneur and talent time counts to the 5 year card, student not listed, justice.fr EU long-term resident card https://www.justice.fr/fiche/carte-resident-longue-duree-ue-etranger-france-5-ans (fetched 2026-12). Investor: talent economic investor EUR 300,000, Business France https://welcome.businessfrance.fr/en/setting-up-a-business/recruiting-international-talent/visas-and-residence-permits/status-of-foreign-company-directors/talent-economic-investor-status/ (fetched 2026-12). Self-employed: entrepreneur or liberal profession card, no fixed capital (null); the talent business creator track asks EUR 30,000, Business France https://welcome.businessfrance.fr/en/setting-up-a-business/recruiting-international-talent/visas-and-residence-permits/status-of-foreign-company-directors/talent-business-creators/ (fetched 2026-12). Work permits: ordinary employee card has no single floor (talent salaried EUR 39,582 a year). study: presumed (rule). Absent: digital_nomad (no such visa), job_seeker (only after studies in France). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Visitor card for retirees and people with own means: EUR 18,023.34 net a year single, no work, service-public https://www.service-public.gouv.fr/particuliers/vosdroits/F302?lang=en (fetched 2026-12). Visitor, employee, entrepreneur and talent time counts to the 5 year card, student not listed, justice.fr EU long-term resident card https://www.justice.fr/fiche/carte-resident-longue-duree-ue-etranger-france-5-ans (fetched 2026-12). Investor: talent economic investor EUR 300,000, Business France https://welcome.businessfrance.fr/en/setting-up-a-business/recruiting-international-talent/visas-and-residence-permits/status-of-foreign-company-directors/talent-economic-investor-status/ (fetched 2026-12). Self-employed: entrepreneur or liberal profession card, no fixed capital (null); the liberal activity track (and continuing a business) asks activity income of at least EUR 1,897.35 a month, creating a commercial or craft business states no amount, service-public https://www.service-public.gouv.fr/particuliers/vosdroits/F35795?lang=en (fetched 2026-12); the talent business creator track asks EUR 30,000, Business France https://welcome.businessfrance.fr/en/setting-up-a-business/recruiting-international-talent/visas-and-residence-permits/status-of-foreign-company-directors/talent-business-creators/ (fetched 2026-12). Work permits: ordinary employee card has no single floor (talent salaried EUR 39,582 a year). study: presumed (rule). Absent: digital_nomad (no such visa), job_seeker (only after studies in France). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -24149,7 +24149,113 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AF",
+        "AM",
+        "AO",
+        "AZ",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BO",
+        "BT",
+        "BW",
+        "BY",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CI",
+        "CM",
+        "CN",
+        "CU",
+        "CV",
+        "DJ",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "GA",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GW",
+        "GY",
+        "HT",
+        "ID",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "KE",
+        "KG",
+        "KH",
+        "KM",
+        "KP",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MG",
+        "ML",
+        "MM",
+        "MN",
+        "MR",
+        "MV",
+        "MW",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NP",
+        "NR",
+        "OM",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "QA",
+        "RU",
+        "RW",
+        "SA",
+        "SD",
+        "SL",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TM",
+        "TN",
+        "TR",
+        "TZ",
+        "UG",
+        "UZ",
+        "VN",
+        "VU",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ]
       },
       {
        "type": "study",
@@ -24162,7 +24268,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Remote worker long-term visa: ISK 1,000,000 a month single, up to 180 days, no permanent residence, IMI Daily https://www.imidaily.com/europe/iceland-digital-nomad-visa/ (fetched 2026-12). Work permits (specialist and shortage) have no fixed salary; they and study are from island.is excerpts (fetch refused). Absent: self_employed (only those exempt from a work permit may run a business), retirement, passive_income, investor (no such permit found), job_seeker (only after an Icelandic degree). Rate: 1 ISK=0.00786029 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
+     "source": "Remote worker long-term visa: ISK 1,000,000 a month single, up to 180 days, only for applicants who do not need a visa to enter the Schengen area (Fragomen https://www.fragomen.com/insights/remote-work-program-introduced.html (fetched 2026-12); island.is excerpt says the same, island.is fetch refused; excluded_nationalities are the passports marked visa required or e-visa for IS in data/visa-matrix.csv), no permanent residence, IMI Daily https://www.imidaily.com/europe/iceland-digital-nomad-visa/ (fetched 2026-12). Work permits (specialist and shortage) have no fixed salary; they and study are from island.is excerpts (fetch refused). Absent: self_employed (only those exempt from a work permit may run a business), retirement, passive_income, investor (no such permit found), job_seeker (only after an Icelandic degree). Rate: 1 ISK=0.00786029 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -29222,24 +29328,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "passive_income",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
-       "type": "retirement",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -29250,7 +29338,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "llv.li residing page https://www.llv.li/en/national-administration/migration-and-passport-office/residing-in-liechtenstein (fetched 2026-12): B permits with and without gainful employment and short permits for study, quota based and very restrictive. Third-country nationals apply directly (no lottery) for residence without employment, with enough means and no work, no amount published (llv.li excerpt); stored as retirement and passive_income, whether it counts to the C permit was not confirmed. Absent: digital_nomad, self_employed, investor, job_seeker (no such route found).",
+     "source": "llv.li residing page https://www.llv.li/en/national-administration/migration-and-passport-office/residing-in-liechtenstein (fetched 2026-12): B permits with and without gainful employment and short permits for study, quota based and very restrictive. passive_income and retirement not stored: the government has no obligation to admit non-working third-country nationals and may do so for persons of particular interest to the country (Foreigners Act art. 20) or important public interests (art. 21), llv.li guidance (excerpt, fetch failed: llv.li residence without employment pages, www.gesetze.li, regierung.li English Act PDF unreadable). Absent: digital_nomad, self_employed, investor, job_seeker (no such route found).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -30679,15 +30767,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "passive_income",
-       "min_income_usd_month": 2963,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "study",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -30698,7 +30777,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "guichet.public.lu private reasons page https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/raisons-privees/sejour-raisons-privees.html (fetched 2026-12): own resources measured against the unskilled minimum wage, but the self-sufficient case only counts work income from another EU/Schengen country or a pension from a Luxembourg or EU/Schengen social security body (a condition the engine cannot model; family-ties applicants use the lower REVIS amount). EUR 2,771.33 gross since 1 Jun 2026 is from FEDIL/PwC parameters (search excerpt). Work, self-employed and study permits carry no published floor (ordinary salaried). Absent: investor (abolished from 5 Dec 2026, law of 18 Nov 2026, IMI Daily and EMN excerpts), digital_nomad, retirement (private reasons covers it), job_seeker (only after studies). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
+     "source": "guichet.public.lu private reasons page https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/raisons-privees/sejour-raisons-privees.html (fetched 2026-12): passive_income and retirement not stored: own income must come from work in another EU/Schengen state or a pension from a Luxembourg or EU/Schengen social security body (the other case needs strong personal or family ties), so an ordinary non-EU retiree or rentier cannot use the permit. Work, self-employed and study permits carry no published floor (ordinary salaried). Absent: investor (abolished from 5 Dec 2026, law of 18 Nov 2026, IMI Daily and EMN excerpts), digital_nomad, job_seeker (only after studies). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -31821,7 +31900,7 @@
       {
        "type": "retirement",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 534500,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -31856,7 +31935,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Categories from https://monservicepublic.gouv.mc/en/themes/nationality-and-residency/residency/new-entrants/how-to-apply-for-a-residence-permit (fetched 2026-12): employee, self-employed or director, business creator, retired (proof of pension), supported person, others with a Monaco bank reference; no published amount, it depends on the bank. EUR 500,000 deposit is a commercial figure (expatica, montecarlo-realestate excerpts). Study: students give proof of status (same page). Absent: digital_nomad, investor, job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
+     "source": "Categories from https://monservicepublic.gouv.mc/en/themes/nationality-and-residency/residency/new-entrants/how-to-apply-for-a-residence-permit (fetched 2026-12): employee, self-employed or director, business creator, retired (proof of pension), supported person, others with a Monaco bank reference; no published amount, it depends on the bank. EUR 500,000 deposit is a commercial figure (expatica, montecarlo-realestate excerpts), stored for passive_income and retirement, so that a retiree with a small pension does not pass; the official page asks retirees only for proof of pension. Study: students give proof of status (same page). Absent: digital_nomad, investor, job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -38071,7 +38150,7 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "IND dual nationality page (updated 14 Jul 2026): must renounce, with exceptions",
+     "source": "IND dual nationality https://ind.nl/en/dutch-citizenship/dual-nationality (fetched 2026-12): other nationalities must be given up at naturalisation, with exceptions.",
      "tier": "A"
     },
     "foreign_job_openness": {
@@ -38143,7 +38222,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "IND exceptions page (updated 6 Feb 2026): 5 years general rule",
+     "source": "IND naturalisation https://ind.nl/en/dutch-citizenship/becoming-a-dutch-national-through-naturalisation (fetched 2026-12): at least 5 consecutive years with a valid residence permit.",
      "tier": "A"
     },
     "political_stability_pct": {
@@ -38156,13 +38235,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "IND permanent residence 5 years (IND pages)",
+     "source": "IND permanent residence permit https://ind.nl/en/replace-extend-renew-and-change/permanent-residency/permanent-residence-permit (fetched 2026-12): 5 consecutive years on a residence permit.",
      "tier": "A"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "IND permanent residence 5 years (IND pages)",
+     "source": "IND permanent residence permit https://ind.nl/en/replace-extend-renew-and-change/permanent-residency/permanent-residence-permit (fetched 2026-12): 5 consecutive years on a residence permit.",
      "tier": "A"
     },
     "religion_shares": {
@@ -38203,7 +38282,7 @@
       },
       {
        "type": "self_employed",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 1889,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -38230,7 +38309,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IND required amounts https://ind.nl/en/required-amounts-income-requirements (fetched 2026-12): highly skilled migrant 2026 EUR 4,357 under 30, EUR 5,942 aged 30 and over; reduced EUR 3,122 only during the orientation year or within 3 years of graduating, a doctorate or a research permit (second entry, a condition the engine cannot model; age limit also not modelled). 2027 amounts not published on the page. Job seeker is the orientation year for recent graduates of Dutch or ranked universities. Self-employed uses a points test with no published money floor. Absent: investor (foreign investor scheme abolished April 2024, IND news, excerpt), digital_nomad, retirement, passive_income (no such permit found; US and Japanese treaty entrepreneurs are nationality specific). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
+     "source": "IND required amounts https://ind.nl/en/required-amounts-income-requirements (fetched 2026-12): highly skilled migrant 2026 EUR 4,357 under 30, EUR 5,942 aged 30 and over; reduced EUR 3,122 only during the orientation year or within 3 years of graduating, a doctorate or a research permit (second entry, a condition the engine cannot model; age limit also not modelled). 2027 amounts not published on the page. Job seeker is the orientation year for recent graduates of Dutch or ranked universities. Self-employed: gross profit of at least EUR 1,766.77 a month (1 Jul to 31 Dec 2026, same IND page; 2027 figure not published), besides the points test. Absent: investor (foreign investor scheme abolished April 2024, IND news, excerpt), digital_nomad, retirement, passive_income (no such permit found; US and Japanese treaty entrepreneurs are nationality specific). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
