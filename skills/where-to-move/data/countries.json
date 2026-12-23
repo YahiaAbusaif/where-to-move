@@ -5333,7 +5333,7 @@
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 70 conflict deaths in 2024, 62 in 2025 and 1 in 2026 to mid-December, far under 1,000, state holds Bujumbura and Gitega. Tension from the regional DRC war and the Rwanda dispute: IPIS weekly briefing (2026-02-19, fetched 2026-12) says Burundi accuses Rwanda of backing anti-government rebels in Congolese territory, and a search excerpt of IPIS says Burundi closed its border posts on 2025-12-10 as M23 moved toward Uvira",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 70 conflict deaths in 2024, 62 in 2025 and 1 in 2026, far under 1,000, state holds Bujumbura and Gitega. Tension from the regional DRC war and the Rwanda dispute: IPIS weekly briefing (2026-02-19, fetched 2026-12) says Burundi accuses Rwanda of backing anti-government rebels in Congolese territory, and a search excerpt of IPIS says Burundi closed its border posts on 2025-12-10 as M23 moved toward Uvira",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -7314,8 +7314,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "expatsi.com 'Moving to Botswana' (as of September 2026, reviewed 2026-10-22, fetched 2026-12): 13 activities are reserved for citizens (including takeaway food, hairdressing, general dealers); no foreign ownership cap is stated for the rest, so a consultancy is open but a takeaway is not; tier C",
-     "tier": "C"
+     "source": "bitc.co.bw investment climate (Botswana Investment and Trade Centre, fetched 2026-12): no restrictions on business ownership. expatsi.com 'Moving to Botswana' (as of September 2026, reviewed 2026-10-22, fetched 2026-12): 13 activities are reserved for citizens (including takeaway food, hairdressing, general dealers), so a consultancy is open but a takeaway is not",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -7340,7 +7340,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -12801,7 +12801,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 0 conflict deaths in 2024, 2025 and 2026; no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -15136,7 +15136,7 @@
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 0 conflict deaths in 2024, 2025 and 2026 to mid-December. Tension from the serious standoff with Ethiopia over Red Sea access and Assab and Eritrea's role around the renewed Tigray war (search results on the 2026 fighting, Al Jazeera 2026-09)",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 0 conflict deaths in 2024, 2025 and 2026. Tension from the serious standoff with Ethiopia over Red Sea access and Assab and Eritrea's role around the renewed Tigray war (search results on the 2026 fighting, Al Jazeera 2026-09)",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -15724,7 +15724,7 @@
     "conflict_risk": {
      "value": "active_war",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 4,140 conflict deaths in 2024, 5,419 in 2025 and 3,175 in 2026 to mid-December, over 1,000 in the latest window (Fano in Amhara, the OLA in Oromia, renewed war with the TPLF from September 2026; the CSV gives no regional split, and the ACCORD PDF reports could not be read for counts). War risk with Eritrea over the Red Sea coast adds to it. Rule: over 1,000 deaths on the territory",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 4,140 conflict deaths in 2024, 5,419 in 2025 and 3,175 in 2026, over 1,000 in the latest window (Fano in Amhara, the OLA in Oromia, renewed war with the TPLF from September 2026; the CSV gives no regional split, and the ACCORD PDF reports could not be read for counts). War risk with Eritrea over the Red Sea coast adds to it. Rule: over 1,000 deaths on the territory",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -25309,8 +25309,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify: no fetched page states an ownership share rule (roedl.com and invest.go.ke gave nothing: certificate expired). Kenyans.co.ke (2026-11-08, fetched 2026-12) shows companies registered via eCitizen with foreign shareholders and no local partner condition",
-     "tier": "C"
+     "source": "fns.immigration.go.ke Class G permit page (fetched 2026-12): the permit is for a specific trade, business, consultancy or profession, alone or in partnership, so no local partner is required by the permit",
+     "tier": "A"
     },
     "climate": {
      "value": [
@@ -25336,7 +25336,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 92 conflict deaths in 2024, 70 in 2025 and 3 in 2026 to mid-December (al-Shabaab in the north east, protests). Far under 1,000 and 2026 is under UCDP's 25 death threshold for an active conflict, so none",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 92 conflict deaths in 2024, 70 in 2025 and 3 in 2026 (al-Shabaab in the north east, protests). Far under 1,000 and 2026 is under UCDP's 25 death threshold for an active conflict, so none",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -25521,7 +25521,7 @@
        "type": "self_employed",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 100000,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
@@ -25530,14 +25530,14 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": null,
+       "min_investment_usd": 100000,
        "min_age": null,
        "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
        "type": "retirement",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 2000,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": 35,
@@ -25546,7 +25546,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": null,
+       "min_income_usd_month": 2000,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": 35,
@@ -25573,8 +25573,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "immigration.go.ke 'Work permits' (fetched 2026-12; lists Class D employment, G specific trade, business or consultancy, K ordinary residents, no amounts and no Class N), BIEA 'Kenya Class N permit' (updated 2026-09-21, fetched 2026-12). USD amounts as published. digital_nomad: Class N under Legal Notice 155 of 2024, assured foreign income USD 55,000 a year originally, reportedly cut to USD 24,000 a year (USD 2,000 a month), the eFNS page publishes no number; the lowest stated is stored, so tier C; 1 or 2 years, no PR route stated. self_employed and investor: Class G (specific trade, business or consultancy) is named, no investment amount published, null, tier C; permit time counts to the 7 year PR route (Category B), so leads_to_pr true. retirement: Class K (ordinary residents, assured income from outside Kenya) with min age 35 from a search excerpt, no amount published, null, leads_to_pr false (PR Category B names work permit holders). work_permit: Class D employment, leads_to_pr true. study presumed (rule). passive_income: the same Class K assured income permit, stored as its own type. job_seeker absent: no page names it. EAC (Common Market) citizens of Burundi, Rwanda, South Sudan, Tanzania, Uganda have regional movement rights depending on nationality, not stored as a route",
-     "tier": "C"
+     "source": "immigration.go.ke 'Work permits' (fetched 2026-12; lists Class D employment, G specific trade, business or consultancy, K ordinary residents, no Class N), fns.immigration.go.ke Class G and Class K pages (fetched 2026-12), BIEA 'Kenya Class N permit' (updated 2026-09-21, fetched 2026-12). USD amounts as published. digital_nomad: Class N under Legal Notice 155 of 2024, assured foreign income USD 24,000 a year (USD 2,000 a month) per BIEA, the eFNS page publishes no number; 1 or 2 years, no PR route stated. self_employed and investor: Class G (specific trade, business, consultancy or profession, alone or in partnership), at least USD 100,000 to be invested (official); permit time counts to the 7 year PR route (Category B), so leads_to_pr true. retirement: Class K (ordinary residents), age 35 or older, assured annual income of at least USD 24,000 from outside Kenya or a pension or annuity, no work without a permit (official), leads_to_pr false (PR Category B names work permit holders). passive_income: the same Class K permit, stored as its own type. work_permit: Class D employment, leads_to_pr true. study presumed (rule). passive_income: the same Class K assured income permit, stored as its own type. job_seeker absent: no page names it. EAC (Common Market) citizens of Burundi, Rwanda, South Sudan, Tanzania, Uganda have regional movement rights depending on nationality, not stored as a route",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -26492,7 +26492,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 0 conflict deaths in 2024, 2025 and 2026; no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -29746,7 +29746,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -29863,14 +29863,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Lesotho Ministry of Home Affairs immigration page (homeaffairs.gov.ls/immigration, fetched 2026-12): lists an indefinite residence permit beside the 90 day temporary and two year permits, without eligibility rules; a search excerpt says it is for people wishing to remain more than two years. Whether it needs the job or business kept is not stated, so tier C. Years 0 because it can be granted without a set waiting period",
-     "tier": "C"
+     "source": "SADC Investment Portal 'How to invest, Lesotho' (invest.sadc.int/how-invest/lesotho, fetched 2026-12): an indefinite residence permit is issued to applicants who have been residents for at least two years. Lesotho Ministry of Home Affairs immigration page (homeaffairs.gov.ls/immigration, fetched 2026-12) lists the indefinite permit without rules (its 5 years is for citizenship). Whether it needs the job or business kept is not stated",
+     "tier": "B"
     },
     "pr_years": {
-     "value": 0,
+     "value": 2,
      "date": "2026-12",
-     "source": "Lesotho Ministry of Home Affairs immigration page (homeaffairs.gov.ls/immigration, fetched 2026-12): lists an indefinite residence permit beside the 90 day temporary and two year permits, without eligibility rules; a search excerpt says it is for people wishing to remain more than two years. Whether it needs the job or business kept is not stated, so tier C. Years 0 because it can be granted without a set waiting period",
-     "tier": "C"
+     "source": "SADC Investment Portal 'How to invest, Lesotho' (invest.sadc.int/how-invest/lesotho, fetched 2026-12): an indefinite residence permit is issued to applicants who have been residents for at least two years. Lesotho Ministry of Home Affairs immigration page (homeaffairs.gov.ls/immigration, fetched 2026-12) lists the indefinite permit without rules (its 5 years is for citizenship). Whether it needs the job or business kept is not stated",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -32351,7 +32351,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 0 conflict deaths in 2024, 2025 and 2026 to mid-December. The October 2025 military takeover after protests was not an armed conflict",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 0 conflict deaths in 2024, 2025 and 2026. The October 2025 military takeover after protests was not an armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -34820,8 +34820,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify: no fetched page states an ownership share. Expat.com (2026-09-07, fetched 2026-12) describes investor and self-employed occupation permits where the foreigner transfers funds and runs the business, with no local partner condition mentioned",
-     "tier": "C"
+     "source": "sovereigngroup.com Mauritius company formation page (fetched 2026-12): a company incorporated in Mauritius can be 100% foreign owned with no minimum capital",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -34846,7 +34846,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in Mauritius in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in Mauritius in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -34882,8 +34882,8 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Mauritian nationality law' (fetched 2026-12): naturalised persons are not permitted dual nationality. Expat.com 'Acquiring Mauritian citizenship' (2026-02-16, fetched 2026-12) lists renunciation of another nationality 'where applicable' among the criteria without saying when. A search excerpt of a law-firm style summary says the opposite (no renunciation), so the sources conflict: tier C",
-     "tier": "C"
+     "source": "Mauritius Citizenship Act, revised laws M15, s.9(4) (dha.govmu.org PDF, fetched 2026-12): a naturalisation certificate is not granted until the applicant renounces other citizenship, though the Minister may waive this in the public interest (s.9(5)). gov.uk Mauritius profile: dual nationality is otherwise allowed since 1995",
+     "tier": "A"
     },
     "foreign_job_openness": {
      "value": 2,
@@ -35024,7 +35024,7 @@
       },
       {
        "type": "retirement",
-       "min_income_usd_month": 1500,
+       "min_income_usd_month": 2000,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": 50,
@@ -35051,7 +35051,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "residency.mu (EDB residency portal, fetched 2026-12), Expat.com Premium Visa guide (updated 2026-02-14, fetched 2026-12), Expat.com 'Working, investing or retiring' (2026-09-07, fetched 2026-12), mauritius-life.com (fetched 2026-12, undated). digital_nomad: Premium Visa, income from abroad USD 1,500 a month plus USD 500 per dependent (Expat.com; mauritius-life.com instead says no fixed minimum, about MUR 60,000 to 100,000 a month, so the figures conflict and tier is C), valid 1 year renewable, no work in Mauritius, no PR. self_employed: Self-Employed Occupation Permit, investment USD 50,000 (mauritius-life.com and a search excerpt of redomiciled.global; the Expat.com 2026 article gives no amount; an older Harvey Law page says USD 35,000), three client letters of intent. investor: Investor Occupation Permit, USD 100,000 (residency.mu 'Residency by Investment of USD 100,000'; mauritius-life.com FAQ also cites MUR 6 million paid-up capital, which is more, so USD 100,000 is stored). retirement: Retired Non-Citizen permit, age 50+, USD 1,500 a month (mauritius-life.com and a search excerpt) while Expat.com (2026-09-07, EDB newsletter) says USD 2,000 a month or USD 24,000 a year with a 10 year permit; the lowest is stored. work_permit: Professional Occupation Permit (basic salary from MUR 50,000 a month per mauritius-life.com, not modelled); the Young Professional permit needs Rs 25,000. Property linked residence (PDS, Smart City, from USD 375,000) is dearer than the investor permit so it is not a separate entry. leads_to_pr false everywhere because the 20 year PRP renewal needs the income or investment kept (see pr_path). passive_income and job_seeker absent: no page names them (the retirement permit covers passive income for people over 50). study presumed (rule)",
+     "source": "residency.mu (EDB residency portal, fetched 2026-12), Expat.com Premium Visa guide (updated 2026-02-14, fetched 2026-12), Expat.com 'Working, investing or retiring' (2026-09-07, fetched 2026-12), start.mu Budget 2026-27 permit changes (2026-08-20), real-estate-mauritius.mu visa guide, sovereigngroup.com permit amendments (all fetched 2026-12), mauritius-life.com (fetched 2026-12, undated). digital_nomad: Premium Visa, income from abroad USD 1,500 a month plus USD 500 per dependent (Expat.com; mauritius-life.com instead says no fixed minimum, about MUR 60,000 to 100,000 a month, so the figures conflict and tier is C), valid 1 year renewable, no work in Mauritius, no PR. self_employed: Self-Employed Occupation Permit, investment USD 50,000 (mauritius-life.com and a search excerpt of redomiciled.global; the Expat.com 2026 article gives no amount; an older Harvey Law page says USD 35,000), three client letters of intent. investor: Investor Occupation Permit, minimum initial investment USD 100,000 (start.mu 2026-08-20, real-estate-mauritius.mu). retirement: Retired Non-Citizen permit, age 50+, USD 2,000 a month or USD 24,000 a year transferred to a Mauritius account (Expat.com 2026-09-07 from the EDB newsletter of August 2026, Sovereign). work_permit: Professional Occupation Permit (basic salary from MUR 50,000 a month per mauritius-life.com, not modelled); the Young Professional permit needs Rs 25,000. Property linked residence (PDS, Smart City, from USD 375,000) is dearer than the investor permit so it is not a separate entry. leads_to_pr false everywhere because the 20 year PRP renewal needs the income or investment kept (see pr_path). passive_income and job_seeker absent: no page names them (the retirement permit covers passive income for people over 50). study presumed (rule)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -35423,7 +35423,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -36341,7 +36341,7 @@
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 522 conflict deaths in 2024, 610 in 2025 and 216 in 2026 to mid-December (the insurgency in Cabo Delgado). Under 1,000 in the latest window and the state holds Maputo, so tension",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 522 conflict deaths in 2024, 610 in 2025 and 216 in 2026 (the insurgency in Cabo Delgado). Under 1,000 in the latest window and the state holds Maputo, so tension",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -36619,8 +36619,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify: foreign investors may own companies outright, with sector reservations for some small retail and service trades; globallawexperts.com returned 403",
-     "tier": "C"
+     "source": "Chambers Doing Business In 2026 Namibia (gpg-pdf.chambers.com, fetched 2026-12): foreigners may generally invest and do business on substantially the same basis as Namibians, with sector rules (mining licences need 15% Namibian equity)",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -36646,7 +36646,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -36694,8 +36694,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "General knowledge, to verify: foreigners can buy urban property, agricultural land needs the Minister's consent under the Agricultural (Commercial) Land Reform Act. globallawexperts.com 'Namibia residency by investment' returned 403 and expatriates.ai did not cover property",
-     "tier": "C"
+     "source": "ENSafrica land guide note (ensafrica.com/news/detail/12004) and Chambers Doing Business In 2026 Namibia (both fetched 2026-12): foreign investors may acquire private freehold land, but commercial agricultural land needs the Minister's consent and communal land written authorisation",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -43481,7 +43481,7 @@
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 1 conflict death in Rwanda in 2024, 1 in 2025 and 0 in 2026 to mid-December, so far below 1,000 and the state holds the capital. Tension rests on the open conflict with the DRC: IPIS weekly briefing (2026-02-19, fetched 2026-12) says AFC/M23 is Rwandan backed, the Washington Accords of 2025-12-04 have seen minimal progress and fighting continues on the DRC side of the border",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 1 conflict death in Rwanda in 2024, 1 in 2025 and 0 in 2026, so far below 1,000 and the state holds the capital. Tension rests on the open conflict with the DRC: IPIS weekly briefing (2026-02-19, fetched 2026-12) says AFC/M23 is Rwandan backed, the Washington Accords of 2025-12-04 have seen minimal progress and fighting continues on the DRC side of the border",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -43528,8 +43528,8 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "buildsandbuys.com 'Rwanda real estate investment guide' (undated, price data April 2025, fetched 2026-12): land is state owned, foreigners hold long leaseholds (20 to 99 years residential, 15 to 99 commercial) and can own the buildings; the page is inconsistent on freehold (citizens, or foreigners in special economic zones), single commercial page, so tier C",
-     "tier": "C"
+     "source": "Abayo and Co Advocates 'Foreigner's rights on land in Rwanda' (December 2022, abayo.law PDF, fetched 2026-12), on Law 27/2021: foreigners get emphyteutic leases and concessions of up to 99 years, freehold is for Rwandans and reaches a foreigner only in exceptional circumstances by Presidential Order",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -43586,10 +43586,10 @@
      "tier": "B"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": 15,
      "date": "2026-12",
-     "source": "Wikipedia 'Rwandan nationality law' (fetched 2026-12, Organic Law 30/2008 as described): general residency requirement of five years. Rio Times 'Rwanda visa and residency' (2026-09-23, updated 2026-11-08, fetched 2026-12) instead says fifteen consecutive years of physical residence; the two pages conflict, so the lower figure is stored at tier C. No PR step required first",
-     "tier": "C"
+     "source": "Organic Law 002/2021 of 16/07/2021 governing Rwandan nationality, art. 16, as quoted by IRB Canada response 458434 (irb-cisr.gc.ca) and ecoi.net document 2061353 (both fetched 2026-12): at least fifteen years of legal and physical residence before applying. No PR step required first",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 67.7,
@@ -43601,14 +43601,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Rio Times 'Rwanda visa and residency' (2026-09-23, updated 2026-11-08, fetched 2026-12): permanent residence class L-1 may be issued after ten aggregate years of legal stay (seven PR classes L-1 to L-7, no checklist published). Single commercial page, not confirmed on an official DGIE or RDB page, so tier C. A search excerpt of another guide says five years on the investment permit, unconfirmed",
-     "tier": "C"
+     "source": "Ministerial Order N 06/01 of 29/05/2019 relating to immigration, art. 20 (migration.gov.rw PDF, fetched 2026-12): permanent residence class L-1 may be issued to a foreigner legally residing in Rwanda for an aggregate of ten years",
+     "tier": "A"
     },
     "pr_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Rio Times 'Rwanda visa and residency' (2026-09-23, updated 2026-11-08, fetched 2026-12): permanent residence class L-1 may be issued after ten aggregate years of legal stay (seven PR classes L-1 to L-7, no checklist published). Single commercial page, not confirmed on an official DGIE or RDB page, so tier C. A search excerpt of another guide says five years on the investment permit, unconfirmed",
-     "tier": "C"
+     "source": "Ministerial Order N 06/01 of 29/05/2019 relating to immigration, art. 20 (migration.gov.rw PDF, fetched 2026-12): permanent residence class L-1 may be issued to a foreigner legally residing in Rwanda for an aggregate of ten years",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -44349,7 +44349,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -44465,13 +44465,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "libertymundo.com 'Residency in Seychelles, full 2026 guide' (fetched 2026-12): investor permanent residence with USD 1,000,000, after at least 1 year of legal residence or a business association of 5 years, no job condition stated; a search excerpt of imidaily.com says five years on a Gainful Occupation or Dependent Permit. Single commercial page, conflicting, so tier C and 5 years stored",
+     "source": "globalinvestments.net Seychelles residency page (updated 2026-06-13, fetched 2026-12): permanent residence may be applied for after five years of continuous lawful residence. libertymundo.com 'Residency in Seychelles, full 2026 guide' (fetched 2026-12): investor permanent residence with USD 1,000,000 after one year of legal residence or five years of business association. Commercial pages that differ, official page not reached, so tier C",
      "tier": "C"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "libertymundo.com 'Residency in Seychelles, full 2026 guide' (fetched 2026-12): investor permanent residence with USD 1,000,000, after at least 1 year of legal residence or a business association of 5 years, no job condition stated; a search excerpt of imidaily.com says five years on a Gainful Occupation or Dependent Permit. Single commercial page, conflicting, so tier C and 5 years stored",
+     "source": "globalinvestments.net Seychelles residency page (updated 2026-06-13, fetched 2026-12): permanent residence may be applied for after five years of continuous lawful residence. libertymundo.com 'Residency in Seychelles, full 2026 guide' (fetched 2026-12): investor permanent residence with USD 1,000,000 after one year of legal residence or five years of business association. Commercial pages that differ, official page not reached, so tier C",
      "tier": "C"
     },
     "religion_shares": {
@@ -44510,7 +44510,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -44519,7 +44519,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": true,
+       "leads_to_pr": false,
        "excluded_nationalities": []
       },
       {
@@ -44551,7 +44551,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "libertymundo.com 'Residency in Seychelles, full 2026 guide' (fetched 2026-12). Amounts in USD or SCR on the page; only the USD 1,000,000 is stored. investor: permanent residence by investment, USD 1,000,000, leads_to_pr true. passive_income and retirement: the 5 year Residence Permit (no work, SCR 150,000 fee, bank guarantee at least SCR 20,000, 5 days presence a year), no income threshold; leads_to_pr true (unconfirmed). digital_nomad: Workation Retreat Program, up to 12 months, remote work for foreign clients, about EUR 45 fee, no income published, leads_to_pr false. work_permit: Gainful Occupation Permit needed to work, leads_to_pr true. study presumed (rule). self_employed and job_seeker absent: no page names them",
+     "source": "libertymundo.com 'Residency in Seychelles, full 2026 guide' (fetched 2026-12). Amounts in USD or SCR on the page; only the USD 1,000,000 is stored. investor: permanent residence by investment, USD 1,000,000, leads_to_pr true. passive_income and retirement: the 5 year Residence Permit (no work, SCR 150,000 fee, bank guarantee at least SCR 20,000, 5 days presence a year), no income threshold; no page says time on it counts toward permanent residence, so leads_to_pr false. digital_nomad: Workation Retreat Program, up to 12 months, remote work for foreign clients, about EUR 45 fee, no income published, leads_to_pr false. work_permit: Gainful Occupation Permit needed to work, leads_to_pr true. study presumed (rule). self_employed and job_seeker absent: no page names them",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -44652,7 +44652,7 @@
     "conflict_risk": {
      "value": "active_war",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 6,996 conflict deaths in 2024, 75,164 in 2025 and 4,062 in 2026 to mid-December, the 2026 count alone is over 1,000 (SAF against RSF civil war, drone strikes on Khartoum and Darfur; UN News 2026-11-03). Rule: over 1,000 deaths on the territory in the latest 12 months",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 6,996 conflict deaths in 2024, 75,164 in 2025 and 4,062 in 2026, the 2026 count alone is over 1,000 (SAF against RSF civil war, drone strikes on Khartoum and Darfur; UN News 2026-11-03). Rule: over 1,000 deaths on the territory in the latest 12 months",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -46925,7 +46925,7 @@
     "conflict_risk": {
      "value": "active_war",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 2,400 conflict deaths in 2024, 3,869 in 2025 and 3,031 in 2026 to mid-December (al-Shabaab against the federal government and AUSSOM, plus clan fighting). Over 1,000 in the latest 12 months, so active_war. UK CPIN (July 2025, excerpt) says the government and allies hold Mogadishu and al-Shabaab holds rural areas, which does not change the count rule",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 2,400 conflict deaths in 2024, 3,869 in 2025 and 3,031 in 2026 (al-Shabaab against the federal government and AUSSOM, plus clan fighting). Over 1,000 in the latest 12 months, so active_war. UK CPIN (July 2025, excerpt) says the government and allies hold Mogadishu and al-Shabaab holds rural areas, which does not change the count rule",
      "tier": "B"
     },
     "cpi": {
@@ -47020,13 +47020,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "immigration.gov.so 'Services' (Immigration and Citizenship Agency, fetched 2026-12): lists temporary and permanent residence permits for people who wish to live, work or invest in Somalia, with no eligibility years published. 'No legal minimum, discretionary': 5 years is an assumed typical wait, unconfirmed. Whether the permit needs the job or investment kept is not stated. Tier C",
+     "source": "immigration.gov.so 'Services' (Immigration and Citizenship Agency, fetched 2026-12): lists temporary and permanent residence permits for people who wish to live, work or invest in Somalia. No page states a waiting period. Whether the permit needs the job or investment kept is not stated. Tier C",
      "tier": "C"
     },
     "pr_years": {
-     "value": 5,
+     "value": null,
      "date": "2026-12",
-     "source": "immigration.gov.so 'Services' (Immigration and Citizenship Agency, fetched 2026-12): lists temporary and permanent residence permits for people who wish to live, work or invest in Somalia, with no eligibility years published. 'No legal minimum, discretionary': 5 years is an assumed typical wait, unconfirmed. Whether the permit needs the job or investment kept is not stated. Tier C",
+     "source": "immigration.gov.so 'Services' (Immigration and Citizenship Agency, fetched 2026-12): lists temporary and permanent residence permits for people who wish to live, work or invest in Somalia. No page states a waiting period. Whether the permit needs the job or investment kept is not stated. Tier C",
      "tier": "C"
     },
     "religion_shares": {
@@ -47462,7 +47462,7 @@
     "conflict_risk": {
      "value": "tension",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 629 conflict deaths in 2024, 607 in 2025 and 126 in 2026 to mid-December, all under 1,000 (UCDP is preliminary for 2026; ACLED and ICRC report an escalation, not counted). Rule: UCDP first, under 1,000 in the latest 12 months means tension for an ongoing conflict where the state holds Juba",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 629 conflict deaths in 2024, 607 in 2025 and 126 in 2026, all under 1,000 (UCDP candidate data on armedconflicts.org: 761 deaths in the 12 months to November 2026; ACLED: 3,250 deaths from 1 January to 22 November 2026, issafrica.org, not used while UCDP can be read). Rule: UCDP first, under 1,000 in the latest 12 months means tension for an ongoing conflict where the state holds Juba",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -48538,7 +48538,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -52022,8 +52022,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify: no fetched page states an ownership share. Rio Times and Migration Route (fetched 2026-12) describe foreign owned Class A businesses; the 2022 Investment Act sets USD 500,000 for foreign owned projects seeking investor incentives, and cliffedekkerhofmeyr.com 'can a company be wholly owned by foreigners' returned 403",
-     "tier": "C"
+     "source": "Clyde and Co 'The Tanzania Investment Act of 2022' (clydeco.com, January 2023, fetched 2026-12): sets separate capital thresholds for wholly foreign owned businesses and joint ventures and describes no local partner requirement",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -52049,7 +52049,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 0 conflict deaths in 2024, 1,009 in 2025 (October 2025 election unrest, over 13 months before the research date, so outside the 12 month window and not a continuing armed conflict) and 0 in 2026 to mid-December",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 0 conflict deaths in 2024, 1,009 in 2025 (October 2025 election unrest, over 13 months before the research date, so outside the 12 month window and not a continuing armed conflict) and 0 in 2026",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -52197,7 +52197,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 100000,
+       "min_investment_usd": 500000,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -52240,7 +52240,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "themigrationroute.com 'Tanzania Class A investor permit' (verified 2026-09-30, fetched 2026-12), tanzaniaembassyinfo.com 'Tanzania work permit guide' (updated 2026-03, fetched 2026-12), Rio Times 'Tanzania visa residency' (2026-09-18, updated 2026-11-08, fetched 2026-12). USD as published. investor: Class A residence permit for investors, the 2022 Investment Act sets USD 500,000 for foreign owned or joint venture projects (Migration Route), an older figure of USD 100,000 for joint ventures appears on tanzaniaembassyinfo.com and was repealed per Migration Route; the lowest stated, USD 100,000, is stored, tier C; fee USD 3,000 (USD 1,500 for EAC citizens); leads_to_pr false (no PR). self_employed: business or self employed professionals under the Class A or Class B business permit (the two guides label classes differently), proof of capital but no amount, null. retirement: Class C residence permit lists retirees, Rio Times says no official minimum income is published, null, age null. work_permit: employment permit (Class A or B by guide) with employer contract, USD 2,000 a year. study: Class C includes students. digital_nomad absent: Rio Times says no nomad visa. passive_income and job_seeker absent: no page names them. EAC citizens have regional movement rights depending on nationality, not stored as a route",
+     "source": "themigrationroute.com 'Tanzania Class A investor permit' (verified 2026-09-30, fetched 2026-12), tanzaniaembassyinfo.com 'Tanzania work permit guide' (updated 2026-03, fetched 2026-12), Rio Times 'Tanzania visa residency' (2026-09-18, updated 2026-11-08, fetched 2026-12), clydeco.com Investment Act 2022 (fetched 2026-12). USD as published. investor: Class A residence permit for investors, minimum investment capital USD 500,000 for foreigners (Investment Act 2022, Clyde and Co); fee USD 3,000 (USD 1,500 for EAC citizens); leads_to_pr false (no PR). self_employed: business or self employed professionals under the Class A or Class B business permit (the two guides label classes differently), proof of capital but no amount, null. retirement: Class C residence permit lists retirees, Rio Times says no official minimum income is published, null, age null. work_permit: employment permit (Class A or B by guide) with employer contract, USD 2,000 a year. study: Class C includes students. digital_nomad absent: Rio Times says no nomad visa. passive_income and job_seeker absent: no page names them. EAC citizens have regional movement rights depending on nationality, not stored as a route",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -52612,8 +52612,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify: no fetched page states an ownership share. globalinvestments.net (updated 2026-06-13, fetched 2026-12) says a foreign investor needs USD 250,000 for a Uganda Investment Authority licence under the Investment Code Act 2019, which is a licence threshold for investor status, not a local partner rule",
-     "tier": "C"
+     "source": "Lex Mundi 'Guide to doing business in Uganda' 2025 (lexmundi.com PDF, fetched 2026-12): there are no local shareholder requirements. lexafrica.com guide (updated 2026-10-01, fetched 2026-12): a limited company needs one member",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -52638,7 +52638,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 is partial, to mid-December): 0 conflict deaths in 2024, 2 in 2025 and 0 in 2026 to mid-December; no armed conflict on Ugandan territory under the rules (none, not tension)",
+     "source": "Our World in Data (UCDP) 'Deaths in armed conflicts based on where they occurred', grapher CSV https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-country.csv fetched 2026-12 (2026 preliminary, first three quarters only, page updated 2026-11-02): 0 conflict deaths in 2024, 2 in 2025 and 0 in 2026; no armed conflict on Ugandan territory under the rules (none, not tension)",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -52758,14 +52758,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Uganda on a US$36,000 income rule' (2026-12-01, fetched 2026-12): after ten years of continuous legal stay a foreigner can apply for a certificate of residence for 5 years (USD 4,000), 10 years (USD 3,500) or life (USD 3,000); the page does not say whether it counts as permanent residence or whether Class H time counts, and a search excerpt of a second commercial guide also says 10 years on a work or investor route. No official page read, so tier C",
-     "tier": "C"
+     "source": "immigration.go.ug 'Due to long stay' certificate (fetched 2026-12): for a person who has lived continuously and legally in Uganda for ten years and contributed to socio-economic development, issued for 5 years, 10 years or life",
+     "tier": "A"
     },
     "pr_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "Rio Times 'Retire in Uganda on a US$36,000 income rule' (2026-12-01, fetched 2026-12): after ten years of continuous legal stay a foreigner can apply for a certificate of residence for 5 years (USD 4,000), 10 years (USD 3,500) or life (USD 3,000); the page does not say whether it counts as permanent residence or whether Class H time counts, and a search excerpt of a second commercial guide also says 10 years on a work or investor route. No official page read, so tier C",
-     "tier": "C"
+     "source": "immigration.go.ug 'Due to long stay' certificate (fetched 2026-12): for a person who has lived continuously and legally in Uganda for ten years and contributed to socio-economic development, issued for 5 years, 10 years or life",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -52789,7 +52789,7 @@
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 100000,
+       "min_investment_usd": 250000,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -52832,8 +52832,8 @@
       }
      ],
      "date": "2026-12",
-     "source": "globalinvestments.net 'Uganda investor class permit' (updated 2026-06-13, fetched 2026-12), Rio Times 'Retire in Uganda on a US$36,000 income rule' (2026-12-01, fetched 2026-12). USD as published. investor: Class G investor permit, USD 250,000 to obtain a Uganda Investment Authority licence (fetched page); a search excerpt of another guide gives a Class B bracket of USD 100,000 to 250,000, the lowest, USD 100,000, is stored, tier C; two year permits, tied to keeping the investment, leads_to_pr false. retirement: no retirement visa, Class H ordinary resident, documented income USD 36,000 a year (USD 3,000 a month), signed undertaking not to work, 6 to 36 months, no age stated; leads_to_pr false (unclear if Class H time counts toward the certificate of residence). work_permit: employment permit, no threshold; leads_to_pr true on the 10 year certificate of residence route (unconfirmed). study presumed (rule). digital_nomad absent: Rio Times and several guides say Uganda has none (one commercial site mentions a USD 1,500 a month pilot, unconfirmed). passive_income: the same Class H assured income permit (USD 36,000 a year, not employment), stored as its own type. self_employed and job_seeker absent: no page names them. EAC citizens (Burundi, Kenya, Rwanda, South Sudan, Tanzania) have regional movement rights depending on nationality, not stored as a route",
-     "tier": "C"
+     "source": "globalinvestments.net 'Uganda investor class permit' (updated 2026-06-13, fetched 2026-12), Rio Times 'Retire in Uganda on a US$36,000 income rule' (2026-12-01, fetched 2026-12), immigration.go.ug long stay certificate (fetched 2026-12). USD as published. investor: Class G investor permit, USD 250,000 minimum for a foreign investor to obtain a Uganda Investment Authority licence; two year permits, tied to keeping the investment, leads_to_pr false. retirement: no retirement visa, Class H ordinary resident, documented income USD 36,000 a year (USD 3,000 a month), signed undertaking not to work, 6 to 36 months, no age stated; leads_to_pr false (unclear if Class H time counts toward the certificate of residence). work_permit: employment permit, no threshold; leads_to_pr true on the 10 year long stay certificate (permits count as evidence of stay). study presumed (rule). digital_nomad absent: Rio Times and several guides say Uganda has none (one commercial site mentions a USD 1,500 a month pilot, unconfirmed). passive_income: the same Class H assured income permit (USD 36,000 a year, not employment), stored as its own type. self_employed and job_seeker absent: no page names them. EAC citizens (Burundi, Kenya, Rwanda, South Sudan, Tanzania) have regional movement rights depending on nationality, not stored as a route",
+     "tier": "B"
     },
     "sanctions_daily_life": {
      "value": false,
@@ -55828,7 +55828,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 1 in 2025, 0 in 2026 to mid-December. Violent crime is scored separately by homicide_rate",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 1 in 2025, 0 in 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02). Violent crime is scored separately by homicide_rate",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -55984,13 +55984,13 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12): section 26 permanent residence after five continuous years on the same work visa category (general work, critical skills), or a spouse after a five year relationship. Granted as a permanent residence permit with no income or job condition to keep",
+     "source": "Rio Times 'Retire in South Africa' (fetched 2026-12): permanent residence for retirement or financial independence under section 27(e), guaranteed lifelong income with the R37,000 a month benchmark, no prior years of residence stated, so the route grants it directly. Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12): the work route needs five continuous years. No income or job condition to keep stated",
      "tier": "B"
     },
     "pr_years": {
-     "value": 5,
+     "value": 0,
      "date": "2026-12",
-     "source": "Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12): section 26 permanent residence after five continuous years on the same work visa category (general work, critical skills), or a spouse after a five year relationship. Granted as a permanent residence permit with no income or job condition to keep",
+     "source": "Rio Times 'Retire in South Africa' (fetched 2026-12): permanent residence for retirement or financial independence under section 27(e), guaranteed lifelong income with the R37,000 a month benchmark, no prior years of residence stated, so the route grants it directly. Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12): the work route needs five continuous years. No income or job condition to keep stated",
      "tier": "B"
     },
     "religion_shares": {
@@ -56028,7 +56028,7 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
       },
       {
@@ -56069,7 +56069,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "dirco.gov.za Australia mission 'Business visa (new business)' (fetched 2026-12), dirco.gov.za Ottawa 'Retired person's visa' (fetched 2026-12), Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12) and Rio Times 'South Africa remote work visa 2026' (2026-10-14, fetched 2026-12, citing PMG reply NW296 of 2026-04-02). ZAR 17.721962 per USD, x-rates.com historical table https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22 (Dec 22, 2026 17:00 UTC, fetched 2026-12). digital_nomad: remote work visa, gross income R650,796 a year (R54,233 a month, USD 3,060), foreign employer or foreign source, stay up to 3 years, no PR by itself (the earlier R1,000,000 rule was lowered in October 2024). retirement: retired person visa, R37,000 a month (USD 2,088), pension, annuity or net worth giving that income; the page gives no age; PR from the visa not stated, so false. passive_income: financially independent permanent residence (section 27(f)), net worth R12,000,000 (USD 677,126) plus a R120,000 levy, grants PR directly, so leads_to_pr true. investor: business visa, R5,000,000 (USD 282,136) in cash certified by a SAICA or SAIPA accountant, at least 60% South African staff; the PR version under section 27(b) is also R5,000,000 with five jobs (Rio Times), so leads_to_pr true. work_permit: critical skills (up to 5 years, listed occupation) and general work visa (contract length, up to 5 years), five years leads to PR; labour ministry confirmation needed for the general visa. study presumed (rule). Absent: self_employed (the business visa is the only owner route and is stored as investor) and job_seeker (no page names one)",
+     "source": "dirco.gov.za Australia mission 'Business visa (new business)' (fetched 2026-12), dirco.gov.za Ottawa 'Retired person's visa' (fetched 2026-12), Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12) and Rio Times 'Retire in South Africa' (fetched 2026-12), Rio Times 'South Africa remote work visa 2026' (2026-10-14, fetched 2026-12, citing PMG reply NW296 of 2026-04-02). ZAR 17.721962 per USD, x-rates.com historical table https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22 (Dec 22, 2026 17:00 UTC, fetched 2026-12). digital_nomad: remote work visa, gross income R650,796 a year (R54,233 a month, USD 3,060), foreign employer or foreign source, stay up to 3 years, no PR by itself (the earlier R1,000,000 rule was lowered in October 2024). retirement: retired person visa, R37,000 a month (USD 2,088), pension, annuity or net worth giving that income; the page gives no age; section 27(e) gives retirees permanent residence on the same R37,000 benchmark, so leads_to_pr true. passive_income: financially independent permanent residence (section 27(f)), net worth R12,000,000 (USD 677,126) plus a R120,000 levy, grants PR directly, so leads_to_pr true. investor: business visa, R5,000,000 (USD 282,136) in cash certified by a SAICA or SAIPA accountant, at least 60% South African staff; the PR version under section 27(b) is also R5,000,000 with five jobs (Rio Times), so leads_to_pr true. work_permit: critical skills (up to 5 years, listed occupation) and general work visa (contract length, up to 5 years), five years leads to PR; labour ministry confirmation needed for the general visa. study presumed (rule). Absent: self_employed (the business visa is the only owner route and is stored as investor) and job_seeker (no page names one)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -56151,8 +56151,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "General knowledge, to verify: foreign owned companies are allowed with some small trading activities reserved to citizens; expatsi.com 'Moving to Zambia' (rules as of September 2026, reviewed 2026-10-22, fetched 2026-12) does not state an ownership rule",
-     "tier": "C"
+     "source": "Chambers Investing In 2026 Zambia (fetched 2026-12): no area is expressly barred, some sectors restrict foreign ownership (banking, mining, energy, telecoms, real estate, insurance), no local partner requirement mentioned. expanship.com incorporation guide (2026-07-24, fetched 2026-12): up to 100% foreign ownership in most sectors",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -56178,7 +56178,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cost_single_usd": {
@@ -56479,7 +56479,7 @@
     "conflict_risk": {
      "value": "none",
      "date": "2026-12",
-     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 to mid-December; no armed conflict",
+     "source": "UCDP via Our World in Data (fetched 2026-12): 0 conflict deaths in 2024, 2025 and 2026 (2026 preliminary, first three quarters only, page updated 2026-11-02); no armed conflict",
      "tier": "B"
     },
     "cpi": {
