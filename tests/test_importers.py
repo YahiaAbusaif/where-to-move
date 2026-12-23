@@ -229,13 +229,21 @@ class WorldBankTests(unittest.TestCase):
             self.assertNotIn("VAT", url)
         self.assertEqual(sum("/v2/country?" in u for u in urls), 1)
 
+    def currency(self, iso3, series):
+        batch = wb.build_wb_facts({"PA.NUS.FCRF": {iso3: series}}, {iso3: "AA"}, "2026-12")
+        return batch["countries"]["AA"]["facts"]["currency_change_5y_pct"]["value"]
+
     def test_currency_change_across_redenomination(self):
-        for iso3, old, new, want in (("HRV", 6.6141, 0.885, -0.8),
-                                     ("ZWE", 51.329, 26.5962, -99.9)):
-            series = {"PA.NUS.FCRF": {iso3: {2020: old, 2025: new}}}
-            batch = wb.build_wb_facts(series, {iso3: "AA"}, "2026-12")
-            facts = batch["countries"]["AA"]["facts"]
-            self.assertEqual(facts["currency_change_5y_pct"]["value"], want, iso3)
+        self.assertEqual(self.currency(
+            "HRV", {2020: 6.6141, 2022: 7.1597, 2023: 0.9248, 2025: 0.885}), -0.8)
+        self.assertEqual(self.currency(
+            "ZWE", {2020: 51.329, 2024: 3266.3319, 2025: 26.5962}), -99.9)
+
+    def test_restated_series_is_not_converted_again(self):
+        self.assertEqual(self.currency("BGR", {2021: 0.8456, 2025: 0.8872, 2026: 0.87}), -2.8)
+
+    def test_old_unit_series_is_converted_at_the_switch(self):
+        self.assertEqual(self.currency("BGR", {2021: 1.6538, 2025: 1.7352, 2026: 0.87}), -2.8)
 
     def test_redenomination_after_series_end_changes_nothing(self):
         series = {"PA.NUS.FCRF": {"BGR": {y: 1.7 for y in range(2020, 2025)}}}

@@ -133,6 +133,16 @@ def _clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
+def _old_units(fx, first, rate):
+    """True when the series itself switches unit at `first`. False when the switch
+    is not in it yet, or the World Bank restated the old years in the new unit."""
+    before = [y for y in fx if y < first]
+    after = [y for y in fx if y >= first]
+    if not before or not after or not fx[min(after)]:
+        return False
+    return fx[max(before)] / fx[min(after)] > rate ** 0.5
+
+
 def _country_facts(get, run_month, redenomination=None, breaks=None):
     """get(indicator) -> {year: value} for one country. A currency gain too large
     to be real is appended to breaks and not written."""
@@ -164,7 +174,7 @@ def _country_facts(get, run_month, redenomination=None, breaks=None):
         for year in sorted(fx, reverse=True):
             if year - 5 in fx and fx[year]:
                 old, new = fx[year - 5], fx[year]
-                if redenomination:
+                if redenomination and _old_units(fx, *redenomination):
                     first, rate = redenomination
                     old = old / rate if year - 5 < first else old
                     new = new / rate if year < first else new
