@@ -180,7 +180,7 @@
        "type": "passive_income",
        "min_income_usd_month": null,
        "min_funds_usd": null,
-       "min_investment_usd": 1100000,
+       "min_investment_usd": 1069000,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
@@ -205,7 +205,7 @@
       },
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 5030,
+       "min_income_usd_month": 4892,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -223,7 +223,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Law 2/2026 (bdo.es, expatfocus.com, imidaily.com, privateclientoffice.ad, andorimo.com, andorraway.com): passive residence EUR 1,000,000 in Andorran assets (USD 1,100,000), or EUR 400,000 through the Housing Fund, plus a EUR 50,000 AFA fee, quota 200 permits in 2026, no right to work. Active residence (self-employed) quota 200, EUR 50,000 payment. Digital nomad D.3 permit (andorrainsiders.com, andorra-solutions.com, search): income 300% of the Andorran minimum wage, EUR 54,912 a year in 2026 = EUR 4,576 a month = USD 5,030 (an older guide says EUR 4,129), foreign clients only, 2 years, 90 days a year in Andorra. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935. Absent: retirement (passive route), investor (same route), job_seeker. study: presumed (rule), no page read.",
+     "source": "Law 2/2026 (bdo.es, expatfocus.com, imidaily.com, privateclientoffice.ad, andorimo.com, andorraway.com): passive residence EUR 1,000,000 in Andorran assets, or EUR 400,000 through the Housing Fund, plus a EUR 50,000 AFA fee, quota 200 permits in 2026, no right to work. Active residence (self-employed) quota 200, EUR 50,000 payment. Digital nomad D.3 permit (andorrainsiders.com, andorra-solutions.com, search): income 300% of the Andorran minimum wage, EUR 54,912 a year in 2026 = EUR 4,576 a month (an older guide says EUR 4,129), foreign clients only, 2 years, 90 days a year in Andorra. Absent: retirement (passive route), investor (same route), job_seeker. study: presumed (rule), no page read. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -235,7 +235,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): Andorra is not listed as a member.",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -2394,8 +2394,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "anwalt.de, Deloitte Legal 500 doing business in Austria 2024 and usp.gv.at (search): foreign sole shareholder allowed; at least one managing director resident in Austria and trade licence needs a residence title permitting self-employment",
-     "tier": "C"
+     "source": "VLO law firm https://vlolawfirm.com/long-tail-qa/austria-foreigner-own-company?amp=true (fetched 2026-12): a foreigner may hold 100%, no local partner; running it in Austria needs a residence title and a regulated trade may need a qualified trade manager.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -2456,7 +2456,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "oesterreich.gv.at Dual citizenship page: not allowed except special cases",
+     "source": "oesterreich.gv.at general conditions for naturalisation https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/staatsbuergerschaft/1/Seite.260421 (fetched 2026-12): previous nationality must in principle be given up.",
      "tier": "A"
     },
     "foreign_job_openness": {
@@ -2468,7 +2468,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "oesterreich.gv.at 'General information on acquiring property as a foreign national' https://www.oesterreich.gv.at/en/themen/bauen_und_wohnen/grundstueckskauf_und_grundbuch/grundstueckskauf/1/Seite.200041 : non-EU/EEA buyers need provincial approval",
+     "source": "oesterreich.gv.at property acquisition by foreigners https://www.oesterreich.gv.at/en/themen/bauen_und_wohnen/grundstueckskauf_und_grundbuch/grundstueckskauf/1/Seite.200041 (fetched 2026-12): third-country nationals generally need official approval.",
      "tier": "A"
     },
     "forests": {
@@ -2525,7 +2525,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "oesterreich.gv.at 'Granting of citizenship after ten years' https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/staatsbuergerschaft/1/Verleihung-nach-zehn-Jahren",
+     "source": "oesterreich.gv.at citizenship after ten years https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/staatsbuergerschaft/1/Verleihung-nach-zehn-Jahren (fetched 2026-12): 10 years lawful uninterrupted residence, 5 of them settled.",
      "tier": "A"
     },
     "political_stability_pct": {
@@ -2538,14 +2538,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Austria: settlement permit holders can apply for Daueraufenthalt-EU after 5 years (expatica.com settlement permit page via search)",
-     "tier": "C"
+     "source": "migration.gv.at Other forms of settlement https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-forms-of-settlement/ (fetched 2026-12): Long-term Resident EU after 5 years of uninterrupted residence, also from the settlement permit without gainful employment.",
+     "tier": "A"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "expatica.com Austria settlement permit page (search excerpt) and migration.gv.at",
-     "tier": "C"
+     "source": "migration.gv.at Other forms of settlement https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-forms-of-settlement/ (fetched 2026-12): 5 years, general requirements and Integration Agreement Module 2.",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -2567,7 +2567,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 3812,
+       "min_income_usd_month": 3704,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -2585,7 +2585,16 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 1439,
+       "min_income_usd_month": 2797,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": 2797,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -2604,7 +2613,16 @@
       {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 16784,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "study",
+       "min_income_usd_month": null,
+       "min_funds_usd": 9269,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -2612,7 +2630,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "migration.gv.at permanent-immigration page (read 2026-12): Red-White-Red Card key workers incl. self-employed key workers, jobseeker visa; other key worker minimum EUR 3,465 gross a month in 2026 (migration.gv.at Other Key Workers, via search); settlement permit without employment needs income at least the equalisation reference rate EUR 1,308.39 single (migration.gv.at, 1 Jan 2026), quota applies. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: digital_nomad (no such visa, per expatica via search), retirement (no separate permit, the same settlement permit covers it), investor (no route found). Self-employed key worker capital EUR 30,000 not confirmed, left null. Student funds not found. digital_nomad absent: sources read (stampednomad, remoteworkeurope, citizenremote via search, May 2026) say Austria has no digital nomad visa or remote-worker permit.",
+     "source": "migration.gv.at permanent immigration https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/ (fetched 2026-12): Red-White-Red Card (key workers, self-employed key workers, start-up founders) and job seeker visa (very highly qualified, no funds figure). Other key workers need EUR 3,465 gross a month in 2026, https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-key-workers/ (fetched 2026-12); shortage-occupation workers are paid by collective agreement with no fixed figure. Self-employed key worker: no single threshold found (null). Settlement permit without gainful employment (retirement and passive income, quota): EUR 2,616.78 a month single in 2026, migration.gv.at Other forms of settlement https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-forms-of-settlement/ (fetched 2026-12); 2027 figure not found. Student: EUR 1,308.39 a month for 12 months, EUR 722.58 for applicants under 24 (second study entry), OeAD https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme (fetched 2026-12). Absent: digital_nomad (no such visa), investor (no separate route; capital counts inside the self-employed key worker card). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -2631,7 +2649,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): Austria is an EU member applying Schengen in full.",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -4127,8 +4145,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "Deloitte 'Doing business in Belgium' and DLA Piper going global (search): 100% foreign ownership allowed, no resident director rule",
-     "tier": "C"
+     "source": "VLO law firm https://vlolawfirm.com/long-tail-qa/belgium-foreigner-own-company?amp=true (fetched 2026-12): 100% foreign ownership, no local partner or resident director; managing it from Belgium needs work authorisation.",
+     "tier": "B"
     },
     "climate": {
      "value": [
@@ -4188,8 +4206,8 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Brussels Times / expat.com citizenship guide (search excerpts): naturalizing residents may keep original nationality",
-     "tier": "C"
+     "source": "Wikipedia Belgian nationality law https://en.wikipedia.org/wiki/Belgian_nationality_law (fetched 2026-12): other citizenships may be kept since 28 Apr 2008.",
+     "tier": "B"
     },
     "foreign_job_openness": {
      "value": 1,
@@ -4200,8 +4218,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "RSM Belgium 'Direct purchase of real estate' and globalpropertyguide.com (search excerpts): no nationality limits",
-     "tier": "C"
+     "source": "VLO law firm https://vlolawfirm.com/long-tail-qa/belgium-foreigner-buy-property?amp=true (fetched 2026-12): no nationality restriction, no approval.",
+     "tier": "B"
     },
     "forests": {
      "value": false,
@@ -4267,8 +4285,8 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Brussels Times and brussels.be 'acquisition Belgian nationality over 18' (search excerpts): 5 years legal residence, B1 language from 2025/26, EUR 1,000 fee; no 10-year rule found",
-     "tier": "C"
+     "source": "asylumineurope (ECRE) Belgium naturalisation https://asylumineurope.org/reports/country/belgium/content-international-protection/status-and-residence/naturalisation/ (fetched 2026-12) and Wikipedia Belgian nationality law https://en.wikipedia.org/wiki/Belgian_nationality_law (fetched 2026-12): nationality declaration after 5 years, with unlimited residence, language, social and economic integration.",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 68.6,
@@ -4280,14 +4298,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "EU long-term resident status after 5 years, European Commission long-term residents page (search excerpt)",
-     "tier": "C"
+     "source": "Brussels Times https://www.brusselstimes.com/2235048/how-to-apply-for-permanent-residency-in-belgium (fetched 2026-12): permanent (long-term) residence after 5 years of legal residence.",
+     "tier": "B"
     },
     "pr_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "European Commission long-term residents page (search excerpt)",
-     "tier": "C"
+     "source": "Brussels Times https://www.brusselstimes.com/2235048/how-to-apply-for-permanent-residency-in-belgium (fetched 2026-12): 5 years uninterrupted, income, health insurance, current permit conditions met.",
+     "tier": "B"
     },
     "religion_shares": {
      "value": {
@@ -4309,7 +4327,16 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 4484,
+       "min_income_usd_month": 4293,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "work_permit",
+       "min_income_usd_month": 3583,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -4326,9 +4353,27 @@
        "excluded_nationalities": []
       },
       {
+       "type": "retirement",
+       "min_income_usd_month": 1604,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": 1604,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 13623,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -4336,7 +4381,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "EY / KPMG alerts (search): highly qualified single permit Brussels EUR 48,912 a year (EUR 4,076 a month, 2026), Wallonia EUR 53,220; Flanders not found. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Professional card for self-employed from general knowledge, no threshold found. Absent: digital_nomad, retirement, passive_income, investor, job_seeker (none found in sources read).",
+     "source": "Work permit, highly qualified, 2027 thresholds (in force 1 Jan 2027), Newland Chase https://newlandchase.com/belgium-2027-salary-thresholds-confirmed-for-brussels-and-wallonia/ (fetched 2026-12): Brussels EUR 4,015.44 a month (lowest general), Flanders EUR 50,278 a year, Wallonia EUR 54,709; second entry is the under-30 rate, Flanders EUR 40,223 a year. The page is unsure whether the Flemish figures are final; shortage occupations may have no threshold. Self-employed: professional card, https://www.vlaanderen.be/en/working-enterprise-and-investment/working/professional-card-for-foreign-entrepreneurs/requirements-for-a-professional-card (fetched 2026-12): Flanders asks EUR 22,838 start capital for the economic category; no amount found for Brussels or Wallonia (null). Retirement and passive income: discretionary type D long stay, no official minimum, consulates typically expect EUR 1,500 to 2,000 a month, no work, Feather insurance guide https://feather-insurance.com/en-be/blog/retiring-in-belgium-non-eu (fetched 2026-12); the Immigration Office general means figure is EUR 2,408.79 net a month (excerpt). Study: EUR 1,062 a month for 2026-2027, 12 months, UCLouvain https://uclouvain.be/en/international/administrativeprocedures/blocked-account (fetched 2026-12). Absent: digital_nomad (no visa), investor (no investment route found), job_seeker (search year only after studies or research in Belgium). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -4355,7 +4400,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): Belgium is an EU member applying Schengen in full.",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -9441,7 +9486,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "SEM 'Ordinary naturalisation' https://www.sem.admin.ch/en/ordinary-naturalisation",
+     "source": "SEM ordinary naturalisation https://www.sem.admin.ch/en/ordinary-naturalisation (fetched 2026-12): 10 years total, C permit required.",
      "tier": "A"
     },
     "political_stability_pct": {
@@ -9454,14 +9499,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "SEM 'C EU/EFTA permit' and ordinary naturalisation pages (search excerpts): C permit generally after 10 years, B held last 5",
-     "tier": "C"
+     "source": "SEM C EU/EFTA permit page https://www.sem.admin.ch/en/c-eu-efta-permit-settled-foreign-nationals (fetched 2026-12): settlement permit after five or ten years of residence.",
+     "tier": "A"
     },
     "pr_years": {
      "value": 10,
      "date": "2026-12",
-     "source": "sem.admin.ch C permit page (search excerpt): general rule 10 years; some EU/EFTA nationalities 5",
-     "tier": "C"
+     "source": "SEM C EU/EFTA permit page https://www.sem.admin.ch/en/c-eu-efta-permit-settled-foreign-nationals (fetched 2026-12): five or ten years; five for nationals of AT BE DK FI FR DE GR IE IT LU NL PT ES SE IS LI NO under treaties or reciprocity, so ten is the general rule (the ten for third-country nationals is also in SEM search excerpts).",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -9539,7 +9584,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -12511,8 +12556,8 @@
     "business_without_partner": {
      "value": true,
      "date": "2026-12",
-     "source": "gtai.de 'Setting up a GmbH' and firma.de (search): no nationality or residency rule for GmbH shareholders",
-     "tier": "C"
+     "source": "Germany Trade and Invest, Setting up a GmbH https://www.gtai.de/en/invest/investment-guide/setting-up-a-gmbh-630322 (fetched 2026-12): nationality and residence of shareholders and managing directors are irrelevant.",
+     "tier": "A"
     },
     "climate": {
      "value": [
@@ -12573,7 +12618,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "se-legal.de German Dual Citizenship Law 2024: dual citizenship allowed since 27 June 2024",
+     "source": "IMI Daily https://www.imidaily.com/europe/after-afds-record-state-win-germanys-cdu-drafts-plan-to-end-dual-citizenship/ (fetched 2026-12): allowed since 27 Jun 2024; a CDU draft to end it is not law.",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -12585,8 +12630,8 @@
     "foreign_property": {
      "value": "free",
      "date": "2026-12",
-     "source": "Search results across law firms (ecovis, CMS, wfw): no statutory restrictions on foreign buyers",
-     "tier": "C"
+     "source": "Chambers Real Estate 2026 Germany https://gpg-pdf.chambers.com/Real-Estate-2026/260/ (fetched 2026-12): any person or foreign entity with legal capacity can hold real estate unless a specific law or order prohibits it.",
+     "tier": "B"
     },
     "forests": {
      "value": true,
@@ -12642,7 +12687,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Reuters via Yahoo and khaama.com: 3-year fast track repealed 30 Oct 2025, 5 years remains",
+     "source": "IMI Daily https://www.imidaily.com/europe/after-afds-record-state-win-germanys-cdu-drafts-plan-to-end-dual-citizenship/ and Federal Government https://www.bundesregierung.de/breg-en/federal-government/citizenship-act-2351972 (both fetched 2026-12): 5 years; the 3-year fast track was repealed from 30 Oct 2025.",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -12655,14 +12700,14 @@
     "pr_path": {
      "value": true,
      "date": "2026-12",
-     "source": "Niederlassungserlaubnis general 5 years, Blue Card 21 to 27 months (service.berlin.de and make-it-in-germany.com excerpts)",
-     "tier": "C"
+     "source": "Residence Act official English text https://www.gesetze-im-internet.de/englisch_aufenthg/englisch_aufenthg.html (fetched 2026-12): settlement permit under s.9 and s.18c.",
+     "tier": "A"
     },
     "pr_years": {
-     "value": 5,
+     "value": 3,
      "date": "2026-12",
-     "source": "Niederlassungserlaubnis general rule 5 years (Blue Card 21 to 27 months), make-it-in-germany.com and service.berlin.de excerpts",
-     "tier": "C"
+     "source": "Residence Act official English text https://www.gesetze-im-internet.de/englisch_aufenthg/englisch_aufenthg.html (fetched 2026-12): s.18c(1), skilled workers (s.18a/18b/18d/18g permits, the ordinary work route) after 3 years with 36 months of pension contributions and B1 German (2 years if trained in Germany, Blue Card 27 or 21 months). Others (general permit holders, for example retirees) 5 years under s.9(2); self-employed 3 years under s.21(4).",
+     "tier": "A"
     },
     "religion_shares": {
      "value": {
@@ -12703,7 +12748,7 @@
       {
        "type": "job_seeker",
        "min_income_usd_month": null,
-       "min_funds_usd": 14400,
+       "min_funds_usd": 13995,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -12712,15 +12757,33 @@
       {
        "type": "study",
        "min_income_usd_month": null,
-       "min_funds_usd": null,
+       "min_funds_usd": 12725,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
+      },
+      {
+       "type": "retirement",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
+      },
+      {
+       "type": "passive_income",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": true,
+       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Blue Card 2026 gross EUR 50,700 a year, shortage EUR 45,934 (anwalt.de / germany.info via search); the ordinary skilled worker permit has no stated floor so income is null. Opportunity Card funds EUR 1,091 x 12 = EUR 13,092 (guide excerpt). Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Freelancer permit and digital nomad (par.19c) not confirmed, thresholds not found; digital_nomad omitted as no formal visa. Absent: retirement, passive_income, investor.",
+     "source": "Residence Act https://www.gesetze-im-internet.de/englisch_aufenthg/englisch_aufenthg.html (fetched 2026-12): s.18a/18b skilled worker (no general salary floor, so null), s.20a opportunity card (job_seeker), s.21 self-employment (no amount). Blue Card gross EUR 50,700 (shortage and new entrants EUR 45,934.20) in 2026, EUR 53,100 and EUR 48,108.60 from 1 Jan 2027, BAL https://www.bal.com/immigration-news/germany-updated-eu-blue-card-salary-thresholds-effective-jan-1-2027/ (fetched 2026-12); the ordinary skilled permit is cheaper, so it sets null. Opportunity card EUR 13,092 lump sum (EUR 1,091 a month) from the make-it-in-germany FAQ (search excerpt). Study blocked account EUR 11,904, study.eu https://www.study.eu/article/germany-blocked-bank-accounts-for-students-guide (fetched 2026-12). Retirement and passive_income: discretionary s.7(1) sentence 3 permit, no fixed amount (null), no work, settlement permit possible after 5 years with 60 months of pension provision, se-legal https://se-legal.de/immigration-lawyer-germany/retiree-resident-permits-germany/?lang=en (fetched 2026-12). Absent: digital_nomad (no such visa), investor (no separate route; business investment is s.21 self-employment). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -12739,7 +12802,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): 25 EU states plus IS, NO, CH, LI apply Schengen in full.",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -13263,7 +13326,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 5482,
+       "min_income_usd_month": 5315,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -13299,7 +13362,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "nyidanmark.dk and Deloitte (search): supplementary pay limit DKK 446,000 a year in 2026 (DKK 37,167 a month), ordinary DKK 552,000. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Start-up Denmark and Greencard from general knowledge, thresholds not found. Absent: digital_nomad, retirement, passive_income, investor.",
+     "source": "nyidanmark.dk and Deloitte (search): supplementary pay limit DKK 446,000 a year in 2026 (DKK 37,167 a month), ordinary DKK 552,000. Start-up Denmark and Greencard from general knowledge, thresholds not found. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 DKK=0.142997 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -13318,7 +13381,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -16204,7 +16267,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 1760,
+       "min_income_usd_month": 1710,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -16231,7 +16294,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "migri.fi income requirement page (search): employed person EUR 1,600 gross a month in 2026, specialist EUR 3,937. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Entrepreneur permit and student means not found. Absent: digital_nomad, retirement, passive_income, investor, job_seeker (not found).",
+     "source": "migri.fi income requirement page (search): employed person EUR 1,600 gross a month in 2026, specialist EUR 3,937. Entrepreneur permit and student means not found. Absent: digital_nomad, retirement, passive_income, investor, job_seeker (not found). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -16250,7 +16313,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -17084,7 +17147,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 1652,
+       "min_income_usd_month": 1606,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -17102,7 +17165,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "expatica.com and connexionfrance.com (search): long-stay visitor visa income about EUR 18,023 a year (EUR 1,502 a month), sources conflict (EUR 1,843 gross cited elsewhere), no work allowed, refine with consulates; used for passive_income (retirement uses same visa). Talent passport and employee permits from general knowledge, thresholds not found. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. digital_nomad: not an official route (sources say consulates tolerate remote workers on the visitor visa), so omitted. Absent: investor (talent economic project not read), job_seeker.",
+     "source": "expatica.com and connexionfrance.com (search): long-stay visitor visa income about EUR 18,023 a year (EUR 1,502 a month), sources conflict (EUR 1,843 gross cited elsewhere), no work allowed, refine with consulates; used for passive_income (retirement uses same visa). Talent passport and employee permits from general knowledge, thresholds not found. digital_nomad: not an official route (sources say consulates tolerate remote workers on the visitor visa), so omitted. Absent: investor (talent economic project not read), job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -17121,7 +17184,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -17620,7 +17683,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 3535,
+       "min_income_usd_month": 3559,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -17656,7 +17719,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "gov.uk salary review and davidsonmorris.com (search): Skilled Worker general GBP 41,700, reduced GBP 33,400 for ISL/new entrants (GBP 2,783 a month). Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Innovator Founder and High Potential Individual from general knowledge, funds not found. Absent: digital_nomad, retirement, passive_income, investor (closed).",
+     "source": "gov.uk salary review and davidsonmorris.com (search): Skilled Worker general GBP 41,700, reduced GBP 33,400 for ISL/new entrants (GBP 2,783 a month). Innovator Founder and High Potential Individual from general knowledge, funds not found. Absent: digital_nomad, retirement, passive_income, investor (closed). Rate: 1 GBP=1.27857 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -17675,7 +17738,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the United Kingdom is not listed as a member.",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -22585,7 +22648,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 3355,
+       "min_income_usd_month": 3261,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -22595,7 +22658,7 @@
       {
        "type": "self_employed",
        "min_income_usd_month": null,
-       "min_funds_usd": 55000,
+       "min_funds_usd": 53450,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": true,
@@ -22603,7 +22666,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 4580,
+       "min_income_usd_month": 4454,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -22621,7 +22684,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "enterprise.gov.ie (search): General Employment Permit EUR 36,605 a year from 1 Mar 2026 (EUR 3,050 a month), Critical Skills EUR 40,904. irishimmigration.ie STEP page and guidelines (search): Start-up Entrepreneur Programme needs EUR 50,000 funding (USD 55,000). irishimmigration.ie 'I want to retire to Ireland' (search): Stamp 0 individual income EUR 50,000 a year (EUR 4,167 a month = USD 4,580) plus lump sum, no work, not reckonable for PR. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935. Absent: investor (programme closed, not re-read), digital_nomad, job_seeker.",
+     "source": "enterprise.gov.ie (search): General Employment Permit EUR 36,605 a year from 1 Mar 2026 (EUR 3,050 a month), Critical Skills EUR 40,904. irishimmigration.ie STEP page and guidelines (search): Start-up Entrepreneur Programme needs EUR 50,000 funding. irishimmigration.ie 'I want to retire to Ireland' (search): Stamp 0 individual income EUR 50,000 a year (EUR 4,167 a month) plus lump sum, no work, not reckonable for PR. Absent: investor (programme closed, not re-read), digital_nomad, job_seeker. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -22640,7 +22703,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): Ireland has an opt-out and is not a member.",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -24045,7 +24108,7 @@
       },
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 7300,
+       "min_income_usd_month": 7860,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -24063,7 +24126,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "island.is long-term visa for remote workers: ISK 1,000,000 a month (single), 90 to 180 days, no PR; specialist permit has no fixed salary (collective agreement applies). Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: self_employed, retirement, passive_income, investor, job_seeker.",
+     "source": "island.is long-term visa for remote workers: ISK 1,000,000 a month (single), 90 to 180 days, no PR; specialist permit has no fixed salary (collective agreement applies). Absent: self_employed, retirement, passive_income, investor, job_seeker. Rate: 1 ISK=0.00786029 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "A"
     },
     "sanctions_daily_life": {
@@ -24082,7 +24145,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -29145,7 +29208,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -30563,7 +30626,7 @@
       },
       {
        "type": "passive_income",
-       "min_income_usd_month": 3048,
+       "min_income_usd_month": 2963,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -30581,7 +30644,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Arendt / Vialto (search): EU Blue Card EUR 65,652 a year from 3 Mar 2026; ordinary salaried permit has no stated floor so null. guichet.public.lu private reasons permit page (read): own resources assessed against the monthly social minimum wage for an unskilled worker, EUR 2,771.33 gross since 1 Jun 2026 (Pixie, FEDIL June 2026 parameters and PwC Luxembourg social parameters, via search) = USD 3,048; work only as ancillary with permit. imidaily.com: Luxembourg has no investor residence permit ('no investment requirement'), so investor is absent. Self-employed authorisation from guichet.public.lu SARL / business permit pages. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935. Absent: digital_nomad, retirement (private reasons covers it), job_seeker (only after studies).",
+     "source": "Arendt / Vialto (search): EU Blue Card EUR 65,652 a year from 3 Mar 2026; ordinary salaried permit has no stated floor so null. guichet.public.lu private reasons permit page (read): own resources assessed against the monthly social minimum wage for an unskilled worker, EUR 2,771.33 gross since 1 Jun 2026 (Pixie, FEDIL June 2026 parameters and PwC Luxembourg social parameters, via search); work only as ancillary with permit. imidaily.com: Luxembourg has no investor residence permit ('no investment requirement'), so investor is absent. Self-employed authorisation from guichet.public.lu SARL / business permit pages. Absent: digital_nomad, retirement (private reasons covers it), job_seeker (only after studies). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -30600,7 +30663,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -31695,7 +31758,7 @@
       {
        "type": "passive_income",
        "min_income_usd_month": null,
-       "min_funds_usd": 550000,
+       "min_funds_usd": 534500,
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
@@ -31730,7 +31793,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "expatica.com and montecarlo-realestate.com (search): EUR 500,000 bank deposit or proven income, plus housing; Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: digital_nomad, retirement (covered by passive route), investor, job_seeker. study: presumed (rule), no page read.",
+     "source": "expatica.com and montecarlo-realestate.com (search): EUR 500,000 bank deposit or proven income, plus housing; Absent: digital_nomad, retirement (covered by passive route), investor, job_seeker. study: presumed (rule), no page read. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -31742,7 +31805,7 @@
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): Monaco is not listed as a member.",
      "tier": "A"
     },
     "transport_index": {
@@ -38059,7 +38122,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 4793,
+       "min_income_usd_month": 4658,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -38095,7 +38158,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "IND via Deloitte NL (search): highly skilled migrant 2026 EUR 4,357 under 30, EUR 5,942 aged 30+, reduced EUR 3,122; EUR 4,357 used. Self-employed permit uses a points test, no money threshold found; start-up permit 1 year. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Absent: digital_nomad, retirement, passive_income, investor.",
+     "source": "IND via Deloitte NL (search): highly skilled migrant 2026 EUR 4,357 under 30, EUR 5,942 aged 30+, reduced EUR 3,122; EUR 4,357 used. Self-employed permit uses a points test, no money threshold found; start-up permit 1 year. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -38114,7 +38177,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -38344,7 +38407,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 4070,
+       "min_income_usd_month": 4388,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -38380,7 +38443,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "UDI 'New salary levels from 1 Sep 2025' via search: bachelor-level NOK 522,600 a year (NOK 43,550 a month); a revision from 1 May 2026 exists but the amount was not found. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Skilled job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor.",
+     "source": "UDI 'New salary levels from 1 Sep 2025' via search: bachelor-level NOK 522,600 a year (NOK 43,550 a month); a revision from 1 May 2026 exists but the amount was not found. Skilled job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 NOK=0.100764 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -38399,7 +38462,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
@@ -45152,7 +45215,7 @@
      "value": [
       {
        "type": "work_permit",
-       "min_income_usd_month": 3620,
+       "min_income_usd_month": 3274,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -45188,7 +45251,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Migrationsverket 'New rules for work permits from 1 June 2026': salary at least 90% of median, SEK 34,470 a month. Assumed rates: 1 EUR=1.10 USD, 1 GBP=1.27, 1 DKK=0.1475, 1 SEK=0.105, 1 NOK=0.0935, 1 ISK=1/137. Business owner, highly qualified job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor.",
+     "source": "Migrationsverket 'New rules for work permits from 1 June 2026': salary at least 90% of median, SEK 34,470 a month. Business owner, highly qualified job seeker funds not found. Absent: digital_nomad, retirement, passive_income, investor. Rate: 1 SEK=0.0949758 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12).",
      "tier": "A"
     },
     "sanctions_daily_life": {
@@ -45207,7 +45270,7 @@
     "short_stay_zone": {
      "value": "schengen",
      "date": "2026-12",
-     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12): 29 countries, 25 EU plus Iceland, Norway, Switzerland, Liechtenstein; Ireland not included; Monaco and Andorra not listed",
+     "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (fetched 2026-12): the country is a full member (25 EU states plus IS, NO, CH, LI).",
      "tier": "A"
     },
     "tax_revenue_pct_gdp": {
