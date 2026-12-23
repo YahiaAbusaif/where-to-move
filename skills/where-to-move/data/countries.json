@@ -56,6 +56,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "currency_change_5y_pct": {
+     "value": -1.1,
+     "date": "2026-12",
+     "source": "Andorra uses the euro, so this is the euro's change as France records it: World Bank PA.NUS.FCRF, https://data.worldbank.org/indicator/PA.NUS.FCRF",
+     "tier": "A",
+     "data_year": 2025
+    },
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
@@ -94,6 +101,13 @@
      "source": "UNODC via Our World in Data, data year 2020",
      "tier": "A",
      "data_year": 2020
+    },
+    "inflation_pct": {
+     "value": 2.4,
+     "date": "2026-12",
+     "source": "Average inflation 2.4%, IMF staff concluding statement, 2026 Article IV mission to Andorra (9 March 2026), https://www.imf.org/-/media/files/news/press-release/2026/2026-and-concluding-statement-catalan-march09.pdf",
+     "tier": "A",
+     "data_year": 2025
     },
     "languages": {
      "value": [
@@ -259,6 +273,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 1.3,
+     "date": "2026-12",
+     "source": "Labour force survey (ILO definition), ages 15 and over, Departament d'Estadística d'Andorra, A018 (28 May 2026), copy at https://www.altaveu.com/uploads/s1/24/90/86/6/a018-20260528-a.pdf",
+     "tier": "A",
+     "data_year": 2025
     },
     "utilities_index": {
      "value": 9.5,
@@ -2904,7 +2925,7 @@
     "foreign_property": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Allens 'Recent developments in foreign investment (FIRB) regulation' (2025-03, fetched 2026-12): from 1 April 2025 to 31 March 2027 foreign persons, including temporary residents, cannot buy established dwellings (exceptions: redevelopment adding 20+ dwellings, commercial scale housing, build to rent). New dwellings and vacant land still need FIRB approval. A search excerpt of the ATO page says the ban was extended to 30 June 2029 (not read, ATO fetch returned 403). Permanent residents, NZ citizens and their spouses are exempt (ATO excerpt)",
+     "source": "Ban on foreign persons, including temporary residents, buying established dwellings, in force from 1 April 2025 to 31 March 2027 (Allens 'Recent developments in foreign investment (FIRB) regulation', 2025-03; exceptions: redevelopment adding 20+ dwellings, commercial scale housing, build to rent). The 2026-27 Budget announced an extension to 30 June 2029 (Prime Minister's release of 12 May 2026, https://www.pm.gov.au/media/more-homes-and-fair-go-first-home-buyers); no page read shows it is law, and a search excerpt of Kalkine says the ATO tracker of 4 December 2026 still lists the legislation as to be determined. New dwellings and vacant land need FIRB approval. Permanent residents, New Zealand citizens and their spouses are exempt (ATO search excerpt)",
      "tier": "B"
     },
     "forests": {
@@ -3316,7 +3337,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "State Migration Service 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): 20+ grounds. Rate 1 USD=AZN 1.7006 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-azn-rate, fetched 2026-12-23). Investor: real estate worth AZN 100,000 (USD 58,803; the checklist note on the same page says AZN 200,000, so the figure is inconsistent), or a bank deposit of AZN 100,000, or investment of AZN 500,000 (USD 294,000), lowest stored 58803; permit up to 3 years for investors. Work permit and highly qualified specialist grounds, no income threshold. Entrepreneurship ground (self_employed) turnover set by the Ministry of Economy, amount not stated, so tier B with null income. Study: full-time education ground. All temporary grounds except study feed the 2-year path to permanent residence. Absent: digital_nomad, retirement, passive_income, job_seeker (not among the grounds on the official page; veles-club.com fetch failed)",
+     "source": "State Migration Service 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): 20+ grounds. Rate 1 USD=AZN 1.7006 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-azn-rate, fetched 2026-12-23). Investor: real estate worth AZN 100,000 (USD 58,803; the checklist note on the same page says AZN 200,000, so the figure is inconsistent), or a bank deposit of AZN 100,000, or investment of AZN 500,000 (USD 294,000), the lowest of these being USD 58,803; permit up to 3 years for investors. Work permit and highly qualified specialist grounds, no income threshold. Entrepreneurship ground (self_employed) turnover set by the Ministry of Economy, amount not stated, so tier B with null income. Study: full-time education ground. All temporary grounds except study feed the 2-year path to permanent residence. Absent: digital_nomad, retirement, passive_income, job_seeker (not among the grounds on the official page; veles-club.com fetch failed)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -4181,7 +4202,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Legalseba and Imidaily (fetched 2026-12): Private Investor (PI) visa USD 100,000 foreign equity (Legalseba adds USD 40,000 remitted personally; Imidaily says USD 75,000 wired), 1 to 2 years, work permit tied to it, renewable while the investment stays; lowest stored 100000, leads_to_pr False. A Daily Sun search excerpt (2026-09) says the new Visa Policy 2026 has 34 categories and an investor visa at USD 100,000. Work permit through BIDA, study visas exist (general knowledge, no thresholds). Absent: digital_nomad, self_employed (covered by the investor route), retirement, passive_income, job_seeker (none found)",
+     "source": "Legalseba and Imidaily (fetched 2026-12): Private Investor (PI) visa USD 100,000 foreign equity (Legalseba adds USD 40,000 remitted personally; Imidaily says USD 75,000 wired), 1 to 2 years, work permit tied to it, renewable while the investment stays; the lowest is USD 100,000, leads_to_pr False. A Daily Sun search excerpt (2026-09) says the new Visa Policy 2026 has 34 categories and an investor visa at USD 100,000. Work permit through BIDA, study visas exist (general knowledge, no thresholds). Absent: digital_nomad, self_employed (covered by the investor route), retirement, passive_income, job_seeker (none found)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -7109,15 +7130,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "investor",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "retirement",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -7155,7 +7167,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Retire in the Bahamas' 2026 (riotimesonline.com/retire-in-bahamas-foreigners-2026, fetched 2026-12) and 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched), Chambers 'Economic permanent residency in the Bahamas' (chambers.com, fetched 2026-12), visaatlas.org BEATS page (reviewed 2026-12-04, fetched 2026-12). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years; Chambers says it is lifelong but revocable and the holder 'must maintain ownership of the residence for a minimum of 10 years', so it depends on the kept investment, leads_to_pr false. Second investor entry: Home Owner Resident Permit (Rio Times, riotimesonline.com/bahamas-visa-residency/, updated 2026-12-09, fetched 2026-12), an annual permit for owners of a home or land, US$1,000 a year, no minimum property price given, no work, leads_to_pr false, thresholds null. retirement and passive_income: the Annual Permit to Reside for people not working, renewable yearly, bank statements showing support but no amount published (B$3,000 a year fee), stored under both with null thresholds, leads_to_pr false. work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, leads_to_pr true. study: presumed (rule), no page read. No digital_nomad route: BEATS is suspended until further notice (visaatlas.org, citing the Department of Immigration 2022 annual report; no reopening found, although bahamasbeats.com still shows fees). Absent: self_employed, job_seeker, no page read",
+     "source": "Bahamas Department of Immigration 'Permanent Residence' page (fetched 2026-12), Rio Times 'Retire in the Bahamas' 2026 (riotimesonline.com/retire-in-bahamas-foreigners-2026, fetched 2026-12) and 'Moving to the Bahamas 2026' (updated 2026-12-17, fetched), Chambers 'Economic permanent residency in the Bahamas' (chambers.com, fetched 2026-12), visaatlas.org BEATS page (reviewed 2026-12-04, fetched 2026-12). investor: economic permanent residence, USD 1,000,000 (B$1,000,000, raised from B$750,000 on 2025-01-01) in real estate or Central Bank zero coupon bonds held 10 years; Chambers says it is lifelong but revocable and the holder 'must maintain ownership of the residence for a minimum of 10 years', so it depends on the kept investment, leads_to_pr false. The Home Owner Resident Permit (Rio Times, riotimesonline.com/bahamas-visa-residency/) needs a main home abroad, so it is no route for someone moving and is not listed. retirement and passive_income: the Annual Permit to Reside for people not working, renewable yearly, bank statements showing support but no amount published (B$3,000 a year fee), stored under both with null thresholds, leads_to_pr false. work_permit: employment permits, 20 consecutive years or 10 to 20 years for scales 5 to 8 lead to PR, leads_to_pr true. study: presumed (rule), no page read. No digital_nomad route: BEATS is suspended until further notice (visaatlas.org, citing the Department of Immigration 2022 annual report; no reopening found, although bahamasbeats.com still shows fees). Absent: self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -11284,7 +11296,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Residency in Colombia for foreigners 2026' (updated 2026-11-08), Colombia Move 'Colombia visas' (verified 2026-11-23) (all fetched 2026-12). Colombia Move's digital nomad page cites Resolución 5477 de 2022 Art 46, but the Resolution text itself was not read, excerpt, fetch failed: cancilleria.gov.co normograma PDF (403) and cancilleria.gov.co newsroom page (403). FX: x-rates.com USD table, Dec 22 2026 10:30 UTC, 1 USD = 3,444.23 COP; SMMLV 2026 = COP 1,750,905 (Decree 0159 of 2026-02-19, Rio Times) = USD 508. digital_nomad: V visa, 3 SMMLV = COP 5,252,715 = USD 1,525 a month, up to 2 years, does not count toward R, leads_to_pr false. retirement: M pensionado, lifelong pension of 3 SMMLV = USD 1,525 a month, up to 3 years, 5 years to R, leads_to_pr true. passive_income: V rentista, 10 SMMLV = COP 17,509,050 = USD 5,084 a month, up to 2 years, does not count toward R, leads_to_pr false (rentista as an M visa was not found on the pages). investor: tiers, M business owner or partner 100 SMMLV = COP 175,090,500 = USD 50,836 (stored, lowest, Colombia Move only), M real estate 350 SMMLV = COP 612,816,750 = USD 177,926, M foreign direct investment above 650 SMMLV = USD 330,433 (Rio Times); 5 years to R, leads_to_pr true. self_employed: M for independent professionals and business owners, no income test given, 5 years to R, leads_to_pr true. work_permit: M work visa, no income test, 5 years to R, leads_to_pr true. study: presumed (rule), leads_to_pr false. Absent: job_seeker (Rio Times does not cover it, none found). The Council of State lifted its provisional suspension of the SMMLV based thresholds on 2026-07-17, merits ruling pending. Mercosur and Andean nationals get an M visa that reaches R in 2 years, a nationality based route not stored. The nomad visa is open only to nationals who enter visa free (Rio Times 'Residency in Colombia' colombia-foreigners-2026, reread 2026-12), so the others are excluded from data/visa-matrix.csv. Tier C: at least one route has no amount and no page says there is no minimum",
+     "source": "Rio Times 'Residency in Colombia for foreigners 2026' (updated 2026-11-08), Colombia Move 'Colombia visas' (verified 2026-11-23) (all fetched 2026-12). Colombia Move's digital nomad page cites Resolución 5477 de 2022 Art 46, but the Resolution text itself was not read, excerpt, fetch failed: cancilleria.gov.co normograma PDF (403) and cancilleria.gov.co newsroom page (403). FX: x-rates.com USD table, Dec 22 2026 10:30 UTC, 1 USD = 3,444.23 COP; SMMLV 2026 = COP 1,750,905 (Decree 0159 of 2026-02-19, Rio Times) = USD 508. digital_nomad: V visa, 3 SMMLV = COP 5,252,715 = USD 1,525 a month, up to 2 years, does not count toward R, leads_to_pr false. retirement: M pensionado, lifelong pension of 3 SMMLV = USD 1,525 a month, up to 3 years, 5 years to R, leads_to_pr true. passive_income: V rentista, 10 SMMLV = COP 17,509,050 = USD 5,084 a month, up to 2 years, does not count toward R, leads_to_pr false (rentista as an M visa was not found on the pages). investor: tiers, M business owner or partner 100 SMMLV = COP 175,090,500 = USD 50,836 (stored, lowest, Colombia Move only), M real estate 350 SMMLV = COP 612,816,750 = USD 177,926, M foreign direct investment above 650 SMMLV = USD 330,433 (Rio Times); 5 years to R, leads_to_pr true. self_employed: M for independent professionals and business owners, no income test given, 5 years to R, leads_to_pr true. work_permit: M work visa, no income test, 5 years to R, leads_to_pr true. study: presumed (rule), leads_to_pr false. Absent: job_seeker (Rio Times does not cover it, none found). The Council of State lifted its provisional suspension of the SMMLV based thresholds on 2026-07-17, merits ruling pending. Mercosur and Andean nationals get an M visa that reaches R in 2 years, a nationality based route not stored. The nomad visa is open only to nationals who enter visa free (Rio Times 'Residency in Colombia' colombia-foreigners-2026), so the others are excluded from data/visa-matrix.csv. Tier C: at least one route has no amount and no page says there is no minimum",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -11594,7 +11606,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Residency in Costa Rica for foreigners 2026' (updated 2026-11-08, fetched 2026-12), Expatden 'Costa Rica permanent residency' (fetched), Global Citizen Solutions Costa Rica 2026 report (fetched) and Chambers Corporate Immigration 2026 Costa Rica (chambers.com, fetched 2026-12). retirement: pensionado, lifelong pension USD 1,000 a month, no minimum age stated, temporary 2 years renewable then PR after 3, leads_to_pr true. passive_income: rentista, USD 2,500 a month guaranteed for 2 years (advisers suggest a USD 60,000 deposit, not official), leads_to_pr true. investor: inversionista; Law 9996 had cut the minimum to USD 150,000 but that window closed 2026-07-14 and Rio Times says law firms now put new files at USD 200,000 with no official notice, so USD 200,000 stored (Expatden and Global Citizen Solutions still print 150,000, undated), leads_to_pr true (Rio Times 'Residency in Costa Rica for foreigners 2026', riotimesonline.com/residency-costa-rica-foreigners-2026/, reread 2026-12; the investor figure after 14 July 2026 is unconfirmed, so the fact is tier C). digital_nomad: USD 3,000 a month individual (families USD 4,000 or 5,000 by source) plus USD 50,000 medical insurance, 1 year extendable once, not residence and does not count toward PR, leads_to_pr false. work_permit (Chambers): employer sponsored temporary residence with work authorisation tied to the employer and role (labour market test, or the recognised company programme), 12 to 18 months standard, after about 3 consecutive years as a temporary resident the holder can apply for permanent residence (needs ongoing employment or solvency), leads_to_pr true. study: presumed (rule), no page read. The Chambers page describes no dedicated study visa, only dependants studying. Absent: self_employed (no page read), job_seeker (none found)",
+     "source": "Rio Times 'Residency in Costa Rica for foreigners 2026' (updated 2026-11-08, fetched 2026-12), Expatden 'Costa Rica permanent residency' (fetched), Global Citizen Solutions Costa Rica 2026 report (fetched) and Chambers Corporate Immigration 2026 Costa Rica (chambers.com, fetched 2026-12). retirement: pensionado, lifelong pension USD 1,000 a month, no minimum age stated, temporary 2 years renewable then PR after 3, leads_to_pr true. passive_income: rentista, USD 2,500 a month guaranteed for 2 years (advisers suggest a USD 60,000 deposit, not official), leads_to_pr true. investor: inversionista; Law 9996 had cut the minimum to USD 150,000 but that window closed 2026-07-14 and Rio Times says law firms now put new files at USD 200,000 with no official notice, so USD 200,000 stored (Expatden and Global Citizen Solutions still print 150,000, undated), leads_to_pr true (Rio Times 'Residency in Costa Rica for foreigners 2026', riotimesonline.com/residency-costa-rica-foreigners-2026/; the investor figure after 14 July 2026 is unconfirmed, so the fact is tier C). digital_nomad: USD 3,000 a month individual (families USD 4,000 or 5,000 by source) plus USD 50,000 medical insurance, 1 year extendable once, not residence and does not count toward PR, leads_to_pr false. work_permit (Chambers): employer sponsored temporary residence with work authorisation tied to the employer and role (labour market test, or the recognised company programme), 12 to 18 months standard, after about 3 consecutive years as a temporary resident the holder can apply for permanent residence (needs ongoing employment or solvency), leads_to_pr true. study: presumed (rule), no page read. The Chambers page describes no dedicated study visa, only dependants studying. Absent: self_employed (no page read), job_seeker (none found)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -18805,7 +18817,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12) and IMI Daily 'Georgia to hike property-based investor visa' (fetched 2026-12). Rate 1 USD=GEL 2.586 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-gel-rate, fetched 2026-12-23). The C5 remote-worker visa is a visa and not a residence permit, and no page read shows that it counts toward the 6 years, so leads_to_pr False. Remote work: Libertymundo (fetched 2026-12) reported a Special Labour Activity Permit from 2026-03-01 (income 5 times the subsistence minimum, about GEL 630 a month, or GEL 50,000 turnover), but EY alert 2026-1369 of 2026-06-25 (fetched, summary only) says Georgia then created a new remote-worker visa category and let people work for non-resident employers without work authorisation, and Investor.ge (fetched 2026-12) describes it as a C5 visa, multiple entry up to 5 years, stays up to 1 year, USD 300 fee, income level not specified, date in force not stated. Fragomen 2020 (fetched) shows the older Remotely from Georgia programme at USD 2,000 a month, now outdated. stampednomad.com (fetched 2026-12) and EY (fetched 2026-12) give no income amount either, so digital_nomad income is null and the routes are tier C; visa-free stay up to 365 days for about 94 nationalities is not a permit. Self-employed: individual entrepreneur residence permit needs turnover of at least GEL 50,000 over 12 months (USD 19,335, stored as USD 1,611 a month) and pbservices.ge (fetched 2026-12) also lists certified income of 5 times the subsistence minimum (about GEL 1,500 a month). Investor: property of USD 150,000 (raised from USD 100,000 on 2026-03-01) gives a renewable 1-year permit, or USD 300,000 gives a 5-year permit, lowest stored 150000. Work permit: employer turnover over GEL 50,000 per foreign employee. visaatlas.org (fetched 2026-12): the USD 300,000 investment residence also needs a written recommendation; it is dearer than the property permit, so the lowest figure is stored. Study: D3 visa then permit renewed yearly up to 5 years. IT residency permit (since 2025-09) is a work variant. Whether the property and study time counts toward the 6 years is not stated; leads_to_pr True for employment, business and investor (temporary permits), False for study. Absent: retirement, passive_income and job_seeker (no such permit on the Libertymundo page, which lists retirees only as a profile). Secondary pages only, tier C, sda.gov.ge fetch failed. 2026-12 search found no official page with an income for the C5 visa; unofficial guides name USD 1,500 and about USD 2,000 a month, which disagree, so null stays",
+     "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12) and IMI Daily 'Georgia to hike property-based investor visa' (fetched 2026-12). Rate 1 USD=GEL 2.586 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-gel-rate, fetched 2026-12-23). The C5 remote-worker visa is a visa and not a residence permit, and no page read shows that it counts toward the 6 years, so leads_to_pr False. Remote work: Libertymundo (fetched 2026-12) reported a Special Labour Activity Permit from 2026-03-01 (income 5 times the subsistence minimum, about GEL 630 a month, or GEL 50,000 turnover), but EY alert 2026-1369 of 2026-06-25 (fetched, summary only) says Georgia then created a new remote-worker visa category and let people work for non-resident employers without work authorisation, and Investor.ge (fetched 2026-12) describes it as a C5 visa, multiple entry up to 5 years, stays up to 1 year, USD 300 fee, income level not specified, date in force not stated. Fragomen 2020 (fetched) shows the older Remotely from Georgia programme at USD 2,000 a month, now outdated. stampednomad.com (fetched 2026-12) and EY (fetched 2026-12) give no income amount either, so digital_nomad income is null and the routes are tier C; visa-free stay up to 365 days for about 94 nationalities is not a permit. Self-employed: individual entrepreneur residence permit needs turnover of at least GEL 50,000 over 12 months (USD 19,335, about USD 1,611 a month) and pbservices.ge (fetched 2026-12) also lists certified income of 5 times the subsistence minimum (about GEL 1,500 a month). Investor: property of USD 150,000 (raised from USD 100,000 on 2026-03-01) gives a renewable 1-year permit, or USD 300,000 gives a 5-year permit, the lower being USD 150,000. Work permit: employer turnover over GEL 50,000 per foreign employee. visaatlas.org (fetched 2026-12): the USD 300,000 investment residence also needs a written recommendation; it is dearer than the property permit, so the lowest figure is stored. Study: D3 visa then permit renewed yearly up to 5 years. IT residency permit (since 2025-09) is a work variant. Whether the property and study time counts toward the 6 years is not stated; leads_to_pr True for employment, business and investor (temporary permits), False for study. Absent: retirement, passive_income and job_seeker (no such permit on the Libertymundo page, which lists retirees only as a profile). Secondary pages only, tier C, sda.gov.ge fetch failed. 2026-12 search found no official page with an income for the C5 visa; unofficial guides name USD 1,500 and about USD 2,000 a month, which disagree, so null stays",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -26665,6 +26677,13 @@
      "tier": "A",
      "data_year": 2023
     },
+    "homicide_rate": {
+     "value": 1.5,
+     "date": "2026-12",
+     "source": "Intentional homicide victims per 100,000 (113 victims), Prosecutor General's Office data on the national SDG indicator 16.1.1 page, https://sustainabledevelopment-kyrgyzstan.github.io/en/16-1-1",
+     "tier": "A",
+     "data_year": 2025
+    },
     "inflation_pct": {
      "value": 8.2,
      "date": "2026-12",
@@ -28673,6 +28692,13 @@
      "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
      "tier": "A"
     },
+    "tax_revenue_pct_gdp": {
+     "value": 1.4,
+     "date": "2026-12",
+     "source": "Government taxes and fees 1.2% plus social contributions 0.2% of GDP, fiscal year 2024/25, IMF Country Report, 2025 Article IV with Kuwait, Table 3, https://www.imf.org/-/media/files/publications/cr/2026/english/1kwtea2026001-source-pdf.pdf",
+     "tier": "A",
+     "data_year": 2024
+    },
     "transport_index": {
      "value": 3,
      "date": "2026-12",
@@ -29944,6 +29970,13 @@
      "source": "UNODC via Our World in Data, data year 2021",
      "tier": "A",
      "data_year": 2021
+    },
+    "inflation_pct": {
+     "value": 0.2,
+     "date": "2026-12",
+     "source": "Average annual inflation +0.2% (Swiss consumer price index), Amt für Statistik Liechtenstein, Konsumentenpreisindex 2025, https://www.statistikportal.li/de/publikation/konsumentenpreisindex-2025/2025/01/v-1/p39521/pdf (search excerpt, the page refused the fetch)",
+     "tier": "B",
+     "data_year": 2025
     },
     "languages": {
      "value": [
@@ -33360,6 +33393,13 @@
      "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
      "tier": "A"
     },
+    "tax_revenue_pct_gdp": {
+     "value": 35.6,
+     "date": "2026-12",
+     "source": "General government taxes 29.0% plus social security contributions 6.6%, IMF Country Report, 2025 Article IV with Montenegro, Table 3b, https://www.imf.org/-/media/files/publications/cr/2025/english/1mneea2025002-source-pdf.pdf",
+     "tier": "A",
+     "data_year": 2024
+    },
     "transport_index": {
      "value": 3,
      "date": "2026-12",
@@ -35290,6 +35330,13 @@
      "date": "2026-12",
      "source": "No page read. Foreigners may buy property in Macao without restriction beyond stamp duty (general knowledge, to verify)",
      "tier": "C"
+    },
+    "forests": {
+     "value": false,
+     "date": "2026-12",
+     "source": "Macao Yearbook 2025, Geography chapter: flat and reclaimed land is 72.7% of the area, granite hills 18%, terraces (fully used) 3.6% and the remaining land with reserves, monuments and forests 5.7%, so forest cannot reach 25%, https://yearbook.gcs.gov.mo/yearbook_pdf/2025/myb2025ePA01CH22.pdf",
+     "tier": "B",
+     "data_year": 2024
     },
     "homicide_rate": {
      "value": 0.56,
@@ -40842,6 +40889,13 @@
      "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
      "tier": "A"
     },
+    "tax_revenue_pct_gdp": {
+     "value": 4.4,
+     "date": "2026-12",
+     "source": "Central government taxes other than on hydrocarbons, excludes social contributions, IMF Country Report, 2025 Article IV with Oman, Table 2b, https://www.imf.org/-/media/files/publications/cr/2026/english/1omnea2026001-source-pdf.pdf",
+     "tier": "A",
+     "data_year": 2024
+    },
     "transport_index": {
      "value": 3,
      "date": "2026-12",
@@ -44427,7 +44481,7 @@
     "naturalization_years": {
      "value": 8,
      "date": "2026-12",
-     "source": "Wikipedia 'Romanian nationality law' (read 2026-12) and Wise Romania guide (read 2026-12): 8 years of residence and a working knowledge of Romanian; halved for EU citizens and EUR 1,000,000 investors",
+     "source": "Text of Law 14/2025 amending Art. 8 of the citizenship law (lege5.ro, https://lege5.ro/gratuit/ge3dgmzygayds/legea-nr-14-2025-pentru-modificarea-si-completarea-legii-cetateniei-romane-nr-21-1991-precum-si-pentru-modificarea-si-completarea-altor-acte-normative) and Grecu Partners (https://greculawyers.ro/schimbari-cetatenie-romana-2025/): 8 years of legal residence, or 5 from marriage to a Romanian citizen. The 8 years can be cut by up to 3 for EU, EEA or Swiss citizens and people born in Romania to a legally resident parent who show economic, cultural or civic achievements, and for refugees who make notable integration efforts. A year with more than 6 months abroad does not count. No investor reduction",
      "tier": "B"
     },
     "political_stability_pct": {
@@ -48277,8 +48331,8 @@
     "naturalization_years": {
      "value": 20,
      "date": "2026-12",
-     "source": "Wikipedia San Marino nationality law https://en.wikipedia.org/wiki/San_Marino_nationality_law (fetched 2026-12): 20 years with a residence permit, total from arrival. imidaily.com says about 30, the figure of the original 2000 law; search excerpts report a 2025 to 2026 bill setting 20 and an amendment to restore 30 whose result was not found; council pages are PDFs and were not opened",
-     "tier": "C"
+     "source": "Grand and General Council Committee I, 10 December 2025, on the naturalisation bill, https://www.consigliograndeegenerale.sm/on-line/documento17155793.html: at least 20 continuous years of registered and actual residence, total from arrival (10 for a spouse), and an amendment to restore 30 years was rejected in committee. Wikipedia 'San Marino nationality law', https://en.wikipedia.org/wiki/San_Marino_nationality_law, also gives 20",
+     "tier": "B"
     },
     "political_stability_pct": {
      "value": 90.6,
@@ -48575,7 +48629,7 @@
      "value": false,
      "date": "2026-12",
      "source": "Rio Times 'Senegal visa residency' (2026, page current to 2026-12-14, fetched 2026-12): Senegal has no separate permanent residence status with published criteria, long term residents keep renewing their card. Expat guides (search excerpts) say longer term cards may follow about five years, unconfirmed. Single reference page, contradicted nowhere, so no PR path",
-     "tier": "B"
+     "tier": "C"
     },
     "pr_years": {
      "value": null,
@@ -49975,7 +50029,7 @@
     "pr_years": {
      "value": 3,
      "date": "2026-12",
-     "source": "Rio Times 'Retire in El Salvador 2026' (reread 2026-12): most temporary residents wait 3 years before permanent residence; pensioners and rentistas may apply after 1 year (their routes carry it). No official DGME page fetched",
+     "source": "Rio Times 'Retire in El Salvador 2026', https://www.riotimesonline.com/retire-in-el-salvador-foreigners-2026/: most temporary residents wait 3 years before permanent residence, the ordinary wait; pensioners and rentistas may apply after 1 year of that status (Article 152). No official DGME page fetched",
      "tier": "B"
     },
     "religion_shares": {
@@ -50044,7 +50098,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Retire in El Salvador 2026' (2026-09, fetched 2026-12), minimum wage USD 408.80 since 2025-06-01, Consortium Legal 'Work permits for foreigners in El Salvador' (2025-07-29, fetched 2026-12) and Globalization Partners El Salvador page (fetched). retirement: pensionado, foreign pension of at least 3 minimum wages = USD 1,226 a month (Article 144), no paid work, 90 days a year in the country, leads_to_pr true (PR after 1 year). passive_income: rentista, 4 minimum wages = USD 1,635 a month (USD 2,453 for two or more family members, Article 145), leads_to_pr true. Figures move with the minimum wage. work_permit: the employer starts DGME temporary residence with work authorisation, and non Central Americans also need an MTPS work permit (90% of staff and 85% of wages for Salvadorans); other nationals can apply for PR after renewing temporary residence 3 consecutive times, so leads_to_pr true. study: presumed (rule), no page read. investor: temporary residence for investors needs an investment registered with the Ministry of Economy (Vertex Global 'Residencias temporales y definitiva', vertexglobalsv.com, fetched 2026-12), which gives no minimum for that category; the same page gives US$10,000 for the shareholder category, the lowest investment figure found, stored; a search summary of the Ley de Inversiones gives 4,000 monthly minimum wages for an investor residence as of right. Leads to PR like other temporary residence, leads_to_pr true. Tier C. Absent: digital_nomad (Teleworker visa not on the fetched page), self_employed, job_seeker, no page read",
+     "source": "Rio Times 'Retire in El Salvador 2026' (2026-09, fetched 2026-12), minimum wage USD 408.80 since 2025-06-01, Consortium Legal 'Work permits for foreigners in El Salvador' (2025-07-29, fetched 2026-12) and Globalization Partners El Salvador page (fetched). retirement: pensionado, foreign pension of at least 3 minimum wages = USD 1,226 a month (Article 144), no paid work, 90 days a year in the country, leads_to_pr true (pensioners and rentistas may apply for PR after 1 year of that status, Article 152, while most other temporary residents wait 3, https://www.riotimesonline.com/retire-in-el-salvador-foreigners-2026/). passive_income: rentista, 4 minimum wages = USD 1,635 a month (USD 2,453 for two or more family members, Article 145), leads_to_pr true. Figures move with the minimum wage. work_permit: the employer starts DGME temporary residence with work authorisation, and non Central Americans also need an MTPS work permit (90% of staff and 85% of wages for Salvadorans); other nationals can apply for PR after renewing temporary residence 3 consecutive times, so leads_to_pr true. study: presumed (rule), no page read. investor: temporary residence for investors needs an investment registered with the Ministry of Economy (Vertex Global 'Residencias temporales y definitiva', https://www.vertexglobalsv.com/es/biblioteca/residencias-temporales-y-definitiva-el-salvador, fetched 2026-12), which gives no minimum for that category; the same page gives US$10,000 for the shareholder category, the lowest investment figure found, stored; a search summary of the Ley de Inversiones gives 4,000 monthly minimum wages for an investor residence as of right. Leads to PR like other temporary residence, leads_to_pr true. Tier C. Absent: digital_nomad (Teleworker visa not on the fetched page), self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -54004,6 +54058,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "currency_change_5y_pct": {
+     "value": -5.1,
+     "date": "2026-12",
+     "source": "Yearly average market rate 29.578 TWD per USD in 2020 and 31.166 in 2025, Central Bank of the Republic of China (Taiwan), https://www.cbc.gov.tw/en/cp-480-1879-66035-2.html",
+     "tier": "A",
+     "data_year": 2025
+    },
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
@@ -54021,6 +54082,20 @@
      "date": "2026-12",
      "source": "Ecovis 'Guide for foreigners buying property in Taiwan' (fetched 2026-12, law firm): only nationals of countries that grant Taiwanese reciprocal rights (MOI list), residential and commercial property allowed, not forest, mining, water source, military or border land; Expat Focus (excerpt) says nationals of Indonesia, Vietnam, Myanmar and Macau are barred",
      "tier": "B"
+    },
+    "forests": {
+     "value": true,
+     "date": "2026-12",
+     "source": "Forest cover up to 60 percent (Taiwan Forestry Research Institute, in Taipei Times, https://www.taipeitimes.com/News/taiwan/archives/2025/11/17/2003847343); the Forestry and Nature Conservation Agency gives 58.53% of the main island, https://www.forest.gov.tw/en/0001391",
+     "tier": "B",
+     "data_year": 2025
+    },
+    "inflation_pct": {
+     "value": 1.7,
+     "date": "2026-12",
+     "source": "Annual consumer price inflation 1.66%, Central Bank of the Republic of China (Taiwan) Annual Report 2025 (DGBAS figures), https://www.cbc.gov.tw/dl-225830-b29e033854ad4b6eaa4fcc47ae9e63c4.html",
+     "tier": "A",
+     "data_year": 2025
     },
     "languages": {
      "value": [
@@ -54418,11 +54493,25 @@
      "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
      "tier": "A"
     },
+    "tax_revenue_pct_gdp": {
+     "value": 20.5,
+     "date": "2026-12",
+     "source": "Tax revenue including social security contributions (14.7% without), Ministry of Finance figure reported by Taipei Times, https://taipeitimes.com/News/biz/archives/2025/01/27/2003830886",
+     "tier": "B",
+     "data_year": 2024
+    },
     "transport_index": {
      "value": 8,
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 3.4,
+     "date": "2026-12",
+     "source": "Annual average unemployment rate 3.35%, Central Bank of the Republic of China (Taiwan) Annual Report 2025 (DGBAS figures), https://www.cbc.gov.tw/dl-225830-b29e033854ad4b6eaa4fcc47ae9e63c4.html",
+     "tier": "A",
+     "data_year": 2025
     },
     "worship_access": {
      "value": {
@@ -54819,7 +54908,7 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Kyiv Post 'Ukraine citizenship in 2026' (read 2026-12): law in force 2026-01-16; applicants generally renounce, exempt are nationals of a Cabinet list of friendly states (US, Canada, Germany, Poland, Czechia named); Russian citizenship barred. Baker McKenzie and PwC alerts not readable (429, 403)",
+     "source": "Kyiv Post 'Ukraine citizenship in 2026': law in force 2026-01-16; applicants generally renounce, exempt are nationals of a Cabinet list of friendly states; Russian citizenship barred. Government Resolution No. 589 of 8 May 2026 brings that list to 33 states (Interfax-Ukraine, https://en.interfax.com.ua/news/general/1166727.html); a search excerpt of Ukranews says Moldova has since been added",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -55848,7 +55937,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "USCIS EB-5 and 'Permanent Workers' pages and E-2 page (all fetched 2026-12); Fragomen 'EB-5 reauthorization' (2022-03-11, fetched 2026-12); Fredrikson 'Gold Card' alert (fetched 2026-12). investor: EB-5 USD 800,000 in a targeted employment area (USD 1,050,000 otherwise), must create 10 jobs, gives a green card (leads_to_pr true). A USD 1,000,000 'Gold Card' (I-140G, USD 15,000 fee, Executive Order 14351) opened 2025-12 but a tracker marks it in litigation and its PR status was not confirmed on a page, so not stored. Second investor entry: E-2 treaty investor, a 2 year renewable visa, no PR (leads_to_pr false), open only to nationals of treaty countries. excluded_nationalities are all countries without an E-2 treaty (list from farmerlawpc.com/e-2-visa-treaty-countries/, checked there 2026-11-09, fetched 2026-12; Bolivia and Ecuador treaties terminated) plus the fully suspended list. The law sets no minimum; USD 100,000 is the practical floor one law firm gives (nnuimmigration.com/e2-visa-investment-amount/, fetched 2026-12), others say there is none, so tier C. work_permit: employer petitions (H-1B and employment green cards) lead to PR via EB-2 and EB-3 but need a sponsoring employer and DOL certification, stored with no threshold, leads_to_pr true. study: F-1 student visa, no threshold, no PR (general knowledge, no page read). Absent: digital_nomad, retirement, passive_income (no US visa exists for these, B1/B2 visitors may not work and cannot stay long), self_employed (no freelance visa; O-1 and E-2 need specific status), job_seeker (none). USCIS EB page lists no such types. Nationality bans (Proclamation 10998, signed 2025-12-16, in force 2026-01-01; Boundless travel ban page updated 2026-12-09, https://www.boundless.com/blog/trump-new-travel-ban-countries, fetched 2026-12): full suspension for 19 countries and Palestinian Authority documents (all visas), partial for 20 (immigrant visas and B, F, M, J; Turkmenistan immigrant only; some work visas still issued with short validity). So the investor and the green card work_permit entry exclude both lists, study excludes both except TM, and the second work_permit entry (temporary employer petition visas, no PR) excludes the full list only. The separate 75 country immigrant visa pause was vacated by a court on 2026-08-21 (appeal pending). EB-5 amounts adjust for inflation on 2027-01-01 by statute; the new figures were not published by 2026-12-23 (search), so USD 800,000 stands. Exclusion lists checked against the text of Proclamation 10998 (The American Presidency Project, presidency.ucsb.edu, fetched 2026-12)",
+     "source": "USCIS EB-5 and 'Permanent Workers' pages and E-2 page (all fetched 2026-12); Fragomen 'EB-5 reauthorization' (2022-03-11, fetched 2026-12); Fredrikson 'Gold Card' alert (fetched 2026-12). investor: EB-5 USD 800,000 in a targeted employment area (USD 1,050,000 otherwise), must create 10 jobs, gives a green card (leads_to_pr true). A USD 1,000,000 'Gold Card' (I-140G, USD 15,000 fee, Executive Order 14351) opened 2025-12 but a tracker marks it in litigation and its PR status was not confirmed on a page, so not stored. Second investor entry: E-2 treaty investor, a 2 year renewable visa, no PR (leads_to_pr false), open only to nationals of treaty countries. excluded_nationalities are all countries without an E-2 treaty (list from farmerlawpc.com/e-2-visa-treaty-countries/, checked there 2026-11-09, fetched 2026-12; Bolivia and Ecuador treaties terminated) plus the fully suspended list. The law sets no minimum; USD 100,000 is the practical floor one law firm gives (nnuimmigration.com/e2-visa-investment-amount/, fetched 2026-12), others say there is none, so tier C. work_permit: employer petitions (H-1B and employment green cards) lead to PR via EB-2 and EB-3 but need a sponsoring employer and DOL certification, stored with no threshold, leads_to_pr true. study: F-1 student visa, no threshold, no PR (general knowledge, no page read). Absent: digital_nomad, retirement, passive_income (no US visa exists for these, B1/B2 visitors may not work and cannot stay long), self_employed (no freelance visa; O-1 and E-2 need specific status), job_seeker (none). USCIS EB page lists no such types. Nationality bans (Proclamation 10998, signed 2025-12-16, in force 2026-01-01; Boundless travel ban page updated 2026-12-09, https://www.boundless.com/blog/trump-new-travel-ban-countries, fetched 2026-12): full suspension for 19 countries and Palestinian Authority documents (all visas), partial for 20 (immigrant visas and B, F, M, J; Turkmenistan immigrant only; some work visas still issued with short validity). So the EB-5 investor entry and the green card work_permit entry exclude both lists, study excludes both except TM, and the second work_permit entry (temporary employer petition visas, no PR) excludes the full list only. The separate 75 country immigrant visa pause was vacated by a court on 2026-08-21 (appeal pending). EB-5 amounts adjust for inflation on 2027-01-01 by statute; the new figures were not published by 2026-12-23 (search), so USD 800,000 stands. Exclusion lists checked against the text of Proclamation 10998 (The American Presidency Project, presidency.ucsb.edu, fetched 2026-12)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -56164,7 +56253,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Uruguay gub.uy 'Residencia legal permanente' (updated 2026-02-19), Rio Times 'Uruguay visa residency' (2026-09-15, updated 2026-09-16) and 'Retire in Uruguay 2026' (2026-09-10), Global Citizen Solutions (2026-11-30), all fetched 2026-12. Amounts are in USD, no FX needed. Uruguay publishes no minimum income, 'enough for support' only (gub.uy), but Decree 119/004 sets USD 1,500 a month for pensioners and rentiers (Rio Times, reread 2026-12). Tier C because the nomad permit amount is unknown. retirement: pensionado, permanent residence at once, USD 1,500 a month, no age requirement, leads_to_pr true (it is permanent residence). passive_income: rentista, foreign passive income, same USD 1,500, leads_to_pr true. self_employed and work_permit: the same permanent residence with self-employed or employee income proof (gub.uy), no figure, leads_to_pr true. study: temporary residence 6 months to 2 years (gub.uy), presumed, leads_to_pr false. Absent: investor (the 'investment' thresholds of 3.5 to 45 million UI in Rio Times are tax residency tests, not immigration categories), job_seeker (none found). Mercosur nationals get temporary residence up to 2 years then permanent with no income proof, and people with a Uruguayan spouse, partner, child or sibling have their own route, both depend on nationality or family and are not stored. digital_nomad: provisional nomad permit under Decree 238/022, 180 days renewable (uruguayxxi.gub.uy and Bloomberg Linea, search excerpts 2026-12), no income figure published, no PR, threshold null",
+     "source": "Uruguay gub.uy 'Residencia legal permanente' (updated 2026-02-19), Rio Times 'Uruguay visa residency' (2026-09-15, updated 2026-09-16) and 'Retire in Uruguay 2026' (2026-09-10), Global Citizen Solutions (2026-11-30), all fetched 2026-12. Amounts are in USD, no FX needed. Uruguay publishes no minimum income, 'enough for support' only (gub.uy), but Decree 119/004 sets USD 1,500 a month for pensioners and rentiers (Rio Times). Tier C because the nomad permit amount is unknown. retirement: pensionado, permanent residence at once, USD 1,500 a month, no age requirement, leads_to_pr true (it is permanent residence). passive_income: rentista, foreign passive income, same USD 1,500, leads_to_pr true. self_employed and work_permit: the same permanent residence with self-employed or employee income proof (gub.uy), no figure, leads_to_pr true. study: temporary residence 6 months to 2 years (gub.uy), presumed, leads_to_pr false. Absent: investor (the 'investment' thresholds of 3.5 to 45 million UI in Rio Times are tax residency tests, not immigration categories), job_seeker (none found). Mercosur nationals get temporary residence up to 2 years then permanent with no income proof, and people with a Uruguayan spouse, partner, child or sibling have their own route, both depend on nationality or family and are not stored. digital_nomad: provisional nomad permit under Decree 238/022, 180 days renewable (uruguayxxi.gub.uy and Bloomberg Linea, search excerpts 2026-12), no income figure published, no PR, threshold null",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -58306,17 +58395,38 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "schools_index": {
+     "value": 2.5,
+     "date": "2026-12",
+     "source": "World Bank Human Capital Index 2020, harmonized test score 374 (scale (score-300)/30), https://www.worldbank.org/en/news/press-release/2020/09/16/kosovo-human-capital-index-lower-than-regional-average-but-higher-than-the-average-for-its-income-group-says-world-bank-report",
+     "tier": "A",
+     "data_year": 2020
+    },
     "short_stay_zone": {
      "value": null,
      "date": "2026-12",
      "source": "European Commission Schengen area page https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en (read 2026-12)",
      "tier": "A"
     },
+    "tax_revenue_pct_gdp": {
+     "value": 27.0,
+     "date": "2026-12",
+     "source": "General government taxes, IMF Country Report, 2026 Article IV with Kosovo, Table 3, https://www.imf.org/-/media/files/publications/cr/2026/english/1kosea2026001-source-pdf.pdf",
+     "tier": "A",
+     "data_year": 2025
+    },
     "transport_index": {
      "value": 3,
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "unemployment_pct": {
+     "value": 10.8,
+     "date": "2026-12",
+     "source": "Unemployment rate, IMF Country Report, 2026 Article IV with Kosovo, Selected Economic Indicators, https://www.imf.org/-/media/files/publications/cr/2026/english/1kosea2026001-source-pdf.pdf",
+     "tier": "A",
+     "data_year": 2024
     },
     "wgi_rule_of_law": {
      "value": 60.4,
