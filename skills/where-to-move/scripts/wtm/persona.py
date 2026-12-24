@@ -12,18 +12,22 @@ NESTED = ("importance", "preferences")
 
 
 def _given_only(answers):
-    """The answers the person gave: everything not listed in `assumed`. A "must" is always theirs,
-    because no profile sets one."""
-    assumed = answers.get("assumed", [])
-    if not isinstance(assumed, list):
-        raise ValueError("assumed: must be a list of keys such as importance.safety")
+    """The answers the person gave: all but those that still equal what `assumed` records. A "must" is
+    always theirs, because no profile sets one.
+    Known limit: a value the person confirms as it is looks assumed, and another profile may change it."""
+    assumed = answers.get("assumed", {})
+    if not isinstance(assumed, dict):
+        raise ValueError("assumed: must be an object such as {\"budget_usd\": 1200}. Remove it to keep every answer")
+
+    def theirs(path, value):
+        return path not in assumed or value != assumed[path] or value == "must"
     given = {}
     for key, value in answers.items():
         if key in ("persona", "assumed"):
             continue
         if key in NESTED and isinstance(value, dict):
-            given[key] = {k: v for k, v in value.items() if f"{key}.{k}" not in assumed or v == "must"}
-        elif key not in assumed:
+            given[key] = {k: v for k, v in value.items() if theirs(f"{key}.{k}", v)}
+        elif theirs(key, value):
             given[key] = value
     return given
 
@@ -38,16 +42,19 @@ def build_answers(name, given, personas):
     profile = personas[name]
     answers = _given_only(given)
     missing = [k for k in QUICK + (profile["asks"],) if answers.get(k) is None]
+    # The budget defaults to the income, and an income of 0 says nothing about it.
+    if "budget_usd" not in missing and "budget_usd" not in answers and answers.get("monthly_income_usd") == 0:
+        missing.append("budget_usd")
     if missing:
         raise ValueError(f"answers.json still needs, for the {profile['label']} profile: {', '.join(missing)}")
 
-    assumed, lines = [], []
+    assumed, lines = {}, []
 
     def assume(target, key, value, path, note=""):
         if key in target:
             return
         target[key] = copy.deepcopy(value)
-        assumed.append(path)
+        assumed[path] = copy.deepcopy(value)
         if not (path.startswith("importance.") and value == "none"):
             lines.append(f"{path}: {_text(value)}{note}")
 

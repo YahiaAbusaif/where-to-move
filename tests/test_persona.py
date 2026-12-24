@@ -36,11 +36,6 @@ def quick(name, **overrides):
     return a
 
 
-def answered(answers, **said):
-    """What the skill writes when the person answers: the value, and its key no longer listed as assumed."""
-    return dict(answers, assumed=[k for k in answers["assumed"] if k not in said], **said)
-
-
 class PersonaTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -84,7 +79,7 @@ class PersonaTest(unittest.TestCase):
         given = quick("retired", budget_usd=900, importance={"safety": "must"},
                       preferences={"services": ["transport"]})
         first, _, _ = self.build("retired", given)
-        second, _, _ = self.build("family", answered(first, income_source="remote_job"))
+        second, _, _ = self.build("family", dict(first, income_source="remote_job"))
         for answers in (first, second):
             self.assertEqual(answers["budget_usd"], 900)
             self.assertEqual(answers["importance"]["safety"], "must")
@@ -95,7 +90,7 @@ class PersonaTest(unittest.TestCase):
     def test_second_run_replaces_what_the_first_profile_assumed(self):
         first, _, _ = self.build("retired", quick("retired"))
         self.assertIn("age_band", first["assumed"])
-        second, _, _ = self.build("remote_worker", answered(first, income_source="remote_job"))
+        second, _, _ = self.build("remote_worker", dict(first, income_source="remote_job"))
         self.assertEqual(second["persona"], "remote_worker")
         self.assertEqual(second["age_band"], "30_44")
         self.assertEqual(second["importance"]["taxes"], "very")
@@ -107,9 +102,49 @@ class PersonaTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "income_source"):
             self.build("family", first)
 
-    def test_a_must_is_kept_even_when_its_key_is_still_listed_as_assumed(self):
+    def test_assumed_records_what_the_profile_put_there(self):
+        answers, _, _ = self.build("family", quick("family"))
+        self.assertEqual(answers["assumed"]["importance.safety"], "very")
+        self.assertEqual(answers["assumed"]["budget_usd"], 1800)
+        self.assertEqual(answers["assumed"]["preferences.services"], ["healthcare", "schools"])
+
+    def test_a_changed_assumed_answer_stays_on_a_second_run(self):
         first, _, _ = self.build("family", quick("family"))
-        first["importance"]["safety"] = "must"
+        first["importance"]["safety"] = "nice"
+        first["age_band"] = "45_59"
+        for name in ("family", "remote_worker"):
+            with self.subTest(name):
+                second, _, _ = self.build(name, first)
+                self.assertEqual(second["importance"]["safety"], "nice")
+                self.assertEqual(second["age_band"], "45_59")
+                self.assertNotIn("importance.safety", second["assumed"])
+                self.assertNotIn("age_band", second["assumed"])
+
+    def test_an_untouched_budget_follows_the_new_income(self):
+        first, _, _ = self.build("family", quick("family"))
+        second, _, _ = self.build("family", dict(first, monthly_income_usd=2600))
+        self.assertEqual(second["budget_usd"], 2600)
+        self.assertEqual(second["assumed"]["budget_usd"], 2600)
+
+    def test_income_of_zero_asks_for_the_budget(self):
+        for name in NAMES:
+            with self.subTest(name):
+                given = quick(name, monthly_income_usd=0)
+                given.pop("budget_usd", None)
+                with self.assertRaisesRegex(ValueError, "budget_usd"):
+                    self.build(name, given)
+                self.assertEqual(self.build(name, dict(given, budget_usd=700))[0]["budget_usd"], 700)
+
+    def test_assumed_of_the_wrong_type_is_named_by_validate(self):
+        answers, _, _ = self.build("family", quick("family"))
+        for bad in (["budget_usd"], "budget_usd"):
+            with self.subTest(bad):
+                problems = validate_answers(dict(answers, assumed=bad))
+                self.assertTrue(any(p.startswith("assumed:") for p in problems), problems)
+
+    def test_a_must_is_kept_even_when_it_matches_what_is_recorded_as_assumed(self):
+        first, _, _ = self.build("family", quick("family"))
+        first["importance"]["safety"] = first["assumed"]["importance.safety"] = "must"
         second, _, _ = self.build("family", first)
         self.assertEqual(second["importance"]["safety"], "must")
         self.assertNotIn("importance.safety", second["assumed"])
@@ -182,6 +217,15 @@ class PersonaCliTest(unittest.TestCase):
         self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
         self.assertIn("budget_usd", p.stdout)
         self.assertEqual(self.written(), given)
+
+    def test_old_or_broken_assumed_writes_nothing(self):
+        for bad in (["budget_usd"], "budget_usd"):
+            with self.subTest(bad):
+                given = quick("family", assumed=bad)
+                p = self.run_persona("family", given)
+                self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+                self.assertIn("assumed: must be an object", p.stdout)
+                self.assertEqual(self.written(), given)
 
     def test_bad_answer_is_reported_and_nothing_is_written(self):
         given = quick("family", nationalities=["UK"], importance="very")

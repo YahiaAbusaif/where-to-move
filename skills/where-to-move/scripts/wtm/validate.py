@@ -154,6 +154,8 @@ def validate_answers(answers, countries=None):
     problems += _list_of("why_move", answers.get("why_move", []), WHY_MOVE)
     if "persona" in answers:
         problems += _one_of("persona", answers["persona"], PERSONAS)
+    if not isinstance(answers.get("assumed", {}), dict):
+        problems.append("assumed: must be an object of key to the value a profile put there")
     for name in NUMBERS:
         v = answers.get(name)
         if not _is_number(v) or v < 0:
