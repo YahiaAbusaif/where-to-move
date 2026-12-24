@@ -52,5 +52,33 @@ class WeightsTest(unittest.TestCase):
         self.assertTrue(any(l.startswith("cost: 19 (very important, +1 because you move for cheaper living)") for l in lines), lines)
 
 
+
+
+class ReasonsForMovingTest(unittest.TestCase):
+    def split(self, *reasons):
+        a = example()
+        a["why_move"] = list(reasons)
+        return propose_weights(a)
+
+    def line(self, lines, key):
+        return next(l for l in lines if l.startswith(f"{key}:"))
+
+    def test_each_new_reason_gives_its_category_the_bonus(self):
+        plain = self.split()[0]
+        for reason, key in (("safety", "safety"), ("jobs", "jobs"), ("health", "services"), ("schools", "services")):
+            with self.subTest(reason):
+                weights, lines = self.split(reason)
+                self.assertGreater(weights[key], plain[key])
+                self.assertIn("+1 because you move for", self.line(lines, key))
+
+    def test_several_reasons_for_one_category_count_once_and_are_all_named(self):
+        weights, lines = self.split("services", "health", "schools")
+        self.assertEqual(weights, self.split("health")[0])
+        line = self.line(lines, "services")
+        self.assertEqual(line.count("+1 because"), 1)
+        for what in ("better infrastructure and services", "better healthcare", "better schools"):
+            self.assertIn(what, line)
+
+
 if __name__ == "__main__":
     unittest.main()

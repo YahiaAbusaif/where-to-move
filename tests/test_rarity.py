@@ -1,4 +1,5 @@
 import datetime
+import importlib
 import json
 import pathlib
 import subprocess
@@ -9,12 +10,17 @@ import unittest
 from tests import helpers
 from tests.scoring_helpers import answers, context, country
 from tools import common
-from wtm import data, visa
+from wtm import constants, data, knockouts, visa
 from wtm.constants import CATEGORY_KEYS
 from wtm.knockouts import must_fail
 from wtm.rank import rank
 from wtm.rarity import rarity, rarity_md
 from wtm.scoring import make_context
+
+# The package attributes `rank` and `rarity` can be shadowed, so the modules are taken by name.
+rank_module = importlib.import_module("wtm.rank")
+rarity_module = importlib.import_module("wtm.rarity")
+
 
 FAITH_FACTS = {"worship_access": {"muslim": "many"}, "religious_restrictions": "none"}
 
@@ -161,6 +167,42 @@ class MadeUpTest(unittest.TestCase):
         at_zero = self.result("residence", "religion", kept_countries=["HI"], **CONFLICT)
         self.assertEqual((at_zero["livable"], at_zero["kept"]), (1, 1))
         self.assertIn("1 you kept", rarity_md(at_zero))
+
+    def test_kept_countries_are_counted_in_the_right_grammar(self):
+        one = self.result("residence", kept_countries=["MA"])
+        self.assertIn("It includes 1 you kept that misses a condition.", rarity_md(one))
+        two = self.result("residence", kept_countries=["MA", "MB"])
+        self.assertIn("It includes 2 you kept that miss a condition.", rarity_md(two))
+
+    def test_the_drop_table_says_what_its_counts_leave_in(self):
+        note = "before the automatic exclusions, the route check and your blacklist"
+        self.assertIn(note, rarity_md(self.conflicting()))
+        self.assertNotIn(note, rarity_md(self.result("residence")))
+
+    def test_labels_and_limits_come_from_where_the_rules_live(self):
+        self.assertIs(rarity_module.JUSTICE_LABELS, knockouts.JUSTICE_LABELS)
+        for module in (rarity_module, knockouts):
+            self.assertIs(module.TAX_LIMITS, constants.TAX_LIMITS)
+        for module in (rarity_module, rank_module):
+            self.assertIs(module.CUSTOM_PASS, constants.CUSTOM_PASS)
+
+    def test_kept_countries_are_counted_in_the_right_grammar(self):
+        one = self.result("residence", kept_countries=["MA"])
+        self.assertIn("It includes 1 you kept that misses a condition.", rarity_md(one))
+        two = self.result("residence", kept_countries=["MA", "MB"])
+        self.assertIn("It includes 2 you kept that miss a condition.", rarity_md(two))
+
+    def test_the_drop_table_says_what_its_counts_leave_in(self):
+        note = "before the automatic exclusions, the route check and your blacklist"
+        self.assertIn(note, rarity_md(self.conflicting()))
+        self.assertNotIn(note, rarity_md(self.result("residence")))
+
+    def test_labels_and_limits_come_from_where_the_rules_live(self):
+        self.assertIs(rarity_module.JUSTICE_LABELS, knockouts.JUSTICE_LABELS)
+        for module in (rarity_module, knockouts):
+            self.assertIs(module.TAX_LIMITS, constants.TAX_LIMITS)
+        for module in (rarity_module, rank_module):
+            self.assertIs(module.CUSTOM_PASS, constants.CUSTOM_PASS)
 
     def test_own_passport_meets_residence(self):
         self.assertEqual(self.alone(self.result("residence", nationalities=["MA"])), {"residence": (3, 0)})

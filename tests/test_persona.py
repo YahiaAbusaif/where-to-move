@@ -44,6 +44,29 @@ class PersonaTest(unittest.TestCase):
     def build(self, name, given):
         return build_answers(name, given, self.personas)
 
+    def services_of(self, name, *reasons, **overrides):
+        answers, _, _ = self.build(name, quick(name, why_move=list(reasons), **overrides))
+        return answers["preferences"].get("services")
+
+    def test_reasons_add_their_service_to_the_profile_preference(self):
+        self.assertEqual(self.services_of("remote_worker", "schools", "health"),
+                         ["healthcare", "schools", "utilities"])
+        self.assertEqual(self.services_of("retired", "services"), ["healthcare", "utilities"])
+        self.assertEqual(self.services_of("family", "health", "schools"), ["healthcare", "schools"])
+        self.assertEqual(self.services_of("family", "safety"), ["healthcare", "schools"])
+
+    def test_reasons_leave_a_given_or_absent_services_preference(self):
+        given = self.services_of("family", "services", preferences={"services": ["transport"]})
+        self.assertEqual(given, ["transport"])
+        # This profile names no service, so all four count already.
+        self.assertIsNone(self.services_of("early_career", "health"))
+
+    def test_the_added_service_follows_the_reasons_on_a_second_run(self):
+        first, _, _ = self.build("family", quick("family", why_move=["services"]))
+        self.assertEqual(first["preferences"]["services"], ["healthcare", "schools", "utilities"])
+        second, _, _ = self.build("family", dict(first, why_move=[]))
+        self.assertEqual(second["preferences"]["services"], ["healthcare", "schools"])
+
     def test_no_profile_sets_a_must(self):
         for name in NAMES:
             with self.subTest(name):
@@ -103,7 +126,7 @@ class PersonaTest(unittest.TestCase):
             self.build("family", first)
 
     def test_assumed_records_what_the_profile_put_there(self):
-        answers, _, _ = self.build("family", quick("family"))
+        answers, _, _ = self.build("family", quick("family", why_move=[]))
         self.assertEqual(answers["assumed"]["importance.safety"], "very")
         self.assertEqual(answers["assumed"]["budget_usd"], 1800)
         self.assertEqual(answers["assumed"]["preferences.services"], ["healthcare", "schools"])

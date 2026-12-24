@@ -1,7 +1,7 @@
 """Compare a country with the person's home country: the safety limit and two flags."""
 
 from .data import fact
-from .scoring import score_category
+from .scoring import SERVICE_FACTS, score_category
 
 FIXED_LIMIT = 8
 # For each safety_limit, the homicide rate a country may reach when the home rate is r.
@@ -10,8 +10,14 @@ LIMITS = {
     "less_ok": lambda r: max(r * 2, r + 1),
 }
 BASICS = ("rule_of_law", "safety", "services")
-# Every category a flag can compare. why_move reasons other than cost are category names.
+# Every category a flag can compare. why_move reasons without a fact below are category names.
 COMPARED = BASICS + ("climate",)
+# Reasons compared on one number, with True when a lower number is the gain.
+REASON_FACTS = {
+    "cost": ("cost_single_usd", True),
+    "health": (SERVICE_FACTS["healthcare"], False),
+    "schools": (SERVICE_FACTS["schools"], False),
+}
 
 
 def reference_code(answers):
@@ -68,13 +74,17 @@ def home_flags(code, country, scores, answers, ctx, base=None):
         value = _score(key, code, country, scores, answers, ctx)
         return value is not None and base.get(key) is not None and value <= base[key]
 
+    def fact_no_better(key, lower_is_better):
+        here, there = fact(home, key), fact(country, key)
+        if here is None or there is None:
+            return False
+        return there >= here if lower_is_better else there <= here
+
     flags = ["not-above-home"] if all(no_higher(key) for key in BASICS) else []
     for reason in answers.get("why_move", []):
-        if reason == "cost":
-            here, there = fact(home, "cost_single_usd"), fact(country, "cost_single_usd")
-            no_gain = here is not None and there is not None and there >= here
-        else:
-            no_gain = no_higher(reason)
-        if no_gain:
+        # At home the person may work anyway, so a move for jobs has nothing to compare.
+        if reason == "jobs":
+            continue
+        if fact_no_better(*REASON_FACTS[reason]) if reason in REASON_FACTS else no_higher(reason):
             flags.append(f"no-gain:{reason}")
     return flags

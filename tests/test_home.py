@@ -114,6 +114,24 @@ class HomeFlagsTest(unittest.TestCase):
         better = basics(law=90, health=9, cost=999)
         self.assertEqual(self.flags(better, here=basics(climate=("cold",)), why_move=why, climate=["mild"]), [])
 
+    def test_no_gain_on_safety_compares_the_score(self):
+        self.assertIn("no-gain:safety", self.flags(basics(), why_move=["safety"]))
+        self.assertNotIn("no-gain:safety", self.flags(basics(homicide=0.5), why_move=["safety"]))
+
+    def test_no_gain_on_health_and_schools_compares_the_fact(self):
+        why = ["health", "schools"]
+        here = basics(health=6)
+        self.assertEqual(self.flags(basics(law=90, health=6), here=here, why_move=why),
+                         ["no-gain:health", "no-gain:schools"])
+        better = basics(law=90, health=7)
+        better["facts"]["schools_index"]["value"] = 7
+        self.assertEqual(self.flags(better, here=here, why_move=why), [])
+        self.assertEqual(self.flags(country(), here=here, why_move=why), [])
+        self.assertEqual(self.flags(basics(law=90), here=country(), why_move=why), [])
+
+    def test_jobs_writes_no_flag(self):
+        self.assertEqual(self.flags(basics(law=90), why_move=["jobs"]), [])
+
     def test_no_reason_no_gain_flag(self):
         self.assertEqual(self.flags(basics(law=90)), [])
 

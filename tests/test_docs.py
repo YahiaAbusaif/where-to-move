@@ -4,6 +4,7 @@ import unittest
 from tests import helpers
 from tools.common import RESEARCHED_KEYS
 from wtm.constants import CATEGORY_KEYS
+from wtm.validate import WHY_MOVE
 
 SKILL = helpers.SKILL_DIR / "SKILL.md"
 REFS = helpers.SKILL_DIR / "references"
@@ -133,9 +134,15 @@ class DocsTest(unittest.TestCase):
             for flag in ("free-movement", "family-route", "near-threshold:<route>", "unknown-minimum:<route>",
                          "unknown-route", "route-no-pr", "over-budget", "religious-restrictions",
                          "partial:rule_of_law", "sources-disagree:rule_of_law",
-                         "not-above-home", "no-gain:<reason>", "short-visa:<days>", "unknown-visa-length"):
+                         "not-above-home", "no-gain:<reason>", "short-visa:<days>", "unknown-visa-length",
+                         "dual-citizenship:restricted", "dual-citizenship:no", "route-funds:<type>:<usd>"):
                 self.assertIn(f"`{flag}`", text, f"{flag} in {path.name}")
             self.assertIn("free-movement.json", text, path.name)
+
+    def test_scoring_reference_names_every_reason_for_moving(self):
+        text = (REFS / "categories-and-scoring.md").read_text(encoding="utf-8")
+        for reason in WHY_MOVE:
+            self.assertIn(f"`{reason}`", text, reason)
 
     def test_intake_leaves_residence_and_citizenship_out_of_short_visits(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")

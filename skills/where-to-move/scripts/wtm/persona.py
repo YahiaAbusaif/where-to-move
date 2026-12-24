@@ -4,9 +4,12 @@ import copy
 import json
 
 from .constants import CATEGORY_KEYS
+from .scoring import SERVICE_FACTS
 
 # Asked of everyone. Each profile names one more answer in "asks".
 QUICK = ("nationalities", "current_country", "languages", "monthly_income_usd", "savings_usd", "family", "why_move")
+# The service a reason for moving asks about.
+REASON_SERVICES = {"health": "healthcare", "schools": "schools", "services": "utilities"}
 # Groups whose keys are given or assumed one by one.
 NESTED = ("importance", "preferences")
 
@@ -67,6 +70,8 @@ def build_answers(name, given, personas):
         if not isinstance(own, dict):
             continue  # validate_answers reports it
         for key, value in profile[group].items():
+            if key == "services" and group == "preferences":
+                value = _with_reasons(value, answers.get("why_move"))
             if group == "importance" and key == "climate" and not _named_climate(answers):
                 value = "none"
             assume(own, key, value, f"{group}.{key}")
@@ -75,6 +80,12 @@ def build_answers(name, given, personas):
     not_counted = [k for k in CATEGORY_KEYS if importance.get(k) == "none"]
     answers.update(persona=name, assumed=assumed)
     return answers, lines, not_counted
+
+
+def _with_reasons(services, reasons):
+    """The profile's services plus those the person moves for."""
+    asked = [REASON_SERVICES[r] for r in REASON_SERVICES if isinstance(reasons, list) and r in reasons]
+    return [s for s in SERVICE_FACTS if s in services or s in asked]
 
 
 def _named_climate(answers):

@@ -374,5 +374,37 @@ class OutputTest(unittest.TestCase):
             self.assertTrue((ws / "ranking.json").exists())
 
 
+
+
+class DualCitizenshipFlagTest(unittest.TestCase):
+    def flags(self, value, keep=True, level="nice", code="BB", **overrides):
+        a, _, ctx = build(blacklist=[], **overrides)
+        a["importance"]["citizenship"] = level
+        a["preferences"]["keep_nationality"] = keep
+        ctx.countries[code]["facts"]["dual_citizenship"]["value"] = value
+        row = by_code(rank(a, propose_weights(a)[0], ctx), code)
+        return [f for f in row.flags if f.startswith("dual-citizenship")]
+
+    def test_flag_names_the_value(self):
+        for value in ("restricted", "no"):
+            for level in ("nice", "very"):
+                self.assertEqual(self.flags(value, level=level), [f"dual-citizenship:{value}"])
+        self.assertEqual(self.flags("restricted", level="must"), ["dual-citizenship:restricted"])
+        self.assertEqual(self.flags("yes"), [])
+
+    def test_only_when_asked(self):
+        self.assertEqual(self.flags("no", keep=False), [])
+        self.assertEqual(self.flags("no", level="none"), [])
+        self.assertEqual(self.flags("no", nationalities=["BB"]), [])
+
+    def test_a_must_still_removes(self):
+        a, _, ctx = build(blacklist=[])
+        a["importance"]["citizenship"] = "must"
+        a["preferences"]["keep_nationality"] = True
+        ctx.countries["BB"]["facts"]["dual_citizenship"]["value"] = "no"
+        removed = {r.code: r.reason for r in rank(a, propose_weights(a)[0], ctx).removed}
+        self.assertIn("dual nationality is not allowed", removed["BB"])
+
+
 if __name__ == "__main__":
     unittest.main()

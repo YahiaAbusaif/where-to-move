@@ -130,6 +130,7 @@ def cmd_exclusions(args):
         return 1
     countries = data.load_countries(args.data_dir / "countries.json")
     skip = set(answers.get("auto_exclusions_kept", [])) | set(answers.get("blacklist", []))
+    skip.add(answers.get("current_country"))
     found = [(c, r) for c, r in proposed_exclusions(countries) if c not in skip]
     for code, reason in found:
         print(f"{code} {countries[code]['name']}: {reason}")

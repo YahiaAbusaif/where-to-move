@@ -3,7 +3,7 @@
 from dataclasses import asdict, dataclass, field
 import json
 
-from .constants import CATEGORY_FACTS, CATEGORY_KEYS
+from .constants import CATEGORY_FACTS, CATEGORY_KEYS, CUSTOM_PASS
 from .data import fact, fact_date, months_between, old_facts, write_text
 from .home import home_flags, reference_scores
 from .knockouts import (
@@ -82,6 +82,15 @@ def _is_stale(date, today):
     return bool(date) and months_between(date, today) > 18
 
 
+def _nationality_flags(code, country, answers):
+    """A country that limits a second nationality, for a person who wants to keep theirs."""
+    wanted = (answers.get("preferences", {}).get("keep_nationality")
+              and answers.get("importance", {}).get("citizenship", "none") != "none"
+              and code not in answers.get("nationalities", []))
+    value = fact(country, "dual_citizenship")
+    return [f"dual-citizenship:{value}"] if wanted and value in ("restricted", "no") else []
+
+
 def _score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags):
     scores = {}
     for key in list(CATEGORY_KEYS) + [f"custom:{c['key']}" for c in customs]:
@@ -113,6 +122,7 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     zone = fact(country, "short_stay_zone")
     if answers.get("stay") == "short_visits" and zone:
         flags.append(f"shared-90-180:{zone}")
+    flags.extend(_nationality_flags(code, country, answers))
     days = visit_state(code, answers, ctx)
     if days is not None:
         flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
@@ -190,9 +200,9 @@ def rank(answers, weights, ctx, verified=None, custom=None):
         for c in customs:
             if c.get("importance") == "must":
                 est = custom.get(c["key"], {}).get(code)
-                if est is not None and est < 4:
+                if est is not None and est < CUSTOM_PASS:
                     ckey = f"custom:{c['key']}"
-                    reasons.append(f"{c.get('label', c['key'])} below 4 (estimate, unverified)")
+                    reasons.append(f"{c.get('label', c['key'])} below {CUSTOM_PASS} (estimate, unverified)")
                     counts[ckey] = counts.get(ckey, 0) + 1
         if reasons:
             facts = [f for key in failed for f in reason_facts(key, country, answers, ctx)]

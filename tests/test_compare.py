@@ -69,13 +69,33 @@ class ComparisonTest(unittest.TestCase):
         there = dict(self.THERE, citizenship_by_birth="conditional", children_follow=None,
                      spouse_follows={"wife": "with_you", "husband": "no"})
         self.assertNotIn(self.FAMILY_ROWS[0], table_rows(self.block(home=home, there=there)))
-        md = self.block(home=home, there=there, family_citizenship=["birth"])
+        md = self.block(home=home, there=there, family_citizenship=["birth", "children", "wife", "husband"])
         rows = table_rows(md)
         self.assertEqual(rows[self.FAMILY_ROWS[0]], ("only if a parent lives there legally", "no", "different"))
         self.assertEqual(rows[self.FAMILY_ROWS[1]], ("no data", "with you", "no data"))
         self.assertEqual(rows[self.FAMILY_ROWS[2]],
                          ("wife with you, husband no", "wife with you, husband no", "same"))
         self.assertIn('"Later" means a separate step after you are a citizen.', md)
+
+    FAMILY = {"citizenship_by_birth": "yes", "children_follow": "later",
+              "spouse_follows": {"wife": "with_you", "husband": "no"}}
+
+    def family_rows(self, *points, **kw):
+        md = self.block(home=dict(self.HOME, **self.FAMILY), there=dict(self.THERE, **self.FAMILY),
+                        family_citizenship=list(points), **kw)
+        return md, {label: values for label, values in table_rows(md).items() if label in self.FAMILY_ROWS}
+
+    def test_only_the_rows_of_the_chosen_points(self):
+        birth, children, spouse = self.FAMILY_ROWS
+        self.assertEqual(list(self.family_rows("birth")[1]), [birth])
+        self.assertEqual(list(self.family_rows("children")[1]), [children])
+        self.assertEqual(self.family_rows("wife")[1], {spouse: ("wife with you", "wife with you", "same")})
+        self.assertEqual(self.family_rows("husband")[1], {spouse: ("husband no", "husband no", "same")})
+
+    def test_no_family_rows_for_a_country_whose_passport_they_hold(self):
+        md, rows = self.family_rows("birth", nationalities=["BB"])
+        self.assertEqual(rows, {})
+        self.assertNotIn('"Later" means', md)
 
     def test_rows_in_order(self):
         self.assertEqual(list(table_rows(self.block()))[2:], [

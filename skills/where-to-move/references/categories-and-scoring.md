@@ -7,7 +7,7 @@ Every category scores a country from 0 to 10. The weighted total is out of 100: 
 `wtm.py weights` proposes the split:
 
 - Shares per importance: Must have 3, Very important 3, Nice to have 1, Doesn't matter 0.
-- Each "why move" choice adds 1 share to its category (`climate`, `cost`, `services`, `rule_of_law`).
+- Each "why move" choice adds 1 share to its category: `climate`, `cost`, `services`, `rule_of_law`, `safety` and `jobs` to the category of that name, `health` and `schools` to `services`. A category gets it once, also when several choices point to it.
 - A planned stay of over 5 years adds 1 share each to `residence` and `citizenship`.
 - Needing a local job adds 1 share to `jobs`.
 - Shares are scaled to 100 and rounded so the total is exactly 100. Bonuses never apply to a category set to "Doesn't matter".
@@ -53,7 +53,7 @@ The home country is `reference_country`, or `current_country` without it. It cha
 Two flags compare a country with the home country under the same answers. Verified scores count. A number missing on either side writes no flag, and the home country is never flagged against itself.
 
 - `not-above-home`: `rule_of_law`, `safety` and `services` all score no higher than at home.
-- `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services` and `rule_of_law` when that category scores no higher.
+- `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services`, `rule_of_law` and `safety` when that category scores no higher; `health` and `schools` when the healthcare or schools fact is no higher. `jobs` writes no flag, because at home the person may work anyway.
 
 ## Short visits
 
@@ -150,7 +150,9 @@ A route closed to every passport they hold does not fit. A route that fits with 
 - `near-threshold:<route>`: a minimum is above their band's floor but within the band's top.
 - `unknown-minimum:<route>`: the route checks money, but no income, funds or investment minimum is known.
 
-A country with no cached routes passes with `unknown-route`. `route-no-pr` shows when `residence` has weight and no fitting route with a known minimum leads to permanent residence. It never shows for their own passport, a spouse, free movement or a country with no cached routes. The route screen confirms all of this live.
+`route-funds:<type>:<usd>` shows when every route that fits is a study, job seeker or work permit one, each has a known minimum for funds and each minimum is above their savings (the top of their band). It names the smallest.
+
+A country with no cached routes passes with `unknown-route`. `route-no-pr` shows when `residence` has weight and no fitting route leads to permanent residence, counting routes whose minimum is unknown. It never shows for their own passport, a spouse, free movement or a country with no cached routes. The route screen confirms all of this live.
 
 ## Their own passport
 
@@ -183,4 +185,5 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 - `religious-restrictions`: `religion` is a "must have", at least half the people share their faith, and the state limits its ordinary worship (see Own majority faith). Where that was never read, the flag needs high restrictions and "practise freely".
 - `stay` of `short_visits` in a country with a shared short-stay zone adds `shared-90-180:<zone>`.
 - `short-visa:<days>` and `unknown-visa-length`: see Short visits.
+- `dual-citizenship:restricted` and `dual-citizenship:no`: `keep_nationality` is true, `citizenship` is not "Doesn't matter" and they do not hold that passport. As a "must have", `no` removes the country.
 - Scores in `verified-scores.json` replace computed ones; extra categories come from `custom-scores.json`.

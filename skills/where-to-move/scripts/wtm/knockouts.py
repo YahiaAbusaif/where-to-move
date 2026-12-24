@@ -1,6 +1,6 @@
 """Hard filters: "must have" knockouts, the residence route gate, automatic exclusions."""
 
-from .constants import CATEGORY_FACTS, FLOOR_COUNT, FLOOR_LIMITS, LOWEST_THIRD
+from .constants import CATEGORY_FACTS, FLOOR_COUNT, FLOOR_LIMITS, LOWEST_THIRD, TAX_LIMITS
 from .data import fact, has_fact
 from .geo import flight_hours
 from .home import homicide_fail
@@ -21,6 +21,8 @@ from .visa import ENTRY_RANK, may_live_in
 ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
 MONEY_CHECKED = ("digital_nomad", "self_employed", "retirement", "passive_income", "investor")
 MINIMUMS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd")
+# Route types that fit without a look at savings.
+FUNDS_UNCHECKED = ("study", "job_seeker", "work_permit")
 AGE_TOP = {"under_30": 29, "30_44": 44, "45_59": 59, "60_plus": 120}
 FLOOR_LABELS = {
     "political_stability_pct": "political stability",
@@ -114,7 +116,7 @@ def _taxes(code, country, answers, ctx):
         return None
     t = fact(country, "tax_revenue_pct_gdp")
     pref = _prefs(answers).get("taxes", "balanced")
-    if (pref == "low" and t > 25) or (pref == "balanced" and t > 35):
+    if pref in TAX_LIMITS and t > TAX_LIMITS[pref]:
         return f"tax revenue is {t}% of GDP, higher than you want"
     return None
 
@@ -486,28 +488,43 @@ def _fitting_routes(country, answers):
     return [(route, result) for route, result in results if result != "no"]
 
 
+def _funds_out_of_reach(fits, answers):
+    """The route-funds flag when every fitting route checks no money and all ask for more savings than they
+    have, else None. An unknown amount writes no flag."""
+    if not fits or any(route["type"] not in FUNDS_UNCHECKED or route.get("min_funds_usd") is None
+                       for route, _result in fits):
+        return None
+    savings, savings_max = answers.get("savings_usd"), answers.get("savings_band_max")
+    if any(_meets(savings, savings_max, route["min_funds_usd"]) != "no" for route, _result in fits):
+        return None
+    route = min((route for route, _result in fits), key=lambda r: r["min_funds_usd"])
+    return f"route-funds:{route['type']}:{route['min_funds_usd']:.0f}"
+
+
 def residence_gate(code, country, answers, agreements=()):
     flags = _pass_without_route(code, answers, agreements)
     if flags is not None:
         return True, flags
     if not has_fact(country, "residence_routes"):
         return True, ["unknown-route"]
+    fits = _fitting_routes(country, answers)
     first = {}
-    for route, result in _fitting_routes(country, answers):
+    for route, result in fits:
         first.setdefault(result, route["type"])
     if "yes" in first:
-        return True, []
+        funds = _funds_out_of_reach(fits, answers)
+        return True, [funds] if funds else []
     labels = (("near", "near-threshold"), ("unknown", "unknown-minimum"))
     flags = [f"{label}:{first[result]}" for result, label in labels if result in first]
     return bool(flags), flags
 
 
 def route_no_pr(code, country, answers, agreements=()):
-    """True when a route had to fit and none with a known minimum leads to permanent residence."""
+    """True when a route had to fit and no fitting one, also with an unknown minimum, leads to permanent
+    residence."""
     if _pass_without_route(code, answers, agreements) is not None or not has_fact(country, "residence_routes"):
         return False
-    fits = _fitting_routes(country, answers)
-    return not any(route.get("leads_to_pr") and result in ("yes", "near") for route, result in fits)
+    return not any(route.get("leads_to_pr") for route, _result in _fitting_routes(country, answers))
 
 
 def _below_floor(country):

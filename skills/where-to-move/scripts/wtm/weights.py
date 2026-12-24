@@ -3,11 +3,16 @@
 from .constants import CATEGORY_KEYS, IMPORTANCE_SHARES
 
 LABELS = {"must": "must have", "very": "very important", "nice": "nice to have"}
+# For each reason for moving: the category it adds a share to and what the person moves for.
 WHY_MOVE = {
-    "climate": ("climate", "you move for a better climate"),
-    "cost": ("cost", "you move for cheaper living"),
-    "services": ("services", "you move for better infrastructure and services"),
-    "rule_of_law": ("rule_of_law", "you move for rule of law"),
+    "climate": ("climate", "a better climate"),
+    "cost": ("cost", "cheaper living"),
+    "services": ("services", "better infrastructure and services"),
+    "rule_of_law": ("rule_of_law", "rule of law"),
+    "safety": ("safety", "better safety"),
+    "jobs": ("jobs", "better job chances"),
+    "health": ("services", "better healthcare"),
+    "schools": ("services", "better schools"),
 }
 ALL_NONE = "Every category is set to Doesn't matter, so there is nothing to rank by."
 
@@ -30,9 +35,13 @@ def propose_weights(answers):
             shares[key] += 1
             reasons[key].append(f"+1 because {why}")
 
-    for item in answers.get("why_move", []):
+    moving_for = {}
+    for item in dict.fromkeys(answers.get("why_move", [])):
         if item in WHY_MOVE:
-            bonus(*WHY_MOVE[item])
+            key, what = WHY_MOVE[item]
+            moving_for.setdefault(key, []).append(what)
+    for key, whats in moving_for.items():
+        bonus(key, f"you move for {' and '.join(whats)}")
     if answers.get("stay") == "over_5y":
         bonus("residence", "you plan to stay over 5 years")
         bonus("citizenship", "you plan to stay over 5 years")

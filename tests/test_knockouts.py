@@ -333,6 +333,38 @@ class UnknownMinimumTest(unittest.TestCase):
         self.assertEqual(self.gate({"type": "investor", "min_investment_usd": 0}), (True, []))
 
 
+class RouteFundsTest(unittest.TestCase):
+    STUDY = {"type": "study", "min_funds_usd": 20000}
+    SEEKER = {"type": "job_seeker", "min_funds_usd": 12000}
+
+    def gate(self, *routes, **kw):
+        a = answers(**{"income_source": "student", "need_local_job": "yes", "savings_usd": 6000, **kw})
+        return residence_gate("AA", country(residence_routes=[dict(r) for r in routes]), a)
+
+    def test_the_smallest_amount_out_of_reach_is_named(self):
+        self.assertEqual(self.gate(self.STUDY), (True, ["route-funds:study:20000"]))
+        self.assertEqual(self.gate(self.STUDY, self.SEEKER), (True, ["route-funds:job_seeker:12000"]))
+        self.assertEqual(self.gate({"type": "work_permit", "min_funds_usd": 1500000.0}),
+                         (True, ["route-funds:work_permit:1500000"]))
+
+    def test_no_flag_when_one_route_has_funds_within_reach_or_unknown(self):
+        self.assertEqual(self.gate(self.STUDY, savings_usd=20000), (True, []))
+        self.assertEqual(self.gate(self.STUDY, savings_band_max=20000), (True, []))
+        self.assertEqual(self.gate(self.STUDY, {"type": "job_seeker", "min_funds_usd": 5000}), (True, []))
+        self.assertEqual(self.gate(self.STUDY, {"type": "job_seeker"}), (True, []))
+
+    def test_band_below_the_funds_still_flags(self):
+        self.assertEqual(self.gate(self.STUDY, savings_band_max=10000), (True, ["route-funds:study:20000"]))
+
+    def test_a_fitting_route_of_another_type_means_no_flag(self):
+        investor = {"type": "investor", "min_investment_usd": 1000}
+        self.assertEqual(self.gate(self.STUDY, investor), (True, []))
+
+    def test_no_flag_when_no_route_had_to_fit(self):
+        self.assertEqual(self.gate(self.STUDY, nationalities=["AA"]), (True, []))
+        self.assertEqual(self.gate(self.STUDY, stay="short_visits"), (True, []))
+
+
 class RouteNoPrTest(unittest.TestCase):
     NOMAD = {"type": "digital_nomad", "min_income_usd_month": 1000}
 
@@ -347,10 +379,11 @@ class RouteNoPrTest(unittest.TestCase):
         work = {"type": "work_permit", "leads_to_pr": True}
         self.assertTrue(self.no_pr(dict(self.NOMAD, leads_to_pr=False), work))
 
-    def test_near_route_counts_and_unknown_minimum_does_not(self):
+    def test_near_route_and_unknown_minimum_both_count(self):
         near = {"type": "digital_nomad", "min_income_usd_month": 4000, "leads_to_pr": True}
         self.assertFalse(self.no_pr(near, income_band_max=5000))
-        self.assertTrue(self.no_pr({"type": "investor", "leads_to_pr": True}))
+        self.assertFalse(self.no_pr({"type": "investor", "leads_to_pr": True}))
+        self.assertTrue(self.no_pr({"type": "investor", "leads_to_pr": False}))
 
     def test_not_when_the_gate_did_not_need_a_route(self):
         route = dict(self.NOMAD, leads_to_pr=False)

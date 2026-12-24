@@ -33,7 +33,7 @@ PREF_LISTS = {
     "justice": ("corruption", "same_law", "speech"),
     "family_citizenship": ("birth", "children", "wife", "husband"),
 }
-WHY_MOVE = ("climate", "cost", "services", "rule_of_law")
+WHY_MOVE = ("climate", "cost", "services", "rule_of_law", "safety", "jobs", "health", "schools")
 LANGUAGE_MODES = ("speak", "close", "learn_any", "target")
 
 

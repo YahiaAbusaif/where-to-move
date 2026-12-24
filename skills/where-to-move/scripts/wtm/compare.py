@@ -2,7 +2,7 @@
 
 from .data import fact
 from .home import reference, reference_code
-from .scoring import chosen_family, household_multiplier
+from .scoring import FAMILY_FACTS, chosen_family, household_multiplier
 
 NO_DATA = "no data"
 # The ratios between two countries that say how much rents differ.
@@ -120,19 +120,31 @@ def _number_row(key, factor, country, home):
     return there, here, f"{round(there_value - here_value, 2):+g}"
 
 
-def _family_value(value, words):
+def _family_value(value, words, spouses):
     if value is None:
         return NO_DATA
     if isinstance(value, dict):
-        return ", ".join(f"{spouse} {words[value[spouse]]}" for spouse in ("wife", "husband"))
+        return ", ".join(f"{spouse} {words[value[spouse]]}" for spouse in spouses)
     return words[value]
 
 
-def _family_row(key, words, country, home):
-    there, here = (_family_value(fact(c, key), words) for c in (country, home))
+def _family_row(key, words, spouses, country, home):
+    there, here = (_family_value(fact(c, key), words, spouses) for c in (country, home))
     if NO_DATA in (there, here):
         return there, here, NO_DATA
     return there, here, "same" if there == here else "different"
+
+
+def _family_rows(code, answers, country, home):
+    """Only the points they chose, and none where they hold the passport already."""
+    if code in answers.get("nationalities", []):
+        return
+    chosen = chosen_family(answers)
+    facts = {FAMILY_FACTS[point][0] for point in chosen}
+    spouses = [FAMILY_FACTS[point][1] for point in chosen if FAMILY_FACTS[point][1]]
+    for label, key, words in FAMILY_ROWS:
+        if key in facts:
+            yield (label, *_family_row(key, words, spouses, country, home))
 
 
 def _rows(code, answers, ctx):
@@ -142,14 +154,12 @@ def _rows(code, answers, ctx):
     yield ("Housing like yours a month (USD)", *_housing(code, country, answers, ctx))
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
-    if chosen_family(answers):
-        for label, key, words in FAMILY_ROWS:
-            yield (label, *_family_row(key, words, country, home))
+    yield from _family_rows(code, answers, country, home)
 
 
-def _notes(answers, ctx):
+def _notes(codes, answers, ctx):
     notes = list(NOTES)
-    if chosen_family(answers):
+    if chosen_family(answers) and set(codes) - set(answers.get("nationalities", [])):
         notes.append(FAMILY_NOTE)
     current = answers.get("current_country")
     if reference_code(answers) != current:
@@ -174,5 +184,5 @@ def comparison_md(codes, answers, ctx):
         lines += [f"| {' | '.join(row)} |" for row in _rows(code, answers, ctx)]
         lines.append("")
         if i == 0:
-            lines += [f"- {note}" for note in _notes(answers, ctx)] + [""]
+            lines += [f"- {note}" for note in _notes(codes, answers, ctx)] + [""]
     return "\n".join(lines)

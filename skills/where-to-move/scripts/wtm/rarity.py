@@ -5,10 +5,11 @@ Each condition is an integer bitmask over the countries that have facts."""
 from itertools import combinations
 
 from .compare import reference_code
-from .constants import CATEGORY_KEYS, FAITHS, LOWEST_THIRD
+from .constants import CATEGORY_KEYS, CUSTOM_PASS, FAITHS, LOWEST_THIRD, TAX_LIMITS
 from .data import fact
 from .home import FIXED_LIMIT, LIMITS, reference
 from .knockouts import (
+    JUSTICE_LABELS,
     MAJORITY_ASKED,
     justice_musts,
     part_fail,
@@ -19,19 +20,11 @@ from .scoring import JUSTICE_FACTS, score_category
 
 NEAREST = 5
 VERY_SCORE = 7
-CUSTOM_PASS = 4
 ENTRY_LABELS = {
     "visa_free": "entry without a visa",
     "on_arrival": "entry without a visa, with one on arrival or with an e-visa",
     "easy_visa": "your passport is admitted",
 }
-JUSTICE_NAMES = {
-    "cpi": "corruption index",
-    "wgi_rule_of_law": "rule of law score",
-    "equal_law_index": "equality before the law index",
-    "voice_score": "freedom to speak score",
-}
-TAX_LIMITS = {"low": 25, "balanced": 35}
 
 
 def _prefs(answers):
@@ -50,7 +43,7 @@ def _homicide_label(answers, ctx):
 
 
 def _justice_label(part):
-    above = [f"{JUSTICE_NAMES[key]} above {LOWEST_THIRD[key]:g}" for key in JUSTICE_FACTS[part]]
+    above = [f"{JUSTICE_LABELS[key]} above {LOWEST_THIRD[key]:g}" for key in JUSTICE_FACTS[part]]
     return " or ".join(above)
 
 
@@ -277,7 +270,8 @@ def _livable_lines(result):
             "your blacklist, the automatic exclusions, countries that do not admit your passport and countries "
             "with no residence route that fits.")
     if result["kept"]:
-        text += f" It includes {result['kept']} you kept that miss a condition."
+        missing = "misses" if result["kept"] == 1 else "miss"
+        text += f" It includes {result['kept']} you kept that {missing} a condition."
     return [text, ""]
 
 
@@ -303,6 +297,7 @@ def rarity_md(result):
         if any(result["restored"].values()):
             lines += _table(("If you drop", "Countries that meet all the other conditions"),
                             [(labels[key], f"{n} of {total}") for key, n in result["restored"].items()])
+            lines += ["These counts are before the automatic exclusions, the route check and your blacklist.", ""]
         else:
             lines += ["Dropping one condition is not enough.", ""]
         if result["nearest"]:
