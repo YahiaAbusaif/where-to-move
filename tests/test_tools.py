@@ -164,6 +164,21 @@ class BandsTests(unittest.TestCase):
         for key, limit in FLOOR_LIMITS.items():
             self.assertRegex(out.getvalue(), rf"(?m)^{key} .*p20={limit:.1f}(,|$)")
 
+    def test_prints_bands_for_the_justice_scores(self):
+        from tools import bands
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bands.main()
+        for key in ("cpi", "wgi_rule_of_law", "equal_law_index", "voice_score"):
+            self.assertRegex(out.getvalue(), rf"(?m)^{key} \(n=\d+\): p80=[\d.]+, p60=[\d.]+, "
+                                             r"p40=[\d.]+, p20=[\d.]+, lowest third=[\d.]+$")
+
+    def test_lowest_third(self):
+        from tools.bands import lowest_third
+        self.assertEqual(lowest_third([6, 5, 4, 3, 2, 1]), 2)
+        self.assertEqual(lowest_third([1, 2, 3, 4]), 2)
+        self.assertEqual(lowest_third([9]), 9)
+
     def test_percentile_nearest_rank(self):
         from tools.bands import percentile
         self.assertEqual(percentile([1, 2, 3, 4, 5], 60), 3)

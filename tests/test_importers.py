@@ -272,6 +272,7 @@ class WorldBankTests(unittest.TestCase):
             common.write_data(tmp, doc, langs)
             out = io.StringIO()
             with mock.patch.object(wb, "_get", fake), \
+                    mock.patch.object(wb, "fetch_icp", icp_payload), \
                     mock.patch.object(common, "DATA_DIR", pathlib.Path(tmp)), \
                     contextlib.redirect_stdout(out):
                 status = wb.main()
@@ -326,6 +327,121 @@ class WorldBankTests(unittest.TestCase):
             wb.decode_wb(b"<!DOCTYPE html><html><title>5xx Error Page</title>")
         self.assertIn("did not return data", str(ctx.exception))
         self.assertEqual(wb.decode_wb(b'[{"page":1},[]]'), [{"page": 1}, []])
+
+
+def icp_payload():
+    return json.loads((FIXTURES / "icp.json").read_text(encoding="utf-8"))
+
+
+class NewWorldBankFactTests(unittest.TestCase):
+    def housing(self, prices, extra=None, level=20.0):
+        """prices is {year: price level}: PPP factor over an exchange rate of 10."""
+        series = {"PA.NUS.PRVT.PP": {"EGY": {y: p * 10 for y, p in prices.items()}},
+                  "PA.NUS.FCRF": {"EGY": {y: 10.0 for y in prices}}, **(extra or {})}
+        batch = wb.build_wb_facts(series, {"EGY": "EG"}, "2026-12",
+                                  housing={"EGY": level, "USA": 200.0})
+        return batch["countries"].get("EG", {}).get("facts", {}).get("housing_level")
+
+    def test_parse_icp(self):
+        self.assertEqual(wb.parse_icp(icp_payload()), {"EGY": 21.6, "USA": 214.6})
+
+    def test_parse_icp_rejects_other_replies(self):
+        no_usa = icp_payload()
+        del no_usa["source"]["data"][-1]
+        two_pages = dict(icp_payload(), pages=2)
+        for bad in ([{"message": [{"value": "bad"}]}], {}, {"source": {"data": []}},
+                    no_usa, two_pages):
+            with self.assertRaises(RuntimeError, msg=bad):
+                wb.parse_icp(bad)
+
+    def test_housing_level_moves_2021_to_today(self):
+        fact = self.housing({2021: 0.30, 2024: 0.15})
+        self.assertEqual((fact["value"], fact["tier"], fact["data_year"]), (5.0, "C", 2021))
+        self.assertIn("2024", fact["source"])
+
+    def test_housing_level_needs_a_2021_price_level(self):
+        self.assertIsNone(self.housing({2024: 0.15}))
+        self.assertIsNone(self.housing({}))
+
+    def test_housing_level_needs_an_icp_value(self):
+        series = {"PA.NUS.PRVT.PP": {"EGY": {2021: 3.0}}, "PA.NUS.FCRF": {"EGY": {2021: 10.0}}}
+        batch = wb.build_wb_facts(series, {"EGY": "EG"}, "2026-12", housing={"USA": 200.0})
+        self.assertNotIn("housing_level", batch["countries"]["EG"]["facts"])
+
+    def test_housing_level_not_written_when_price_level_is_rejected(self):
+        gdp = {"NY.GDP.PCAP.CD": {"EGY": {2024: 20000.0}},
+               "NY.GDP.PCAP.PP.CD": {"EGY": {2024: 40000.0}}}
+        self.assertIsNone(self.housing({2021: 0.30, 2024: 0.15}, gdp))
+        self.assertIsNotNone(self.housing({2021: 0.30, 2024: 0.40}, gdp))
+
+    def test_housing_level_not_written_when_the_2021_price_level_is_rejected(self):
+        # HRV in the World Bank series: 2021 PPP in euro over a rate in kuna
+        gdp = {"NY.GDP.PCAP.CD": {"EGY": {2021: 20000.0, 2024: 20000.0}},
+               "NY.GDP.PCAP.PP.CD": {"EGY": {2021: 40000.0, 2024: 40000.0}}}
+        self.assertIsNone(self.housing({2021: 0.08, 2024: 0.55}, gdp))
+        self.assertIsNotNone(self.housing({2021: 0.55, 2024: 0.55}, gdp))
+
+    def test_voice_and_out_of_pocket(self):
+        batch = wb.build_wb_facts(
+            {"GOV_WGI_VA.SC": {"AAA": {2025: 28.04}},
+             "SH.XPD.OOPC.CH.ZS": {"AAA": {2023: 57.25}}}, INDEX, "2026-12")
+        facts = batch["countries"]["AA"]["facts"]
+        self.assertEqual((facts["voice_score"]["value"], facts["voice_score"]["tier"]),
+                         (28.0, "A"))
+        self.assertEqual((facts["out_of_pocket_pct"]["value"],
+                          facts["out_of_pocket_pct"]["data_year"]), (57.2, 2023))
+
+
+def monthly_series():
+    series = {(y, m): 20.0 for y in range(2016, 2026) for m in range(1, 13)}
+    for y in range(2016, 2026):
+        series[y, 1] = 10.0
+        series[y, 7] = 30.0
+    series.update({(2015, m): -50.0 for m in range(1, 13)})
+    series.update({(2026, m): 99.0 for m in range(1, 12)})
+    return series
+
+
+class OwidNewFactTests(unittest.TestCase):
+    def test_month_extremes_use_the_last_ten_complete_years(self):
+        self.assertEqual(owid.month_extremes(monthly_series()), (10.0, 30.0))
+
+    def test_month_extremes_need_ten_complete_years(self):
+        series = {k: v for k, v in monthly_series().items() if k[0] > 2016}
+        self.assertIsNone(owid.month_extremes(series))
+        self.assertIsNone(owid.month_extremes({}))
+
+    def test_parse_monthly_csv(self):
+        text = ("\ufeffentity,code,month,temperature_2m\nA,AAA,2026-01,-2.5\n"
+                "A,AAA,2026-02,\nWorld,OWID_WRL,2026-01,1\nKosovo,OWID_KOS,2026-11,3\n"
+                "Region,,2026-01,1\n")
+        self.assertEqual(owid.parse_monthly_csv(text),
+                         {"AAA": {(2026, 1): -2.5}, "OWID_KOS": {(2026, 11): 3.0}})
+        for bad in ("", "<!DOCTYPE html>", "entity,code,month,temperature_2m\n"):
+            with self.assertRaises(ValueError):
+                owid.parse_monthly_csv(bad)
+
+    def test_temperature_facts(self):
+        series = {"AAA": monthly_series(), "BBB": {(2025, 1): 1.0}, "ZZZ": monthly_series()}
+        facts = owid.build_temperature_facts(series, OWID_INDEX, "2026-12")["countries"]
+        self.assertEqual(sorted(facts), ["AA"])
+        cold = facts["AA"]["facts"]["coldest_month_c"]
+        self.assertEqual((cold["value"], cold["tier"], cold["data_year"]), (10.0, "A", 2025))
+        self.assertIn("Contains modified Copernicus Climate Change Service information",
+                      cold["source"])
+        self.assertEqual(facts["AA"]["facts"]["hottest_month_c"]["value"], 30.0)
+
+    def test_equal_law_index_keeps_three_decimals(self):
+        got = owid.parse_owid_csv("entity,code,year,x,owid_region\nA,AAA,2025,0.2987,Asia\n")
+        fact = owid.build_owid_facts(
+            {"equal_law_index": got}, OWID_INDEX, "2026-12")["countries"]["AA"]["facts"]["equal_law_index"]
+        self.assertEqual((fact["value"], fact["tier"], fact["data_year"]), (0.299, "B", 2025))
+        self.assertIn("V-Dem", fact["source"])
+
+    def test_equal_law_index_skips_a_state_that_ended(self):
+        got = {"AAA": {1870: 0.2}, "BBB": {2025: 0.5}, "OWID_KOS": {2020: 0.4}}
+        facts = owid.build_owid_facts({"equal_law_index": got}, OWID_INDEX, "2026-12")
+        self.assertEqual(sorted(facts["countries"]), ["BB", "XK"])
 
 
 OWID = FIXTURES / "owid"
@@ -425,6 +541,9 @@ class OwidReligionTests(unittest.TestCase):
     def test_main_writes_nothing_without_the_expected_columns(self):
         texts = {"homicide-rate-unodc": owid_text("homicide.csv"),
                  "ti-corruption-perception-index": owid_text("cpi.csv"),
+                 "individual-liberties-and-equality-before-the-law-index": owid_text("cpi.csv"),
+                 "average-monthly-surface-temperature":
+                     "entity,code,month,temperature_2m\nA,AAA,2025-01,1\n",
                  "share-of-population-by-religious-affiliation": "entity,code,year,x\nA,AAA,2020,1\n"}
         with mock.patch.object(owid, "fetch_csv", texts.__getitem__), \
                 mock.patch.object(common, "write_data") as write:

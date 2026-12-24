@@ -63,6 +63,14 @@ class RealDataTest(unittest.TestCase):
                    for code, c in self.countries.items()}
         self.assertEqual({k: v for k, v in missing.items() if v}, {})
 
+    def test_new_statistics_cover_most_countries(self):
+        least = {"voice_score": 195, "out_of_pocket_pct": 190, "equal_law_index": 170,
+                 "coldest_month_c": 175, "hottest_month_c": 175, "housing_level": 150}
+        for key, count in least.items():
+            with self.subTest(key):
+                self.assertGreaterEqual(
+                    sum(key in c.get("facts", {}) for c in self.countries.values()), count)
+
     def test_every_country_has_religion_shares(self):
         self.assertEqual([c for c, v in self.countries.items()
                           if "religion_shares" not in v.get("facts", {})], [])

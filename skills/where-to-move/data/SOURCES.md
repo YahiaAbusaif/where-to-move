@@ -10,7 +10,11 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `cpi` | [Transparency International](https://www.transparency.org/en/cpi) Corruption Perceptions Index, via [Our World in Data](https://ourworldindata.org) | CC BY-ND 4.0, scores unchanged | data 2024 (BN 2020) |
 | `homicide_rate` | [UNODC](https://dataunodc.un.org), via [Our World in Data](https://ourworldindata.org) | CC BY 4.0 | data 1994 to 2025 |
 | `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `healthcare_index`, `schools_index`, `utilities_index`, `forests` | [World Bank indicators](https://data.worldbank.org) | CC BY 4.0 | data 2011 to 2025 |
-| `political_stability_pct`, `wgi_rule_of_law` | [World Bank Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | CC BY 4.0 | data 2025 |
+| `political_stability_pct`, `wgi_rule_of_law`, `voice_score` | [World Bank Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | CC BY 4.0 | data 2025 |
+| `out_of_pocket_pct`, share of health spending paid out of pocket | [World Bank](https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS), from the WHO Global Health Expenditure Database | CC BY 4.0 | data 2021 to 2024 |
+| `housing_level` (United States = 100), tier C | Model of this repo: the [World Bank ICP 2021](https://www.worldbank.org/en/programs/icp) price level of actual housing, water, electricity, gas and other fuels, moved to the latest year with the change in the consumer price level | CC BY 4.0 | data 2021 |
+| `equal_law_index`, tier B | [V-Dem](https://v-dem.net) (2026) individual liberties and equality before the law index, via [Our World in Data](https://ourworldindata.org/grapher/individual-liberties-and-equality-before-the-law-index) | CC BY 4.0 | data 2025 |
+| `coldest_month_c`, `hottest_month_c` | [Copernicus Climate Change Service](https://cds.climate.copernicus.eu) ERA5, via [Our World in Data](https://ourworldindata.org/grapher/average-monthly-surface-temperature). Contains modified Copernicus Climate Change Service information | CC BY 4.0 | mean of 2016 to 2025 |
 | `tax_revenue_pct_gdp`, 139 countries | [OECD Global Revenue Statistics](https://www.oecd.org/en/data/datasets/global-revenue-statistics-database.html) | CC BY 4.0 | data 2016 to 2025 |
 | `tax_revenue_pct_gdp`, other countries | [World Bank](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS); [IMF](https://www.imf.org) country reports (KW OM ME XK); Taiwan finance ministry, reported by Taipei Times (TW) | World Bank CC BY 4.0, others cited as facts | data 2016 to 2025 |
 | `cost_single_usd`, tier C | Model of this repo: a 2,500 USD US budget times the [World Bank](https://data.worldbank.org/indicator/PA.NUS.PRVT.PP) consumer price level. GDP price level for BG BI IR LR SY ZW. TW uses GDP figures from [Wikipedia](https://en.wikipedia.org/wiki/Economy_of_Taiwan) | CC BY 4.0 (World Bank), CC BY-SA 4.0 (Wikipedia) | data 2021 to 2025 |
@@ -45,6 +49,12 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `utilities_index`: TW VA XK
 - `forests`: HK VA XK
 - `religion_shares`: none
+- `voice_score`: TW VA
+- `out_of_pocket_pct`: HK KP MO TW VA XK
+- `housing_level`: AD AF BB BG BI BS CU ER FM GN HR HT IR KI KP LB LI LR LY MC MH MM MO NR PG PS PW RU SB SM SO SY TL TM TO TV TW VA VE VU WS XK YE ZW
+- `equal_law_index`: AD AG BN BS BZ DM FM GD KI KN LC LI MC MH MO NR PS PW SM TO TV VA VC WS
+- `coldest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA
+- `hottest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA
 
 ## Limits
 
@@ -56,6 +66,9 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - Supplements (single gaps filled by hand) are not refreshed by an importer.
 - `free-movement.json` lists only agreements a page confirmed. A right that is missing there may still exist.
 - `currency_change_5y_pct` is corrected for changes of currency.
+- `equal_law_index` also covers freedom of religion and movement, not only equal treatment in court.
+- `housing_level` is a national average that includes long-standing tenants and owners, so a newcomer may pay more, most of all in large cities. AR CD NP SS SZ have no newer price level, so theirs is the 2021 figure. It is left out where the GDP figures show that the consumer price level of 2021 or of the latest year is wrong.
+- `coldest_month_c` and `hottest_month_c` are national averages over land. Large countries and mountain countries differ a lot from place to place.
 - Some statistics are years old. The ranking flags any that are more than 5 years old.
 - Tier C legal facts rest on excerpts, single commercial pages or unknown amounts, and many property and business rules on general knowledge where no page settled them. Check them live before relying on them.
 - "General knowledge" facts were not checked against a source.

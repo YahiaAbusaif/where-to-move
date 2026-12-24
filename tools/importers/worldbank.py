@@ -12,6 +12,13 @@ USER_AGENT = "where-to-move-data-tools"
 US_REFERENCE_USD = 2500
 WGI_PV = "GOV_WGI_PV.SC"
 WGI_RL = "GOV_WGI_RL.SC"
+WGI_VA = "GOV_WGI_VA.SC"
+OUT_OF_POCKET = "SH.XPD.OOPC.CH.ZS"
+# ICP 2021 price level index (World = 100) for actual housing, water,
+# electricity, gas and other fuels. It exists for 2021 only.
+ICP_URL = ("https://api.worldbank.org/v2/sources/90/country/all/series/9060000/"
+           "classification/PX.WL/time/YR2021/data?format=json&per_page=5000")
+ICP_YEAR = 2021
 # GDP per head in dollars and in PPP dollars: their ratio is a price level that
 # does not depend on the local currency unit.
 GDP_USD = "NY.GDP.PCAP.CD"
@@ -33,7 +40,7 @@ INDICATORS = [
     "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS", "PA.NUS.FCRF", "PA.NUS.PRVT.PP",
     "SH_UHC_SCI", "HD.HCI.HLOS", "EG.ELC.ACCS.ZS", "SH.H2O.SMDW.ZS",
     "IT.NET.USER.ZS", "AG.LND.FRST.ZS", "GC.TAX.TOTL.GD.ZS", WGI_PV, WGI_RL,
-    GDP_USD, GDP_PPP,
+    GDP_USD, GDP_PPP, WGI_VA, OUT_OF_POCKET,
 ]
 
 
@@ -70,10 +77,43 @@ def decode_wb(body):
     return payload
 
 
-def _get(url):
+def _read(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=300) as resp:
-        return decode_wb(resp.read())
+        return resp.read()
+
+
+def _get(url):
+    return decode_wb(_read(url))
+
+
+def parse_icp(payload):
+    """iso3 -> 2021 price level. Raises RuntimeError unless the reply is one
+    page of ICP rows that holds the United States."""
+    try:
+        rows = payload["source"]["data"]
+        if int(payload.get("pages", 1)) > 1:
+            raise RuntimeError(f"World Bank ICP reply has more than one page ({ICP_URL})")
+        out = {}
+        for row in rows:
+            ids = {v["concept"]: v["id"] for v in row["variable"]}
+            if ids["Time"] == f"YR{ICP_YEAR}" and row["value"] is not None:
+                out[ids["Country"]] = row["value"]
+    except (KeyError, TypeError):
+        raise RuntimeError(f"World Bank API did not return ICP data ({ICP_URL})")
+    if not out.get("USA"):
+        raise RuntimeError(f"World Bank ICP reply has no United States value ({ICP_URL})")
+    return out
+
+
+def fetch_icp():
+    body = _read(ICP_URL)
+    try:
+        payload = json.loads(body.decode("utf-8-sig"))
+    except (ValueError, UnicodeDecodeError):
+        head = body[:80].decode("utf-8", errors="replace")
+        raise RuntimeError(f"World Bank API did not return data: {head}")
+    return parse_icp(payload)
 
 
 def _checked(payload, url):
@@ -162,9 +202,19 @@ def _old_units(fx, first, rate):
     return fx[max(before)] / fx[min(after)] > rate ** 0.5
 
 
-def _country_facts(get, run_month, redenomination=None, breaks=None):
+def _bad_price_level(ppp, fx, usd, intl, year):
+    """True when GDP figures show that the consumer price level of that year is
+    wrong, for example a PPP factor and an exchange rate in different currencies."""
+    if not (usd.get(year) and intl.get(year)):
+        return False
+    low, high = PRICE_RATIO_RANGE
+    return not low <= ppp[year] / fx[year] / (usd[year] / intl[year]) <= high
+
+
+def _country_facts(get, run_month, redenomination=None, breaks=None, rent_level=None):
     """get(indicator) -> {year: value} for one country. A currency gain too large
-    to be real is appended to breaks and not written."""
+    to be real is appended to breaks and not written. rent_level is the country's
+    2021 housing price level with the United States at 100, or None."""
     facts = {}
 
     def simple(key, ind, convert, extra="", valid=None):
@@ -187,6 +237,8 @@ def _country_facts(get, run_month, redenomination=None, breaks=None):
            valid=lambda v: 0 <= v <= 100)
     simple("political_stability_pct", WGI_PV, lambda v: round(v, 1))
     simple("wgi_rule_of_law", WGI_RL, lambda v: round(v, 1))
+    simple("voice_score", WGI_VA, lambda v: round(v, 1))
+    simple("out_of_pocket_pct", OUT_OF_POCKET, lambda v: round(v, 1))
 
     fx = get("PA.NUS.FCRF")
     if fx:
@@ -215,19 +267,23 @@ def _country_facts(get, run_month, redenomination=None, breaks=None):
                       "× World Bank private consumption price level "
                       f"(PA.NUS.PRVT.PP / PA.NUS.FCRF), data year {year}")
             usd, intl = get(GDP_USD), get(GDP_PPP)
-            if usd.get(year) and intl.get(year):
+            rejected = _bad_price_level(ppp, fx, usd, intl, year)
+            if rejected:
                 level = usd[year] / intl[year]
-                low, high = PRICE_RATIO_RANGE
-                if not low <= ppp[year] / fx[year] / level <= high:
-                    cost = round(US_REFERENCE_USD * level)
-                    source = (f"Model: {US_REFERENCE_USD:,} USD US reference (one person, "
-                              "mid-sized city, 1-bedroom rent outside the centre plus living "
-                              "costs) × World Bank GDP price level "
-                              f"({GDP_USD} / {GDP_PPP}), data year {year}, used because the "
-                              "consumer price level and the exchange rate do not match for "
-                              "this country")
+                cost = round(US_REFERENCE_USD * level)
+                source = (f"Model: {US_REFERENCE_USD:,} USD US reference (one person, "
+                          "mid-sized city, 1-bedroom rent outside the centre plus living "
+                          "costs) × World Bank GDP price level "
+                          f"({GDP_USD} / {GDP_PPP}), data year {year}, used because the "
+                          "consumer price level and the exchange rate do not match for "
+                          "this country")
             if cost >= MIN_COST_USD and year >= int(run_month[:4]) - 5:
                 facts["cost_single_usd"] = _fact(cost, year, source, "C", run_month)
+            if (rent_level is not None and not rejected and ppp.get(ICP_YEAR) and fx.get(ICP_YEAR)
+                    and not _bad_price_level(ppp, fx, usd, intl, ICP_YEAR)):
+                moved = (ppp[year] / fx[year]) / (ppp[ICP_YEAR] / fx[ICP_YEAR])
+                facts["housing_level"] = _fact(
+                    round(rent_level * moved, 1), ICP_YEAR, _housing_source(year), "C", run_month)
 
     parts = []
     for ind in ("EG.ELC.ACCS.ZS", "SH.H2O.SMDW.ZS", "IT.NET.USER.ZS"):
@@ -244,7 +300,16 @@ def _country_facts(get, run_month, redenomination=None, breaks=None):
     return facts
 
 
-def build_wb_facts(series_by_indicator, index, run_month, breaks=None):
+def _housing_source(year):
+    return ("Model: World Bank ICP 2021 price level of actual housing, water, electricity, "
+            f"gas and other fuels, United States = 100, moved to {year} with the change in "
+            "the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), "
+            f"data year {ICP_YEAR}, {ICP_URL}")
+
+
+def build_wb_facts(series_by_indicator, index, run_month, breaks=None, housing=None):
+    """housing is {iso3: ICP price level}, as parse_icp returns it."""
+    housing = housing or {}
     codes = set()
     for series in series_by_indicator.values():
         codes.update(series)
@@ -254,9 +319,12 @@ def build_wb_facts(series_by_indicator, index, run_month, breaks=None):
         if iso2 is None:
             continue
         gains = []
+        rent_level = None
+        if iso3 in housing and housing.get("USA"):
+            rent_level = 100 * housing[iso3] / housing["USA"]
         facts = _country_facts(
             lambda ind, iso3=iso3: series_by_indicator.get(ind, {}).get(iso3, {}), run_month,
-            REDENOMINATIONS.get(iso3), gains)
+            REDENOMINATIONS.get(iso3), gains, rent_level)
         if breaks is not None:
             breaks.extend((iso2, gain) for gain in gains)
         if facts:
@@ -271,7 +339,8 @@ def main():
     codes = known_codes(index)
     series = {code: parse_wb(fetch_indicator(code, SOURCES.get(code), codes if code in SOURCES else None)) for code in INDICATORS}
     breaks = []
-    batch = build_wb_facts(series, index, datetime.date.today().strftime("%Y-%m"), breaks)
+    batch = build_wb_facts(series, index, datetime.date.today().strftime("%Y-%m"), breaks,
+                           fetch_icp())
     new_doc, new_langs, problems = common.merge(doc, languages, batch, "import")
     if problems:
         print("\n".join(problems))

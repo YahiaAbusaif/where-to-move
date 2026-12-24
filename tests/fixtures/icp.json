@@ -1,0 +1,6 @@
+{"page": 1, "pages": 1, "per_page": 5000, "total": 4, "source": {"id": "90", "name": "ICP 2021", "data": [
+ {"variable": [{"concept": "Country", "id": "EGY", "value": "Egypt"}, {"concept": "Time", "id": "YR2021", "value": "2021"}, {"concept": "Series", "id": "9060000", "value": "Housing"}, {"concept": "Classification", "id": "PX.WL", "value": "Price level index (World = 100)"}], "value": 21.6},
+ {"variable": [{"concept": "Country", "id": "AND", "value": "Andorra"}, {"concept": "Time", "id": "YR2021", "value": "2021"}, {"concept": "Series", "id": "9060000", "value": "Housing"}, {"concept": "Classification", "id": "PX.WL", "value": "Price level index (World = 100)"}], "value": null},
+ {"variable": [{"concept": "Country", "id": "EGY", "value": "Egypt"}, {"concept": "Time", "id": "YR2017", "value": "2017"}, {"concept": "Series", "id": "9060000", "value": "Housing"}, {"concept": "Classification", "id": "PX.WL", "value": "Price level index (World = 100)"}], "value": 99.0},
+ {"variable": [{"concept": "Country", "id": "USA", "value": "United States"}, {"concept": "Time", "id": "YR2021", "value": "2021"}, {"concept": "Series", "id": "9060000", "value": "Housing"}, {"concept": "Classification", "id": "PX.WL", "value": "Price level index (World = 100)"}], "value": 214.6}
+]}}

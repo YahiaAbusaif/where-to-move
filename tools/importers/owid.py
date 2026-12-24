@@ -13,7 +13,10 @@ URL = ("https://ourworldindata.org/grapher/{slug}.csv"
 CHARTS = {
     "homicide_rate": "homicide-rate-unodc",
     "cpi": "ti-corruption-perception-index",
+    "equal_law_index": "individual-liberties-and-equality-before-the-law-index",
 }
+
+TEMPERATURE_SLUG = "average-monthly-surface-temperature"
 
 RELIGION_SLUG = "share-of-population-by-religious-affiliation"
 RELIGION_CHART = "https://ourworldindata.org/grapher/" + RELIGION_SLUG
@@ -27,6 +30,10 @@ RELIGION_COLUMNS = {
     "none": "share__religion_religiously_unaffiliated",
 }
 SHARE_TOTAL_RANGE = (0.95, 1.05)
+
+# Charts that also carry states that no longer exist (the Papal States under VAT):
+# a series that ends more than this many years before the newest one is left out.
+CURRENT_WITHIN = {"equal_law_index": 5}
 
 
 def parse_owid_csv(text):
@@ -118,33 +125,107 @@ def build_religion_facts(by_code, index, run_month):
     return {"countries": countries}, rejected
 
 
+def parse_monthly_csv(text):
+    """code -> {(year, month): degrees}. Raises ValueError unless the text has
+    the expected columns and data rows."""
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
+    header = reader.fieldnames or []
+    missing = [c for c in ("entity", "code", "month", "temperature_2m") if c not in header]
+    if missing:
+        raise ValueError(f"OWID monthly CSV lacks {', '.join(missing)}: {text[:80]!r}")
+    out = {}
+    seen = 0
+    for row in reader:
+        seen += 1
+        code = (row["code"] or "").strip()
+        if not code or (code.startswith("OWID_") and code not in common.ISO3_ALIASES):
+            continue
+        try:
+            year, month = (int(part) for part in row["month"].split("-"))
+            value = float(row["temperature_2m"])
+        except (TypeError, ValueError):
+            continue
+        out.setdefault(code, {})[year, month] = value
+    if not seen:
+        raise ValueError("OWID monthly CSV has no data rows")
+    return out
+
+
+def _complete_years(series, years):
+    """The last `years` years that have all 12 months, or [] when there are fewer."""
+    months = {}
+    for year, month in series:
+        months.setdefault(year, set()).add(month)
+    full = sorted(year for year, got in months.items() if len(got) == 12)
+    return full[-years:] if len(full) >= years else []
+
+
+def month_extremes(series, years=10):
+    """(coldest, hottest) calendar month, each the mean over the last complete
+    years, or None when the series has too few of them."""
+    used = _complete_years(series, years)
+    if not used:
+        return None
+    means = [sum(series[year, month] for year in used) / len(used) for month in range(1, 13)]
+    return min(means), max(means)
+
+
+def build_temperature_facts(series_by_code, index, run_month, years=10):
+    countries = {}
+    for code, series in series_by_code.items():
+        iso2 = index.get(code)
+        got = month_extremes(series, years)
+        if iso2 is None or got is None:
+            continue
+        used = _complete_years(series, years)
+        source = ("Copernicus Climate Change Service ERA5 via Our World in Data (CC BY 4.0), "
+                  f"national average of each month, mean of {used[0]} to {used[-1]}. "
+                  "Contains modified Copernicus Climate Change Service information, "
+                  f"https://ourworldindata.org/grapher/{TEMPERATURE_SLUG}")
+        countries[iso2] = {"facts": {
+            key: {"value": round(value, 1), "date": run_month, "source": source,
+                  "tier": "A", "data_year": used[-1]}
+            for key, value in zip(("coldest_month_c", "hottest_month_c"), got)}}
+    return {"countries": countries}
+
+
 def _homicide(value, year):
     return (round(value, 2),
-            f"UNODC via Our World in Data, data year {year}")
+            f"UNODC via Our World in Data, data year {year}", "A")
 
 
 def _cpi(value, year):
     return (int(round(value)),
             f"Transparency International CPI {year} (CC BY-ND 4.0) "
-            "via Our World in Data")
+            "via Our World in Data", "A")
 
 
-BUILDERS = {"homicide_rate": _homicide, "cpi": _cpi}
+def _equal_law(value, year):
+    return (round(value, 3),
+            "V-Dem (2026) individual liberties and equality before the law index "
+            f"(CC BY 4.0) via Our World in Data, data year {year}, "
+            f"https://ourworldindata.org/grapher/{CHARTS['equal_law_index']}", "B")
+
+
+BUILDERS = {"homicide_rate": _homicide, "cpi": _cpi, "equal_law_index": _equal_law}
 
 
 def build_owid_facts(series_by_key, index, run_month):
     countries = {}
     for key, by_code in series_by_key.items():
         build = BUILDERS[key]
+        newest = max((max(s) for s in by_code.values() if s), default=0)
         for code, series in by_code.items():
             iso2 = index.get(code)
             if iso2 is None or not series:
                 continue
             year = max(series)
-            value, source = build(series[year], year)
+            if newest - year > CURRENT_WITHIN.get(key, newest):
+                continue
+            value, source, tier = build(series[year], year)
             countries.setdefault(iso2, {"facts": {}})["facts"][key] = {
                 "value": value, "date": run_month, "source": source,
-                "tier": "A", "data_year": year}
+                "tier": tier, "data_year": year}
     return {"countries": countries}
 
 
@@ -161,11 +242,13 @@ def main():
     index = common.iso3_index(doc["countries"])
     series = {key: parse_owid_csv(fetch_csv(slug)) for key, slug in CHARTS.items()}
     religion = parse_religion_csv(fetch_csv(RELIGION_SLUG))
+    temperatures = parse_monthly_csv(fetch_csv(TEMPERATURE_SLUG))
     month = datetime.date.today().strftime("%Y-%m")
     batch = build_owid_facts(series, index, month)
     religion_batch, rejected = build_religion_facts(religion, index, month)
-    for code, entry in religion_batch["countries"].items():
-        batch["countries"].setdefault(code, {"facts": {}})["facts"].update(entry["facts"])
+    for extra in (religion_batch, build_temperature_facts(temperatures, index, month)):
+        for code, entry in extra["countries"].items():
+            batch["countries"].setdefault(code, {"facts": {}})["facts"].update(entry["facts"])
     for code, year, total in rejected:
         print(f"{code}: religion_shares {year} not written, shares add up to {total}")
     new_doc, new_langs, problems = common.merge(doc, languages, batch, "import")

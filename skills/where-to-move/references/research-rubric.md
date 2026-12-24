@@ -1,6 +1,6 @@
 # Research rubric
 
-For the maintainer. Every research batch and every deep dive uses these definitions. One entry per researched key. Imported keys (`cpi`, `homicide_rate`, `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `political_stability_pct`, `wgi_rule_of_law`, `tax_revenue_pct_gdp`, `cost_single_usd`, `healthcare_index`, `schools_index`, `utilities_index`, `forests`, `religion_shares`) come from importers. A batch never carries them.
+For the maintainer. Every research batch and every deep dive uses these definitions. One entry per researched key. Imported keys (`cpi`, `homicide_rate`, `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `political_stability_pct`, `wgi_rule_of_law`, `tax_revenue_pct_gdp`, `cost_single_usd`, `healthcare_index`, `schools_index`, `utilities_index`, `forests`, `religion_shares`, `voice_score`, `out_of_pocket_pct`, `housing_level`, `equal_law_index`, `coldest_month_c`, `hottest_month_c`) come from importers. A batch never carries them.
 
 ## Rules for every fact
 
