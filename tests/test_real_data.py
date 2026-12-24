@@ -71,6 +71,8 @@ class RealDataTest(unittest.TestCase):
                 ("GA", "naturalization_years", None)):
             with self.subTest((code, key)):
                 self.assertEqual(data.fact(self.countries[code], key), value)
+        # Only exceptional people or family keep their old citizenship in these five.
+        self.assertEqual({data.fact(self.countries[c], "dual_citizenship") for c in "AE GE KR TW VN".split()}, {"no"})
 
     def test_unsure_naturalization_facts_say_so(self):
         says_so = re.compile(r"not settled|GLOBALCIT v3\.1 (says|gives)", re.I)

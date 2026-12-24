@@ -460,9 +460,9 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Emirati nationality law' (fetched 2026-12): dual citizenship banned before, permitted since 2021 for investors, professionals, special talents and families under conditions, so restricted",
+     "source": "Wikipedia 'Emirati nationality law' (fetched 2026-12): dual citizenship banned before, permitted since 2021 for investors, professionals, special talents and families under conditions; the exception is for people admitted for exceptional value and their families",
      "tier": "B"
     },
     "equal_law_index": {
@@ -23081,9 +23081,9 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "no",
      "date": "2026-12",
-     "source": "Matsne Organic Law on Georgian Citizenship Art. 3(3), 17, 21-1 (fetched 2026-12): dual citizenship only by presidential grant (exceptional merit, investment) or prior state consent to retain; no general right",
+     "source": "Matsne Organic Law on Georgian Citizenship Art. 3(3), 17, 21-1 (fetched 2026-12): dual citizenship only by presidential grant (exceptional merit, investment) or prior state consent to retain; no general right; the grant is for people of exceptional value to the state, so an ordinary applicant renounces",
      "tier": "A"
     },
     "equal_law_index": {
@@ -34931,9 +34931,9 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'South Korean nationality law' (fetched 2026-12): naturalised persons must normally give up their previous nationality within 1 year (not for marriage migrants); people granted nationality for exceptional ability or contribution may keep it but must declare they will not exercise it in Korea",
+     "source": "Wikipedia 'South Korean nationality law' (fetched 2026-12): naturalised persons must normally give up their previous nationality within 1 year (not for marriage migrants); people granted nationality for exceptional ability or contribution may keep it but must declare they will not exercise it in Korea; the exceptions are for marriage migrants and exceptional talent only",
      "tier": "B"
     },
     "equal_law_index": {
@@ -66757,9 +66757,9 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Taiwanese nationality law' (fetched 2026-12): applicants must normally give up their previous nationalities, with an exception for those in a reserved occupational field (high-level professionals)",
+     "source": "Wikipedia 'Taiwanese nationality law' (fetched 2026-12): applicants must normally give up their previous nationalities, with an exception for those in a reserved occupational field (high-level professionals); so only high level professionals the state wants are excused",
      "tier": "B"
     },
     "equal_law_index": {
@@ -70743,9 +70743,9 @@
      "data_year": 2024
     },
     "dual_citizenship": {
-     "value": "restricted",
+     "value": "no",
      "date": "2026-12",
-     "source": "Duane Morris 'Notable changes in Law on Vietnamese Nationality (amended)' https://blogs.duanemorris.com/vietnam/2025/07/03/vietnam-legal-alert-notable-changes-in-law-on-vietnamese-nationality-amended/ (law firm, fetched 2026-12, Law 79/2025/QH15 in force 2025-07-01): foreign nationality may be kept only by those with a Vietnamese spouse, child, parent or grandparent, people of special merit and some minors, with approval; others are expected to give it up",
+     "source": "Duane Morris 'Notable changes in Law on Vietnamese Nationality (amended)' https://blogs.duanemorris.com/vietnam/2025/07/03/vietnam-legal-alert-notable-changes-in-law-on-vietnamese-nationality-amended/ (law firm, fetched 2026-12, Law 79/2025/QH15 in force 2025-07-01): foreign nationality may be kept only by those with a Vietnamese spouse, child, parent or grandparent, people of special merit and some minors, with approval; others are expected to give it up; so the exception is for family ties and special merit",
      "tier": "B"
     },
     "equal_law_index": {
