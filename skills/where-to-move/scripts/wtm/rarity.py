@@ -19,11 +19,14 @@ from .knockouts import (
 )
 from .rank import NO_PR_REASON, rank
 from .scoring import JUSTICE_FACTS, household_multiplier, score_category
+from .weights import propose_weights
 
 NEAREST = 5
 # A ranking shorter than this says what is missing from it and what would fill it.
 SHORT_LIST = 5
 NAMED = 5
+# How many countries each row of "What would fill the list" names.
+FILL_NAMED = 3
 # The removals that come before the conditions: how the ranking's reason starts, and how they are counted.
 BEFORE_CONDITIONS = (
     ("automatic exclusion", "automatic exclusions"),
@@ -262,11 +265,20 @@ def _before_conditions(result):
     return [f"{n} {words}" for n, words in counts if n]
 
 
-def _gap(survivors, result, answers, ctx):
-    """Why countries that meet every condition are not ranked, for the reasons the ranking adds itself."""
-    reasons = [r.reason for r in result.removed if r.code in set(survivors)]
-    worse = sum(1 for reason in reasons if reason.startswith("no better than "))
-    no_pr = reasons.count(f"residence: {NO_PR_REASON}")
+def _listable(answers, ctx, verified):
+    """For when no country meets every condition: the codes the ranking could list without the conditions, and
+    how many are out for the two reasons it adds itself."""
+    free = rank(_without_musts(answers), {}, ctx, verified)
+    codes, no_pr = {row.code for row in free.ranked}, set()
+    if answers.get("importance", {}).get("residence") == "must":
+        no_pr = {c for c in codes if c not in answers.get("kept_countries", [])
+                 and route_no_pr(c, ctx.countries[c], answers, ctx.free_movement)}
+    return codes - no_pr, _gap(free.removed, len(no_pr), answers, ctx)
+
+
+def _gap(removed, no_pr, answers, ctx):
+    """In words, how many countries are out for the reasons the ranking adds itself."""
+    worse = sum(1 for r in removed if r.reason.startswith("no better than "))
     found = []
     if worse:
         name = reference(answers, ctx)["name"]
@@ -286,9 +298,12 @@ def _left_out(survivors, result, answers, ctx):
 
 
 def _fill(answers, ctx, verified, custom):
-    """For each "must have" category, how many countries the ranking lists when only that one is "very important"."""
+    """For each "must have" category, the countries the ranking lists when only that one is "very important",
+    the highest total first, with the proposed points."""
     def listed(**changed):
-        return len(rank(dict(answers, **changed), {}, ctx, verified, custom).ranked)
+        softer = dict(answers, **changed)
+        weights, _lines = propose_weights(softer)
+        return [row.name for row in rank(softer, weights, ctx, verified, custom).ranked]
 
     importance = answers.get("importance", {})
     out = {key: listed(importance=dict(importance, **{key: "very"}))
@@ -329,13 +344,14 @@ def rarity(answers, ctx, verified=None, custom=None):
     ranking = rank(answers, {}, ctx, verified, custom)
     listed = [row.code for row in ranking.ranked]
     short = _has_must(answers) and len(listed) < SHORT_LIST
-    listable = {row.code for row in rank(_without_musts(answers), {}, ctx).ranked} if conflict else set()
-    kept_by_you = set(answers.get("kept_countries", []))
-    if answers.get("importance", {}).get("residence") == "must":
-        listable = {c for c in listable
-                    if c in kept_by_you or not route_no_pr(c, ctx.countries[c], answers, ctx.free_movement)}
-    nearest_total, nearest = _nearest(masks, codes, listable, answers, ctx)
     kept = set(answers.get("kept_countries", []))
+    if conflict:
+        listable, gap = _listable(answers, ctx, verified)
+    else:
+        out = [r for r in ranking.removed if r.code in set(survivors)]
+        no_pr = sum(1 for r in out if r.reason == f"residence: {NO_PR_REASON}")
+        listable, gap = set(), _gap(out, no_pr, answers, ctx)
+    nearest_total, nearest = _nearest(masks, codes, listable, answers, ctx)
     return {
         "total": len(codes),
         "alone": alone,
@@ -343,7 +359,7 @@ def rarity(answers, ctx, verified=None, custom=None):
         "conflict": conflict,
         "restored": restored,
         "before": _before_conditions(ranking),
-        "gap": _gap(survivors, ranking, answers, ctx),
+        "gap": gap,
         "nearest": nearest,
         "nearest_total": nearest_total,
         "left_out": _left_out(survivors, ranking, answers, ctx) if short else [],
@@ -372,7 +388,8 @@ def _livable_lines(result):
     if result["before"]:
         lines += [f"Left out before your conditions count: {', '.join(result['before'])}.", ""]
     if result["gap"]:
-        lines += [f"Also left out, though they meet every condition: {', '.join(result['gap'])}.", ""]
+        which = " by the ranking" if result["conflict"] else ", though they meet every condition"
+        lines += [f"Also left out{which}: {', '.join(result['gap'])}.", ""]
     return lines
 
 
@@ -382,6 +399,11 @@ def _budget_lines(result):
         return []
     return [f"Living cost within your budget of {budget['usd']:,.0f} USD a month: {budget['count']} of "
             f"{result['total']} countries, {budget['unknown']} of them only because the number is missing.", ""]
+
+
+def _counted(found):
+    """"5: Zambia, Rwanda, Benin", or "0"."""
+    return f"{len(found)}: {', '.join(found[:FILL_NAMED])}" if found else "0"
 
 
 def _short_list_lines(result, labels):
@@ -394,11 +416,12 @@ def _short_list_lines(result, labels):
             lines += [f"{len(left_out)} in total, the first {NAMED} are named.", ""]
     if result["fill"]:
         lines += ["## What would fill the list", "",
-                  'Countries the ranking lists when only that one "must have" becomes "very important".', ""]
+                  'Countries the ranking lists when only that one "must have" becomes "very important", '
+                  f"with the names of the first {FILL_NAMED} by total.", ""]
         names = {key: labels[key].split(", estimate")[0] if key.startswith("custom:") else key.replace("_", " ")
                  for key in result["fill"]}
         lines += _table(("Make this very important", "Countries the ranking lists"),
-                        [(names[key], n) for key, n in result["fill"].items()])
+                        [(names[key], _counted(found)) for key, found in result["fill"].items()])
     return lines
 
 
@@ -437,7 +460,8 @@ def rarity_md(result):
         if any(result["restored"].values()):
             lines += _table(("If you drop", "Countries that meet all the other conditions"),
                             [(labels[key], f"{n} of {total}") for key, n in result["restored"].items()])
-            lines += ["These counts are before the automatic exclusions, the route check and your blacklist.", ""]
+            lines += ["These counts are before the automatic exclusions, the route check, your blacklist and the "
+                      "rule on countries no better than home.", ""]
         else:
             lines += ["Dropping one condition is not enough.", ""]
         if result["nearest"]:

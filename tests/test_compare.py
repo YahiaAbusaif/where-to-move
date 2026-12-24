@@ -120,6 +120,21 @@ class ComparisonTest(unittest.TestCase):
         rows = table_rows(self.block(nationalities=["BB"]))
         self.assertEqual(rows["Years to citizenship"][0], "you hold the passport")
 
+    def test_years_that_do_not_count_by_their_way_in(self):
+        def years(leads, **facts):
+            there = dict({"pr_path": True, "pr_years": 10, "naturalization_years": 5}, **facts)
+            there["residence_routes"] = [
+                {"type": "digital_nomad", "min_income_usd_month": 1000, "leads_to_pr": leads}]
+            rows = table_rows(self.block(there=there))
+            return rows["Years to permanent residence"][0], rows["Years to citizenship"][0]
+
+        self.assertEqual(years(True), ("10", "5"))
+        self.assertEqual(years(False), ("10, not by your way in", "5, not by your way in"))
+        self.assertEqual(years(False, pr_years=0),
+                         ("from the start, on some routes, not by your way in", "5, not by your way in"))
+        self.assertEqual(years(False, pr_path=False, naturalization_years=None), ("no path", "no path"))
+        self.assertEqual(years(False, pr_years=None)[0], "no data")
+
     def test_no_budget_is_needed(self):
         a = answers()
         del a["budget_usd"]

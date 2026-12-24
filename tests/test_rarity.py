@@ -175,7 +175,8 @@ class MadeUpTest(unittest.TestCase):
         self.assertIn("It includes 2 you kept that miss a condition.", rarity_md(two))
 
     def test_the_drop_table_says_what_its_counts_leave_in(self):
-        note = "before the automatic exclusions, the route check and your blacklist"
+        note = ("before the automatic exclusions, the route check, your blacklist and the rule on countries "
+                "no better than home")
         self.assertIn(note, rarity_md(self.conflicting()))
         self.assertNotIn(note, rarity_md(self.result("residence")))
 
@@ -347,16 +348,27 @@ class ShortListTest(unittest.TestCase):
 
     def test_what_would_fill_the_list_has_one_row_per_must(self):
         result = self.result("residence", "religion", **CONFLICT)
-        self.assertEqual(result["fill"], {"residence": 2, "religion": 2})
+        self.assertEqual({key: sorted(names) for key, names in result["fill"].items()},
+                         {"residence": ["Mab", "Mib"], "religion": ["Cho", "Nou"]})
         md = rarity_md(result)
         self.assertIn("## What would fill the list", md)
-        self.assertIn("| residence | 2 |", md)
+        self.assertIn(f"| residence | 2: {', '.join(result['fill']['residence'])} |", md)
+
+    def test_what_would_fill_the_list_names_the_first_three_by_total(self):
+        ctx = priced(Abel=1900, Bram=1500, Cato=1100, Dina=1300)
+        result = self.result("cost", ctx=ctx, budget_usd=1000)
+        self.assertEqual(result["fill"], {"cost": ["Cato", "Dina", "Abel", "Bram"]})
+        self.assertIn("| cost | 4: Cato, Dina, Abel |", rarity_md(result))
+
+    def test_a_change_that_brings_nothing_shows_only_the_zero(self):
+        ctx = priced(Abel=1900)
+        self.assertIn("| cost | 0 |", rarity_md(self.result("cost", ctx=ctx, budget_usd=1000, blacklist=["Abel"])))
 
     def test_an_extra_category_gets_its_row(self):
         extra = [{"key": "dogs", "label": "Dogs", "importance": "must"}]
         result = rarity(wanting(custom_categories=extra), made_up(), custom={"dogs": {"MA": 9, "MB": 1}})
-        self.assertEqual(result["fill"], {"custom:dogs": 5})
-        self.assertIn("| Dogs | 5 |", rarity_md(result))
+        self.assertEqual(len(result["fill"]["custom:dogs"]), 5)
+        self.assertIn(f"| Dogs | 5: {', '.join(result['fill']['custom:dogs'][:3])} |", rarity_md(result))
 
     def test_neither_section_without_a_must_or_with_5_listed(self):
         for result in (self.result(), self.result("cost", ctx=priced(**{f"C{i}": 500 for i in range(5)}),
@@ -446,6 +458,25 @@ class GapToTheRankingTest(unittest.TestCase):
             ctx.countries[code]["facts"]["schools_index"] = {"value": score, "date": "2026-02"}
         md = rarity_md(rarity(wanting(current_country="HO", why_move=["schools"]), ctx))
         self.assertIn("1 no better than Homeland on most of what you are leaving for", md)
+
+    def test_both_are_named_when_no_country_meets_every_condition(self):
+        ctx = self.ctx(False)
+        ctx.countries["HO"] = place("Homeland", 0.1, False, 1)
+        for code, score in (("HO", 6), ("MA", 2), ("MB", 3), ("CH", 9), ("NO", 9)):
+            ctx.countries[code]["facts"]["schools_index"] = {"value": score, "date": "2026-02"}
+        result = rarity(wanting("residence", "religion", "safety", current_country="HO", why_move=["schools"],
+                                **CONFLICT), ctx)
+        self.assertTrue(result["conflict"])
+        self.assertIn("Also left out by the ranking: 2 no better than Homeland on most of what you are leaving for, "
+                      "1 whose way in leads to no permanent residence.", rarity_md(result))
+
+    def test_verified_scores_count_among_the_closest(self):
+        ctx = made_up()
+        ctx.countries["HO"] = place("Homeland", 0.1, False, 1, political_stability_pct=80)
+        mine = wanting("residence", "religion", current_country="HO", why_move=["safety"], **CONFLICT)
+        nearest = lambda verified: [n["code"] for n in rarity(mine, ctx, verified)["nearest"]]
+        self.assertIn("NO", nearest({"NO": {"safety": 10}}))
+        self.assertNotIn("NO", nearest({"NO": {"safety": 0}}))
 
     def test_the_closest_skip_a_way_in_without_residence(self):
         codes = lambda leads: [n["code"] for n in rarity(

@@ -2,9 +2,13 @@
 
 from .data import fact, has_fact
 from .home import reference, reference_code
+from .knockouts import route_no_pr
 from .scoring import FAMILY_FACTS, chosen_family, household_multiplier
 
 NO_DATA = "no data"
+NO_PATH = "no path"
+# Added to a number of years that starts only with another way in than theirs.
+OTHER_WAY = ", not by your way in"
 # The ratios between two countries that say how much rents differ.
 HOUSING_RATIOS = ("cost_single_usd", "housing_level")
 ONE_RATIO_SPREAD = 0.3
@@ -152,7 +156,7 @@ def _years_to_residence(country):
     if not has_fact(country, "pr_path"):
         return NO_DATA
     if not fact(country, "pr_path"):
-        return "no path"
+        return NO_PATH
     years = fact(country, "pr_years")
     if years is None:
         return NO_DATA
@@ -163,15 +167,19 @@ def _years_to_citizenship(country):
     if not has_fact(country, "naturalization_years"):
         return NO_DATA
     years = fact(country, "naturalization_years")
-    return "no path" if years is None else f"{years:g}"
+    return NO_PATH if years is None else f"{years:g}"
 
 
-def _years_rows(code, answers, country):
+def _years_rows(code, answers, country, ctx):
     """Years count for a foreigner, so the home country gets no number."""
     held = code in answers.get("nationalities", [])
+    no_pr = route_no_pr(code, country, answers, ctx.free_movement)
     for label, years in (("Years to permanent residence", _years_to_residence),
                          ("Years to citizenship", _years_to_citizenship)):
-        yield label, "you hold the passport" if held else years(country), "not compared", "not compared"
+        shown = "you hold the passport" if held else years(country)
+        if no_pr and shown not in (NO_DATA, NO_PATH):
+            shown += OTHER_WAY
+        yield label, shown, "not compared", "not compared"
 
 
 def _rows(code, answers, ctx):
@@ -181,7 +189,7 @@ def _rows(code, answers, ctx):
     yield ("Housing like yours a month (USD), average of long-standing tenants", *_housing(code, country, answers, ctx))
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
-    yield from _years_rows(code, answers, country)
+    yield from _years_rows(code, answers, country, ctx)
     yield from _family_rows(code, answers, country, home)
 
 

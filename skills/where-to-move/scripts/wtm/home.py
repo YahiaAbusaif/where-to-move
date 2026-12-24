@@ -82,13 +82,13 @@ def _compared(reason, code, country, scores, answers, ctx, base):
 
 
 def no_better_than_home(code, country, scores, answers, ctx, base):
-    """Reason text when the country is no better than home on more than half of what the person is leaving
-    for, else None. A reason without both numbers, or that home already has the full score for, does not
-    count."""
+    """(reason text, the reasons for leaving it names) when the country is no better than home on more than
+    half of what the person is leaving for, else None. A reason without both numbers, or that home already
+    has the full score for, does not count."""
     home = reference(answers, ctx)
     if home is None or code == reference_code(answers):
         return None
-    counted, worse = 0, []
+    counted, worse, named = 0, [], []
     for reason in dict.fromkeys(answers.get("why_move", [])):
         if reason not in LEAVING or _home_is_full(reason, home, base):
             continue
@@ -99,9 +99,10 @@ def no_better_than_home(code, country, scores, answers, ctx, base):
         label, there, here = found
         if there <= here:
             worse.append(f"{label} {there:g} against {here:g}")
+            named.append(reason)
     if len(worse) * 2 <= counted:
         return None
-    return f"no better than {home['name']} on most of what you are leaving for: {', '.join(worse)}"
+    return f"no better than {home['name']} on most of what you are leaving for: {', '.join(worse)}", named
 
 
 def _home_is_full(reason, home, base):

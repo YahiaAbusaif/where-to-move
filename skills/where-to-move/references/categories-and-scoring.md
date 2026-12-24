@@ -200,7 +200,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | `unknown-minimum:<route>` | a route fits, the money it asks for is not known |
 | `unknown-route` | no cached routes for the country |
 | `route-funds:<type>:<usd>` | their study or job seeker route asks for more savings than they have |
-| `route-no-pr` | no route that fits them leads to permanent residence |
+| `route-no-pr` | no route that fits them leads to permanent residence; `comparison.md` then writes "not by your way in" after the years |
 | `free-movement` | an agreement between countries lets them live there (`data/free-movement.json`); jobs and ownership scores still describe other foreigners |
 | `family-route` | their spouse holds that passport or may live there under such an agreement |
 | `dual-citizenship:restricted`, `dual-citizenship:no` | they want to keep their nationality, and the country limits or does not allow a second one |

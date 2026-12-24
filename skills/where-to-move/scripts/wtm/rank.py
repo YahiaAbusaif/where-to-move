@@ -93,6 +93,12 @@ def facts_used(key, answers):
     return CATEGORY_FACTS[key]
 
 
+def _compared_facts(reasons, answers):
+    """The facts behind the reasons for leaving that a "no better than home" removal names."""
+    return [f for r in reasons
+            for f in (REASON_FACTS[r][:1] if r in REASON_FACTS else facts_used(r, answers))]
+
+
 def _first_date(country, facts, fallback):
     return next((d for d in (fact_date(country, f) for f in facts) if d), fallback)
 
@@ -290,8 +296,8 @@ def rank(answers, weights, ctx, verified=None, custom=None):
             code, country, verified.get(code, {}), answers, ctx, base)
         if worse:
             counts["not_better_than_home"] = counts.get("not_better_than_home", 0) + 1
-            facts = [REASON_FACTS[r][0] for r in answers.get("why_move", []) if r in ("health", "schools")]
-            remove(code, country, worse, _first_date(country, facts, run_date))
+            text, named = worse
+            remove(code, country, text, _first_date(country, _compared_facts(named, answers), run_date))
             continue
         if reasons:
             facts = [f for key in failed for f in reason_facts(key, country, answers, ctx)]

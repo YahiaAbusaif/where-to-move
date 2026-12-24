@@ -346,6 +346,23 @@ class InfoDateTest(unittest.TestCase):
         date = self.removal_date(values, "services", services=["healthcare", "schools"])
         self.assertEqual(date, "2025-11")
 
+    def test_no_better_than_home_takes_the_facts_of_the_reasons_it_names(self):
+        for reason, home, values in (
+            ("safety", "AA", {"homicide_rate": (30, "2025-01"), "conflict_risk": ("tension", "2025-02")}),
+            # AA has the full score for the law, so BB is home here.
+            ("rule_of_law", "BB", {"cpi": (40, "2025-01"), "wgi_rule_of_law": (45, "2025-02")}),
+            ("services", "AA", {"healthcare_index": (5, "2025-01"), "schools_index": (4, "2025-02"),
+                                "utilities_index": (5, "2025-03"), "transport_index": (4, "2025-04")}),
+            ("schools", "AA", {"schools_index": (4, "2025-01")}),
+        ):
+            with self.subTest(reason):
+                date = self.removal_date(values, why_move=[reason], reference_country=home)
+                self.assertEqual(date, "2025-01")
+
+    def test_no_better_than_home_skips_the_reasons_it_does_not_name(self):
+        values = {"healthcare_index": (9, "2025-01"), "schools_index": (2, "2025-02"), "homicide_rate": (30, "2025-03")}
+        self.assertEqual(self.removal_date(values, why_move=["health", "schools", "safety"]), "2025-02")
+
 
 class OutputTest(unittest.TestCase):
     def test_all_removed_still_writes_ranking(self):
