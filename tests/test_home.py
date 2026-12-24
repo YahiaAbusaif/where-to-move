@@ -107,9 +107,20 @@ class HomeFlagsTest(unittest.TestCase):
         for better in (basics(law=90), basics(homicide=0.5), basics(health=9)):
             self.assertEqual(self.flags(better), [])
 
+    def test_no_no_gain_when_home_already_has_the_full_score(self):
+        there = basics()
+        there["facts"]["climate"] = {"value": ["warm_hot"], "date": "2026-02"}
+        here = basics()
+        here["facts"]["climate"] = {"value": ["warm_hot"], "date": "2026-02"}
+        here["facts"]["schools_index"] = {"value": 10, "date": "2026-02"}
+        there["facts"]["schools_index"] = {"value": 9, "date": "2026-02"}
+        flags = self.flags(there, here=here, why_move=["climate", "schools"], climate=["warm_hot"])
+        self.assertEqual([f for f in flags if f.startswith("no-gain:")], [])
+
     def test_no_gain_per_reason(self):
         why = ["climate", "cost", "services", "rule_of_law"]
-        same = self.flags(basics(), why_move=why, climate=["mild"])
+        cold = basics(climate=("cold",))
+        same = self.flags(cold, here=cold, why_move=why, climate=["mild"])
         self.assertEqual(same, ["not-above-home"] + [f"no-gain:{r}" for r in why])
         better = basics(law=90, health=9, cost=999)
         self.assertEqual(self.flags(better, here=basics(climate=("cold",)), why_move=why, climate=["mild"]), [])

@@ -28,6 +28,13 @@ WAY_NAMES = {
     "passive_income": "passive income", "investor": "investor", "job_seeker": "job search",
     "work_permit": "work permit", "study": "study",
 }
+# How each minimum of a route is written, and which one comes first for a kind of route.
+AMOUNTS = {"min_income_usd_month": "{:,.0f} USD a month", "min_funds_usd": "{:,.0f} USD in savings",
+           "min_investment_usd": "{:,.0f} USD"}
+ASKED_FIRST = {"investor": ("min_investment_usd", "min_funds_usd", "min_income_usd_month"),
+               "study": ("min_funds_usd", "min_income_usd_month"),
+               "job_seeker": ("min_funds_usd", "min_income_usd_month"),
+               "work_permit": ()}
 AGE_TOP = {"under_30": 29, "30_44": 44, "45_59": 59, "60_plus": 120}
 FLOOR_LABELS = {
     "political_stability_pct": "political stability",
@@ -527,6 +534,19 @@ def _study_unknown(fits, answers):
     return "unknown-minimum:study"
 
 
+def _way(kind, routes):
+    """One kind of route with what the smallest of its routes asks for. A work permit names no amount."""
+    name, keys = WAY_NAMES.get(kind, kind), ASKED_FIRST.get(kind, MINIMUMS)
+    if not keys:
+        return name
+    known = [route for route in routes if any(route.get(key) is not None for key in keys)]
+    if not known:
+        return f"{name} (amount unknown)"
+    smallest = min(known, key=lambda route: next(route[key] for key in keys if route.get(key) is not None))
+    asked = " and ".join(AMOUNTS[key].format(smallest[key]) for key in keys if smallest.get(key) is not None)
+    return f"{name} ({asked})"
+
+
 def ways_in(code, country, answers, agreements=()):
     """In plain words, what the country is listed through: a passport, a short visit, or the routes that
     passed the gate for this person. Empty for a country the person kept although no route fits."""
@@ -542,7 +562,8 @@ def ways_in(code, country, answers, agreements=()):
     fits = _fitting_routes(country, answers)
     sure = [route for route, result in fits if result == "yes"]
     routes = sure or [route for route, _result in fits]
-    return list(dict.fromkeys(WAY_NAMES.get(route["type"], route["type"]) for route in routes))
+    return [_way(kind, [route for route in routes if route["type"] == kind])
+            for kind in dict.fromkeys(route["type"] for route in routes)]
 
 
 def residence_gate(code, country, answers, agreements=()):
@@ -564,11 +585,12 @@ def residence_gate(code, country, answers, agreements=()):
 
 
 def route_no_pr(code, country, answers, agreements=()):
-    """True when a route had to fit and no fitting one, also with an unknown minimum, leads to permanent
-    residence."""
+    """True when a route had to fit and some do, also with an unknown minimum, but none of those leads to
+    permanent residence."""
     if _pass_without_route(code, answers, agreements) is not None or not has_fact(country, "residence_routes"):
         return False
-    return not any(route.get("leads_to_pr") for route, _result in _fitting_routes(country, answers))
+    fits = _fitting_routes(country, answers)
+    return bool(fits) and not any(route.get("leads_to_pr") for route, _result in fits)
 
 
 def _below_floor(country):

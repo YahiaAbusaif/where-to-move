@@ -4,6 +4,7 @@ from .data import fact
 from .scoring import SERVICE_FACTS, score_category
 
 FIXED_LIMIT = 8
+FULL_SCORE = 10
 # For each safety_limit, the homicide rate a country may reach when the home rate is r.
 LIMITS = {
     "same": lambda r: max(r * 1.25, r + 0.5),
@@ -61,6 +62,13 @@ def reference_scores(answers, ctx, verified=None):
     return {key: _score(key, code, home, own, answers, ctx) for key in COMPARED}
 
 
+def _home_is_full(reason, home, base):
+    if reason not in REASON_FACTS:
+        return base.get(reason) == FULL_SCORE
+    key, lower_is_better = REASON_FACTS[reason]
+    return not lower_is_better and fact(home, key) == FULL_SCORE
+
+
 def home_flags(code, country, scores, answers, ctx, base=None):
     """Flags for a country that is no step up from home. `scores` holds its verified scores; `base` is
     reference_scores, passed in so a ranking computes it once. A missing number writes no flag."""
@@ -84,6 +92,9 @@ def home_flags(code, country, scores, answers, ctx, base=None):
     for reason in answers.get("why_move", []):
         # At home the person may work anyway, so a move for jobs has nothing to compare.
         if reason == "jobs":
+            continue
+        # Where home already has the full score nothing can be higher, so there is nothing to say.
+        if _home_is_full(reason, home, base):
             continue
         if fact_no_better(*REASON_FACTS[reason]) if reason in REASON_FACTS else no_higher(reason):
             flags.append(f"no-gain:{reason}")

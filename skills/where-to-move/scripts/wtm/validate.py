@@ -156,8 +156,12 @@ def validate_answers(answers, countries=None):
         problems += _one_of("persona", answers["persona"], PERSONAS)
     if not isinstance(answers.get("assumed", {}), dict):
         problems.append("assumed: must be an object of key to the value a profile put there")
+    importance = answers.get("importance")
+    no_budget = isinstance(importance, dict) and importance.get("cost") == "none"
     for name in NUMBERS:
         v = answers.get(name)
+        if name == "budget_usd" and v is None and no_budget:
+            continue
         if not _is_number(v) or v < 0:
             problems.append(f"{name}: must be a number of USD, 0 or more")
     for name in BAND_MAXES:

@@ -156,7 +156,7 @@ def _years_to_residence(country):
     years = fact(country, "pr_years")
     if years is None:
         return NO_DATA
-    return "from the start" if years == 0 else f"{years:g}"
+    return "from the start, on some routes" if years == 0 else f"{years:g}"
 
 
 def _years_to_citizenship(country):

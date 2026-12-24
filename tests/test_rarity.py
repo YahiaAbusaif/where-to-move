@@ -392,5 +392,38 @@ class ShortListTest(unittest.TestCase):
             self.assertNotIn("Living cost within your budget", rarity_md(rarity(a, ctx)))
 
 
+
+class LeftOutBeforeTest(unittest.TestCase):
+    LINE = "Left out before your conditions count: "
+
+    def test_counts_each_reason(self):
+        ctx = made_up()
+        ctx.countries["MB"]["facts"]["conflict_risk"]["value"] = "active_war"
+        md = rarity_md(rarity(wanting(blacklist=["CH"]), ctx))
+        self.assertIn(self.LINE + "1 automatic exclusions, 1 on your blacklist.", md)
+
+    def test_said_also_when_the_ranking_lists_none(self):
+        md = rarity_md(rarity(wanting("residence", "religion", blacklist=list(made_up().countries), **CONFLICT),
+                              made_up()))
+        self.assertIn("The ranking will list 0 of 5.", md)
+        self.assertIn(self.LINE + "6 on your blacklist.", md)
+
+    def test_a_residence_must_follows_the_ranking_but_the_condition_counts_the_country(self):
+        ctx = made_up()
+        ctx.countries["CH"]["facts"]["residence_routes"] = {
+            "value": [{"type": "digital_nomad", "min_income_usd_month": 100, "leads_to_pr": False}],
+            "date": "2026-02"}
+        result = rarity(wanting("residence"), ctx)
+        self.assertEqual(result["alone"][0]["count"], 2)
+        self.assertEqual(result["livable"], 1)
+        self.assertEqual([r["name"] for r in result["left_out"]], ["Cho"])
+
+    def test_counts_without_a_budget(self):
+        a = wanting()
+        del a["budget_usd"]
+        a["importance"]["cost"] = "none"
+        self.assertNotIn("Living cost within", rarity_md(rarity(a, made_up())))
+
+
 if __name__ == "__main__":
     unittest.main()

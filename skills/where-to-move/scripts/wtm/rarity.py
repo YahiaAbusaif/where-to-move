@@ -23,6 +23,14 @@ NEAREST = 5
 # A ranking shorter than this says what is missing from it and what would fill it.
 SHORT_LIST = 5
 NAMED = 5
+# The removals that come before the conditions: how the ranking's reason starts, and how they are counted.
+BEFORE_CONDITIONS = (
+    ("automatic exclusion", "automatic exclusions"),
+    ("no cached residence route", "with no residence route that fits"),
+    ("no admission", "with no admission for your passport"),
+    ("on your blacklist", "on your blacklist"),
+    ("your current country", "your current country"),
+)
 VERY_SCORE = 7
 ENTRY_LABELS = {
     "visa_free": "entry without a visa",
@@ -247,6 +255,12 @@ def _has_must(answers):
     return "must" in levels + [c.get("importance") for c in answers.get("custom_categories", [])]
 
 
+def _before_conditions(result):
+    counts = [(sum(1 for r in result.removed if r.reason.startswith(start)), words)
+              for start, words in BEFORE_CONDITIONS]
+    return [f"{n} {words}" for n, words in counts if n]
+
+
 def _left_out(survivors, result, answers, ctx):
     """The countries that meet every condition and are not ranked, with the ranking's reason."""
     reasons = {r.code: r.reason for r in result.removed}
@@ -309,6 +323,7 @@ def rarity(answers, ctx, verified=None, custom=None):
         "together": _together(masks, everyone),
         "conflict": conflict,
         "restored": restored,
+        "before": _before_conditions(ranking),
         "nearest": nearest,
         "nearest_total": nearest_total,
         "left_out": _left_out(survivors, ranking, answers, ctx) if short else [],
@@ -333,7 +348,10 @@ def _livable_lines(result):
     if result["kept"]:
         missing = "misses" if result["kept"] == 1 else "miss"
         text += f" It includes {result['kept']} you kept that {missing} a condition."
-    return [text, ""]
+    lines = [text, ""]
+    if result["before"]:
+        lines += [f"Left out before your conditions count: {', '.join(result['before'])}.", ""]
+    return lines
 
 
 def _budget_lines(result):
@@ -402,8 +420,7 @@ def rarity_md(result):
             lines += ["Dropping one condition is not enough.", ""]
         if result["nearest"]:
             lines += _nearest_lines(result, labels)
-        if result["livable"]:
-            lines += _livable_lines(result)
+        lines += _livable_lines(result)
         return "\n".join(lines + _short_list_lines(result, labels))
     if labels:
         lines += [f"**{met} of {total}** countries meet every condition.", ""]

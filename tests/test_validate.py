@@ -33,6 +33,13 @@ class ValidateAnswersTest(unittest.TestCase):
     def test_a_single_parent_is_a_family(self):
         self.assertEqual(validate_answers(answers(family="single_children", importance=ALL_NICE)), [])
 
+    def test_a_budget_may_be_left_out_only_when_cost_is_not_counted(self):
+        a = answers(importance=dict(ALL_NICE, cost="none"))
+        del a["budget_usd"]
+        self.assertEqual(validate_answers(a), [])
+        a["importance"]["cost"] = "very"
+        self.assertEqual(validate_answers(a), ["budget_usd: must be a number of USD, 0 or more"])
+
     def test_justice_and_health_costs(self):
         a = full(justice=["corruption", "same_law", "speech"], health_costs=True)
         self.assertEqual(validate_answers(a), [])

@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from tests.scoring_helpers import answers, context, free_movement
+from wtm import knockouts
 from wtm.constants import CATEGORY_KEYS
 from wtm.rank import facts_used, rank, write_outputs
 from wtm.weights import propose_weights
@@ -199,12 +200,12 @@ class RankTest(unittest.TestCase):
         self.assertIn("free-movement", row.flags)
         self.assertEqual(row.scores, by_code(before, "BB").scores)
 
-    def test_route_no_pr_needs_residence_weight(self):
+    def test_route_no_pr_needs_residence_or_citizenship_weight(self):
         a, w, ctx = build(current_country="DD", blacklist=[])
         self.assertIn("route-no-pr", by_code(rank(a, w, ctx), "AA").flags)
         self.assertNotIn("route-no-pr", by_code(rank(a, w, ctx), "BB").flags)
         self.assertNotIn("route-no-pr", by_code(rank(a, w, ctx), "CC").flags)
-        a["importance"]["residence"] = "none"
+        a["importance"].update(residence="none", citizenship="none")
         w, _ = propose_weights(a)
         self.assertNotIn("route-no-pr", by_code(rank(a, w, ctx), "AA").flags)
 
@@ -452,10 +453,23 @@ class WayInTest(unittest.TestCase):
 
     def test_names_the_routes_that_passed_for_this_person(self):
         ways, _result, _ctx = self.ways(monthly_income_usd=3000)
-        self.assertEqual(ways["BB"], ["remote worker"])
+        self.assertEqual(ways["BB"], ["remote worker (3,000 USD a month)"])
         ways, _result, _ctx = self.ways(income_source="retired_passive", monthly_income_usd=3000,
                                         savings_usd=300000, age_band="60_plus")
-        self.assertEqual(ways["BB"], ["investor", "retirement"])
+        self.assertEqual(ways["BB"], ["investor (250,000 USD)", "retirement (1,000 USD a month)"])
+
+    def test_each_kind_of_amount_and_the_smallest_of_a_type(self):
+        def way(routes, **overrides):
+            return knockouts.ways_in("BB", {"facts": {"residence_routes": {"value": routes}}},
+                                     answers(**overrides))
+        student = dict(income_source="student", savings_usd=99999)
+        self.assertEqual(way([{"type": "study", "min_funds_usd": 12725}], **student),
+                         ["study (12,725 USD in savings)"])
+        self.assertEqual(way([{"type": "investor"}]), ["investor (amount unknown)"])
+        self.assertEqual(way([{"type": "investor", "min_investment_usd": 90000},
+                              {"type": "investor", "min_investment_usd": 85520},
+                              {"type": "investor"}], savings_usd=100000), ["investor (85,520 USD)"])
+        self.assertEqual(way([{"type": "work_permit"}], need_local_job="yes"), ["work permit"])
 
     def test_a_passport_and_a_spouse_passport_are_ways_in(self):
         ways, _result, _ctx = self.ways(nationalities=["BB"])
@@ -470,8 +484,11 @@ class WayInTest(unittest.TestCase):
             md = (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8")
             saved = json.loads((pathlib.Path(d) / "ranking.json").read_text(encoding="utf-8"))
         self.assertIn("| Way in | Flags |", md)
-        self.assertIn("| remote worker |", md)
-        self.assertEqual({r["code"]: r["ways"] for r in saved["ranked"]}["BB"], ["remote worker"])
+        self.assertIn("| remote worker (3,000 USD a month) |", md)
+        self.assertIn("| Country | Total | Living cost a month (USD) |", md)
+        self.assertRegex(md, r"\| Betaland \| [\d.]+ \| 1,500 \|")
+        self.assertEqual({r["code"]: r["ways"] for r in saved["ranked"]}["BB"],
+                         ["remote worker (3,000 USD a month)"])
 
 
 class FamilyPointFlagTest(unittest.TestCase):
@@ -529,6 +546,84 @@ class RouteFirstNoteTest(unittest.TestCase):
             md = (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8")
         self.assertIn('The route check comes first, so countries counted under route_gate may also fail a "must have".',
                       md)
+
+
+
+class NoPermanentResidenceTest(unittest.TestCase):
+    """The score follows the person's own way in: BB has a remote worker route that leads to no residence."""
+
+    def result(self, leads=False, levels=None, **overrides):
+        a, _w, ctx = build(auto_exclusions_kept=["CC"], blacklist=[], **overrides)
+        a["importance"].update(cost="nice", economy="nice", residence="very", citizenship="very")
+        a["importance"].update(levels or {})
+        ctx.countries["BB"]["facts"]["residence_routes"]["value"] = [
+            {"type": "digital_nomad", "min_income_usd_month": 3000, "leads_to_pr": leads}]
+        weights, _ = propose_weights(a)
+        return rank(a, weights, ctx)
+
+    def scores(self, **kw):
+        row = by_code(self.result(**kw), "BB")
+        return row.scores["residence"], row.scores["citizenship"]
+
+    def test_residence_is_at_most_2_and_citizenship_half(self):
+        residence, citizenship = self.scores(leads=True)
+        self.assertGreater(residence, 2)
+        self.assertEqual(self.scores(), (2.0, round(citizenship / 2, 2)))
+
+    def test_flagged_when_only_citizenship_is_counted(self):
+        row = by_code(self.result(levels={"residence": "none"}), "BB")
+        self.assertIn("route-no-pr", row.flags)
+
+    def test_a_residence_must_removes_it(self):
+        result = self.result(levels={"residence": "must"})
+        removed = {r.code: r.reason for r in result.removed}
+        self.assertEqual(removed["BB"], "residence: no route that fits you leads to permanent residence")
+        self.assertEqual(result.knockout_counts["residence"], 1 + ("CC" in removed))
+
+    def test_a_kept_country_comes_back(self):
+        result = self.result(levels={"residence": "must"}, kept_countries=["BB"])
+        self.assertEqual(by_code(result, "BB").scores["residence"], 2.0)
+
+    def test_unchanged_for_other_ways_in(self):
+        full = self.scores(leads=True)
+        self.assertEqual(self.scores(family="married", spouse_nationalities=["BB"]), full)
+        self.assertEqual(self.scores(stay="short_visits"), full)
+        self.assertEqual(self.scores(nationalities=["BB"]), (10, 10))
+
+
+class MissingWithoutAChoiceTest(unittest.TestCase):
+    def row(self, **preferences):
+        a, _w, ctx = build(auto_exclusions_kept=["CC"], blacklist=[])
+        a["importance"].update(cost="nice", economy="nice")
+        a["preferences"].update(preferences)
+        weights, _ = propose_weights(a)
+        for code in ("BB",):
+            for key in ("culture_regions", "climate"):
+                ctx.countries[code]["facts"].pop(key, None)
+        return by_code(rank(a, weights, ctx), "BB")
+
+    def test_nothing_picked_is_scored_5_and_not_called_missing(self):
+        row = self.row()
+        self.assertEqual((row.scores["culture"], row.scores["climate"]), (5.0, 5.0))
+        self.assertNotIn("missing:culture", row.flags)
+        self.assertNotIn("missing:climate", row.flags)
+
+    def test_missing_data_is_still_said(self):
+        flags = self.row(cultures=["western"], climate=["mild"]).flags
+        self.assertIn("missing:culture", flags)
+        self.assertIn("missing:climate", flags)
+
+
+class NoBudgetTest(unittest.TestCase):
+    def test_ranks_without_a_budget_when_cost_is_not_counted(self):
+        a, _w, ctx = build(auto_exclusions_kept=["CC"], blacklist=[])
+        del a["budget_usd"]
+        a["importance"].update(cost="none", economy="nice")
+        weights, _ = propose_weights(a)
+        result = rank(a, weights, ctx)
+        self.assertTrue(result.ranked)
+        self.assertIsNone(result.within_budget)
+        self.assertEqual(by_code(result, "BB").cost, 1500)
 
 
 if __name__ == "__main__":

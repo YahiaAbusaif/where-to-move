@@ -107,7 +107,7 @@ class ComparisonTest(unittest.TestCase):
             home={"schools_index": 2.7, "pr_path": True, "pr_years": 9, "naturalization_years": 5},
             there={"schools_index": 6.4, "pr_path": True, "pr_years": 0, "naturalization_years": 8}))
         self.assertEqual(rows["Schools, 0 to 10"], ("6.4", "2.7", "+3.7"))
-        self.assertEqual(rows["Years to permanent residence"], ("from the start", "not compared", "not compared"))
+        self.assertEqual(rows["Years to permanent residence"], ("from the start, on some routes", "not compared", "not compared"))
         self.assertEqual(rows["Years to citizenship"], ("8", "not compared", "not compared"))
 
     def test_years_with_no_path_unknown_or_an_own_passport(self):
@@ -119,6 +119,12 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(rows["Years to citizenship"][0], "no data")
         rows = table_rows(self.block(nationalities=["BB"]))
         self.assertEqual(rows["Years to citizenship"][0], "you hold the passport")
+
+    def test_no_budget_is_needed(self):
+        a = answers()
+        del a["budget_usd"]
+        md = compare.comparison_md(["BB"], a, two_countries(self.HOME, self.THERE))
+        self.assertIn("Living cost for the household a month (USD)", md)
 
     def test_rows_in_order(self):
         self.assertEqual(list(table_rows(self.block()))[2:], [

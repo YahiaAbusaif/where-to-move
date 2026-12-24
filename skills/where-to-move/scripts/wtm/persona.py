@@ -44,9 +44,14 @@ def build_answers(name, given, personas):
     ValueError names the quick answers that are missing."""
     profile = personas[name]
     answers = _given_only(given)
-    missing = [k for k in QUICK + (profile["asks"],) if answers.get(k) is None]
+    # A person who does not count the cost may not know a budget yet, so none is asked or put in.
+    importance = answers.get("importance")
+    no_budget = isinstance(importance, dict) and importance.get("cost") == "none"
+    asked = [k for k in QUICK + (profile["asks"],) if not (no_budget and k == "budget_usd")]
+    missing = [k for k in asked if answers.get(k) is None]
     # The budget defaults to the income, and an income of 0 says nothing about it.
-    if "budget_usd" not in missing and "budget_usd" not in answers and answers.get("monthly_income_usd") == 0:
+    unsaid = not no_budget and "budget_usd" not in missing and "budget_usd" not in answers
+    if unsaid and answers.get("monthly_income_usd") == 0:
         missing.append("budget_usd")
     if missing:
         raise ValueError(f"answers.json still needs, for the {profile['label']} profile: {', '.join(missing)}")
@@ -63,7 +68,8 @@ def build_answers(name, given, personas):
 
     for key, value in profile["defaults"].items():
         assume(answers, key, value, key)
-    assume(answers, "budget_usd", answers["monthly_income_usd"], "budget_usd", " (your monthly income)")
+    if not no_budget:
+        assume(answers, "budget_usd", answers["monthly_income_usd"], "budget_usd", " (your monthly income)")
 
     for group in ("preferences", "importance"):
         own = answers.setdefault(group, {})

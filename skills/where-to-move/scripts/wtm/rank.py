@@ -38,6 +38,11 @@ NO_COUNTRY = "No country passed all the filters."
 ROUTE_FIRST = 'The route check comes first, so countries counted under route_gate may also fail a "must have".'
 TOP = 10
 WITHIN_SHOWN = 5
+# For a way in that leads to no permanent residence: the most "residence" can score, and the part of
+# "citizenship" that is left, because years on a stay that cannot last rarely count.
+NO_PR_RESIDENCE = 2
+NO_PR_CITIZENSHIP = 0.5
+NO_PR_REASON = "no route that fits you leads to permanent residence"
 
 
 @dataclass
@@ -48,6 +53,8 @@ class Row:
     scores: dict
     flags: list = field(default_factory=list)
     ways: list = field(default_factory=list)
+    # Living cost a month for their household, None when it is not on file.
+    cost: int = None
 
 
 @dataclass
@@ -115,22 +122,40 @@ def _family_point_flags(code, country, answers):
     return flags
 
 
-def _within_budget(ranked, answers, ctx):
+def _household_cost(country, answers):
+    cost = fact(country, "cost_single_usd")
+    return None if cost is None else round(cost * household_multiplier(answers.get("family")))
+
+
+def _without_permanence(key, value, no_pr):
+    if not no_pr or value is None:
+        return value
+    if key == "residence":
+        return min(value, NO_PR_RESIDENCE)
+    return value * NO_PR_CITIZENSHIP if key == "citizenship" else value
+
+
+def _nothing_picked(key, answers):
+    """True when the person named nothing to compare the category with, so no data is not the reason."""
+    prefs = answers.get("preferences", {})
+    if key == "culture":
+        return not prefs.get("cultures")
+    return key == "climate" and not prefs.get("climate") and not prefs.get("nature")
+
+
+def _within_budget(ranked, answers):
     """Only for a budget that is a wish, and only when one of the first 10 is above it."""
     budget = answers.get("budget_usd")
     if not budget or answers.get("importance", {}).get("cost") not in ("very", "nice"):
         return None
-    multiplier = household_multiplier(answers.get("family"))
-    costs = [fact(ctx.countries[row.code], "cost_single_usd") for row in ranked]
-    costs = [None if cost is None else cost * multiplier for cost in costs]
-    if not any(cost is not None and cost > budget for cost in costs[:TOP]):
+    if not any(row.cost is not None and row.cost > budget for row in ranked[:TOP]):
         return None
-    found = [{"rank": i, "code": row.code, "name": row.name, "total": row.total, "cost": round(cost)}
-             for i, (row, cost) in enumerate(zip(ranked, costs), 1) if cost is not None and cost <= budget]
+    found = [{"rank": i, "code": row.code, "name": row.name, "total": row.total, "cost": row.cost}
+             for i, row in enumerate(ranked, 1) if row.cost is not None and row.cost <= budget]
     return found[:WITHIN_SHOWN]
 
 
-def _score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags):
+def _score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags, no_pr):
     scores = {}
     for key in list(CATEGORY_KEYS) + [f"custom:{c['key']}" for c in customs]:
         if not weights.get(key):
@@ -141,7 +166,7 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
         if key.startswith("custom:"):
             value = custom.get(key.split(":", 1)[1], {}).get(code)
         else:
-            value = score_category(key, code, country, answers, ctx)
+            value = _without_permanence(key, score_category(key, code, country, answers, ctx), no_pr)
             used = facts_used(key, answers)
             for f in used:
                 if _is_stale(fact_date(country, f), ctx.today):
@@ -155,7 +180,8 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
                 flags.append("over-budget")
         if value is None:
             scores[key] = 5.0
-            flags.append(f"missing:{key}")
+            if not _nothing_picked(key, answers):
+                flags.append(f"missing:{key}")
         else:
             scores[key] = round(float(value), 2)
     zone = fact(country, "short_stay_zone")
@@ -167,8 +193,11 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     if days is not None:
         flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
     flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
+    if no_pr and (weights.get("residence") or weights.get("citizenship")):
+        flags.append("route-no-pr")
     total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
-    return Row(code, country["name"], total, scores, flags, ways_in(code, country, answers, ctx.free_movement))
+    ways = ways_in(code, country, answers, ctx.free_movement)
+    return Row(code, country["name"], total, scores, flags, ways, _household_cost(country, answers))
 
 
 def rank(answers, weights, ctx, verified=None, custom=None):
@@ -200,8 +229,10 @@ def rank(answers, weights, ctx, verified=None, custom=None):
         if not country.get("facts"):
             no_data.append(code)
             continue
+        no_pr = route_no_pr(code, country, answers, ctx.free_movement)
         if code in kept_by_you:
-            ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base, ["kept-by-you"]))
+            ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base,
+                                     ["kept-by-you"], no_pr))
             continue
         if code in auto and code not in kept:
             date = _first_date(country, exclusion_facts(country), run_date)
@@ -223,12 +254,12 @@ def rank(answers, weights, ctx, verified=None, custom=None):
             )
             continue
         flags.extend(gate_flags)
-        if weights.get("residence") and route_no_pr(code, country, answers, ctx.free_movement):
-            flags.append("route-no-pr")
 
         reasons, failed = [], []
         for key in must_keys:
             reason = must_fail(key, code, country, answers, ctx)
+            if not reason and key == "residence" and no_pr:
+                reason = NO_PR_REASON
             if reason:
                 reasons.append(f"{key}: {reason}")
                 failed.append(key)
@@ -246,12 +277,14 @@ def rank(answers, weights, ctx, verified=None, custom=None):
                     counts[ckey] = counts.get(ckey, 0) + 1
         if reasons:
             facts = [f for key in failed for f in reason_facts(key, country, answers, ctx)]
+            if f"residence: {NO_PR_REASON}" in reasons:
+                facts.insert(0, "residence_routes")
             remove(code, country, "; ".join(reasons), _first_date(country, facts, run_date))
             continue
-        ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags))
+        ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags, no_pr))
 
     ranked.sort(key=lambda r: (-r.total, r.name))
-    within = _within_budget(ranked, answers, ctx)
+    within = _within_budget(ranked, answers)
     return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"))
 
 
@@ -301,13 +334,14 @@ def _ranking_md(result, ctx):
         lines += [
             "## Ranking",
             "",
-            "| Rank | Country | Total | " + " | ".join(cols) + " | Way in | Flags |",
-            "| ---: | :--- | ---: | " + " | ".join("---:" for _ in cols) + " | :--- | :--- |",
+            "| Rank | Country | Total | Living cost a month (USD) | " + " | ".join(cols) + " | Way in | Flags |",
+            "| ---: | :--- | ---: | ---: | " + " | ".join("---:" for _ in cols) + " | :--- | :--- |",
         ]
         for i, r in enumerate(result.ranked, 1):
             cells = " | ".join(_fmt(r.scores[c]) for c in cols)
-            way = ", ".join(r.ways) or "none on file"
-            lines.append(f"| {i} | {r.name} | {r.total:g} | {cells} | {way} | {', '.join(r.flags)} |")
+            way = "; ".join(r.ways) or "none on file"
+            cost = "no data" if r.cost is None else f"{r.cost:,}"
+            lines.append(f"| {i} | {r.name} | {r.total:g} | {cost} | {cells} | {way} | {', '.join(r.flags)} |")
         lines.append("")
     if result.no_data:
         lines += ["## Not enough data yet", "", ", ".join(result.no_data), ""]

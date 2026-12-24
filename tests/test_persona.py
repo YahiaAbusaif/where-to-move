@@ -149,6 +149,12 @@ class PersonaTest(unittest.TestCase):
         self.assertEqual(second["budget_usd"], 2600)
         self.assertEqual(second["assumed"]["budget_usd"], 2600)
 
+    def test_no_budget_is_put_in_when_cost_is_not_counted(self):
+        for income in (0, 500):
+            given = quick("family", monthly_income_usd=income, importance={"cost": "none"})
+            answers, _, _ = self.build("family", given)
+            self.assertNotIn("budget_usd", answers, income)
+
     def test_income_of_zero_asks_for_the_budget(self):
         for name in NAMES:
             with self.subTest(name):
