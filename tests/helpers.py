@@ -14,7 +14,7 @@ if str(SCRIPTS) not in sys.path:
 
 
 GLOBALCIT_CODES = {"A02a_cat": "0", "A06_cat": "1", "A08_cat": "0", "A09_cat": "0",
-                   "A13_cat": "0", "A14_cat": "0"}
+                   "A13_cat": "0", "A14_cat": "0", "A06a_yrs_cat": "5", "A06b_cat": "0"}
 
 
 def globalcit_row(iso3, iso2="", year=2024, **codes):

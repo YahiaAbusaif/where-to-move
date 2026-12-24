@@ -759,6 +759,72 @@ class GlobalcitFatherTests(unittest.TestCase):
         self.assertEqual(globalcit.father_warnings(rows, acq, LAW_INDEX), [])
 
 
+def law_country(iso3, years=None, dual=None, pr_years=None, tier="C"):
+    facts = {}
+    for key, value in (("naturalization_years", years), ("dual_citizenship", dual),
+                       ("pr_years", pr_years)):
+        facts[key] = {"value": value, "date": "2026-12", "tier": tier, "source": "A page"}
+    return {"name": iso3, "iso3": iso3, "capital": {"lat": 0, "lon": 0}, "facts": facts}
+
+
+class GlobalcitCompareTests(unittest.TestCase):
+    def state(self, fact, ours, pr_years=None, **codes):
+        key = {"naturalization_years": "years", "dual_citizenship": "dual"}[fact]
+        country = law_country("EGY", pr_years=pr_years, **{key: ours})
+        got = globalcit.compare([helpers.globalcit_row("EGY", **codes)], {"EG": country})
+        row = next(r for r in got if r["fact"] == fact)
+        return row["theirs"], row["state"]
+
+    def test_row(self):
+        got = globalcit.compare([helpers.globalcit_row("EGY", A06a_yrs="10")],
+                                {"EG": law_country("EGY", years=10, dual="no", tier="B")})
+        self.assertEqual(got, [
+            {"code": "EG", "fact": "naturalization_years", "ours": 10, "theirs": 10,
+             "tier": "B", "state": "same"},
+            {"code": "EG", "fact": "dual_citizenship", "ours": "no", "theirs": "yes",
+             "tier": "B", "state": "differs"}])
+
+    def test_years(self):
+        for ours, pr_years, theirs, state in (
+                (5, None, "5", "same"), (5, 0, "5", "same"), (10, 5, "5", "explained"),
+                (10, None, "5", "differs"), (9, 5, "5", "differs"), (None, 5, "5", "differs")):
+            with self.subTest((ours, pr_years, theirs)):
+                self.assertEqual(self.state("naturalization_years", ours, pr_years,
+                                            A06a_yrs=theirs), (int(theirs), state))
+
+    def test_years_without_naturalization(self):
+        codes = {"A06": "0", "A06a_yrs": "NA", "A06b": "9"}
+        self.assertEqual(self.state("naturalization_years", None, **codes), (None, "same"))
+        self.assertEqual(self.state("naturalization_years", 10, 5, **codes), (None, "differs"))
+
+    def test_dual(self):
+        for code, theirs in (("0", "yes"), ("1", "yes"), ("2", "restricted"), ("3", "no")):
+            with self.subTest(code):
+                self.assertEqual(self.state("dual_citizenship", theirs, A06b=code), (theirs, "same"))
+                other = "yes" if theirs != "yes" else "no"
+                self.assertEqual(self.state("dual_citizenship", other, A06b=code),
+                                 (theirs, "differs"))
+
+    def test_dual_without_naturalization(self):
+        self.assertEqual(self.state("dual_citizenship", "no", A06="0", A06a_yrs="NA", A06b="9"),
+                         (None, "differs"))
+
+    def test_unknown_dual_code_raises(self):
+        with self.assertRaises(ValueError):
+            self.state("dual_citizenship", "yes", A06b="7")
+
+    def test_codes_not_coded_give_no_row(self):
+        rows = [helpers.globalcit_row("EGY", A06="NA", A06a_yrs="NA", A06b="NA"),
+                helpers.globalcit_row("YUG", iso2="NA")]
+        self.assertEqual(globalcit.compare(rows, {"EG": law_country("EGY", 5, "yes")}), [])
+
+    def test_only_latest_year(self):
+        rows = [helpers.globalcit_row("EGY", year=2023, A06a_yrs="10"),
+                helpers.globalcit_row("EGY")]
+        got = globalcit.compare(rows, {"EG": law_country("EGY", 5, "yes")})
+        self.assertEqual([r["state"] for r in got], ["same", "same"])
+
+
 class GlobalcitZipTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -823,6 +889,22 @@ class GlobalcitZipTests(unittest.TestCase):
         code, out = self.run_main(self.zip)
         self.assertEqual(code, 0, out)
         self.assertIn("warning: IRN", out)
+
+    def test_compare_writes_the_file_and_leaves_the_data(self):
+        doc, languages = common.load_data(self.dir)
+        doc["countries"]["EG"] = law_country("EGY", years=7, dual="yes")
+        common.write_data(self.dir, doc, languages)
+        before = (self.dir / "countries.json").read_bytes()
+        target = self.dir / "research" / "globalcit-compare.md"
+        out = io.StringIO()
+        with mock.patch.object(globalcit, "COMPARE_PATH", target), contextlib.redirect_stdout(out):
+            code = globalcit.main([str(self.zip), "--compare", "--data-dir", str(self.dir)])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertEqual((self.dir / "countries.json").read_bytes(), before)
+        text = target.read_text(encoding="utf-8")
+        self.assertIn("| EG | naturalization_years | 7 | 5 | C | differs |", text)
+        self.assertIn("| EG | dual_citizenship | yes | yes | C | same |", text)
+        self.assertIn("naturalization_years: differs C 1", out.getvalue())
 
     def test_wrong_file_exits_1_and_writes_nothing(self):
         other = self.dir / "other.zip"

@@ -17,7 +17,8 @@ from tools import common
 HANDLE = "https://hdl.handle.net/1814/73190"
 YEAR_SUFFIX = "_country-year.csv"
 ACQ_SUFFIX = "_country-year-mode_acq.csv"
-YEAR_COLUMNS = ("iso3", "year", "A02a_cat", "A06_cat", "A08_cat", "A09_cat", "A13_cat", "A14_cat")
+YEAR_COLUMNS = ("iso3", "year", "A02a_cat", "A06_cat", "A08_cat", "A09_cat", "A13_cat", "A14_cat",
+                "A06a_yrs_cat", "A06b_cat")
 ACQ_COLUMNS = ("iso3", "year", "mode_id", "article", "specification")
 
 # The codes of the codebook. Anything else stops the import.
@@ -54,6 +55,10 @@ BY_FATHER = {
     "TUN": ("A14", "TUN 25", "c7b77f308bcb", "through the father, or a widowed mother"),
     "YEM": ("A14", "YEM 9", "f465617cec8d", FATHER),
 }
+
+# A06b, what naturalizing asks of the old citizenship. 9: nobody naturalizes.
+DUAL = {"0": "yes", "1": "yes", "2": "restricted", "3": "no", "9": None}
+COMPARE_PATH = common.REPO / "research" / "globalcit-compare.md"
 
 
 def _read_table(z, suffix, columns):
@@ -172,6 +177,62 @@ def father_warnings(rows, acq, index):
     return [warning for row in coded.values() for warning in [_by_father(row, modes)[1]] if warning]
 
 
+def _their_values(row):
+    """The two naturalization facts as the file has them. One it did not code is left out."""
+    values = {}
+    if _code(row, "A06", ("0", "1")) == "0":
+        values["naturalization_years"] = None
+    elif row["A06a_yrs_cat"] != "NA":
+        values["naturalization_years"] = int(row["A06a_yrs_cat"])
+    if row["A06b_cat"] != "NA":
+        values["dual_citizenship"] = DUAL[_code(row, "A06b", DUAL)]
+    return values
+
+
+def compare(rows, countries):
+    """Our naturalization years and dual citizenship next to the latest year in the file.
+
+    explained: the law counts its years from permanent residence, and ours from arrival."""
+    _, coded, _ = _coded(rows, (), common.iso3_index(countries))
+    out = []
+    for code, row in coded.items():
+        facts = countries[code].get("facts", {})
+        for fact, theirs in _their_values(row).items():
+            if fact not in facts:
+                continue
+            ours = facts[fact]["value"]
+            pr_years = facts.get("pr_years", {}).get("value")
+            if ours == theirs:
+                state = "same"
+            elif (fact == "naturalization_years" and None not in (ours, theirs, pr_years)
+                    and ours == theirs + pr_years):
+                state = "explained"
+            else:
+                state = "differs"
+            out.append({"code": code, "fact": fact, "ours": ours, "theirs": theirs,
+                        "tier": facts[fact]["tier"], "state": state})
+    return sorted(out, key=lambda r: (r["fact"] != "naturalization_years", r["code"]))
+
+
+def _cell(value):
+    return "none" if value is None else value
+
+
+def _write_comparison(results, version, path):
+    counts = {}
+    for r in results:
+        key = (r["fact"], r["state"], r["tier"])
+        counts[key] = counts.get(key, 0) + 1
+    totals = [f"{fact}: {state} {tier} {n}" for (fact, state, tier), n in sorted(counts.items())]
+    lines = [f"# Our values next to GLOBALCIT v{version}", "", *[f"- {t}" for t in totals], "",
+             "| code | fact | ours | theirs | tier | state |", "|---|---|---|---|---|---|"]
+    lines += [f"| {r['code']} | {r['fact']} | {_cell(r['ours'])} | {_cell(r['theirs'])} "
+              f"| {r['tier']} | {r['state']} |" for r in results]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return totals
+
+
 def build_facts(rows, acq, index, run_month, version):
     """A batch of the three facts from the latest year in the file."""
     year, coded, modes = _coded(rows, acq, index)
@@ -205,10 +266,16 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="tools.importers.globalcit")
     p.add_argument("zip")
     p.add_argument("--data-dir", default=str(common.DATA_DIR))
+    p.add_argument("--compare", action="store_true",
+                   help="write how our naturalization facts differ from the file, import nothing")
     args = p.parse_args(argv)
     doc, languages = common.load_data(args.data_dir)
     try:
         rows, acq, version = read_zip(args.zip)
+        if args.compare:
+            for line in _write_comparison(compare(rows, doc["countries"]), version, COMPARE_PATH):
+                print(line)
+            return 0
         index = common.iso3_index(doc["countries"])
         batch = build_facts(rows, acq, index, datetime.date.today().strftime("%Y-%m"), version)
         warnings = father_warnings(rows, acq, index)
