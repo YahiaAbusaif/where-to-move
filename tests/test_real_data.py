@@ -99,6 +99,8 @@ class RealDataTest(unittest.TestCase):
         self.assertEqual(value("EG", "spouse_follows"), {"wife": "with_you", "husband": "no"})
         self.assertEqual(value("US", "children_follow"), "yes")
         self.assertEqual(value("SE", "children_follow"), "later")
+        self.assertEqual(value("BR", "citizenship_by_birth"), "yes")
+        self.assertEqual(value("PT", "citizenship_by_birth"), "conditional")
         # Counts in 2026-12, not asserted because research can change them:
         # birth: 38 yes, 18 conditional, 143 no
         # children: 143 yes, 38 later, 16 no, 2 not settled

@@ -608,9 +608,9 @@ class OecdTests(unittest.TestCase):
 LAW_INDEX = {"NAM": "NA", "XKX": "XK", "EGY": "EG"}
 
 
-def law_acq(iso3, mode, article, year=2024):
+def law_acq(iso3, mode, article, year=2024, text="n.a."):
     return {"iso3": iso3, "year": str(year), "mode_id": mode, "article": article,
-            "specification": "n.a.", "category": "n.a."}
+            "specification": text, "category": "n.a."}
 
 
 def law_facts(rows, acq=()):
@@ -631,6 +631,20 @@ class GlobalcitRuleTests(unittest.TestCase):
     def test_unknown_birth_code_raises(self):
         with self.assertRaises(ValueError):
             law_value("citizenship_by_birth", A02a="9")
+
+    def test_unknown_code_raises(self):
+        for mode in ("A02a", "A08", "A09", "A13", "A14"):
+            for code in ("8", "NA", ""):
+                with self.subTest((mode, code)):
+                    with self.assertRaises(ValueError) as ctx:
+                        law_facts([helpers.globalcit_row("EGY", **{mode: code})])
+                    self.assertIn(f"{mode}_cat", str(ctx.exception))
+
+    def test_every_known_code_is_accepted(self):
+        for mode, highest in (("A08", 7), ("A09", 2), ("A13", 4), ("A14", 2)):
+            for code in range(highest + 1):
+                with self.subTest((mode, code)):
+                    law_facts([helpers.globalcit_row("EGY", **{mode: str(code)})])
 
     def test_children(self):
         for a14, a09, value in (("1", "0", "yes"), ("2", "0", "yes"), ("2", "1", "yes"),
@@ -687,6 +701,41 @@ class GlobalcitRuleTests(unittest.TestCase):
         self.assertEqual(law_facts(rows), {})
 
 
+class GlobalcitFatherTests(unittest.TestCase):
+    def children(self, iso3, mode, text, **codes):
+        rows = [helpers.globalcit_row(iso3, **codes)]
+        acq = [law_acq(iso3, mode, "1", text=text)]
+        batch = globalcit.build_facts(rows, acq, {iso3: "XX"}, "2026-12", "3.1")
+        source = batch["countries"]["XX"]["facts"]["children_follow"]["source"]
+        return source, globalcit.father_warnings(rows, acq, {iso3: "XX"})
+
+    def test_father_only(self):
+        source, warnings = self.children("IRN", "A14", "Minor child of a father.", A14="2")
+        self.assertIn("A14 1, through the father only, law on", source)
+        self.assertEqual(warnings, [])
+
+    def test_father_or_widowed_or_unmarried_mother(self):
+        source, _ = self.children("TUN", "A14", "Child of a father or widowed mother.", A14="2")
+        self.assertIn(", through the father, or a widowed or unmarried mother, law on", source)
+
+    def test_later_through_the_father(self):
+        source, warnings = self.children("ARG", "A09", "Child of a father.", A09="1")
+        self.assertIn(", through the father only, law on", source)
+        self.assertEqual(warnings, [])
+
+    def test_text_that_no_longer_names_a_father_warns(self):
+        source, warnings = self.children("IRN", "A14", "Child of a female or male parent."
+                                         .replace(" or male", ""), A14="2")
+        self.assertNotIn("through the father", source)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("IRN", warnings[0])
+
+    def test_country_not_on_the_list_gets_no_words(self):
+        source, warnings = self.children("EGY", "A14", "Child of a father or mother.", A14="2")
+        self.assertNotIn("through the father", source)
+        self.assertEqual(warnings, [])
+
+
 class GlobalcitZipTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -741,6 +790,16 @@ class GlobalcitZipTests(unittest.TestCase):
         self.assertEqual(countries["NA"]["facts"]["citizenship_by_birth"]["value"], "conditional")
         self.assertIn("EG.children_follow: kept yes (file says yes)", out)
         self.assertNotIn("NA.citizenship_by_birth: kept", out)
+
+    def test_main_prints_the_father_warning(self):
+        doc, languages = common.load_data(self.dir)
+        doc["countries"]["IR"] = {"name": "IR", "iso3": "IRN", "capital": {"lat": 0, "lon": 0}}
+        common.write_data(self.dir, doc, languages)
+        helpers.build_globalcit_zip(self.zip, [helpers.globalcit_row("IRN", A14="2")],
+                                    [law_acq("IRN", "A14", "1", text="Child of a parent.")])
+        code, out = self.run_main(self.zip)
+        self.assertEqual(code, 0, out)
+        self.assertIn("warning: IRN", out)
 
     def test_wrong_file_exits_1_and_writes_nothing(self):
         other = self.dir / "other.zip"

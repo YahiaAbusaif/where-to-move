@@ -2604,7 +2604,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 No provision; A09 ARG 3, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 No provision; A09 ARG 3, through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "yes",
@@ -6390,7 +6390,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 BAH 6(4), law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 BAH 6(4), through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -12163,7 +12163,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 CIV 45, 46; CIV 28, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 CIV 45, 46; CIV 28, through the father, or a widowed or unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -17551,7 +17551,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 DOR 4; DOR 3(I), law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 DOR 4; DOR 3(I), through the father, or a widowed or unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "conditional",
@@ -29988,7 +29988,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 IRN 984, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 IRN 984, through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -31550,7 +31550,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 JOR 3(3), 9, 11, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 JOR 3(3), 9, 11, through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -33576,7 +33576,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 KIR 7(3), 7(4), law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 KIR 7(3), 7(4), through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -35212,7 +35212,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2026,
-     "source": "Law 15/1959 art. 7 as changed by Decree Laws 116/2024 and 52/2026: minor children of a naturalised man are Kuwaiti and may choose at adulthood (lexis.ae; kuna.net.kw), read 2026-12"
+     "source": "Law 15/1959 art. 7 as changed by Decree Laws 116/2024 and 52/2026: minor children of a naturalised man are Kuwaiti and may choose at adulthood (lexis.ae; kuna.net.kw, search summary only), through the father only, read 2026-12"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -35496,7 +35496,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2026,
-     "source": "Decree Law 116/2024 and 52/2026: naturalisation does not make the wife Kuwaiti and art. 8 (marriage route) is repealed; no route for husbands (lexis.ae; kuna.net.kw), read 2026-12"
+     "source": "Decree Law 116/2024 and 52/2026: naturalisation does not make the wife Kuwaiti and art. 8 (marriage route) is repealed; no route for husbands (lexis.ae; kuna.net.kw, search summary only), read 2026-12"
     },
     "tax_revenue_pct_gdp": {
      "value": 1.4,
@@ -36316,7 +36316,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 LEB 4; LEB 4, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 LEB 4; LEB 4, through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -44240,7 +44240,7 @@
      "date": "2026-12",
      "tier": "A",
      "data_year": 2013,
-     "source": "Maltese Citizenship Act cap 188 art 11(1): the Minister may naturalise the minor child of any citizen on application (discretionary). Consolidated text on globalcit, read 2026-12"
+     "source": "Maltese Citizenship Act cap 188 art 11(1): the Minister may naturalise the minor child of any citizen on application (discretionary). Consolidated text hosted by the Global Citizenship Observatory, read 2026-12"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -50190,7 +50190,7 @@
      "date": "2026-12",
      "tier": "A",
      "data_year": 2025,
-     "source": "Royal Decree 17/2025 art. 17: minor children take Omani nationality with the naturalised father if born or habitually resident in Oman (qanoon.om), read 2026-12"
+     "source": "Royal Decree 17/2025 art. 17: minor children take Omani nationality with the naturalised father if born or habitually resident in Oman (qanoon.om), through the father only, read 2026-12"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -56189,7 +56189,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SAU 14, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SAU 14, through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -57319,7 +57319,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SUD 7(4), law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SUD 7(4), through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -60181,7 +60181,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SOM 14(1), law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SOM 14(1), through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -60506,7 +60506,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SUR 10, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SUR 10, through the father, or a widowed or unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -62991,7 +62991,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 Children's Code 20, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 Children's Code 20, through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -64739,7 +64739,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 TUN 25, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 TUN 25, through the father, or a widowed or unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -72009,7 +72009,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 YEM 9, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 YEM 9, through the father only, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",

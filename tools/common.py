@@ -100,7 +100,7 @@ def merge(doc, languages, batch, owner):
                     continue
                 old = countries[code].get("facts", {}).get(key)
                 # A fact with another source was researched: it stays.
-                if old is not None and "GLOBALCIT" not in old.get("source", ""):
+                if old is not None and "GLOBALCIT" not in old.get("source", "").upper():
                     continue
             else:
                 raise ValueError(f"unknown owner {owner}")

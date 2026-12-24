@@ -96,6 +96,14 @@ class ToolsTests(unittest.TestCase):
         self.assertEqual(got["children_follow"], facts["children_follow"])
         self.assertEqual(got["spouse_follows"]["value"], {"wife": "later", "husband": "no"})
 
+    def test_law_merge_replaces_a_source_naming_globalcit_in_any_case(self):
+        facts = self.doc["countries"]["AA"]["facts"]
+        facts["children_follow"] = fact("no", "text on globalcit")
+        batch = {"countries": {"AA": {"facts": {"children_follow": fact("yes", "GLOBALCIT v4.0")}}}}
+        new, _, problems = merge(self.doc, self.langs, batch, "law")
+        self.assertEqual(problems, [])
+        self.assertEqual(new["countries"]["AA"]["facts"]["children_follow"]["value"], "yes")
+
     def test_research_merge_may_write_law_keys(self):
         batch = {"countries": {"AA": {"facts": {"children_follow": fact("later")}}}}
         _, _, problems = merge(self.doc, self.langs, batch, "research")
