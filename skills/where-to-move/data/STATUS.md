@@ -13,7 +13,7 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | AL | Albania | 2026-12 | 17 | 11 | 16 | none |
 | AM | Armenia | 2026-12 | 17 | 15 | 12 | none |
 | AO | Angola | 2026-12 | 17 | 12 | 15 | none |
-| AR | Argentina | 2026-12 | 19 | 11 | 13 | housing_level |
+| AR | Argentina | 2026-12 | 18 | 12 | 13 | housing_level |
 | AT | Austria | 2026-12 | 22 | 6 | 16 | none |
 | AU | Australia | 2026-12 | 19 | 12 | 13 | none |
 | AZ | Azerbaijan | 2026-12 | 22 | 10 | 12 | none |
