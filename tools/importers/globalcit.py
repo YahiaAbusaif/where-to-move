@@ -37,7 +37,6 @@ FATHER = "through the father only"
 # codes do not say so, so each entry was read from the text of the mode:
 # (mode, article, fingerprint of that text, words for the source).
 BY_FATHER = {
-    "ARG": ("A09", "ARG 3", "048959aeebfb", FATHER),
     "BHR": ("A14", "BAH 6(4)", "3a52661d1e4a", FATHER),
     "CIV": ("A14", "CIV 45, 46; CIV 28", "c0f8e1000927",
             "through the father, or a widowed or unmarried mother"),

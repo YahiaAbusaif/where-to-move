@@ -26,6 +26,7 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `majority_practice_restricted`, all other countries, tier C | Model of this repo: false where a faith holds half the people and restrictions are below high (no report read), unknown where no faith does | this repo (MIT) | written 2026-12 |
 | `conflict_risk` | [UCDP](https://ucdp.uu.se) (often via Our World in Data), [ACLED](https://acleddata.com), CFR and news, named per fact. About half (92 of 199) are from general knowledge, tier C | cited as facts | read 2026-12 |
 | `citizenship_by_birth`, `children_follow`, `spouse_follows`, tier B unless corrected | Vink, Maarten, Luuk van der Baaren, Rainer Bauböck, Jelena Dzankic, Iseult Honohan and Bronwen Manby (2026). GLOBALCIT Citizenship Law Dataset, v3.1, Country-Year and Country-Year-Mode (Acquisition) Data. Global Citizenship Observatory. Retrieved from EUI Research Data, https://hdl.handle.net/1814/73190. Changed: we grouped its modes of acquisition into these three facts. Corrections and countries it does not code: laws and official pages where they could be read, otherwise law publishers, research, news or search excerpts, named per fact | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), researched facts cited as facts | law on 1 January 2024 |
+| `naturalization_years`, `dual_citizenship` | Official pages, law texts, law firms, news and guides, named per fact. Checked against the [GLOBALCIT Citizenship Law Dataset](https://hdl.handle.net/1814/73190) v3.1 (law on 1 January 2024): a row that agreed and rested on a weak source moved to tier B and says so, and where they differed 40 countries were read again, on the law or an official page where one could be read. LY and SY `dual_citizenship` come from the dataset. Every row still at tier C says it is not settled or names both values | researched facts cited as facts, dataset [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | read 2026-12 |
 | `short_stay_zone` | [European Commission](https://home-affairs.ec.europa.eu) Schengen pages; CA-4 agreement as described on Wikipedia | cited as facts | read 2026-12 |
 | Residence, permanent residence, citizenship, property and business rules | Official pages, law firms, Visa Atlas, news and guides, named per fact. Where no page settled them, many property (53) and business ownership (78) rules rest on general knowledge | cited as facts | read 2026-12 |
 | Many of the rules above, `conflict_risk` entries and others | [Wikipedia](https://www.wikipedia.org), named per fact | CC BY-SA 4.0 | read 2026-12 |
@@ -61,6 +62,9 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - Not settled, stored as unknown: `children_follow` for GT and MV, `spouse_follows` for MV. SC `children_follow` rests on search excerpts.
 - A husband's `no` where the wife has a route was not checked, unless the source names a law or page.
 - A `later` for children or a spouse says nothing about how many years.
+- Laws in motion, worth reading again soon: AR (the 2025 decree on citizenship is contested in court), BB (the 2026 Act is not yet proclaimed), BW (the dual citizenship amendments were not read), TH (practice asks more than the Act does).
+- `naturalization_years` counts from arrival. GLOBALCIT counts what the law states, often from permanent residence, so the two can differ without either being wrong.
+- The 12 countries the skill proposes to leave out by itself where the two sources differ were not read again. Their rows are tier C and name both values.
 
 ## Limits
 
@@ -78,7 +82,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - Some statistics are years old. The ranking flags any that are more than 5 years old.
 - Tier C legal facts rest on excerpts, single commercial pages or unknown amounts, and many property and business rules on general knowledge where no page settled them. Check them live before relying on them.
 - `citizenship_by_birth`, `children_follow` and `spouse_follows` are for someone who naturalizes the ordinary way. Conditions (age, residence, a language test) are not stored. Citizenship of Hong Kong and Macao means Chinese citizenship, not the right of abode.
-- `children_follow` is through the father only in AR BH IR JO KI KW LB OM SA SD SO TG YE, and through the father or, in some cases, the mother in CI (widowed or unmarried), TN (widowed), SR (unmarried) and DO (father unknown, or she is the legal guardian). The stored value is the father's.
-- GLOBALCIT describes the law on 1 January 2024. 22 countries were read again because their law changed or was disputed since, or is missing there.
+- `children_follow` is through the father only in BH IR JO KI KW LB OM SA SD SO TG YE, and through the father or, in some cases, the mother in CI (widowed or unmarried), TN (widowed), SR (unmarried) and DO (father unknown, or she is the legal guardian). The stored value is the father's.
+- GLOBALCIT describes the law on 1 January 2024. 23 countries were read again because their law changed or was disputed since, or is missing there.
 - Outside the 38 countries the skill proposes to leave out by itself, every `no` for children, and every `no` for both a wife and a husband, was checked on the law or an official page. Inside them some rest on GLOBALCIT alone. Other values may rest on GLOBALCIT alone and be out of date or wrong.
 - "General knowledge" facts were not checked against a source.

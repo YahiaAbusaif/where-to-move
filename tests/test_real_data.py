@@ -64,6 +64,21 @@ class RealDataTest(unittest.TestCase):
                    for code, c in self.countries.items()}
         self.assertEqual({k: v for k, v in missing.items() if v}, {})
 
+    def test_naturalization_facts_read_on_the_law(self):
+        for code, key, value in (
+                ("EG", "dual_citizenship", "yes"), ("MX", "dual_citizenship", "no"),
+                ("BJ", "naturalization_years", 5), ("SB", "naturalization_years", 10),
+                ("GA", "naturalization_years", None)):
+            with self.subTest((code, key)):
+                self.assertEqual(data.fact(self.countries[code], key), value)
+
+    def test_unsure_naturalization_facts_say_so(self):
+        says_so = re.compile(r"not settled|GLOBALCIT v3\.1 (says|gives)", re.I)
+        bad = [f"{code}.{key}" for code, c in self.countries.items()
+               for key in ("naturalization_years", "dual_citizenship")
+               if c["facts"][key]["tier"] == "C" and not says_so.search(c["facts"][key]["source"])]
+        self.assertEqual(bad, [])
+
     def test_new_statistics_cover_most_countries(self):
         least = {"voice_score": 195, "out_of_pocket_pct": 190, "equal_law_index": 170,
                  "coldest_month_c": 175, "hottest_month_c": 175, "housing_level": 150}
