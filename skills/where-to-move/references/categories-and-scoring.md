@@ -45,6 +45,8 @@ One adult counts 1.0, a second adult adds 0.5 and each of two children adds 0.3:
 
 The home country is `reference_country`, or `current_country` without it. It changes no score and no total.
 
+**No better than home, left out.** Of the reasons for leaving, `health`, `schools`, `services`, `safety` and `rule_of_law` count here, when both countries have the number and home does not already have the full score. A country that is no better on more than half of them is removed, under `not_better_than_home` in the filter table, with the numbers in the reason. One of two or one of three stays, with the `no-gain` flags. Cost, jobs and climate never remove a country this way. Verified scores count, and `kept_countries` brings a country back.
+
 `safety_limit` sets when the safety "must have" fails on homicides per 100,000, h, against the home rate r. Without a home rate every choice acts as `fixed`.
 
 | `safety_limit` | Fails when |
@@ -160,7 +162,7 @@ A student whose study route has no amount on file gets `unknown-minimum:study`, 
 
 A country with no cached routes passes with `unknown-route`. **The score follows their own way in.** When a route had to fit and none of the fitting ones (counting an unknown minimum) leads to permanent residence, `residence` scores at most 2 and `citizenship` counts half, because years on a stay that cannot last rarely count. `residence` as a "must have" removes the country: "residence: no route that fits you leads to permanent residence", and `kept_countries` still brings it back. `route-no-pr` shows when `residence` or `citizenship` has weight. None of this applies to their own passport, a spouse's passport, free movement, a country with no cached routes or repeated visits, and verified scores are not changed. The route screen confirms all of this live.
 
-`ranking.md` shows in `Way in` what each country is listed through: a passport, free movement, a spouse's passport, or the routes that fit, each with the smallest money it asks for: "(3,000 USD a month)", "(12,725 USD in savings)", "(85,520 USD)" to invest, or "(amount unknown)". A work permit names no amount. `ranking.md` also gives the living cost for their household. `Within your budget` appears when cost is "very important" or "nice to have" and one of the first 10 is over the budget.
+`ranking.md` shows in `Way in` what each country is listed through: a passport, free movement, a spouse's passport, or the routes that fit, each with the smallest money it asks for: "(3,000 USD a month)", "(12,725 USD in savings)", "(85,520 USD)" to invest, or "(amount unknown)". A work permit names no amount. `ranking.md` also gives the living cost for their household. `Within your budget` appears when cost is "very important" or "nice to have" and one of the first 10 is over the budget. When no ranked country is within it, the section gives the three with the lowest living costs on file.
 
 ## Their own passport
 

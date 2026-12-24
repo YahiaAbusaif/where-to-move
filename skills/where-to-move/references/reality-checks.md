@@ -59,6 +59,7 @@ After an empty list, offer only ways that fit their life: no study or job search
 
 When the ranking lists fewer than 5 countries and they set a "must have", read `rarity.md` first (the two sections above). Then, and at once when they set none, "Filters that removed countries" in `ranking.md` (`knockout_counts` in `ranking.json`) and name the largest one with its number.
 
+- A residence "must have" also removes countries where their own way in leads to no permanent residence, and `not_better_than_home` counts the countries that are no better than home on most of what they are leaving for. Say how many each removed, and that they can bring one back.
 - A "must have": offer to turn it into "very important", or to loosen its preference (budget, accepted visa level, flight hours).
 - `route_gate` is not a "must have", so lowering importance changes nothing. It means no cached residence route fits, and countries counted there may also fail a "must have". Offer what changes it and fits their life: another income source they could really have, shorter repeated visits, or a passport that gives free movement or a spouse's passport, if there is one.
 
@@ -67,6 +68,6 @@ Then update `answers.json`. Turning "must have" into "very important" keeps the 
 | Check | When it applies | What to do |
 | :--- | :--- | :--- |
 | Long stay with few routes | `stay` is longer than repeated visits and `route_gate` is the largest filter | Say how many countries were removed for lack of a route. Entry without a visa does not allow living there. Name the route types that would fit them. |
-| Over budget at the top | 5 or more of the top 10 are over the budget | Show `Within your budget` from `ranking.md` after the rows. State their budget. Offer to leave out countries above it: that sets `cost` to "must have", and it is their choice. Do not offer it to somebody who has just taken it down from "must have". |
+| Over budget at the top | the first ranked country or 5 of the top 10 are over the budget | Show `Within your budget` from `ranking.md`, in the order `SKILL.md` gives. State their budget. Offer to leave out countries above it: that sets `cost` to "must have", and it is their choice. Do not offer it to somebody who has just taken it down from "must have". |
 | "Safety matters more to me" (or any category) | they say it after seeing the result | "Very important" and "must have" get the same points. A "must have" removes countries that fail it. To count it more, move points to it in `weights.json` and keep the total at 100. |
 | Short visits in a shared zone | `stay` is `short_visits` and the top 10 has `shared-90-180` | Schengen allows 90 days in any 180 across all members, CA-4 (Guatemala, El Salvador, Honduras, Nicaragua) 90 days across the four. |

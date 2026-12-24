@@ -34,9 +34,8 @@ All three write the same `answers.json` and end with the table in "What you unde
 
 The budget is asked only of retired people and of people with no income. For the others `persona` takes their income, and the result says so. Money a student gets from family or others is the budget, not income.
 
-Then write only what they told you into `answers.json`, with these three additions:
+Then write only what they told you into `answers.json`, with these two additions. Do not write a level for a reason for moving: `persona` makes its category at least "very important" and says so.
 
-- A reason or wish whose category the profile does not count gets `"nice"` in `importance`: climate for early career, jobs for retired and remote worker.
 - Picking family citizenship points with the retired or remote worker profile: write `"importance": {"citizenship": "nice"}`.
 - Anything else they said (a faith, a culture, a flight time) goes in `importance` and `preferences` at the level they used.
 
@@ -46,7 +45,7 @@ Run `persona <profile> relocation-plan`. It adds the rest and records it under `
 
 Ask: "Write what bothers you where you live now and what you want instead, in your own words." (Skip it when they already did.)
 
-1. Fill `answers.json` from the text. Keep each wish at the level they used: "must", "cannot accept" → `must`; "important", "really want" → `very`; "would like" → `nice`.
+1. Fill `answers.json` from the text. Keep each wish at the level they used: "must", "cannot accept" → `must`; "important", "really want" → `very`; "would like" → `nice`. "Matters a lot", "what drives us out", "want to do X freely" → `very`, marked as a guess in the table with "say must if a country without it is out".
 2. Guess the rest and mark it as a guess in the table. A guess never becomes a "must have".
    - `importance`: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`.
    - In `preferences`: `entry_max` `easy_visa`, `taxes` `balanced`, `language` `{"mode": "close"}`, `keep_nationality` true (unless citizenship is a must, then ask).
@@ -218,7 +217,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Options: Yes · No
 - Only when they are married or have or plan children, and never for repeated visits (a visitor gets no citizenship), asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
-  Offer only the points that can apply: a child born there only when a child may still be born to them (not to a couple in their sixties), "My children get it with me" only when they have children or may, and only the spouse point that fits their spouse. A single parent gets the first two at most.
+  Offer only the points that can apply: a child born there only when a child may still be born to them (not to a couple in their sixties), "My children get it with me" only when they have children or may, and only the spouse point that fits their spouse. A single parent gets the first two at most. "The two of us get citizenship" already answers the point about the wife or husband.
   Values: `birth`, `children`, `wife`, `husband`. When an answer is "later", say what it means: a separate step after the person is a citizen.
 - `taxes`: Which fits you? → `taxes`
   Options: Low tax even with fewer public services · Balanced · High tax is fine with strong services
@@ -263,7 +262,7 @@ One typed message, both optional: "Is there anything else that matters to you? A
 
 1. First check whether a wish fits one of the 16 categories (halal food sits in religion, a school in their language sits in services and language) and suggest that instead.
 2. If it is truly new, add it to `custom_categories` with a short `key`, a `label` and its importance (same four options). At most 2.
-3. In stage 4, estimate 0 to 10 for every country with facts, in one pass, into `custom-scores.json` (`{"pets": {"PT": 8, "NL": 6}}`). Each is an estimate [C]; a "must have" removal on it is marked unverified.
+3. Before `rarity` when it is "must have" or "very important", otherwise in stage 4, estimate 0 to 10 for every country with facts, in one pass, into `custom-scores.json` (`{"pets": {"PT": 8, "NL": 6}}`). Each is an estimate [C]; a "must have" removal on it is marked unverified.
 
 Removed countries go to `blacklist` as ISO codes. `auto_exclusions_kept` starts empty; stage 4 fills it with the automatic exclusions the person wants kept in the ranking. `kept_countries` starts empty; it holds countries the person brings back after a removal they dispute.
 

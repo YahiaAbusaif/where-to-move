@@ -24,6 +24,9 @@ Visa level for each of their passports, and for the spouse's passport when it di
 ## Residence route
 The route that fits, its conditions (income, funds, proof, insurance, length, renewal), fees and processing time.
 
+## Their work
+Whether their licence or diploma is accepted, with the steps, exams and language level. Pay for their job from an official or statistics page, with its year. Whether a partner may work.
+
 ## Permanent residence and citizenship
 Years to each, language or integration tests, dual nationality. When they chose family citizenship points: what the law says for a child born there, for their children and for their spouse. In some countries only the father passes citizenship to children (the list is in `data/SOURCES.md`, Limits, and each fact's source is in `data/countries.json`): when the person who would naturalize is a woman, check it on the law or an official page.
 
@@ -31,7 +34,7 @@ Years to each, language or integration tests, dual nationality. When they chose 
 How their income would be taxed as a resident (foreign income, special regimes, social contributions).
 
 ## Cost in a suitable mid-sized city
-Named city, rent and monthly costs for their household, against their budget and against what they pay now. `comparison.md` has the national numbers next to home: say where the city differs from them.
+Named city, rent from real listings (stored housing figures are averages of long-standing tenants) and monthly costs for their household, against their budget and against what they pay now. `comparison.md` has the national numbers next to home: say where the city differs from them.
 
 ## How foreigners are treated by the law
 Three points, each with its source and tier:

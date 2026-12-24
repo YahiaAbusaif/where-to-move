@@ -406,6 +406,38 @@ class DocsTest(unittest.TestCase):
                      "amount unknown", "already has the full score"):
             self.assertIn(part, text)
 
+    def test_what_the_person_can_pay_comes_first_and_the_result_is_short(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        for part in ("Higher totals, above your budget", "under 250 words", "under 400 words",
+                     "from the family rows of `comparison.md`", "never from the absence of a flag",
+                     "compare --codes", "show only what moved", "real listings",
+                     "average of long-standing tenants", "pay there decides it"):
+            self.assertIn(part, skill)
+        self.assertNotIn("about 10 short answers", skill)
+        self.assertEqual(skill.count("7 to 15 short choices"), 1)
+        stage = next(line for line in skill.splitlines() if line.startswith("| 2 |"))
+        self.assertIn("extra categor", stage)
+
+    def test_later_stages_look_up_what_the_first_message_cannot_say(self):
+        screen = (REFS / "route-screen.md").read_text(encoding="utf-8")
+        self.assertIn("whether their partner may work and whether their children may come", screen)
+        dive = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
+        for part in ("licence or diploma", "official or statistics page", "real listings"):
+            self.assertIn(part, dive)
+
+    def test_the_texts_say_who_is_left_out_and_how_levels_are_read(self):
+        intake = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        for part in ("what drives us out", "say must if a country without it is out",
+                     "The two of us get citizenship"):
+            self.assertIn(part, intake)
+        self.assertNotIn('gets `"nice"` in `importance`', intake)
+        checks = (REFS / "reality-checks.md").read_text(encoding="utf-8")
+        for part in ("`not_better_than_home`", "no permanent residence", "bring one back"):
+            self.assertIn(part, checks)
+        scoring = (REFS / "categories-and-scoring.md").read_text(encoding="utf-8")
+        for part in ("more than half", "`not_better_than_home`", "lowest living costs"):
+            self.assertIn(part, scoring)
+
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
         self.assertIn("research-rubric.md", text)
