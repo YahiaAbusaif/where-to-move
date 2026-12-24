@@ -70,12 +70,16 @@ FLOOR_LIMITS = {
 }
 FLOOR_COUNT = 3
 
-# Each spec: kind, plus optional "nullable", "min", "max", "values".
+# Each spec: kind, plus optional "nullable", "min", "max", "values", "keys" (all required).
 FACT_SPECS = {
     "pr_path": {"kind": "bool"},
     "pr_years": {"kind": "int", "nullable": True, "min": 0},
     "naturalization_years": {"kind": "int", "nullable": True, "min": 0},
     "dual_citizenship": {"kind": "enum", "values": ("yes", "restricted", "no")},
+    "citizenship_by_birth": {"kind": "enum", "values": ("yes", "conditional", "no")},
+    "children_follow": {"kind": "enum", "nullable": True, "values": ("yes", "later", "no")},
+    "spouse_follows": {"kind": "dict_enum", "nullable": True, "values": ("with_you", "later", "no"),
+                       "keys": ("wife", "husband")},
     "cost_single_usd": {"kind": "number", "min": 0},
     "housing_level": {"kind": "number", "min": 0},
     "out_of_pocket_pct": {"kind": "number", "min": 0, "max": 100},

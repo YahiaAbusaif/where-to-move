@@ -6,6 +6,36 @@ from tests import helpers
 from wtm import data
 
 
+class DictEnumKeysTest(unittest.TestCase):
+    def problems(self, value):
+        record = {"value": value, "date": "2026-12", "source": "test", "tier": "B"}
+        country = {"name": "A", "capital": {"lat": 0, "lon": 0},
+                   "facts": {"spouse_follows": record}}
+        return data.validate({"AA": country}, {})
+
+    def test_spouse_follows_needs_exactly_wife_and_husband(self):
+        self.assertEqual(self.problems({"wife": "with_you", "husband": "no"}), [])
+        for bad in ({"wife": "later"}, {}, {"wife": "later", "husband": "no", "partner": "no"},
+                    {"wife": "later", "husband": "yes"}, "later"):
+            with self.subTest(str(bad)):
+                self.assertTrue(self.problems(bad))
+
+    def test_children_and_spouse_may_be_not_settled_but_birth_may_not(self):
+        record = {"value": None, "date": "2026-12", "source": "Not settled: test", "tier": "C"}
+        country = {"name": "A", "capital": {"lat": 0, "lon": 0}, "facts": {}}
+        for key, problems in (("children_follow", []), ("spouse_follows", []),
+                              ("citizenship_by_birth", ["AA.citizenship_by_birth: value is null"])):
+            with self.subTest(key):
+                country["facts"] = {key: record}
+                self.assertEqual(data.validate({"AA": country}, {}), problems)
+
+    def test_dict_enum_without_keys_takes_any(self):
+        record = {"value": {"muslim": "many"}, "date": "2026-12", "source": "test", "tier": "C"}
+        country = {"name": "A", "capital": {"lat": 0, "lon": 0},
+                   "facts": {"worship_access": record}}
+        self.assertEqual(data.validate({"AA": country}, {}), [])
+
+
 class DataTest(unittest.TestCase):
     def setUp(self):
         self.countries = data.load_countries(helpers.FIXTURES / "countries.json")

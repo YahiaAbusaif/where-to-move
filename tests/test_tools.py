@@ -11,7 +11,7 @@ import unittest
 
 from tests.helpers import FIXTURES, REPO
 from tools.common import (
-    BATCHES_PATH, DATA_DIR, IMPORTED_KEYS, RESEARCHED_KEYS, drop_facts,
+    BATCHES_PATH, DATA_DIR, IMPORTED_KEYS, LAW_KEYS, RESEARCHED_KEYS, drop_facts,
     iso3_index, load_data, merge, write_data,
 )
 from wtm.constants import FACT_SPECS
@@ -72,6 +72,34 @@ class ToolsTests(unittest.TestCase):
         res = {"countries": {"DD": {"facts": {"pr_years": fact(3)}}}}
         _, _, problems = merge(self.doc, self.langs, res, "supplement")
         self.assertEqual(len(problems), 1)
+
+    def test_law_merge_carries_only_law_keys(self):
+        self.assertEqual(LAW_KEYS, {"citizenship_by_birth", "children_follow", "spouse_follows"})
+        self.assertLessEqual(LAW_KEYS, RESEARCHED_KEYS)
+        batch = {"countries": {"AA": {"facts": {"pr_years": fact(6)}}}}
+        new, _, problems = merge(self.doc, self.langs, batch, "law")
+        self.assertEqual(len(problems), 1)
+        self.assertEqual(new, self.doc)
+
+    def test_law_merge_replaces_only_missing_and_globalcit_facts(self):
+        facts = self.doc["countries"]["AA"]["facts"]
+        facts["citizenship_by_birth"] = fact("no", "GLOBALCIT v3.1")
+        facts["children_follow"] = fact("no", "Nationality law art. 5")
+        batch = {"countries": {"AA": {"facts": {
+            "citizenship_by_birth": fact("yes", "GLOBALCIT v4.0"),
+            "children_follow": fact("yes", "GLOBALCIT v4.0"),
+            "spouse_follows": fact({"wife": "later", "husband": "no"}, "GLOBALCIT v4.0")}}}}
+        new, _, problems = merge(self.doc, self.langs, batch, "law")
+        self.assertEqual(problems, [])
+        got = new["countries"]["AA"]["facts"]
+        self.assertEqual(got["citizenship_by_birth"]["value"], "yes")
+        self.assertEqual(got["children_follow"], facts["children_follow"])
+        self.assertEqual(got["spouse_follows"]["value"], {"wife": "later", "husband": "no"})
+
+    def test_research_merge_may_write_law_keys(self):
+        batch = {"countries": {"AA": {"facts": {"children_follow": fact("later")}}}}
+        _, _, problems = merge(self.doc, self.langs, batch, "research")
+        self.assertEqual(problems, [])
 
     def test_bad_batch_writes_nothing(self):
         batch = {"countries": {"AA": {"facts": {"pr_years": fact("six")}},

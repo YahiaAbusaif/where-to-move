@@ -187,7 +187,7 @@ class DocsTest(unittest.TestCase):
 
     def test_maintaining_data_names_every_refresh_module(self):
         text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
-        for module in ("wikidata", "worldbank", "oecd", "owid"):
+        for module in ("wikidata", "worldbank", "oecd", "owid", "globalcit"):
             self.assertIn(f"tools.importers.{module}", text)
         self.assertIn("tools.bands", text)
 

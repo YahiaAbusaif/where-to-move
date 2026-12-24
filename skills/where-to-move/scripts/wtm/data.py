@@ -126,6 +126,8 @@ def _check_value(where, value, spec, languages, problems):
     elif kind == "dict_enum":
         if not isinstance(value, dict):
             problems.append(f"{where}: expected an object")
+        elif "keys" in spec and set(value) != set(spec["keys"]):
+            problems.append(f"{where}: expected exactly {' and '.join(spec['keys'])}")
         else:
             for k, v in value.items():
                 if v not in spec["values"]:

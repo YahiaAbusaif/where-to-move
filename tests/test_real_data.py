@@ -76,6 +76,35 @@ class RealDataTest(unittest.TestCase):
         self.assertEqual([c for c, v in self.countries.items()
                           if "religion_shares" not in v.get("facts", {})], [])
 
+    def test_family_citizenship_rules(self):
+        allowed = {"citizenship_by_birth": {"yes", "conditional", "no"},
+                   "children_follow": {"yes", "later", "no", None}}
+        for code, c in self.countries.items():
+            with self.subTest(code):
+                for key, values in allowed.items():
+                    self.assertIn(data.fact(c, key), values, key)
+                spouse = data.fact(c, "spouse_follows")
+                if spouse is not None:
+                    self.assertEqual(sorted(spouse), ["husband", "wife"])
+                    self.assertLessEqual(set(spouse.values()), {"with_you", "later", "no"})
+                for key in ("children_follow", "spouse_follows"):
+                    record = c["facts"][key]
+                    if record["value"] is None:
+                        self.assertEqual(record["tier"], "C", key)
+                        self.assertTrue(record["source"].startswith("Not settled:"), key)
+
+        def value(code, key):
+            return data.fact(self.countries[code], key)
+
+        self.assertEqual(value("EG", "spouse_follows"), {"wife": "with_you", "husband": "no"})
+        self.assertEqual(value("US", "children_follow"), "yes")
+        self.assertEqual(value("SE", "children_follow"), "later")
+        # Counts in 2026-12, not asserted because research can change them:
+        # birth: 38 yes, 18 conditional, 143 no
+        # children: 143 yes, 38 later, 16 no, 2 not settled
+        # wife: 50 with_you, 130 later, 18 no, 1 not settled
+        # husband: 23 with_you, 126 later, 49 no, 1 not settled
+
     def majority_faith(self, country):
         shares = country["facts"]["religion_shares"]["value"]
         return next((f for f in FAITHS if shares.get(f, 0) >= 0.5), None)

@@ -25,6 +25,8 @@ IMPORTED_KEYS = frozenset({
     "coldest_month_c", "hottest_month_c",
 })
 RESEARCHED_KEYS = frozenset(FACT_SPECS) - IMPORTED_KEYS
+# Researched keys the citizenship law importer also fills.
+LAW_KEYS = frozenset({"citizenship_by_birth", "children_follow", "spouse_follows"})
 
 ISO3_ALIASES = {"XKX": "XK", "KSV": "XK", "OWID_KOS": "XK"}
 
@@ -91,6 +93,14 @@ def merge(doc, languages, batch, owner):
                     continue
                 if key in countries[code].get("facts", {}):
                     problems.append(f"{where}: supplement may only fill a missing fact")
+                    continue
+            elif owner == "law":
+                if key not in LAW_KEYS:
+                    problems.append(f"{where}: the law importer may only carry law keys")
+                    continue
+                old = countries[code].get("facts", {}).get(key)
+                # A fact with another source was researched: it stays.
+                if old is not None and "GLOBALCIT" not in old.get("source", ""):
                     continue
             else:
                 raise ValueError(f"unknown owner {owner}")

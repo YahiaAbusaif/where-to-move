@@ -61,14 +61,15 @@ python -m tools.merge_facts research/<B>.json
 
 ## Yearly refresh
 
-Run from the repo root, in this order. Importers write only importer-owned facts. Research batches write only researched facts.
+Run from the repo root, in this order. Importers write only importer-owned facts, except the citizenship law import (step 6). Research batches write only researched facts.
 
 1. `python -m tools.importers.wikidata` sets `iso3` on every country in `countries.json` from Wikidata (CC0). It exits 1 and writes nothing if a code has no ISO3. It does not add countries. Add a new country by hand first (name and capital), then run it.
 2. `python -m tools.importers.worldbank`: rule of law and stability (WGI), inflation, unemployment, currency change, healthcare (UHC service coverage index `SH_UHC_SCI`), schools, utilities, forests, cost, tax revenue as the fallback, voice and accountability (`voice_score`), out of pocket health spending, and `housing_level` (ICP 2021 housing price level, moved to today with the consumer price level; left out when there is no price level after 2021, or when GDP figures show that price level is wrong in 2021 or in the latest year). A `World Bank API error` stops the run and writes nothing. A line saying `probable change of currency` means a gain above 50 percent was not written (an older value stays): add the country to `REDENOMINATIONS` in `tools/importers/worldbank.py` (first year of the series in the new currency, old units per new unit) and run it again. Cost uses the GDP price level (`NY.GDP.PCAP.CD` / `NY.GDP.PCAP.PP.CD`) when the consumer price level is below 0.6 or above 1.8 times it, and its `source` says so.
 3. `python -m tools.importers.owid`: homicide rate (UNODC), CPI (Transparency International, scores verbatim with attribution), religion shares (Pew Research Center), equality before the law (V-Dem) and the coldest and hottest month (Copernicus ERA5, mean of the last ten complete years). A line saying `religion_shares ... not written` means a row did not add up to 1; the older value stays.
 4. `python -m tools.bands`: print the percentile cut points, after both importers above. If they moved, update `WGI_RL_BANDS` and `STABILITY_BANDS` in `wtm/constants.py` and the date in the comment above them.
 5. `python -m tools.importers.oecd`: tax revenue from OECD Global Revenue Statistics. It replaces the World Bank fallback where it has data.
-6. Research batches for stale researched facts, one batch at a time, under `research-rubric.md`. Batches are listed in `tools/batches.json`.
+6. `python -m tools.importers.globalcit <zip>`: `citizenship_by_birth`, `children_follow` and `spouse_follows` from the GLOBALCIT Citizenship Law Dataset. Only when a new version is out. A person downloads it in a browser from https://hdl.handle.net/1814/73190 (the repository refuses automated reading) and gives the importer the zip's path. Keep the zip out of git. The importer only fills a missing fact or replaces one whose `source` names GLOBALCIT, and prints each researched fact it kept: check those against the new version, and drop one (`tools.drop_facts`) to take the dataset's value again. Then update the citation year and the law date in `data/SOURCES.md`, and the citation year in `tools/importers/globalcit.py`.
+7. Research batches for stale researched facts, one batch at a time, under `research-rubric.md`. Batches are listed in `tools/batches.json`.
 
 For a country an importer cannot cover, see Supplements in `research-rubric.md`. No importer refreshes a supplement: check each one by hand.
 

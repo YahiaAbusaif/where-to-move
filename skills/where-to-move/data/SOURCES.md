@@ -25,6 +25,7 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `majority_practice_restricted`, 60 countries with a majority faith: the 44 with high restrictions, the 15 Muslim majority ones with some, and NI | [US State Department](https://www.state.gov) religious freedom reports, read through their copies on [ecoi.net](https://www.ecoi.net), with a second source where true, named per fact. BN has no such copy: State Department human rights report and search excerpts | cited as facts | read 2026-12 |
 | `majority_practice_restricted`, all other countries, tier C | Model of this repo: false where a faith holds half the people and restrictions are below high (no report read), unknown where no faith does | this repo (MIT) | written 2026-12 |
 | `conflict_risk` | [UCDP](https://ucdp.uu.se) (often via Our World in Data), [ACLED](https://acleddata.com), CFR and news, named per fact. About half (92 of 199) are from general knowledge, tier C | cited as facts | read 2026-12 |
+| `citizenship_by_birth`, `children_follow`, `spouse_follows`, tier B unless corrected | Vink, Maarten, Luuk van der Baaren, Rainer Bauböck, Jelena Dzankic, Iseult Honohan and Bronwen Manby (2026). [GLOBALCIT Citizenship Law Dataset](https://hdl.handle.net/1814/73190), v3.1, Country-Year and Country-Year-Mode (Acquisition) Data. Global Citizenship Observatory. Changed: we grouped its modes of acquisition into these three facts. Corrections and countries it does not code: laws and official pages, named per fact | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), researched facts cited as facts | law on 1 January 2024 |
 | `short_stay_zone` | [European Commission](https://home-affairs.ec.europa.eu) Schengen pages; CA-4 agreement as described on Wikipedia | cited as facts | read 2026-12 |
 | Residence, permanent residence, citizenship, property and business rules | Official pages, law firms, Visa Atlas, news and guides, named per fact. Where no page settled them, many property (53) and business ownership (78) rules rest on general knowledge | cited as facts | read 2026-12 |
 | Many of the rules above, `conflict_risk` entries and others | [Wikipedia](https://www.wikipedia.org), named per fact | CC BY-SA 4.0 | read 2026-12 |
@@ -57,6 +58,9 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `equal_law_index`: AD AG BN BS BZ DM FM GD KI KN LC LI MC MH MO NR PS PW SM TO TV VA VC WS
 - `coldest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA
 - `hottest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA
+- Not settled, stored as unknown: `children_follow` for GT and MV, `spouse_follows` for MV.
+- A husband's `no` where the wife has a route was not checked, unless the source names a law or page.
+- A `later` for children or a spouse says nothing about how many years.
 
 ## Limits
 
@@ -73,4 +77,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `coldest_month_c` and `hottest_month_c` are national averages over land. Large countries and mountain countries differ a lot from place to place.
 - Some statistics are years old. The ranking flags any that are more than 5 years old.
 - Tier C legal facts rest on excerpts, single commercial pages or unknown amounts, and many property and business rules on general knowledge where no page settled them. Check them live before relying on them.
+- `citizenship_by_birth`, `children_follow` and `spouse_follows` are for someone who naturalizes the ordinary way. Conditions (age, residence, a language test) are not stored. Citizenship of Hong Kong and Macao means Chinese citizenship, not the right of abode.
+- GLOBALCIT describes the law on 1 January 2024. 22 countries were read again because their law changed or was disputed since, or is missing there.
+- Outside the 38 countries the skill proposes to leave out by itself, every `no` for children, and every `no` for both a wife and a husband, was checked on the law or an official page. Inside them some rest on GLOBALCIT alone. Other values may rest on GLOBALCIT alone and be out of date or wrong.
 - "General knowledge" facts were not checked against a source.

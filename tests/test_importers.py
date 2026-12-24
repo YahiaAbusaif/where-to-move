@@ -5,10 +5,12 @@ import pathlib
 import shutil
 import tempfile
 import unittest
+import zipfile
 from unittest import mock
 
+from tests import helpers
 from tools import common
-from tools.importers import oecd, owid, wikidata, worldbank as wb
+from tools.importers import globalcit, oecd, owid, wikidata, worldbank as wb
 
 FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
 
@@ -601,6 +603,160 @@ class OecdTests(unittest.TestCase):
                      "REF_AREA,TIME_PERIOD,OBS_VALUE\n"):
             with self.assertRaises(ValueError):
                 oecd.parse_sdmx_csv(text)
+
+
+LAW_INDEX = {"NAM": "NA", "XKX": "XK", "EGY": "EG"}
+
+
+def law_acq(iso3, mode, article, year=2024):
+    return {"iso3": iso3, "year": str(year), "mode_id": mode, "article": article,
+            "specification": "n.a.", "category": "n.a."}
+
+
+def law_facts(rows, acq=()):
+    batch = globalcit.build_facts(rows, list(acq), LAW_INDEX, "2026-12", "3.1")
+    return {code: entry["facts"] for code, entry in batch["countries"].items()}
+
+
+def law_value(key, **codes):
+    return law_facts([helpers.globalcit_row("EGY", **codes)])["EG"][key]["value"]
+
+
+class GlobalcitRuleTests(unittest.TestCase):
+    def test_birth_in_the_country(self):
+        for code, value in (("1", "yes"), ("2", "conditional"), ("0", "no"), ("3", "no")):
+            with self.subTest(code):
+                self.assertEqual(law_value("citizenship_by_birth", A02a=code), value)
+
+    def test_unknown_birth_code_raises(self):
+        with self.assertRaises(ValueError):
+            law_value("citizenship_by_birth", A02a="9")
+
+    def test_children(self):
+        for a14, a09, value in (("1", "0", "yes"), ("2", "0", "yes"), ("2", "1", "yes"),
+                                ("0", "1", "later"), ("0", "2", "later"), ("0", "0", "no")):
+            with self.subTest((a14, a09)):
+                self.assertEqual(law_value("children_follow", A14=a14, A09=a09), value)
+
+    def test_wife_and_husband(self):
+        for a13, a08, wife, husband in (
+                ("1", "0", "with_you", "with_you"), ("2", "0", "with_you", "with_you"),
+                ("3", "0", "with_you", "no"), ("4", "0", "with_you", "no"),
+                ("3", "2", "with_you", "later"), ("0", "1", "later", "later"),
+                ("0", "2", "later", "later"), ("0", "3", "later", "no"),
+                ("0", "4", "later", "no"), ("0", "5", "no", "later"),
+                ("0", "6", "later", "later"), ("0", "7", "no", "no"), ("0", "0", "no", "no")):
+            with self.subTest((a13, a08)):
+                self.assertEqual(law_value("spouse_follows", A13=a13, A08=a08),
+                                 {"wife": wife, "husband": husband})
+
+    def test_latest_year_only(self):
+        rows = [helpers.globalcit_row("EGY", year=2023, A02a="1"),
+                helpers.globalcit_row("EGY", year=2024)]
+        fact = law_facts(rows, [law_acq("EGY", "A02a", "OLD 1", 2023),
+                                law_acq("EGY", "A02a", "EGY 4")])["EG"]["citizenship_by_birth"]
+        self.assertEqual(fact["value"], "no")
+        self.assertIn("A02a EGY 4,", fact["source"])
+        self.assertNotIn("OLD", fact["source"])
+
+    def test_fact_record(self):
+        acq = [law_acq("EGY", "A14", "EGY 6;  \n  EGY 7;   "), law_acq("EGY", "A13", "EGY 6"),
+               law_acq("EGY", "A08", "EGY 7")]
+        facts = law_facts([helpers.globalcit_row("EGY", A14="2", A13="3")], acq)["EG"]
+        self.assertEqual(facts["children_follow"], {
+            "value": "yes", "date": "2026-12", "tier": "B", "data_year": 2024,
+            "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, "
+                      "A14 EGY 6; EGY 7, law on 1 January 2024, https://hdl.handle.net/1814/73190"})
+        self.assertIn(", A13 EGY 6; A08 EGY 7,", facts["spouse_follows"]["source"])
+
+    def test_source_names_both_modes_when_children_do_not_get_it_at_once(self):
+        acq = [law_acq("EGY", "A14", "No provision"), law_acq("EGY", "A09", "EGY 9")]
+        fact = law_facts([helpers.globalcit_row("EGY", A09="1")], acq)["EG"]["children_follow"]
+        self.assertIn(", A14 No provision; A09 EGY 9,", fact["source"])
+
+    def test_namibia_is_matched_on_iso3(self):
+        self.assertEqual(list(law_facts([helpers.globalcit_row("NAM", iso2="NA")])), ["NA"])
+
+    def test_kosovo_alias(self):
+        self.assertEqual(list(law_facts([helpers.globalcit_row("XKX", iso2="XK")])), ["XK"])
+
+    def test_historic_state_and_row_without_modes_are_skipped(self):
+        rows = [helpers.globalcit_row("YUG", iso2="NA"),
+                helpers.globalcit_row("EGY", A06="NA", A02a="NA", A08="NA", A09="NA",
+                                      A13="NA", A14="NA")]
+        self.assertEqual(law_facts(rows), {})
+
+
+class GlobalcitZipTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.dir = pathlib.Path(temp.name)
+        self.zip = self.dir / "renamed.zip"
+        self.rows = [helpers.globalcit_row("EGY", iso2="EG", A13="3", A14="2"),
+                     helpers.globalcit_row("NAM", iso2="NA", A02a="2")]
+        self.acq = [law_acq("EGY", "A14", "EGY 6")]
+        helpers.build_globalcit_zip(self.zip, self.rows, self.acq)
+        countries = {code: {"name": code, "iso3": iso3, "capital": {"lat": 0, "lon": 0}, "facts": {}}
+                     for code, iso3 in (("EG", "EGY"), ("NA", "NAM"))}
+        common.write_data(self.dir, {"countries": countries}, {})
+
+    def run_main(self, path):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = globalcit.main([str(path), "--data-dir", str(self.dir)])
+        return code, out.getvalue()
+
+    def countries(self):
+        return common.load_data(self.dir)[0]["countries"]
+
+    def test_read_zip(self):
+        rows, acq, version = globalcit.read_zip(self.zip)
+        self.assertEqual((rows, acq, version), (self.rows, self.acq, "3.1"))
+
+    def test_version_comes_from_the_data_file(self):
+        helpers.build_globalcit_zip(self.zip, self.rows, self.acq, version="4.0")
+        self.assertEqual(globalcit.read_zip(self.zip)[2], "4.0")
+
+    def test_import_writes_the_three_facts(self):
+        code, out = self.run_main(self.zip)
+        self.assertEqual(code, 0, out)
+        countries = self.countries()
+        self.assertEqual(countries["NA"]["facts"]["citizenship_by_birth"]["value"], "conditional")
+        self.assertEqual(countries["EG"]["facts"]["spouse_follows"]["value"],
+                         {"wife": "with_you", "husband": "no"})
+        self.assertIn("2 countries", out)
+
+    def test_official_fact_survives_a_second_import_and_is_printed(self):
+        self.run_main(self.zip)
+        doc, languages = common.load_data(self.dir)
+        official = {"value": "yes", "date": "2026-12", "tier": "A", "source": "Nationality law art. 1"}
+        doc["countries"]["EG"]["facts"]["children_follow"] = official
+        doc["countries"]["NA"]["facts"]["citizenship_by_birth"]["value"] = "no"
+        common.write_data(self.dir, doc, languages)
+        code, out = self.run_main(self.zip)
+        self.assertEqual(code, 0, out)
+        countries = self.countries()
+        self.assertEqual(countries["EG"]["facts"]["children_follow"], official)
+        self.assertEqual(countries["NA"]["facts"]["citizenship_by_birth"]["value"], "conditional")
+        self.assertIn("EG.children_follow: kept yes (file says yes)", out)
+        self.assertNotIn("NA.citizenship_by_birth: kept", out)
+
+    def test_wrong_file_exits_1_and_writes_nothing(self):
+        other = self.dir / "other.zip"
+        with zipfile.ZipFile(other, "w") as z:
+            z.writestr("notes.txt", "hello")
+        no_column = self.dir / "no-column.zip"
+        helpers.build_globalcit_zip(no_column, [{"iso3": "EGY", "year": "2024"}], self.acq)
+        text = self.dir / "text.zip"
+        text.write_text("not a zip", encoding="utf-8")
+        before = (self.dir / "countries.json").read_bytes()
+        for path in (other, no_column, text, self.dir / "absent.zip"):
+            with self.subTest(path.name):
+                code, out = self.run_main(path)
+                self.assertEqual(code, 1)
+                self.assertIn("GLOBALCIT", out)
+                self.assertEqual((self.dir / "countries.json").read_bytes(), before)
 
 
 class RealDataTests(unittest.TestCase):
