@@ -466,6 +466,12 @@ class DocsTest(unittest.TestCase):
                      "also when no budget is used", "on the same permit"):
             self.assertIn(part, result)
 
+    def test_the_engine_says_which_list_comes_first(self):
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        for part in ("says which list comes first", "Follow that line", "say that line with its numbers"):
+            self.assertIn(part, result)
+        self.assertIn("15 points", (REFS / "categories-and-scoring.md").read_text(encoding="utf-8"))
+
     def test_the_residence_count_comes_from_removed_md(self):
         from wtm.rank import NO_PR_REASON
         result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]

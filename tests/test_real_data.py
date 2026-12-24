@@ -299,6 +299,14 @@ class RealDataTest(unittest.TestCase):
         # Switzerland as home is stricter: it removes every country Egypt removes, and more.
         self.assertLess(*over)
 
+    def test_a_far_away_first_country_within_the_budget_does_not_lead(self):
+        ctx = self.context()
+        student = data.load_json(PERSONA_DIR / "student.json")
+        result = rank(student, propose_weights(student)[0], ctx)
+        self.assertFalse(result.budget_first)
+        self.assertRegex(result.budget_line, r"The first country within 700 USD is number \d+ of \d+, with [\d.]+ "
+                                             r"points against [\d.]+\. The lowest living cost among the first ten is")
+
     def leaving(self, home, profile, reason):
         """A person of one profile who leaves `home` for one reason."""
         source, family = {"early_career": ("job_seeker", "single"), "family": ("job_seeker", "married_children"),

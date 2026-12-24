@@ -38,6 +38,8 @@ NO_COUNTRY = "No country passed all the filters."
 ROUTE_FIRST = 'The route check comes first, so countries counted under route_gate may also fail a "must have".'
 TOP = 10
 WITHIN_SHOWN = 5
+# How many points the first country within the budget may be behind the first ranked one and still lead.
+CLOSE = 15
 LOWEST_SHOWN = 3
 # How the reasons for leaving that can put a country out are written.
 REASON_WORDS = {"health": "healthcare", "schools": "schools", "services": "power, water and internet",
@@ -81,6 +83,9 @@ class RankResult:
     budget_usd: float = None
     # When nothing is within the budget: the ranked countries with the lowest living cost.
     lowest_cost: list = field(default_factory=list)
+    # Whether within_budget is shown before the ranking, and the line that says so.
+    budget_first: bool = None
+    budget_line: str = None
     # Removals of automatic exclusions the person had kept, by any other filter.
     kept_out: list = field(default_factory=list)
     # When the rule on countries no better than home leaves a short list: see short_list_reason.
@@ -172,6 +177,28 @@ def _within_budget(ranked, answers):
 
 def _budget_row(rank_number, row):
     return {"rank": rank_number, "code": row.code, "name": row.name, "total": row.total, "cost": row.cost}
+
+
+def which_list_first(ranked, answers):
+    """(True when the countries within the budget are shown before the ranking, the line that says which list comes
+    first and why). For a list that _within_budget gives a section."""
+    budget, first = answers["budget_usd"], ranked[0]
+    within = next(((i, r) for i, r in enumerate(ranked, 1) if r.cost is not None and r.cost <= budget), None)
+    if within and within[0] == 1:
+        return False, "The ranking comes first: its first country is within the budget."
+    if answers.get("income_source") == "job_seeker":
+        return False, "The ranking comes first: pay from a job there decides the budget."
+    if not within:
+        return False, "The ranking comes first."
+    number, row = within
+    if round(first.total - row.total, 1) <= CLOSE:
+        return True, (f"This list comes first: it starts with {row.total:g} points against {first.total:g} for the "
+                      "first ranked country.")
+    top = ranked[:TOP]
+    cost, name = min(((r.cost, r.name) for r in top if r.cost is not None), key=lambda c: c[0])
+    return False, (f"The ranking comes first. The first country within {budget:,.0f} USD is number {number} of "
+                   f"{len(ranked)}, with {row.total:g} points against {first.total:g}. The lowest living cost among "
+                   f"the first {'ten' if len(top) == TOP else len(top)} is {cost:,} USD ({name}).")
 
 
 def _lowest_cost(ranked):
@@ -318,10 +345,11 @@ def rank(answers, weights, ctx, verified=None, custom=None):
     ranked.sort(key=lambda r: (-r.total, r.name))
     within = _within_budget(ranked, answers)
     lowest = _lowest_cost(ranked) if within == [] else []
+    budget_first, budget_line = (None, None) if within is None else which_list_first(ranked, answers)
     kept_out = [r for r in removed if r.code in kept - blacklist - {answers.get("current_country")}]
     home_rule = short_list_reason([r.code for r in ranked], no_better, kept | kept_by_you, answers, ctx, base, verified)
     return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"), lowest,
-                      kept_out, home_rule)
+                      budget_first, budget_line, kept_out, home_rule)
 
 
 def _fmt(score):
@@ -349,7 +377,7 @@ def _within_lines(result):
     if result.within_budget is None:
         return []
     budget = f"{result.budget_usd:,.0f} USD a month"
-    lines = ["## Within your budget", ""]
+    lines = ["## Within your budget", "", result.budget_line, ""]
     if result.within_budget:
         lines += [f"The first ranked countries with a living cost for your household within {budget}.", ""]
         rows = result.within_budget

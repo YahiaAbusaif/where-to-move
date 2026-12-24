@@ -7,7 +7,7 @@ import unittest
 from tests.scoring_helpers import answers, context, free_movement
 from wtm import knockouts
 from wtm.constants import CATEGORY_KEYS
-from wtm.rank import facts_used, rank, write_outputs
+from wtm.rank import Row, facts_used, rank, which_list_first, write_outputs
 from wtm.weights import propose_weights
 
 
@@ -506,6 +506,57 @@ class WithinBudgetTest(unittest.TestCase):
             result, ctx = self.result(budget, level)
             self.assertIsNone(result.within_budget, (budget, level))
             self.assertNotIn("## Within your budget", self.markdown(result, ctx))
+
+
+class WhichListFirstTest(unittest.TestCase):
+    """The rows within the budget lead only when the first of them is close to the first of the ranking."""
+
+    def order(self, *rows, budget=700, **overrides):
+        ranked = [Row(name[:2].upper(), name, total, {}, cost=cost) for name, total, cost in rows]
+        return which_list_first(ranked, answers(budget_usd=budget, income_source="student", **overrides))
+
+    def test_the_budget_leads_up_to_fifteen_points(self):
+        first, line = self.order(("Malta", 83.8, 1724), ("Sierra Leone", 68.8, 650))
+        self.assertTrue(first)
+        self.assertEqual(line, "This list comes first: it starts with 68.8 points against 83.8 for the first ranked "
+                               "country.")
+
+    def test_the_ranking_leads_beyond_and_the_line_says_what_money_changes_it(self):
+        first, line = self.order(("Australia", 83.8, 2359), ("Malta", 76.1, 1724), ("Oman", 70, None),
+                                 ("Sierra Leone", 68.7, 650))
+        self.assertFalse(first)
+        self.assertEqual(line, "The ranking comes first. The first country within 700 USD is number 4 of 4, with "
+                               "68.7 points against 83.8. The lowest living cost among the first 4 is 650 USD "
+                               "(Sierra Leone).")
+
+    def test_the_lowest_cost_is_that_of_the_first_ten(self):
+        rows = [(f"Land {i}", 80 - i, 2000 - i) for i in range(10)] + [("Last", 50, 600)]
+        self.assertIn("The lowest living cost among the first ten is 1,991 USD (Land 9).", self.order(*rows)[1])
+
+    def test_the_ranking_leads_when_its_first_country_is_within_the_budget(self):
+        first, line = self.order(("Benin", 80, 650), ("Malta", 79, 1724))
+        self.assertFalse(first)
+        self.assertEqual(line, "The ranking comes first: its first country is within the budget.")
+
+    def test_the_ranking_leads_for_a_job_there_and_when_nothing_is_within(self):
+        rows = (("Malta", 80, 1724), ("Benin", 79, 650))
+        first, line = which_list_first([Row("MT", *rows[0][:2], {}, cost=1724), Row("BJ", *rows[1][:2], {}, cost=650)],
+                                       answers(budget_usd=700, income_source="job_seeker"))
+        self.assertFalse(first)
+        self.assertEqual(line, "The ranking comes first: pay from a job there decides the budget.")
+        self.assertEqual(self.order(("Malta", 80, 1724)), (False, "The ranking comes first."))
+
+    def test_ranking_md_and_json_carry_the_line(self):
+        a, _w, ctx = build(budget_usd=1600, auto_exclusions_kept=["CC"], blacklist=[])
+        a["importance"].update(cost="very", economy="nice")
+        result = rank(a, propose_weights(a)[0], ctx)
+        with tempfile.TemporaryDirectory() as d:
+            write_outputs(result, pathlib.Path(d), ctx)
+            md = (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8")
+            saved = json.loads((pathlib.Path(d) / "ranking.json").read_text(encoding="utf-8"))
+        self.assertIn(f"## Within your budget\n\n{saved['budget_line']}\n", md)
+        self.assertIn("comes first", saved["budget_line"])
+        self.assertIn(saved["budget_first"], (True, False))
 
 
 class WayInTest(unittest.TestCase):
