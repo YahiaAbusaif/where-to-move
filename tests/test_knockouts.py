@@ -449,6 +449,14 @@ class InvestTest(unittest.TestCase):
         self.assertFalse(route_no_pr("AA", self.there(self.KNOWN), answers()))
         self.assertFalse(route_no_pr("AA", self.there(self.UNKNOWN, self.NOMAD), answers()))
 
+    def test_investing_does_not_bring_residence_when_another_way_in_fits(self):
+        """"Only if nothing else fits": the remote worker visa fits, so its end decides."""
+        dead_end = dict(self.NOMAD, leads_to_pr=False)
+        there = self.there(self.KNOWN, dead_end)
+        self.assertTrue(route_no_pr("AA", there, answers()))
+        self.assertFalse(route_no_pr("AA", there, answers(invest="yes")))
+        self.assertTrue(route_no_pr("AA", there, answers(invest="no")))
+
     def test_investor_only_when_nothing_else_fits_and_they_did_not_say_yes(self):
         only = self.there(self.KNOWN, {"type": "retirement", "leads_to_pr": True})
         self.assertTrue(investor_only("AA", only, answers()))

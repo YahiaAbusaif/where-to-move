@@ -610,8 +610,10 @@ def _leads_to_pr(route, answers):
 
 def route_no_pr(code, country, answers, agreements=()):
     """True when a route had to fit and some do, also with an unknown minimum, but none of those leads to
-    permanent residence."""
+    permanent residence. Without a yes to investing, an investor route counts only when nothing else fits."""
     fits = _needed_routes(code, country, answers, agreements)
+    if answers.get("invest") != "yes":
+        fits = [route for route in fits if route["type"] != "investor"] or fits
     return bool(fits) and not any(_leads_to_pr(route, answers) for route in fits)
 
 
