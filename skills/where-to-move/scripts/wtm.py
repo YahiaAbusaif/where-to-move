@@ -13,7 +13,7 @@ from wtm.compare import comparison_md  # noqa: E402
 from wtm.constants import PERSONAS  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
 from wtm.persona import build_answers  # noqa: E402
-from wtm.rank import rank, write_outputs  # noqa: E402
+from wtm.rank import NO_COUNTRY, rank, write_outputs  # noqa: E402
 from wtm.rarity import rarity, rarity_md  # noqa: E402
 from wtm.scoring import make_context  # noqa: E402
 from wtm.validate import CODE_HINTS, validate_answers, validate_weights  # noqa: E402
@@ -181,7 +181,7 @@ def cmd_rank(args):
     for i, r in enumerate(result.ranked[:5], 1):
         print(f"{i}. {r.name} {r.total:g}")
     if not result.ranked:
-        print("No country passed all the must-have filters. See ranking.md for what removed them.")
+        print(f"{NO_COUNTRY} See ranking.md for what removed them.")
     return 0
 
 

@@ -9,7 +9,8 @@ from .geo import flight_hours
 from .languages import language_score, target_score
 from .visa import best_entry, may_live_in
 
-HOUSEHOLD = {"single": 1.0, "married": 1.5, "married_children": 2.1}
+# 1 for the first adult, 0.5 for a second one, 0.3 for each of two children.
+HOUSEHOLD = {"single": 1.0, "married": 1.5, "married_children": 2.1, "single_children": 1.6}
 
 
 @dataclass
@@ -81,9 +82,10 @@ FAMILY_SHARE = 0.3
 
 
 def chosen_family(answers):
-    """The family points the person picked, none when they picked none."""
+    """The family points the person picked, none when they picked none. A single parent has no spouse points."""
     picked = _prefs(answers).get("family_citizenship") or []
-    return [point for point in FAMILY_FACTS if point in picked]
+    alone = answers.get("family") == "single_children"
+    return [point for point, (_fact, spouse) in FAMILY_FACTS.items() if point in picked and not (alone and spouse)]
 
 
 def family_points(country, chosen):

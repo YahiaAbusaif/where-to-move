@@ -92,6 +92,11 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(self.family_rows("wife")[1], {spouse: ("wife with you", "wife with you", "same")})
         self.assertEqual(self.family_rows("husband")[1], {spouse: ("husband no", "husband no", "same")})
 
+    def test_a_single_parent_sees_no_spouse_row(self):
+        birth, children, _spouse = self.FAMILY_ROWS
+        rows = self.family_rows("birth", "children", "wife", "husband", family="single_children")[1]
+        self.assertEqual(list(rows), [birth, children])
+
     def test_no_family_rows_for_a_country_whose_passport_they_hold(self):
         md, rows = self.family_rows("birth", nationalities=["BB"])
         self.assertEqual(rows, {})

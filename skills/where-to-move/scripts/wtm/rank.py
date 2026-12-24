@@ -32,7 +32,7 @@ from .scoring import (
 
 START = "<!-- rank.py start -->"
 END = "<!-- rank.py end -->"
-NO_COUNTRY = 'No country passed all your "must have" filters.'
+NO_COUNTRY = "No country passed all the filters."
 
 
 @dataclass

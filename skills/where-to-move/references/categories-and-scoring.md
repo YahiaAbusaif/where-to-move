@@ -21,7 +21,7 @@ The person may change any number; keep the total at 100. One category may get mo
 | `entry` | best visa level over all their passports | own passport or visa-free 10, visa on arrival 8, e-visa 7, visa required 4, no admission 0; at most 5 when the days allowed are fewer than a short visit (see Short visits) | the level is worse than the accepted one (visa-free, then on arrival or e-visa, then visa required). The days allowed are fewer than a short visit. No admission removes the country whatever the importance |
 | `residence` | permanent residence path, years to it | no path 0; 3 years or less 10, up to 5 8, up to 8 5, more 3; path with unknown years 5 | no path to permanent residence |
 | `citizenship` | years to naturalize, dual nationality, passport strength | years part of 5 (up to 5 years 5, up to 8 4, up to 10 3, more 1) + dual part of 3 (allowed 3, restricted 1, not allowed 0) + strength part of 2 (150 or more visa-free or on-arrival destinations 2, 100 or more 1). No path at all scores 0. Family points they pick take part of the score (see Family citizenship) | no path, or slower than their limit, or dual nationality not allowed when they must keep theirs |
-| `cost` | solo monthly cost in a mid-sized city x household (single 1.0, married 1.5, married with children 2.1, other 1.0), divided by budget = r | r up to 0.5 10, 0.6 9, 0.7 8, 0.8 7, 0.9 6, 1.0 5, 1.15 3, 1.3 1, more 0 | r above 1.0 |
+| `cost` | solo monthly cost in a mid-sized city x household (see Household), divided by budget = r | r up to 0.5 10, 0.6 9, 0.7 8, 0.8 7, 0.9 6, 1.0 5, 1.15 3, 1.3 1, more 0 | r above 1.0 |
 | `taxes` | tax revenue as % of GDP, t (OECD figures include social contributions; the World Bank fallback and OM do not, so those countries look lower taxed) | low: 10 - (t - 10) / 3; balanced: 10 when t is 15 to 30, else 10 - distance to that range / 2; high is fine: 10. Clamped to 0 to 10 | low: t above 25; balanced: t above 35; high is fine: never |
 | `economy` | currency change against the US dollar over 5 years c, inflation i | 2 x the worse of: currency (c from -5 up 5, from -15 4, from -30 3, from -50 1, else 0) and inflation (under 5 5, under 10 4, under 20 3, else 0) | score 0 (currency collapse or inflation of 20% or more) |
 | `jobs` | openness of the local market to foreigners o (0 to 2), unemployment u | 3o + (u under 5 4, under 8 3, under 12 2, under 20 1, else 0) | o = 0 (market closed to foreigners) |
@@ -36,6 +36,10 @@ The person may change any number; keep the total at 100. One category may get mo
 | `ownership` | foreigners may buy property; business without a local partner | property free 10, restricted 5, no 0; business yes 10, no 0; mean of the chosen rights | a chosen right scores 0 |
 
 Political stability is the World Bank WGI score on its 0 to 100 scale (the WGI percentile ranks were retired in 2025).
+
+## Household
+
+One adult counts 1.0, a second adult adds 0.5 and each of two children adds 0.3: single 1.0, married 1.5, married with children 2.1, single with children (`single_children`) 1.6, other 1.0.
 
 ## Home country
 
@@ -95,7 +99,7 @@ The `rule_of_law` score is made of three parts: corruption, the same law for eve
 
 ## Family citizenship
 
-`family_citizenship` holds the points the person picked. Without it, or with none picked, nothing changes.
+`family_citizenship` holds the points the person picked. Without it, or with none picked, nothing changes. For a single parent (`single_children`) the `wife` and `husband` points are ignored.
 
 | Point | Fact | Met 1 | Met 0.5 | Met 0 |
 | :--- | :--- | :--- | :--- | :--- |

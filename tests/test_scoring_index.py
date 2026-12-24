@@ -12,6 +12,7 @@ from wtm.constants import (
 from wtm.scoring import (
     band_points,
     family_points,
+    chosen_family,
     household_multiplier,
     justice_parts,
     score_category,
@@ -59,6 +60,10 @@ class IndexScoringTest(unittest.TestCase):
         self.assertAlmostEqual(self.family(["wife"], spouse_follows=follows), 10)
         self.assertAlmostEqual(self.family(["husband"], spouse_follows=follows), 7)
 
+    def test_a_single_parent_has_no_spouse_points(self):
+        picked = answers(family="single_children", family_citizenship=["birth", "children", "wife", "husband"])
+        self.assertEqual(chosen_family(picked), ["birth", "children"])
+
     def test_family_citizenship_without_a_choice_changes_nothing(self):
         for chosen in (None, []):
             self.assertEqual(self.family(chosen, citizenship_by_birth="no"), 10)
@@ -84,6 +89,7 @@ class IndexScoringTest(unittest.TestCase):
 
     def test_household_multiplier(self):
         self.assertEqual(household_multiplier("married_children"), 2.1)
+        self.assertEqual(household_multiplier("single_children"), 1.6)
         self.assertEqual(household_multiplier("other"), 1.0)
 
     def test_cost_ratio_bands(self):

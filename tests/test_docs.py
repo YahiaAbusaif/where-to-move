@@ -99,6 +99,19 @@ class DocsTest(unittest.TestCase):
         for key in ("`justice`", "`health_costs`", "`corruption`", "`same_law`", "`speech`"):
             self.assertIn(key, text)
 
+    def test_family_question_offers_single_parents(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("Options: Single · Married, no children · Married with children · "
+                      "Single with children\n", text)
+        self.assertIn("`single_children`", text)
+        self.assertIn("1.6", (REFS / "categories-and-scoring.md").read_text(encoding="utf-8"))
+
+    def test_importance_can_be_answered_in_one_message(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("`must 9, 13 · very 4, 6 · no 10, 11`", text)
+        for number, key in enumerate(CATEGORY_KEYS, 1):
+            self.assertRegex(text, rf"(?m)^{number}\. [^\n]*\(`{key}`\)$")
+
     def test_intake_asks_about_family_citizenship(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
         self.assertIn("Options: A child born there is a citizen · My children get it with me · "

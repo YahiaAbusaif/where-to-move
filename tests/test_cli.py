@@ -102,6 +102,15 @@ class CliTest(unittest.TestCase):
         self.assertIn("Ranked", p.stdout)
         self.assertTrue((self.ws / "ranking.md").exists())
 
+    def test_cli_rank_with_nothing_left_does_not_blame_a_must_have(self):
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, auto_exclusions_kept=["CC"],
+                                 blacklist=["BB", "CC", "DD"]))
+        self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
+        p = self.run_cli("rank", str(self.ws))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("No country passed all the filters.", p.stdout)
+        self.assertNotIn("must", p.stdout)
+
     def test_cli_rank_without_weights_exits_1(self):
         self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}))
         p = self.run_cli("rank", str(self.ws))

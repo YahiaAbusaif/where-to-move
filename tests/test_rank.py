@@ -355,7 +355,8 @@ class OutputTest(unittest.TestCase):
             ws = pathlib.Path(d)
             write_outputs(result, ws, ctx)
             text = (ws / "ranking.md").read_text(encoding="utf-8")
-            self.assertIn('No country passed all your "must have" filters.', text)
+            self.assertIn("No country passed all the filters.", text)
+            self.assertNotIn("must", text)
             self.assertIn("| cost | 2 |", text)
 
     def test_removed_block_replaced_not_duplicated(self):

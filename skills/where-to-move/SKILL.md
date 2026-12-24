@@ -25,7 +25,7 @@ First question of every new session, with these three options in this order and 
 Options: Quick start with a profile · Full setup · Tell me in your own words
 
 - Quick start: pick a profile, about 10 short answers, a first ranking.
-- Full setup: every question, about 50.
+- Full setup: every question, about 30, one of them a list of the 16 categories.
 - Your own words: they write what bothers them now and what they want, you ask only for what is missing.
 
 If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 10 short choices. Whatever they already told you is kept and not asked again, whichever way they choose.
@@ -33,7 +33,7 @@ If they say they have no time, add only this: the quick start has the fewest que
 ## Questions
 
 - Use the question tool when there is one (`AskUserQuestion` in Claude Code): at most 4 options per question, the tool adds "other" itself, up to 4 questions per screen. Without one, ask numbered lists in chat, one screen at a time.
-- Free text only for nationalities, current country, job, languages, extra wishes and their own story.
+- Free text only for nationalities, current country, job, languages, the list of 16 categories, extra wishes and their own story.
 - A stated wish settles its question. Write it down with the level they said it in, show it in the table of what you understood, and do not ask it again. Never guess a "must have": it removes countries.
 
 ## Workspace

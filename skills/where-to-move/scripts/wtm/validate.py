@@ -12,7 +12,7 @@ ENUMS = {
     "need_local_job": ("yes", "maybe", "no"),
     "career_change": ("yes", "maybe", "no"),
     "age_band": ("under_30", "30_44", "45_59", "60_plus"),
-    "family": ("single", "married", "married_children", "other"),
+    "family": ("single", "married", "married_children", "single_children", "other"),
     "stay": ("short_visits", "up_to_3y", "3_to_5y", "over_5y"),
 }
 NUMBERS = ("monthly_income_usd", "savings_usd", "budget_usd")

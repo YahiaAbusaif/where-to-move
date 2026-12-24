@@ -25,6 +25,10 @@ class MustFailTest(unittest.TestCase):
         reason = self.mf("cost", country(cost_single_usd=2500), budget_usd=2000)
         self.assertIn("budget", reason)
 
+    def test_cost_must_counts_a_single_parent_as_more_than_one_person(self):
+        c = country(cost_single_usd=1300)
+        self.assertIn("2,080", self.mf("cost", c, family="single_children", budget_usd=2000))
+
     def test_cost_within_budget_passes(self):
         self.assertIsNone(self.mf("cost", country(cost_single_usd=1500), budget_usd=2000))
 

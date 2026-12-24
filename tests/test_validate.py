@@ -15,6 +15,9 @@ def weights(**kw):
     return w
 
 
+ALL_NICE = {k: "nice" for k in CATEGORY_KEYS}
+
+
 class ValidateAnswersTest(unittest.TestCase):
     def test_complete_answers_are_valid(self):
         a = full(cultures=["western"], services=["healthcare"], ownership=["property"], language={"mode": "close"},
@@ -26,6 +29,9 @@ class ValidateAnswersTest(unittest.TestCase):
         problems = validate_answers(full(family_citizenship=["birth", "parents"]))
         self.assertTrue(any("preferences.family_citizenship" in p and "'parents'" in p for p in problems))
         self.assertTrue(validate_answers(full(family_citizenship="birth")))
+
+    def test_a_single_parent_is_a_family(self):
+        self.assertEqual(validate_answers(answers(family="single_children", importance=ALL_NICE)), [])
 
     def test_justice_and_health_costs(self):
         a = full(justice=["corruption", "same_law", "speech"], health_costs=True)

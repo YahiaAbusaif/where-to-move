@@ -21,7 +21,7 @@ All three write the same `answers.json` and end with the table in "What you unde
    - The profile's own question, from the table below.
    - Monthly net income (screen 3 of the full setup; retired people get the retired options there). Ask for the exact number when they can type it. → `monthly_income_usd`, `income_band_max`
    - Savings. → `savings_usd`, `savings_band_max`
-   - Family. → `family`
+   - Family (the four options of screen 2). → `family`
 4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
 5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children), the follow-up for a top money band, and the budget when their income is 0. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
 
@@ -48,7 +48,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
 
 1. Fill `answers.json` from the text. Keep each wish at the level they used: "must", "cannot accept" → `must`; "important", "really want" → `very`; "would like" → `nice`.
 2. Guess the rest and mark it as a guess in the table: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`. Preferences: `entry_max` `easy_visa`, `taxes` `balanced`, language `close`, `keep_nationality` true, `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`, budget = income.
-3. Ask only for these, when the text does not give them, on as few screens as possible: passports, current country, languages, income source, income, savings, family, age, the budget when income is 0, `need_local_job` when they will not work remotely, the family citizenship points when married or with children, `safety_limit` when safety is a must.
+3. Ask only for these, when the text does not give them, on as few screens as possible: passports, current country, languages, income source, income, savings, family (a parent who names no spouse is not guessed to be married), age, the budget when income is 0, `need_local_job` when they will not work remotely, the family citizenship points when married or with children, `safety_limit` when safety is a must.
 
 ## What you understood
 
@@ -69,7 +69,7 @@ End every way with this table, before `rarity`. Levels on one row each, so it st
 
 ## Full setup
 
-About 50 questions. Skip those already answered.
+About 30 questions, one of them the importance of all 16 categories in one message. Skip those already answered.
 
 ## Screen 1: about you (free text, in chat)
 
@@ -85,9 +85,10 @@ Only when they live outside their passport country (`current_country` is not in 
 ## Screen 2: household and stay
 
 - Family → `family`
-  Options: Single · Married, no children · Married with children
-  Values: `single`, `married`, `married_children`; anything typed as "other" is `other`.
-- If married, and not already said: does your spouse hold a different passport? → `spouse_nationalities` (empty list when no)
+  Options: Single · Married, no children · Married with children · Single with children
+  Values: `single`, `married`, `married_children`, `single_children`; anything typed as "other" is `other`.
+  "A parent" or "my children" with no spouse named does not mean married: ask this question.
+- If married (never for a single parent), and not already said: does your spouse hold a different passport? → `spouse_nationalities` (empty list when no)
   Options: No · Yes (type it)
 - Your religion (used only to check freedom to practise; stays in your local files) → `religion`
   Options: Muslim · Christian · None · Prefer not to say
@@ -146,9 +147,34 @@ An exact figure typed as "other" sets the value and the `*_band_max` to null. Co
 
 A top band ("Over ...") has a very large maximum that no route reaches, not null. Null means the figure is exact, so the person would count as having only the floor and lose every route that asks for more. With the large maximum such a route stays, flagged `near-threshold`.
 
-## Importance (4 categories per screen)
+## Importance (one message)
 
-Same question for each category: "How much does <category> matter?"
+Send the list, explain the levels, and ask for one typed reply. Offer the screens to people who prefer to pick.
+
+"How much does each matter? Reply with numbers, for example `must 9, 13 · very 4, 6 · no 10, 11`. Every number you leave out counts as nice to have."
+
+1. Getting in, visa (`entry`)
+2. Long-term residence (`residence`)
+3. Citizenship (`citizenship`)
+4. Cost of living (`cost`)
+5. Taxes (`taxes`)
+6. Economic stability (`economy`)
+7. Job market (`jobs`)
+8. Corruption and rule of law (`rule_of_law`)
+9. Safety (`safety`)
+10. Culture (`culture`)
+11. Religion (`religion`)
+12. Language (`language`)
+13. Services and infrastructure (`services`)
+14. Climate and nature (`climate`)
+15. Distance from home (`distance`)
+16. Property and business freedom (`ownership`)
+
+Show a category they already spoke about with its level, for example "9. Safety (you said: must have)"; it needs no answer. Keep the numbers as they are.
+
+`must` → `must`, `very` → `very`, `no` → `none`, left out → `nice`. In the table, these `nice` levels are `you` when they sent a reply.
+
+For people who prefer to pick: four screens of 4 questions, in the order of the list: "How much does <category> matter?"
 Options: Must have · Very important · Nice to have · Doesn't matter
 Values in `importance`: `must`, `very`, `nice`, `none`.
 
@@ -157,13 +183,6 @@ Explain once: "Must have" removes every country that fails it. "Doesn't matter" 
 A category they already spoke about keeps the level they used and is not asked.
 
 When `stay` is `short_visits`, do not ask about `residence` and `citizenship`: a visitor gets neither. Set both to `none`.
-
-| Group | Categories (key, how to name it) |
-| :---: | :--- |
-| 1 | `entry` (getting in: visa), `residence` (long-term residence), `citizenship` (citizenship), `cost` (cost of living) |
-| 2 | `taxes` (taxes), `economy` (economic stability), `jobs` (job market), `rule_of_law` (corruption and rule of law) |
-| 3 | `safety` (safety), `culture` (culture), `religion` (religion), `language` (language) |
-| 4 | `services` (services and infrastructure), `climate` (climate and nature), `distance` (distance from home), `ownership` (property and business freedom) |
 
 If every category comes back "Doesn't matter", say there is nothing to rank by and ask again.
 
@@ -181,6 +200,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Options: Yes · No
 - Only when they are married or have or plan children, asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
+  For a single parent offer only the first two.
   Values: `birth`, `children`, `wife`, `husband`. When an answer is "later", say what it means: a separate step after the person is a citizen.
 - `taxes`: Which fits you? → `taxes`
   Options: Low tax even with fewer public services · Balanced · High tax is fine with strong services
