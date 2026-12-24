@@ -23,7 +23,7 @@ All three write the same `answers.json` and end with the table in "What you unde
    - Savings. → `savings_usd`, `savings_band_max`
    - Family (the four options of screen 2). → `family`
 4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
-5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
+5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, whether they would invest (`invest`, screen 3, not for a student or somebody who will look for a job there), and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
 
 | Profile | Its own question | Values |
 | :--- | :--- | :--- |
@@ -57,6 +57,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
    - countries they want removed;
    - `need_local_job`, whenever somebody in the household may look for work there, also the partner of a remote worker. For a retired person or a remote worker with no such partner, write `"no"` without asking;
    - how much they can spend a month, when they named no budget and their money comes from outside the country (remote work, own business, pension, savings, family) or their income is 0. Do not take the income for it: somebody who earns 3,000 may want to spend 2,500;
+   - whether they would invest (`invest`), for the people screen 3 asks;
    - the family citizenship points when married or with children, never for repeated visits;
    - `keep_nationality` when citizenship is a must, because then it removes countries;
    - `safety_limit` when safety is a must.
@@ -144,6 +145,9 @@ Only when they live outside their passport country (`current_country` is not in 
 - Only after "Over 250,000": How much savings, more exactly? → `savings_usd`, `savings_band_max`
   Options: 250,000 to 500,000 · 500,000 to 1,000,000 · 1,000,000 to 3,000,000 · Over 3,000,000
   Values: 250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / 1000000000.
+- Not for a student, for somebody who will look for a job there, or for repeated visits: Would you put savings into a business, property or deposit there to get residence? → `invest`
+  Options: Yes · No · Only if nothing else fits
+  Values: `yes`, `no`. "Only if nothing else fits" leaves the key out: a country where investing is the only way in then stays, with a note. "No" removes it.
 
 ## Screen 4: money and reasons
 
@@ -272,7 +276,7 @@ Removed countries go to `blacklist` as ISO codes. `auto_exclusions_kept` starts 
 
 ## Continuing from a quick start
 
-Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. The comparison question is the exception: it is not asked again, because no `reference_country` means where they live. When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights` (re-apply the points they changed before), `rank`, `compare`, without `persona`.
+Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. Two questions are the exception and not asked again, because a missing key is an answer: the comparison question (no `reference_country` means where they live) and investing (no `invest` means only if nothing else fits). When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights` (re-apply the points they changed before), `rank`, `compare`, without `persona`.
 
 ## The answers.json shape
 

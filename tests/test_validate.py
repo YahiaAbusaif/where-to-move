@@ -30,6 +30,12 @@ class ValidateAnswersTest(unittest.TestCase):
         self.assertTrue(any("preferences.family_citizenship" in p and "'parents'" in p for p in problems))
         self.assertTrue(validate_answers(full(family_citizenship="birth")))
 
+    def test_invest_is_yes_no_or_left_out(self):
+        for value in ("yes", "no", None):
+            self.assertEqual(validate_answers(answers(invest=value, importance=ALL_NICE)), [], value)
+        self.assertEqual(validate_answers(answers(invest="maybe", importance=ALL_NICE)),
+                         ["invest: 'maybe' is not one of yes, no"])
+
     def test_a_single_parent_is_a_family(self):
         self.assertEqual(validate_answers(answers(family="single_children", importance=ALL_NICE)), [])
 

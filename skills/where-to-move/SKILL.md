@@ -27,7 +27,7 @@ Options: Quick start with a profile · Full setup · Tell me in your own words
 Send these words, in their language, the same for everybody:
 
 > This is research help, not legal or immigration advice. How would you like to start?
-> 1. Quick start with a profile: pick a profile, one typed message and 7 to 15 short choices, a first ranking.
+> 1. Quick start with a profile: pick a profile, one typed message and 7 to 17 short choices, a first ranking.
 > 2. Full setup: every question, about 30, one of them a list of 16 topics to rate.
 > 3. Tell me in your own words: you write what bothers you now and what you want, I ask only for what is missing.
 
@@ -120,7 +120,7 @@ Keep it short, the files hold the rest: a quick start message under 250 words wi
    - The budget used. When it was taken from their income, say so: an income band counts as one number, "Under 1,500" as 1,000 and the higher bands at their lower end. When none is used, say why.
    - For every ranking, how many countries are left out, by reason. Among them: how many are no better than home on most of what they leave for, and how many a residence "must have" removed because their way in leads to no permanent residence (count the rows of `removed.md` that say "no route that fits you leads to permanent residence": the `residence` count in `ranking.md` also holds countries with no path at all). Say that they can have one back (`kept_countries`), or drop the whole rule about home by taking the reason out of `why_move`. When `ranking.md` says that the rule about home left a short list, say which reason brings most of them back. A country they kept and that is still out is named there too: say why.
    - The points and exclusions, when stage 3 and 4 did not show them: "Most points: citizenship 18, schools and healthcare 18. Want to change them?"
-3. The rows: rank, country, total, living cost for their household (from `ranking.md`) next to the home number, and `Way in` with what it asks. At most two notes per row: one `no-gain` note first, with both numbers ("corruption index 39, home 41"), then `route-no-pr`, then those about what they called "must have" or "very important". Investing as the only way in is a note. Say a note that is on most rows once, under the table. Which rows depends on the budget. When one of the first ten is over it, `ranking.md` says which list comes first, under `Within your budget`. Follow that line:
+3. The rows: rank, country, total, living cost for their household (from `ranking.md`) next to the home number, and `Way in` with what it asks. At most two notes per row, in this order: one `no-gain` note, with both numbers ("corruption index 39, home 41"), then `investor-only`, then `route-no-pr`, then the rest, first what they called "must have" or "very important". Say a note that is on most rows once, under the table. Which rows depends on the budget. When one of the first ten is over it, `ranking.md` says which list comes first, under `Within your budget`. Follow that line:
    - "This list comes first": show `Within your budget` as the list, then "Higher totals, above your budget": only countries whose total is higher than the first one within the budget, and no such part when there is none. At most 3 and 3 in a quick start, 5 and 5 otherwise.
    - "The ranking comes first", also when no budget is used: 5 rows in a quick start, 10 in the other ways. When the line gives numbers, the first country within the budget is far behind: say that line with its numbers before the rows, it also tells what money would change it, and show the countries within the budget only on request. When nothing is within it, say so first, with the three lowest living costs from `ranking.md`. When their money will come from a job there, say that pay there decides it. In that case, and when the first country is within the budget, `Within your budget` goes right after the rows when 5 or more of the top 10 are over it.
    Then: "The rest is in ranking.md, ask for it."
@@ -152,7 +152,7 @@ If the person wants a removed country back (for example they know a route the ca
 
 Explain each in words; `references/categories-and-scoring.md` has one line per flag. The route screen and deep dives settle them.
 
-- Money and routes: `over-budget`, `route-funds:<type>:<usd>`, `near-threshold:<route>`, `unknown-minimum:<route>`, `unknown-route`, `route-no-pr`
+- Money and routes: `over-budget`, `route-funds:<type>:<usd>`, `near-threshold:<route>`, `unknown-minimum:<route>`, `unknown-route`, `investor-only`, `route-no-pr`
 - Right to live there: `free-movement` (conditions in `data/free-movement.json`), `family-route`, `dual-citizenship:restricted`, `dual-citizenship:no`, `family-citizenship:<point>:<value>`
 - Visits: `shared-90-180:<zone>`, `short-visa:<days>`, `unknown-visa-length`
 - Next to home: `not-above-home`, `no-gain:<reason>`

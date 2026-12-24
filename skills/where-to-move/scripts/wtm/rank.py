@@ -8,6 +8,7 @@ from .data import fact, fact_date, months_between, old_facts, write_text
 from .home import REASON_FACTS, home_flags, home_numbers, no_better_than_home, short_list_reason
 from .knockouts import (
     exclusion_facts,
+    investor_only,
     must_fail,
     must_unknown,
     proposed_exclusions,
@@ -244,6 +245,8 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     if days is not None:
         flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
     flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
+    if investor_only(code, country, answers, ctx.free_movement):
+        flags.append("investor-only")
     if no_pr and (weights.get("residence") or weights.get("citizenship")):
         flags.append("route-no-pr")
     total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)

@@ -8,7 +8,7 @@ The top N countries of `ranking.md`, default 20. Ask whether they want a differe
 
 ## For each country
 
-Flagged `free-movement`: check the agreement's conditions (`data/free-movement.json`) on an official page instead of a route. Flagged `unknown-minimum:<route>`: find the amount first. Flagged `route-funds:<type>:<usd>`: confirm the amount, which is more than their savings. Flagged `dual-citizenship:restricted` or `dual-citizenship:no`: note the rule, it matters only if they naturalize.
+Flagged `free-movement`: check the agreement's conditions (`data/free-movement.json`) on an official page instead of a route. Flagged `unknown-minimum:<route>`: find the amount first. Flagged `investor-only`: look for another route first, then confirm what must be invested and in what. Flagged `route-funds:<type>:<usd>`: confirm the amount, which is more than their savings. Flagged `dual-citizenship:restricted` or `dual-citizenship:no`: note the rule, it matters only if they naturalize.
 
 Early career or student: for the first ten countries also look up the income tax and social contributions on a salary in their field, and the right to work during study and after it. Add both under Notes.
 

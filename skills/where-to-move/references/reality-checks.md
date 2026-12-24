@@ -62,7 +62,7 @@ When the ranking lists fewer than 5 countries and they set a "must have", read `
 
 - `not_better_than_home`, and a residence "must have" where their way in leads to no permanent residence: said for every ranking (`SKILL.md`, "Showing a result"). Here too, they can bring one back. When the rule about home left fewer than 10, `ranking.md` names the reason that brings most of them back: offer to take it out of their reasons for moving.
 - A "must have": offer to turn it into "very important", or to loosen its preference (budget, accepted visa level, flight hours).
-- `route_gate` is not a "must have", so lowering importance changes nothing. It means no cached residence route fits, and countries counted there may also fail a "must have". Offer what changes it and fits their life: another income source they could really have, shorter repeated visits, or a passport that gives free movement or a spouse's passport, if there is one.
+- `route_gate` is not a "must have", so lowering importance changes nothing. It means no cached residence route fits, and countries counted there may also fail a "must have". Offer what changes it and fits their life: another income source they could really have, investing when they said no to it, shorter repeated visits, or a passport that gives free movement or a spouse's passport, if there is one.
 
 Then update `answers.json`. Turning "must have" into "very important" keeps the same shares, so `weights.json` stays as it is. For any other importance change, re-run `weights`, then re-apply the numbers the person changed earlier (show them the new split and ask). Re-run `rank`.
 

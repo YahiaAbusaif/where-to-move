@@ -197,6 +197,17 @@ class DocsTest(unittest.TestCase):
             self.assertEqual(first, WAYS, path.name)
             self.assertNotIn("(recommended)", text.lower(), path.name)
 
+    def test_investing_is_asked_in_all_three_ways(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        full = text.split("## Screen 3", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Would you put savings into a business, property or deposit there to get residence?", full)
+        self.assertIn("Options: Yes · No · Only if nothing else fits\n", full)
+        self.assertGreater(full.index("`invest`"), full.index("`savings_usd`"))
+        for heading in ("## Quick start", "## Tell me in your own words", "## Continuing from a quick start"):
+            self.assertIn("`invest`", text.split(heading, 1)[1].split("\n## ", 1)[0], heading)
+        for part in ("`invest`", "`investor-only`"):
+            self.assertIn(part, (REFS / "categories-and-scoring.md").read_text(encoding="utf-8"))
+
     def test_quick_start_offers_the_profiles_and_asks_spending_without_income(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
         self.assertIn("Options: Early career or student · Family with children · Retired on savings · "
@@ -350,7 +361,7 @@ class DocsTest(unittest.TestCase):
         dive = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
         self.assertNotIn("(every quick start)", checks)
         self.assertIn("First question of a new workspace", skill)
-        self.assertIn("7 to 15 short choices", skill)
+        self.assertIn("7 to 17 short choices", skill)
         self.assertNotIn("7 to 10 short choices", skill)
         self.assertIn("missing or null", skill)
         self.assertIn("never for repeated visits", intake)
@@ -414,7 +425,8 @@ class DocsTest(unittest.TestCase):
                      "average of long-standing tenants", "pay there decides it"):
             self.assertIn(part, skill)
         self.assertNotIn("about 10 short answers", skill)
-        self.assertEqual(skill.count("7 to 15 short choices"), 1)
+        self.assertEqual(skill.count("7 to 17 short choices"), 1)
+        self.assertIn("7 to 17 short choices", (helpers.REPO / "README.md").read_text(encoding="utf-8"))
         stage = next(line for line in skill.splitlines() if line.startswith("| 2 |"))
         self.assertIn("extra categor", stage)
 
@@ -481,7 +493,8 @@ class DocsTest(unittest.TestCase):
     def test_one_no_gain_note_then_the_way_in_without_permanent_residence(self):
         result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
         line = next(l for l in result.splitlines() if "At most two notes" in l)
-        order = [line.find(part) for part in ("one `no-gain` note first", "then `route-no-pr`", "then those about")]
+        order = [line.find(part) for part in ("one `no-gain` note", "then `investor-only`", "then `route-no-pr`",
+                                              "then the rest")]
         self.assertNotIn(-1, order)
         self.assertEqual(order, sorted(order))
 

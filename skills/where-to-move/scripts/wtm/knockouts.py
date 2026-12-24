@@ -476,7 +476,7 @@ def _route_result(route, answers):
             return "no"
         return money
     if kind == "investor":
-        return money
+        return "no" if answers.get("invest") == "no" else money
     if kind in ("job_seeker", "work_permit"):
         return "yes" if src == "job_seeker" or answers.get("need_local_job") == "yes" else "no"
     if kind == "study":
@@ -500,6 +500,16 @@ def _pass_without_route(code, answers, agreements):
 def _fitting_routes(country, answers):
     results = [(route, _route_result(route, answers)) for route in fact(country, "residence_routes")]
     return [(route, result) for route, result in results if result != "no"]
+
+
+def _settled(fits, answers):
+    """The fitting routes whose money is known to be enough. While another route may fit, investing alone settles
+    nothing for a person who did not say that they would invest."""
+    sure = [route for route, result in fits if result == "yes"]
+    if answers.get("invest") != "yes" and all(route["type"] == "investor" for route in sure):
+        others = any(route["type"] != "investor" for route, _result in fits)
+        return [] if others else sure
+    return sure
 
 
 def _funds_out_of_reach(fits, answers):
@@ -560,8 +570,7 @@ def ways_in(code, country, answers, agreements=()):
     if not has_fact(country, "residence_routes"):
         return ["no route on file"]
     fits = _fitting_routes(country, answers)
-    sure = [route for route, result in fits if result == "yes"]
-    routes = sure or [route for route, _result in fits]
+    routes = _settled(fits, answers) or [route for route, _result in fits]
     return [_way(kind, [route for route in routes if route["type"] == kind])
             for kind in dict.fromkeys(route["type"] for route in routes)]
 
@@ -573,24 +582,43 @@ def residence_gate(code, country, answers, agreements=()):
     if not has_fact(country, "residence_routes"):
         return True, ["unknown-route"]
     fits = _fitting_routes(country, answers)
+    if _settled(fits, answers):
+        funds = _funds_out_of_reach(fits, answers) or _study_unknown(fits, answers)
+        return True, [funds] if funds else []
     first = {}
     for route, result in fits:
         first.setdefault(result, route["type"])
-    if "yes" in first:
-        funds = _funds_out_of_reach(fits, answers) or _study_unknown(fits, answers)
-        return True, [funds] if funds else []
     labels = (("near", "near-threshold"), ("unknown", "unknown-minimum"))
     flags = [f"{label}:{first[result]}" for result, label in labels if result in first]
     return bool(flags), flags
 
 
+def _needed_routes(code, country, answers, agreements):
+    """The routes that fit when one had to, empty when a passport or short visits settle the gate."""
+    if _pass_without_route(code, answers, agreements) is not None or not has_fact(country, "residence_routes"):
+        return []
+    return [route for route, _result in _fitting_routes(country, answers)]
+
+
+def _leads_to_pr(route, answers):
+    """Nobody knows what an investor route with no amount on file asks for, so it counts only for a person who
+    said that they would invest."""
+    unsure = (route["type"] == "investor" and answers.get("invest") != "yes"
+              and all(route.get(k) is None for k in MINIMUMS))
+    return bool(route.get("leads_to_pr")) and not unsure
+
+
 def route_no_pr(code, country, answers, agreements=()):
     """True when a route had to fit and some do, also with an unknown minimum, but none of those leads to
     permanent residence."""
-    if _pass_without_route(code, answers, agreements) is not None or not has_fact(country, "residence_routes"):
-        return False
-    fits = _fitting_routes(country, answers)
-    return bool(fits) and not any(route.get("leads_to_pr") for route, _result in fits)
+    fits = _needed_routes(code, country, answers, agreements)
+    return bool(fits) and not any(_leads_to_pr(route, answers) for route in fits)
+
+
+def investor_only(code, country, answers, agreements=()):
+    """True when a route had to fit, only investing does, and the person did not say that they would invest."""
+    fits = _needed_routes(code, country, answers, agreements)
+    return bool(fits) and answers.get("invest") != "yes" and all(route["type"] == "investor" for route in fits)
 
 
 def _below_floor(country):

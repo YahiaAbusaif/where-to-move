@@ -18,6 +18,8 @@ ENUMS = {
 NUMBERS = ("monthly_income_usd", "savings_usd", "budget_usd")
 BAND_MAXES = ("income_band_max", "savings_band_max")
 VISIT_DAYS = (14, 30, 60, 90)
+# Left out for "only if nothing else fits" and for people who are not asked.
+INVEST = ("yes", "no")
 PREF_ENUMS = {
     "entry_max": ("visa_free", "on_arrival", "easy_visa"),
     "taxes": ("low", "balanced", "high_ok"),
@@ -152,6 +154,8 @@ def validate_answers(answers, countries=None):
     for name, allowed in ENUMS.items():
         problems += _one_of(name, answers.get(name), allowed)
     problems += _list_of("why_move", answers.get("why_move", []), WHY_MOVE)
+    if answers.get("invest") is not None:
+        problems += _one_of("invest", answers["invest"], INVEST)
     if "persona" in answers:
         problems += _one_of("persona", answers["persona"], PERSONAS)
     if not isinstance(answers.get("assumed", {}), dict):

@@ -209,6 +209,13 @@ class RankTest(unittest.TestCase):
         w, _ = propose_weights(a)
         self.assertNotIn("route-no-pr", by_code(rank(a, w, ctx), "AA").flags)
 
+    def test_investor_only_flag_whatever_the_weights_and_for_a_kept_country(self):
+        for overrides in ({}, {"kept_countries": ["BB"]}):
+            a, w, ctx = build(current_country="DD", blacklist=[], savings_usd=300000, monthly_income_usd=0, **overrides)
+            a["importance"].update(residence="none", citizenship="none")
+            self.assertIn("investor-only", by_code(rank(a, w, ctx), "BB").flags, overrides)
+            self.assertNotIn("investor-only", by_code(rank(dict(a, invest="yes"), w, ctx), "BB").flags, overrides)
+
     def test_over_budget_flag(self):
         a, w, ctx = build(budget_usd=2500)
         a["importance"]["cost"] = "nice"

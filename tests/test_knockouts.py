@@ -2,6 +2,7 @@ import unittest
 
 from tests.scoring_helpers import answers, context, country, free_movement
 from wtm.knockouts import (
+    investor_only,
     must_fail,
     must_unknown,
     proposed_exclusions,
@@ -9,6 +10,7 @@ from wtm.knockouts import (
     residence_gate,
     restricted_majority,
     route_no_pr,
+    ways_in,
 )
 
 
@@ -410,8 +412,8 @@ class RouteNoPrTest(unittest.TestCase):
     def test_near_route_and_unknown_minimum_both_count(self):
         near = {"type": "digital_nomad", "min_income_usd_month": 4000, "leads_to_pr": True}
         self.assertFalse(self.no_pr(near, income_band_max=5000))
-        self.assertFalse(self.no_pr({"type": "investor", "leads_to_pr": True}))
-        self.assertTrue(self.no_pr({"type": "investor", "leads_to_pr": False}))
+        self.assertFalse(self.no_pr({"type": "digital_nomad", "leads_to_pr": True}))
+        self.assertTrue(self.no_pr({"type": "digital_nomad", "leads_to_pr": False}))
 
     def test_not_when_the_gate_did_not_need_a_route(self):
         route = dict(self.NOMAD, leads_to_pr=False)
@@ -420,6 +422,56 @@ class RouteNoPrTest(unittest.TestCase):
         self.assertFalse(self.no_pr(route, stay="short_visits"))
         self.assertFalse(self.no_pr(route, code="BB", nationalities=["AA"], agreements=free_movement()))
         self.assertFalse(route_no_pr("DD", country(), answers()))
+
+
+class InvestTest(unittest.TestCase):
+    """`invest` is yes, no, or left out for "only if nothing else fits" and for people who are not asked."""
+
+    KNOWN = {"type": "investor", "min_investment_usd": 5000, "leads_to_pr": True}
+    UNKNOWN = {"type": "investor", "leads_to_pr": True}
+    NOMAD = {"type": "digital_nomad", "min_income_usd_month": 1000, "leads_to_pr": True}
+
+    def there(self, *routes):
+        return country(residence_routes=list(routes))
+
+    def test_no_takes_the_investor_route_out(self):
+        for route in (self.KNOWN, self.UNKNOWN):
+            self.assertEqual(residence_gate("AA", self.there(route), answers(invest="no")), (False, []))
+            self.assertTrue(residence_gate("AA", self.there(route), answers())[0])
+            self.assertTrue(residence_gate("AA", self.there(route), answers(invest="yes"))[0])
+        both = self.there(self.KNOWN, self.NOMAD)
+        self.assertEqual(ways_in("AA", both, answers(invest="no")), ["remote worker (1,000 USD a month)"])
+
+    def test_an_unknown_amount_leads_to_residence_only_after_a_yes(self):
+        there = self.there(self.UNKNOWN)
+        self.assertTrue(route_no_pr("AA", there, answers()))
+        self.assertFalse(route_no_pr("AA", there, answers(invest="yes")))
+        self.assertFalse(route_no_pr("AA", self.there(self.KNOWN), answers()))
+        self.assertFalse(route_no_pr("AA", self.there(self.UNKNOWN, self.NOMAD), answers()))
+
+    def test_investor_only_when_nothing_else_fits_and_they_did_not_say_yes(self):
+        only = self.there(self.KNOWN, {"type": "retirement", "leads_to_pr": True})
+        self.assertTrue(investor_only("AA", only, answers()))
+        self.assertFalse(investor_only("AA", only, answers(invest="yes")))
+        self.assertFalse(investor_only("AA", only, answers(invest="no")))
+        self.assertFalse(investor_only("AA", self.there(self.KNOWN, self.NOMAD), answers()))
+
+    def test_another_way_in_that_may_fit_is_shown_next_to_investing(self):
+        """A row that names only "investor (5,000 USD)" would hide that a remote worker route may fit too."""
+        there = self.there(self.KNOWN, {"type": "digital_nomad", "leads_to_pr": True})
+        self.assertEqual(ways_in("AA", there, answers()), ["investor (5,000 USD)", "remote worker (amount unknown)"])
+        self.assertEqual(residence_gate("AA", there, answers()), (True, ["unknown-minimum:digital_nomad"]))
+        self.assertEqual(ways_in("AA", there, answers(invest="yes")), ["investor (5,000 USD)"])
+        self.assertEqual(residence_gate("AA", there, answers(invest="yes")), (True, []))
+        self.assertEqual(residence_gate("AA", self.there(self.KNOWN), answers()), (True, []))
+
+    def test_not_investor_only_when_no_route_had_to_fit(self):
+        there = self.there(self.KNOWN)
+        self.assertFalse(investor_only("AA", there, answers(nationalities=["AA"])))
+        self.assertFalse(investor_only("AA", there, answers(spouse_nationalities=["AA"])))
+        self.assertFalse(investor_only("AA", there, answers(stay="short_visits")))
+        self.assertFalse(investor_only("BB", there, answers(nationalities=["AA"]), free_movement()))
+        self.assertFalse(investor_only("AA", country(), answers()))
 
 
 class ExclusionsTest(unittest.TestCase):

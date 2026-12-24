@@ -150,7 +150,7 @@ Not a weighted category. It applies when the stay is longer than repeated 90-day
 - digital nomad: remote job or freelance income
 - self-employed: freelance or own business
 - retirement and passive income: retired or passive income; retirement also needs the top of their age band to reach the minimum age
-- investor: any income source
+- investor: any income source, never when `invest` is `no`
 - job seeker and work permit: they will look for a job there, or they need a local job
 - study: they are a student
 
@@ -164,6 +164,8 @@ A route closed to every passport they hold does not fit. A route that fits with 
 `route-funds:<type>:<usd>` shows the money the person's own way in asks for: the study route for `income_source` `student`, the job seeker route for `job_seeker`, no other income source. It shows when such a route fits, each of them has a known minimum for funds and each minimum is above their savings (the top of their band). It names the smallest. A work permit route does not silence it, because it needs a job offer first. A fitting route whose money is checked and within their reach does.
 
 A student whose study route has no amount on file gets `unknown-minimum:study`, unless a smaller known amount or a money route is within reach.
+
+`invest` is `yes`, `no` or left out ("only if nothing else fits", and people who are not asked). Left out, an investor route still fits, with three differences: one with no known amount does not count as leading to permanent residence, a country where every fitting route is an investor route gets the flag `investor-only`, and a remote worker or other route that may fit (near or unknown money) is shown next to an investor route whose money is enough, with its flag.
 
 A country with no cached routes passes with `unknown-route`. **The score follows their own way in.** When a route had to fit and none of the fitting ones (counting an unknown minimum) leads to permanent residence, `residence` scores at most 2 and `citizenship` counts half, because years on a stay that cannot last rarely count. `residence` as a "must have" removes the country: "residence: no route that fits you leads to permanent residence", and `kept_countries` still brings it back. `route-no-pr` shows when `residence` or `citizenship` has weight. None of this applies to their own passport, a spouse's passport, free movement, a country with no cached routes or repeated visits, and verified scores are not changed. The route screen confirms all of this live.
 
@@ -205,6 +207,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | `unknown-minimum:<route>` | a route fits, the money it asks for is not known |
 | `unknown-route` | no cached routes for the country |
 | `route-funds:<type>:<usd>` | their study or job seeker route asks for more savings than they have |
+| `investor-only` | investing is the only way in that fits, and they did not say that they would invest |
 | `route-no-pr` | no route that fits them leads to permanent residence; `comparison.md` then writes "not by your way in" after the years |
 | `free-movement` | an agreement between countries lets them live there (`data/free-movement.json`); jobs and ownership scores still describe other foreigners |
 | `family-route` | their spouse holds that passport or may live there under such an agreement |

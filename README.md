@@ -46,7 +46,7 @@ The scripts need Python 3.9 or newer and nothing else.
 
 Ask something like "help me decide where to move". The first question is how you want to start, and none of the three is recommended:
 
-- **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 7 to 15 short choices.
+- **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 7 to 17 short choices.
 - **Full setup:** every question, about 30.
 - **Tell me in your own words:** you write what bothers you and what you want, and it asks only for what is missing.
 
