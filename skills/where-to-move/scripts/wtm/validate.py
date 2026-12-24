@@ -21,6 +21,7 @@ PREF_ENUMS = {
     "entry_max": ("visa_free", "on_arrival", "easy_visa"),
     "taxes": ("low", "balanced", "high_ok"),
     "religion_env": ("muslim_majority", "christian_majority", "practise_freely"),
+    "safety_limit": ("safer", "same", "less_ok", "fixed"),
 }
 PREF_LISTS = {
     "cultures": CULTURE_REGIONS,
@@ -54,6 +55,12 @@ def _unknown_code(name, code, countries):
     return [] if countries is None or code in countries else [f"{name}: {code!r} is not a country in the data{hint}"]
 
 
+def _code(name, value, countries):
+    if not (isinstance(value, str) and CODE.match(value)):
+        return [f"{name}: {value!r} must be an uppercase two-letter code such as BR"]
+    return _unknown_code(name, value, countries)
+
+
 def _codes(answers, countries):
     problems = []
     if not answers.get("nationalities"):
@@ -69,11 +76,9 @@ def _codes(answers, countries):
         for v in value:
             if v not in bad:
                 problems += _unknown_code(name, v, countries)
-    current = answers.get("current_country")
-    if not (isinstance(current, str) and CODE.match(current)):
-        problems.append(f"current_country: {current!r} must be an uppercase two-letter code such as BR")
-    else:
-        problems += _unknown_code("current_country", current, countries)
+    problems += _code("current_country", answers.get("current_country"), countries)
+    if answers.get("reference_country") is not None:
+        problems += _code("reference_country", answers["reference_country"], countries)
     return problems
 
 
@@ -153,6 +158,9 @@ def validate_answers(answers, countries=None):
         v = answers.get(name)
         if v is not None and not _is_number(v):
             problems.append(f"{name}: must be a number or null")
+    rent = answers.get("rent_now_usd")
+    if rent is not None and (not _is_number(rent) or rent < 0):
+        problems.append("rent_now_usd: must be a number of USD, 0 or more, or null")
     return problems + _importance(answers) + _preferences(answers) + _custom(answers)
 
 

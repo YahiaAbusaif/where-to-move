@@ -1,8 +1,9 @@
 """Hard filters: "must have" knockouts, the residence route gate, automatic exclusions."""
 
-from .constants import FLOOR_COUNT, FLOOR_LIMITS, LOWEST_THIRD
+from .constants import CATEGORY_FACTS, FLOOR_COUNT, FLOOR_LIMITS, LOWEST_THIRD
 from .data import fact, has_fact
 from .geo import flight_hours
+from .home import homicide_fail
 from .languages import language_score
 from .scoring import (
     JUSTICE_FACTS,
@@ -109,19 +110,26 @@ def _justice_musts(answers):
     return chosen_justice(answers) if _prefs(answers).get("justice") else ["corruption"]
 
 
-def _rule_of_law(code, country, answers, ctx):
-    reasons = []
+def _justice_failures(country, answers):
+    """(fact, value) for every index of the checked parts that sit in the lowest third."""
+    failures = []
     for part in _justice_musts(answers):
-        values = {key: fact(country, key) for key in JUSTICE_FACTS[part] if fact(country, key) is not None}
-        if values and all(value <= LOWEST_THIRD[key] for key, value in values.items()):
-            reasons += [f"{JUSTICE_LABELS[key]} {value:g} is {LOWEST_THIRD[key]:g} or lower"
-                        for key, value in values.items()]
+        values = [(key, fact(country, key)) for key in JUSTICE_FACTS[part] if fact(country, key) is not None]
+        if values and all(value <= LOWEST_THIRD[key] for key, value in values):
+            failures += values
+    return failures
+
+
+def _rule_of_law(code, country, answers, ctx):
+    reasons = [f"{JUSTICE_LABELS[key]} {value:g} is {LOWEST_THIRD[key]:g} or lower"
+               for key, value in _justice_failures(country, answers)]
     return ", ".join(reasons) or None
 
 
 def _safety(code, country, answers, ctx):
-    if _need(country, "homicide_rate") and fact(country, "homicide_rate") >= 8:
-        return f"homicide rate {fact(country, 'homicide_rate')} per 100,000 is 8 or more"
+    reason = homicide_fail(country, answers, ctx)
+    if reason:
+        return reason
     if _need(country, "conflict_risk") and fact(country, "conflict_risk") == "active_war":
         return "active war"
     return None
@@ -183,10 +191,13 @@ def _language(code, country, answers, ctx):
     return None
 
 
-def _services(code, country, answers, ctx):
+def _low_services(country, answers):
     chosen = _prefs(answers).get("services") or []
-    low = [f"{s} {fact(country, SERVICE_FACTS[s]):g} is below 4" for s in chosen
-           if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < 4]
+    return [s for s in chosen if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < 4]
+
+
+def _services(code, country, answers, ctx):
+    low = [f"{s} {fact(country, SERVICE_FACTS[s]):g} is below 4" for s in _low_services(country, answers)]
     return ", ".join(low) or None
 
 
@@ -247,6 +258,17 @@ def must_fail(key, code, country, answers, ctx):
     if key in FREE_MOVEMENT_PASSES and may_live_in(ctx.free_movement, passports, code):
         return None
     return MUST_CHECKS[key](code, country, answers, ctx)
+
+
+def reason_facts(key, country, answers, ctx):
+    """The facts behind a failed "must have", whose date goes with the removal."""
+    if key == "rule_of_law":
+        return tuple(name for name, _value in _justice_failures(country, answers))
+    if key == "safety":
+        return ("homicide_rate",) if homicide_fail(country, answers, ctx) else ("conflict_risk",)
+    if key == "services":
+        return tuple(SERVICE_FACTS[s] for s in _low_services(country, answers))
+    return CATEGORY_FACTS[key]
 
 
 def must_unknown(key, code, country, answers, ctx):
@@ -348,28 +370,35 @@ def route_no_pr(code, country, answers, agreements=()):
     return not any(route.get("leads_to_pr") and result in ("yes", "near") for route, result in fits)
 
 
+def _below_floor(country):
+    return [key for key, limit in FLOOR_LIMITS.items()
+            if fact(country, key) is not None and fact(country, key) < limit]
+
+
 def quality_floor(country):
     """Reason text when enough basics are below the limit, else None. A missing number never counts."""
-    low = []
-    for key, limit in FLOOR_LIMITS.items():
-        value = fact(country, key)
-        if value is not None and value < limit:
-            low.append(f"{FLOOR_LABELS[key]} {value:g} (limit {limit:g})")
+    low = [f"{FLOOR_LABELS[key]} {fact(country, key):g} (limit {FLOOR_LIMITS[key]:g})"
+           for key in _below_floor(country)]
     return "lowest fifth of the world on " + ", ".join(low) if len(low) >= FLOOR_COUNT else None
 
 
+def _exclusion(country):
+    """(reason, facts behind it) when the country is proposed for exclusion, else None."""
+    if fact(country, "conflict_risk") == "active_war":
+        return "active war", ("conflict_risk",)
+    if fact(country, "sanctions_daily_life"):
+        return "sanctions that affect daily life", ("sanctions_daily_life",)
+    if fact(country, "collapsed_services"):
+        return "state services have collapsed", ("collapsed_services",)
+    floor = quality_floor(country)
+    return (floor, tuple(_below_floor(country))) if floor else None
+
+
 def proposed_exclusions(countries):
-    out = []
-    for code in sorted(countries):
-        c = countries[code]
-        if fact(c, "conflict_risk") == "active_war":
-            out.append((code, "active war"))
-        elif fact(c, "sanctions_daily_life"):
-            out.append((code, "sanctions that affect daily life"))
-        elif fact(c, "collapsed_services"):
-            out.append((code, "state services have collapsed"))
-        else:
-            floor = quality_floor(c)
-            if floor:
-                out.append((code, floor))
-    return out
+    found = ((code, _exclusion(countries[code])) for code in sorted(countries))
+    return [(code, exclusion[0]) for code, exclusion in found if exclusion]
+
+
+def exclusion_facts(country):
+    exclusion = _exclusion(country)
+    return exclusion[1] if exclusion else ()

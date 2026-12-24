@@ -205,6 +205,23 @@ class RealDataTest(unittest.TestCase):
                                       if f.startswith("missing:") and f.split(":")[1] in researched_cats],
                                      (name, row.code))
 
+    def test_order_does_not_depend_on_the_reference(self):
+        ctx = self.context()
+        base = data.load_json(PERSONA_DIR / "remote_dev.json")
+        base["importance"]["safety"] = "must"
+        base["preferences"]["safety_limit"] = "same"
+        base["why_move"] = ["climate", "cost", "services", "rule_of_law"]
+        weights = propose_weights(base)[0]
+        totals = {}
+        for reference in ("EG", "CH"):
+            answers = dict(base, reference_country=reference)
+            self.assertEqual(validate_answers(answers, self.countries), [])
+            totals[reference] = [(r.code, r.total) for r in rank(answers, weights, ctx).ranked]
+        both = dict(totals["EG"]).keys() & dict(totals["CH"]).keys()
+        self.assertTrue(both)
+        self.assertEqual([t for t in totals["EG"] if t[0] in both],
+                         [t for t in totals["CH"] if t[0] in both])
+
     def test_old_answers_keep_their_must_removals(self):
         """Without the new preferences the three filters remove what they removed before."""
 
@@ -227,6 +244,9 @@ class RealDataTest(unittest.TestCase):
                 answers = data.load_json(PERSONA_DIR / f"{name}.json")
                 self.assertNotIn("justice", answers["preferences"])
                 self.assertNotIn("health_costs", answers["preferences"])
+                self.assertNotIn("safety_limit", answers["preferences"])
+                self.assertNotIn("reference_country", answers)
+                self.assertNotIn("rent_now_usd", answers)
                 answers["importance"].update({k: "must" for k in keys})
                 self.assertEqual(validate_answers(answers, self.countries), [])
                 for key in keys:

@@ -26,7 +26,7 @@ The person may change any number; keep the total at 100. One category may get mo
 | `economy` | currency change against the US dollar over 5 years c, inflation i | 2 x the worse of: currency (c from -5 up 5, from -15 4, from -30 3, from -50 1, else 0) and inflation (under 5 5, under 10 4, under 20 3, else 0) | score 0 (currency collapse or inflation of 20% or more) |
 | `jobs` | openness of the local market to foreigners o (0 to 2), unemployment u | 3o + (u under 5 4, under 8 3, under 12 2, under 20 1, else 0) | o = 0 (market closed to foreigners) |
 | `rule_of_law` | corruption index (CPI), World Bank rule of law score, equality before the law index, freedom to speak score; their `justice` choice | mean of the chosen parts, all three when none is chosen (see Justice) | a checked part is in the lowest third (see Justice) |
-| `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (2 at 71.6 or more, 1 at 57.9 or more; bands in `STABILITY_BANDS`) | h of 8 or more, or active war |
+| `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (2 at 71.6 or more, 1 at 57.9 or more; bands in `STABILITY_BANDS`) | homicides over their limit (see Home country), or active war |
 | `culture` | the country's cultural regions (main one first), their chosen cultures | main region chosen 10, another listed region chosen 6, else 0 | score 0 |
 | `religion` | religion shares, places of worship by faith, restrictions, whether the majority faith's ordinary worship is limited | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 (no cap for the own majority, see Own majority faith) | majority wanted and share under 0.5; or practise freely and no place of worship; or high restrictions when practising freely and not the own majority, or when the own majority's worship is limited |
 | `language` | the country's languages and shares, their languages, their choice | speak, close, learn any: the language score below. A named language or family: 10 when it is official or spoken by half, 6 when it is in the same branch, else 0 | speak: under 8; close: under 6; learn any: never; named: under 10 |
@@ -36,6 +36,24 @@ The person may change any number; keep the total at 100. One category may get mo
 | `ownership` | foreigners may buy property; business without a local partner | property free 10, restricted 5, no 0; business yes 10, no 0; mean of the chosen rights | a chosen right scores 0 |
 
 Political stability is the World Bank WGI score on its 0 to 100 scale (the WGI percentile ranks were retired in 2025).
+
+## Home country
+
+The home country is `reference_country`, or `current_country` without it. It changes no score and no total.
+
+`safety_limit` sets when the safety "must have" fails on homicides per 100,000, h, against the home rate r. Without a home rate every choice acts as `fixed`.
+
+| `safety_limit` | Fails when |
+| :--- | :--- |
+| `safer` | h is r or more |
+| `same` | h is above the higher of 1.25 r and r + 0.5 |
+| `less_ok` | h is above the higher of 2 r and r + 1 |
+| `fixed` (default) | h is 8 or more |
+
+Two flags compare a country with the home country under the same answers. Verified scores count. A number missing on either side writes no flag, and the home country is never flagged against itself.
+
+- `not-above-home`: `rule_of_law`, `safety` and `services` all score no higher than at home.
+- `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services` and `rule_of_law` when that category scores no higher.
 
 ## Own majority faith
 

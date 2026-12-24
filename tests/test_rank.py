@@ -223,6 +223,58 @@ class RankTest(unittest.TestCase):
         self.assertIn("(estimate, unverified)", reasons["CC"])
 
 
+class InfoDateTest(unittest.TestCase):
+    """The date of a removal comes from the facts behind its reason."""
+
+    def removal_date(self, values, must=None, **overrides):
+        ctx = context()
+        xx = copy.deepcopy(ctx.countries["BB"])
+        dates = {"homicide_rate": "2020-01", "cpi": "2020-02", "healthcare_index": "2020-03"}
+        for key, (value, date) in values.items():
+            xx["facts"][key] = {"value": value, "date": date, "source": "t", "tier": "A"}
+        for key, date in dates.items():
+            if key not in values:
+                xx["facts"][key]["date"] = date
+        ctx.countries["XX"] = xx
+        importance = {k: "nice" for k in CATEGORY_KEYS}
+        if must:
+            importance[must] = "must"
+        a = answers(nationalities=["ZZ"], current_country="AA", importance=importance, **overrides)
+        result = rank(a, {"cost": 100}, ctx)
+        return next(r.info_date for r in result.removed if r.code == "XX")
+
+    def test_quality_floor_takes_the_floor_facts(self):
+        values = {"political_stability_pct": (10, "2025-05"), "wgi_rule_of_law": (10, "2025-06"),
+                  "healthcare_index": (1, "2025-07")}
+        self.assertEqual(self.removal_date(values), "2025-05")
+
+    def test_floor_skips_a_basic_that_is_not_low(self):
+        values = {"political_stability_pct": (90, "2025-05"), "wgi_rule_of_law": (10, "2025-06"),
+                  "healthcare_index": (1, "2025-07"), "utilities_index": (1, "2025-08")}
+        self.assertEqual(self.removal_date(values), "2025-06")
+
+    def test_other_exclusions_take_their_fact(self):
+        self.assertEqual(self.removal_date({"conflict_risk": ("active_war", "2025-01")}), "2025-01")
+        self.assertEqual(self.removal_date({"sanctions_daily_life": (True, "2025-02")}), "2025-02")
+        self.assertEqual(self.removal_date({"collapsed_services": (True, "2025-03")}), "2025-03")
+
+    def test_justice_takes_the_facts_of_the_failed_part(self):
+        values = {"voice_score": (1, "2025-04"), "equal_law_index": (0.1, "2025-09"),
+                  "wgi_rule_of_law": (45, "2025-10")}
+        self.assertEqual(self.removal_date(values, "rule_of_law", justice=["speech"]), "2025-04")
+        self.assertEqual(self.removal_date(values, "rule_of_law", justice=["same_law"]), "2025-10")
+
+    def test_safety_war_takes_the_conflict_date(self):
+        values = {"conflict_risk": ("active_war", "2025-01")}
+        date = self.removal_date(values, "safety", auto_exclusions_kept=["XX"])
+        self.assertEqual(date, "2025-01")
+
+    def test_services_take_the_low_service_date(self):
+        values = {"schools_index": (1, "2025-11"), "healthcare_index": (9, "2025-07")}
+        date = self.removal_date(values, "services", services=["healthcare", "schools"])
+        self.assertEqual(date, "2025-11")
+
+
 class OutputTest(unittest.TestCase):
     def test_all_removed_still_writes_ranking(self):
         # CC costs 2600 and EE 3500: a 2000 budget removes both by the cost must

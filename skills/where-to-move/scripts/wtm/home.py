@@ -1,0 +1,80 @@
+"""Compare a country with the person's home country: the safety limit and two flags."""
+
+from .data import fact
+from .scoring import score_category
+
+FIXED_LIMIT = 8
+# For each safety_limit, the homicide rate a country may reach when the home rate is r.
+LIMITS = {
+    "same": lambda r: max(r * 1.25, r + 0.5),
+    "less_ok": lambda r: max(r * 2, r + 1),
+}
+BASICS = ("rule_of_law", "safety", "services")
+# Every category a flag can compare. why_move reasons other than cost are category names.
+COMPARED = BASICS + ("climate",)
+
+
+def reference_code(answers):
+    return answers.get("reference_country") or answers.get("current_country")
+
+
+def reference(answers, ctx):
+    return ctx.countries.get(reference_code(answers))
+
+
+def homicide_fail(country, answers, ctx):
+    """Reason text when the homicide rate is over the person's limit, else None."""
+    rate = fact(country, "homicide_rate")
+    if rate is None:
+        return None
+    mode = answers.get("preferences", {}).get("safety_limit", "fixed")
+    home = reference(answers, ctx)
+    base = None if home is None else fact(home, "homicide_rate")
+    if mode == "fixed" or base is None:
+        return f"homicide rate {rate} per 100,000 is {FIXED_LIMIT} or more" if rate >= FIXED_LIMIT else None
+    failed = rate >= base if mode == "safer" else rate > round(LIMITS[mode](base), 6)
+    if not failed:
+        return None
+    lives_there = reference_code(answers) == answers.get("current_country")
+    where = "where you live" if lives_there else home["name"]
+    return f"{rate:g} homicides per 100,000, {where} has {base:g}"
+
+
+def _score(key, code, country, scores, answers, ctx):
+    value = scores[key] if key in scores else score_category(key, code, country, answers, ctx)
+    return None if value is None else round(float(value), 2)
+
+
+def reference_scores(answers, ctx, verified=None):
+    """The home country's own scores under the same answers, empty when it is not in the data."""
+    home = reference(answers, ctx)
+    if home is None:
+        return {}
+    code = reference_code(answers)
+    own = (verified or {}).get(code, {})
+    return {key: _score(key, code, home, own, answers, ctx) for key in COMPARED}
+
+
+def home_flags(code, country, scores, answers, ctx, base=None):
+    """Flags for a country that is no step up from home. `scores` holds its verified scores; `base` is
+    reference_scores, passed in so a ranking computes it once. A missing number writes no flag."""
+    home = reference(answers, ctx)
+    if home is None or code == reference_code(answers):
+        return []
+    if base is None:
+        base = reference_scores(answers, ctx)
+
+    def no_higher(key):
+        value = _score(key, code, country, scores, answers, ctx)
+        return value is not None and base.get(key) is not None and value <= base[key]
+
+    flags = ["not-above-home"] if all(no_higher(key) for key in BASICS) else []
+    for reason in answers.get("why_move", []):
+        if reason == "cost":
+            here, there = fact(home, "cost_single_usd"), fact(country, "cost_single_usd")
+            no_gain = here is not None and there is not None and there >= here
+        else:
+            no_gain = no_higher(reason)
+        if no_gain:
+            flags.append(f"no-gain:{reason}")
+    return flags

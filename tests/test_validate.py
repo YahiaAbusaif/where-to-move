@@ -29,6 +29,19 @@ class ValidateAnswersTest(unittest.TestCase):
         self.assertTrue(any("preferences.health_costs" in p for p in problems))
         self.assertTrue(validate_answers(full(justice="speech")))
 
+    def test_reference_country_safety_limit_and_rent(self):
+        known = {"AA", "BB"}
+        base = {"nationalities": ["AA"]}
+        for good in (dict(reference_country="BB", safety_limit="safer", rent_now_usd=0),
+                     dict(reference_country=None, safety_limit="less_ok", rent_now_usd=None),
+                     dict(safety_limit="same", rent_now_usd=550.5), dict(safety_limit="fixed")):
+            self.assertEqual(validate_answers(full(**base, **good), known), [], good)
+        for name, value in (("reference_country", "ZZ"), ("reference_country", "bb"), ("reference_country", ""),
+                            ("safety_limit", "safe"), ("rent_now_usd", -1), ("rent_now_usd", "300")):
+            problems = validate_answers(full(**base, **{name: value}), known)
+            self.assertEqual(len(problems), 1, (name, value))
+            self.assertIn(name, problems[0])
+
     def test_lowercase_country_codes_are_problems(self):
         problems = validate_answers(full(nationalities=["br"], current_country="br"))
         self.assertTrue(any("nationalities" in p for p in problems))

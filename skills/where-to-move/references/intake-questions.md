@@ -9,6 +9,9 @@ Ask in this order. Each choice question lists its options in the `Options:` line
 3. What do you work as? → `job`, plain text.
 4. Which languages do you speak well enough to live and work in? List all. → `languages`, codes from `data/languages.json` (for example `pt`, `en`). A language missing from that file still goes in; it simply scores 0 for closeness.
 
+Only when they live outside their passport country (`current_country` is not in `nationalities`), ask once: Which country should the others be compared with? → `reference_country`, ISO code. Leave the key out otherwise: it is then `current_country`.
+  Options: Where I live now · My passport country
+
 ## Screen 2: work and age
 
 - Where does your income come from? → `income_source`
@@ -54,6 +57,9 @@ Ask in this order. Each choice question lists its options in the `Options:` line
 - Only after "Over 5,000": What is your monthly net income, more exactly? → `monthly_income_usd`, `income_band_max`
   Options: 5,000 to 8,000 · 8,000 to 15,000 · 15,000 to 45,000 · Over 45,000
   Values: 5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / 1000000.
+- What do you pay for rent now? (USD a month, "other" for the exact number) → `rent_now_usd`
+  Options: Under 300 · 300 to 800 · Over 800 · I pay no rent
+  Values: 200, 550, 1200, null.
 - Why do you want to move? (multiple) → `why_move`
   Options: Better climate · Cheaper living · Better infrastructure and services (power, water, internet) · Rule of law without corruption
   Values: `climate`, `cost`, `services`, `rule_of_law`. Other reasons are noted in `STATUS.md`, not here.
@@ -83,7 +89,7 @@ If every category comes back "Doesn't matter", say there is nothing to rank by a
 
 ## Screens 9 and 10: preferences
 
-Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (a stay of over 5 years only adds weight), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`), `safety`.
+Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (a stay of over 5 years only adds weight), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`).
 
 - `entry`: Most visa hassle you accept? → `entry_max`
   Options: Visa-free only · Up to visa on arrival or e-visa · Up to an easy visa
@@ -99,6 +105,9 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
 - `rule_of_law`: What matters most here? (multiple) → `justice`
   Options: Low corruption · The same law for everyone, rich or poor · Freedom to speak
   Values: `corruption`, `same_law`, `speech`. All three count in the score when none is chosen; a "must have" then checks corruption only.
+- `safety`, when it is "must have": Compared with where you live now? → `safety_limit` (name the `reference_country` instead when they chose another one)
+  Options: Safer than now · About the same or safer · A little less safe is fine · A fixed limit
+  Values: `safer`, `same`, `less_ok`, `fixed`. The limit is on homicides per 100,000; "fixed" is 8. Active war always removes a country.
 - `culture`: Which cultures suit you? (multiple) → `cultures`
   Options: Western · Middle Eastern or Arab · East Asian · Latin American
   Values: `western`, `middle_eastern_arab`, `east_asian`, `latin_american`. Map "other" to the closest of `eastern_european`, `southeast_asian`, `south_asian`, `african`, `caucasus_central_asian`, `oceanian`.
@@ -150,7 +159,7 @@ Ask: "Any countries you want removed without scoring?" (free text, optional) →
   "income_source": "remote_job",
   "monthly_income_usd": 3000, "income_band_max": 5000,
   "savings_usd": 10000, "savings_band_max": 50000,
-  "budget_usd": 2000,
+  "budget_usd": 2000, "rent_now_usd": 550,
   "need_local_job": "no", "career_change": "maybe",
   "age_band": "30_44",
   "family": "single",

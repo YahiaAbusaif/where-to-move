@@ -70,6 +70,16 @@ class DocsTest(unittest.TestCase):
         for key in ("`justice`", "`health_costs`", "`corruption`", "`same_law`", "`speech`"):
             self.assertIn(key, text)
 
+    def test_intake_asks_about_the_home_country_and_rent(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("Options: Safer than now · About the same or safer · A little less safe is fine · "
+                      "A fixed limit\n", text)
+        self.assertIn("Options: Under 300 · 300 to 800 · Over 800 · I pay no rent\n", text)
+        self.assertIn("Values: 200, 550, 1200, null.", text)
+        for key in ("`reference_country`", "`safety_limit`", "`rent_now_usd`", "`safer`", "`same`",
+                    "`less_ok`", "`fixed`"):
+            self.assertIn(key, text)
+
     def test_skill_says_not_legal_advice(self):
         self.assertIn("not legal", SKILL.read_text(encoding="utf-8").lower())
 
@@ -101,7 +111,8 @@ class DocsTest(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             for flag in ("free-movement", "family-route", "near-threshold:<route>", "unknown-minimum:<route>",
                          "unknown-route", "route-no-pr", "over-budget", "religious-restrictions",
-                         "partial:rule_of_law", "sources-disagree:rule_of_law"):
+                         "partial:rule_of_law", "sources-disagree:rule_of_law",
+                         "not-above-home", "no-gain:<reason>"):
                 self.assertIn(f"`{flag}`", text, f"{flag} in {path.name}")
             self.assertIn("free-movement.json", text, path.name)
 

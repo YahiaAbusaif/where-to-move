@@ -22,6 +22,7 @@ PREF_KEYS = {
     "ownership",
     "justice",
     "health_costs",
+    "safety_limit",
 }
 
 BASE_ANSWERS = {

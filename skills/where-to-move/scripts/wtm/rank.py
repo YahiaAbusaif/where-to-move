@@ -5,10 +5,13 @@ import json
 
 from .constants import CATEGORY_FACTS, CATEGORY_KEYS
 from .data import fact, fact_date, months_between, old_facts, write_text
+from .home import home_flags, reference_scores
 from .knockouts import (
+    exclusion_facts,
     must_fail,
     must_unknown,
     proposed_exclusions,
+    reason_facts,
     residence_gate,
     restricted_majority,
     route_no_pr,
@@ -64,20 +67,15 @@ def facts_used(key, answers):
     return CATEGORY_FACTS[key]
 
 
-def _first_date(country, keys, fallback):
-    for key in keys:
-        for f in CATEGORY_FACTS.get(key, ()):
-            d = fact_date(country, f)
-            if d:
-                return d
-    return fallback
+def _first_date(country, facts, fallback):
+    return next((d for d in (fact_date(country, f) for f in facts) if d), fallback)
 
 
 def _is_stale(date, today):
     return bool(date) and months_between(date, today) > 18
 
 
-def _score_row(code, country, answers, weights, ctx, verified, custom, customs, flags):
+def _score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags):
     scores = {}
     for key in list(CATEGORY_KEYS) + [f"custom:{c['key']}" for c in customs]:
         if not weights.get(key):
@@ -106,6 +104,7 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     zone = fact(country, "short_stay_zone")
     if answers.get("stay") == "short_visits" and zone:
         flags.append(f"shared-90-180:{zone}")
+    flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
     total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
     return Row(code, country["name"], total, scores, flags)
 
@@ -121,6 +120,7 @@ def rank(answers, weights, ctx, verified=None, custom=None):
     kept = set(answers.get("auto_exclusions_kept", []))
     kept_by_you = set(answers.get("kept_countries", []))
     auto = dict(proposed_exclusions(ctx.countries))
+    base = reference_scores(answers, ctx, verified)
     counts = {}
     ranked, removed, no_data = [], [], []
 
@@ -139,10 +139,11 @@ def rank(answers, weights, ctx, verified=None, custom=None):
             no_data.append(code)
             continue
         if code in kept_by_you:
-            ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, ["kept-by-you"]))
+            ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base, ["kept-by-you"]))
             continue
         if code in auto and code not in kept:
-            remove(code, country, f"automatic exclusion: {auto[code]}", _first_date(country, ["safety"], run_date))
+            date = _first_date(country, exclusion_facts(country), run_date)
+            remove(code, country, f"automatic exclusion: {auto[code]}", date)
             continue
         if entry_for(code, answers, ctx) == "no_admission":
             counts["entry_no_admission"] = counts.get("entry_no_admission", 0) + 1
@@ -182,9 +183,10 @@ def rank(answers, weights, ctx, verified=None, custom=None):
                     reasons.append(f"{c.get('label', c['key'])} below 4 (estimate, unverified)")
                     counts[ckey] = counts.get(ckey, 0) + 1
         if reasons:
-            remove(code, country, "; ".join(reasons), _first_date(country, failed, run_date))
+            facts = [f for key in failed for f in reason_facts(key, country, answers, ctx)]
+            remove(code, country, "; ".join(reasons), _first_date(country, facts, run_date))
             continue
-        ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, flags))
+        ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags))
 
     ranked.sort(key=lambda r: (-r.total, r.name))
     return RankResult(run_date, ranked, removed, counts, no_data)
