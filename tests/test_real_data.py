@@ -266,7 +266,8 @@ class RealDataTest(unittest.TestCase):
         base = data.load_json(PERSONA_DIR / "remote_dev.json")
         base["importance"]["safety"] = "must"
         base["preferences"]["safety_limit"] = "same"
-        base["why_move"] = ["climate", "cost", "services", "rule_of_law"]
+        # Reasons that never put a country out. The others do, and which ones depends on the home country.
+        base["why_move"] = ["climate", "cost"]
         weights = propose_weights(base)[0]
         totals = {}
         for reference in ("EG", "CH"):

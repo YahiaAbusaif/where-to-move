@@ -15,8 +15,9 @@ from .knockouts import (
     must_fail,
     part_fail,
     part_unknown,
+    route_no_pr,
 )
-from .rank import rank
+from .rank import NO_PR_REASON, rank
 from .scoring import JUSTICE_FACTS, household_multiplier, score_category
 
 NEAREST = 5
@@ -261,6 +262,20 @@ def _before_conditions(result):
     return [f"{n} {words}" for n, words in counts if n]
 
 
+def _gap(survivors, result, answers, ctx):
+    """Why countries that meet every condition are not ranked, for the reasons the ranking adds itself."""
+    reasons = [r.reason for r in result.removed if r.code in set(survivors)]
+    worse = sum(1 for reason in reasons if reason.startswith("no better than "))
+    no_pr = reasons.count(f"residence: {NO_PR_REASON}")
+    found = []
+    if worse:
+        name = reference(answers, ctx)["name"]
+        found.append(f"{worse} no better than {name} on most of what you are leaving for")
+    if no_pr:
+        found.append(f"{no_pr} whose way in leads to no permanent residence")
+    return found
+
+
 def _left_out(survivors, result, answers, ctx):
     """The countries that meet every condition and are not ranked, with the ranking's reason."""
     reasons = {r.code: r.reason for r in result.removed}
@@ -315,6 +330,10 @@ def rarity(answers, ctx, verified=None, custom=None):
     listed = [row.code for row in ranking.ranked]
     short = _has_must(answers) and len(listed) < SHORT_LIST
     listable = {row.code for row in rank(_without_musts(answers), {}, ctx).ranked} if conflict else set()
+    kept_by_you = set(answers.get("kept_countries", []))
+    if answers.get("importance", {}).get("residence") == "must":
+        listable = {c for c in listable
+                    if c in kept_by_you or not route_no_pr(c, ctx.countries[c], answers, ctx.free_movement)}
     nearest_total, nearest = _nearest(masks, codes, listable, answers, ctx)
     kept = set(answers.get("kept_countries", []))
     return {
@@ -324,6 +343,7 @@ def rarity(answers, ctx, verified=None, custom=None):
         "conflict": conflict,
         "restored": restored,
         "before": _before_conditions(ranking),
+        "gap": _gap(survivors, ranking, answers, ctx),
         "nearest": nearest,
         "nearest_total": nearest_total,
         "left_out": _left_out(survivors, ranking, answers, ctx) if short else [],
@@ -351,6 +371,8 @@ def _livable_lines(result):
     lines = [text, ""]
     if result["before"]:
         lines += [f"Left out before your conditions count: {', '.join(result['before'])}.", ""]
+    if result["gap"]:
+        lines += [f"Also left out, though they meet every condition: {', '.join(result['gap'])}.", ""]
     return lines
 
 

@@ -87,6 +87,13 @@ class CliTest(unittest.TestCase):
         self.assertEqual(p.returncode, 0)
         self.assertIn("CC", p.stdout)
 
+    def test_cli_exclusions_counts_each_reason_first(self):
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}))
+        p = self.run_cli("exclusions", str(self.ws))
+        lines = p.stdout.splitlines()
+        self.assertEqual(lines[0], "Automatic exclusions: 1 (active war 1)")
+        self.assertIn("CC", lines[1])
+
     def test_cli_exclusions_leaves_out_the_current_country(self):
         self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, current_country="CC"))
         p = self.run_cli("exclusions", str(self.ws))

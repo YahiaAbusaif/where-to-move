@@ -10,6 +10,9 @@ from .scoring import SERVICE_FACTS
 QUICK = ("nationalities", "current_country", "languages", "monthly_income_usd", "savings_usd", "family", "why_move")
 # The service a reason for moving asks about.
 REASON_SERVICES = {"health": "healthcare", "schools": "schools", "services": "utilities"}
+# The category each reason for moving is about.
+REASON_CATEGORIES = {"safety": "safety", "cost": "cost", "climate": "climate", "rule_of_law": "rule_of_law",
+                     "jobs": "jobs", "health": "services", "schools": "services", "services": "services"}
 # Groups whose keys are given or assumed one by one.
 NESTED = ("importance", "preferences")
 
@@ -76,16 +79,23 @@ def build_answers(name, given, personas):
         if not isinstance(own, dict):
             continue  # validate_answers reports it
         for key, value in profile[group].items():
+            note = ""
             if key == "services" and group == "preferences":
                 value = _with_reasons(value, answers.get("why_move"))
+            if group == "importance" and key in _reason_categories(answers.get("why_move")):
+                value, note = "very", " (because you named it as a reason)"
             if group == "importance" and key == "climate" and not _named_climate(answers):
-                value = "none"
-            assume(own, key, value, f"{group}.{key}")
+                value, note = "none", ""
+            assume(own, key, value, f"{group}.{key}", note)
 
     importance = answers["importance"] if isinstance(answers["importance"], dict) else {}
     not_counted = [k for k in CATEGORY_KEYS if importance.get(k) == "none"]
     answers.update(persona=name, assumed=assumed)
     return answers, lines, not_counted
+
+
+def _reason_categories(reasons):
+    return {REASON_CATEGORIES[r] for r in reasons if r in REASON_CATEGORIES} if isinstance(reasons, list) else set()
 
 
 def _with_reasons(services, reasons):

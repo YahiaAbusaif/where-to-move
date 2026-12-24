@@ -155,6 +155,33 @@ class PersonaTest(unittest.TestCase):
             answers, _, _ = self.build("family", given)
             self.assertNotIn("budget_usd", answers, income)
 
+    def test_a_named_reason_is_at_least_very_important(self):
+        answers, lines, _ = self.build("early_career", quick("early_career", why_move=["safety", "health"]))
+        self.assertEqual(answers["importance"]["safety"], "very")
+        self.assertEqual(answers["importance"]["services"], "very")
+        self.assertEqual(answers["assumed"]["importance.safety"], "very")
+        self.assertIn("importance.safety: very (because you named it as a reason)", lines)
+        later, _, _ = self.build("early_career", dict(answers, why_move=[]))
+        self.assertEqual(later["importance"]["safety"], "nice")
+
+    def test_every_reason_reaches_its_category(self):
+        why = ["cost", "rule_of_law", "jobs", "schools"]
+        answers, _, not_counted = self.build("retired", quick("retired", why_move=why))
+        for key in ("cost", "rule_of_law", "jobs", "services"):
+            self.assertEqual(answers["importance"][key], "very", key)
+        self.assertNotIn("jobs", not_counted)
+
+    def test_climate_needs_a_named_climate(self):
+        answers, _, _ = self.build("early_career", quick("early_career", why_move=["climate"]))
+        self.assertEqual(answers["importance"]["climate"], "none")
+        answers, _, _ = self.build("early_career", quick("early_career", why_move=["climate"],
+                                                         preferences={"climate": ["mild"]}))
+        self.assertEqual(answers["importance"]["climate"], "very")
+
+    def test_what_the_person_set_wins_over_the_reason(self):
+        given = quick("family", why_move=["safety"], importance={"safety": "nice"})
+        self.assertEqual(self.build("family", given)[0]["importance"]["safety"], "nice")
+
     def test_income_of_zero_asks_for_the_budget(self):
         for name in NAMES:
             with self.subTest(name):

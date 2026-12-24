@@ -425,5 +425,34 @@ class LeftOutBeforeTest(unittest.TestCase):
         self.assertNotIn("Living cost within", rarity_md(rarity(a, made_up())))
 
 
+
+class GapToTheRankingTest(unittest.TestCase):
+    def ctx(self, leads):
+        ctx = made_up()
+        ctx.countries["CH"]["facts"]["residence_routes"] = {
+            "value": [{"type": "digital_nomad", "min_income_usd_month": 100, "leads_to_pr": leads}],
+            "date": "2026-02"}
+        return ctx
+
+    def test_a_way_in_without_residence_is_counted_among_the_reasons(self):
+        md = rarity_md(rarity(wanting("residence"), self.ctx(False)))
+        self.assertIn("Also left out, though they meet every condition: "
+                      "1 whose way in leads to no permanent residence.", md)
+
+    def test_no_better_than_home_is_counted_among_the_reasons(self):
+        ctx = made_up()
+        ctx.countries["HO"] = place("Homeland", 0.9, False, 1)
+        for code, score in (("HO", 6), ("CH", 2), ("NO", 9)):
+            ctx.countries[code]["facts"]["schools_index"] = {"value": score, "date": "2026-02"}
+        md = rarity_md(rarity(wanting(current_country="HO", why_move=["schools"]), ctx))
+        self.assertIn("1 no better than Homeland on most of what you are leaving for", md)
+
+    def test_the_closest_skip_a_way_in_without_residence(self):
+        codes = lambda leads: [n["code"] for n in rarity(
+            wanting("residence", "religion", religion_env="muslim_majority"), self.ctx(leads))["nearest"]]
+        self.assertIn("CH", codes(True))
+        self.assertNotIn("CH", codes(False))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -178,7 +178,7 @@ def _rows(code, answers, ctx):
     country = ctx.countries[code]
     home = reference(answers, ctx) or {}
     yield ("Living cost for the household a month (USD)", *_living_cost(country, home, answers))
-    yield ("Housing like yours a month (USD)", *_housing(code, country, answers, ctx))
+    yield ("Housing like yours a month (USD), average of long-standing tenants", *_housing(code, country, answers, ctx))
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
     yield from _years_rows(code, answers, country)

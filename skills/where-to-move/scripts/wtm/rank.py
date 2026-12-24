@@ -5,7 +5,7 @@ import json
 
 from .constants import CATEGORY_FACTS, CATEGORY_KEYS, CUSTOM_PASS
 from .data import fact, fact_date, months_between, old_facts, write_text
-from .home import home_flags, reference_scores
+from .home import REASON_FACTS, home_flags, no_better_than_home, reference_scores
 from .knockouts import (
     exclusion_facts,
     must_fail,
@@ -38,6 +38,7 @@ NO_COUNTRY = "No country passed all the filters."
 ROUTE_FIRST = 'The route check comes first, so countries counted under route_gate may also fail a "must have".'
 TOP = 10
 WITHIN_SHOWN = 5
+LOWEST_SHOWN = 3
 # For a way in that leads to no permanent residence: the most "residence" can score, and the part of
 # "citizenship" that is left, because years on a stay that cannot last rarely count.
 NO_PR_RESIDENCE = 2
@@ -75,6 +76,8 @@ class RankResult:
     # The first ranked countries within the budget; None when the section does not apply.
     within_budget: list = None
     budget_usd: float = None
+    # When nothing is within the budget: the ranked countries with the lowest living cost.
+    lowest_cost: list = field(default_factory=list)
 
 
 def facts_used(key, answers):
@@ -150,9 +153,17 @@ def _within_budget(ranked, answers):
         return None
     if not any(row.cost is not None and row.cost > budget for row in ranked[:TOP]):
         return None
-    found = [{"rank": i, "code": row.code, "name": row.name, "total": row.total, "cost": row.cost}
-             for i, row in enumerate(ranked, 1) if row.cost is not None and row.cost <= budget]
+    found = [_budget_row(i, row) for i, row in enumerate(ranked, 1) if row.cost is not None and row.cost <= budget]
     return found[:WITHIN_SHOWN]
+
+
+def _budget_row(rank_number, row):
+    return {"rank": rank_number, "code": row.code, "name": row.name, "total": row.total, "cost": row.cost}
+
+
+def _lowest_cost(ranked):
+    priced = [(row.cost, i, row) for i, row in enumerate(ranked, 1) if row.cost is not None]
+    return [_budget_row(i, row) for _cost, i, row in sorted(priced, key=lambda p: p[:2])[:LOWEST_SHOWN]]
 
 
 def _score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags, no_pr):
@@ -275,6 +286,13 @@ def rank(answers, weights, ctx, verified=None, custom=None):
                     ckey = f"custom:{c['key']}"
                     reasons.append(f"{c.get('label', c['key'])} below {CUSTOM_PASS} (estimate, unverified)")
                     counts[ckey] = counts.get(ckey, 0) + 1
+        worse = None if reasons else no_better_than_home(
+            code, country, verified.get(code, {}), answers, ctx, base)
+        if worse:
+            counts["not_better_than_home"] = counts.get("not_better_than_home", 0) + 1
+            facts = [REASON_FACTS[r][0] for r in answers.get("why_move", []) if r in ("health", "schools")]
+            remove(code, country, worse, _first_date(country, facts, run_date))
+            continue
         if reasons:
             facts = [f for key in failed for f in reason_facts(key, country, answers, ctx)]
             if f"residence: {NO_PR_REASON}" in reasons:
@@ -285,7 +303,8 @@ def rank(answers, weights, ctx, verified=None, custom=None):
 
     ranked.sort(key=lambda r: (-r.total, r.name))
     within = _within_budget(ranked, answers)
-    return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"))
+    lowest = _lowest_cost(ranked) if within == [] else []
+    return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"), lowest)
 
 
 def _fmt(score):
@@ -297,11 +316,17 @@ def _within_lines(result):
         return []
     budget = f"{result.budget_usd:,.0f} USD a month"
     lines = ["## Within your budget", ""]
-    if not result.within_budget:
-        return lines + [f"No ranked country with a living cost on file is within your budget of {budget}.", ""]
-    lines += [f"The first ranked countries with a living cost for your household within {budget}.", "",
-              "| Rank | Country | Total | Living cost a month (USD) |", "| ---: | :--- | ---: | ---: |"]
-    lines += [f"| {w['rank']} | {w['name']} | {w['total']:g} | {w['cost']:,} |" for w in result.within_budget]
+    if result.within_budget:
+        lines += [f"The first ranked countries with a living cost for your household within {budget}.", ""]
+        rows = result.within_budget
+    else:
+        lines += [f"No ranked country with a living cost on file is within your budget of {budget}.", ""]
+        rows = result.lowest_cost
+        if not rows:
+            return lines
+        lines += ["The lowest living costs on file among the ranked countries:", ""]
+    lines += ["| Rank | Country | Total | Living cost a month (USD) |", "| ---: | :--- | ---: | ---: |"]
+    lines += [f"| {w['rank']} | {w['name']} | {w['total']:g} | {w['cost']:,} |" for w in rows]
     return lines + [""]
 
 

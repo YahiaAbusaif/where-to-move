@@ -11,6 +11,9 @@ LIMITS = {
     "less_ok": lambda r: max(r * 2, r + 1),
 }
 BASICS = ("rule_of_law", "safety", "services")
+# The reasons for leaving that can put a country out. Not cost, jobs or climate: from a poorer country
+# nearly everything costs more, and that is no reason to stay.
+LEAVING = ("health", "schools", "services", "safety", "rule_of_law")
 # Every category a flag can compare. why_move reasons without a fact below are category names.
 COMPARED = BASICS + ("climate",)
 # Reasons compared on one number, with True when a lower number is the gain.
@@ -60,6 +63,45 @@ def reference_scores(answers, ctx, verified=None):
     code = reference_code(answers)
     own = (verified or {}).get(code, {})
     return {key: _score(key, code, home, own, answers, ctx) for key in COMPARED}
+
+
+def _compared(reason, code, country, scores, answers, ctx, base):
+    """(label, the number there, the number at home) for one reason for leaving, None when one is missing."""
+    home = reference(answers, ctx)
+    if reason in REASON_FACTS:
+        there, here = (fact(c, REASON_FACTS[reason][0]) for c in (country, home))
+        # Healthcare coverage is stored 0 to 10 and read as 0 to 100.
+        factor = 10 if reason == "health" else 1
+        label = "healthcare" if reason == "health" else reason
+    else:
+        there, here = _score(reason, code, country, scores, answers, ctx), base.get(reason)
+        factor, label = 1, f"{reason.replace('_', ' ')} score"
+    if there is None or here is None:
+        return None
+    return label, round(there * factor, 2), round(here * factor, 2)
+
+
+def no_better_than_home(code, country, scores, answers, ctx, base):
+    """Reason text when the country is no better than home on more than half of what the person is leaving
+    for, else None. A reason without both numbers, or that home already has the full score for, does not
+    count."""
+    home = reference(answers, ctx)
+    if home is None or code == reference_code(answers):
+        return None
+    counted, worse = 0, []
+    for reason in dict.fromkeys(answers.get("why_move", [])):
+        if reason not in LEAVING or _home_is_full(reason, home, base):
+            continue
+        found = _compared(reason, code, country, scores, answers, ctx, base)
+        if found is None:
+            continue
+        counted += 1
+        label, there, here = found
+        if there <= here:
+            worse.append(f"{label} {there:g} against {here:g}")
+    if len(worse) * 2 <= counted:
+        return None
+    return f"no better than {home['name']} on most of what you are leaving for: {', '.join(worse)}"
 
 
 def _home_is_full(reason, home, base):

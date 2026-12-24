@@ -626,5 +626,24 @@ class NoBudgetTest(unittest.TestCase):
         self.assertEqual(by_code(result, "BB").cost, 1500)
 
 
+
+class NothingWithinBudgetTest(unittest.TestCase):
+    def test_names_the_three_lowest_with_rank_and_amount(self):
+        a, _w, ctx = build(budget_usd=100, auto_exclusions_kept=["CC"], blacklist=[])
+        a["importance"].update(cost="very", economy="nice")
+        weights, _ = propose_weights(a)
+        result = rank(a, weights, ctx)
+        self.assertEqual(result.within_budget, [])
+        lowest = sorted((r for r in result.ranked if r.cost is not None), key=lambda r: r.cost)[:3]
+        ranks = {r.code: i for i, r in enumerate(result.ranked, 1)}
+        with tempfile.TemporaryDirectory() as d:
+            write_outputs(result, pathlib.Path(d), ctx)
+            md = (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8")
+        section = md.split("## Within your budget", 1)[1].split("## Ranking", 1)[0]
+        self.assertIn("The lowest living costs on file among the ranked countries:", section)
+        rows = [line for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+        self.assertEqual(rows, [f"| {ranks[r.code]} | {r.name} | {r.total:g} | {r.cost:,} |" for r in lowest])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -196,5 +196,71 @@ class RankHomeTest(unittest.TestCase):
         spy.assert_called_once()
 
 
+
+class NoBetterThanHomeTest(unittest.TestCase):
+    """A country that is no better on more than half of the reasons for leaving is left out."""
+
+    WHY = ["schools", "health", "rule_of_law"]
+
+    def result(self, there, here=None, verified=None, **overrides):
+        ctx = context(AA=dict(basics(), name="Homeland") if here is None else here, BB=there)
+        overrides.setdefault("why_move", self.WHY)
+        a = answers(importance={k: "nice" for k in CATEGORY_KEYS}, stay="short_visits", **overrides)
+        return rank(a, {"cost": 100}, ctx, verified=verified)
+
+    def left_out(self, result):
+        return {r.code: r.reason for r in result.removed if r.code == "BB"}
+
+    def worse(self, **changes):
+        there = basics(law=90, health=4.6)
+        there["facts"]["schools_index"]["value"] = 2.4
+        for key, value in changes.items():
+            there["facts"][key]["value"] = value
+        return there
+
+    def test_two_of_three_leaves_it_out_with_the_numbers(self):
+        result = self.result(self.worse())
+        self.assertEqual(self.left_out(result)["BB"],
+                         "no better than Homeland on most of what you are leaving for: "
+                         "schools 2.4 against 6, healthcare 46 against 60")
+        self.assertEqual(result.knockout_counts["not_better_than_home"], 1)
+
+    def test_one_of_three_stays_with_the_flags(self):
+        result = self.result(self.worse(healthcare_index=9))
+        self.assertEqual(self.left_out(result), {})
+        self.assertIn("no-gain:schools", [r for r in result.ranked if r.code == "BB"][0].flags)
+
+    def test_one_of_two_stays_and_one_of_one_does_not(self):
+        there = self.worse()
+        self.assertEqual(self.left_out(self.result(there, why_move=["schools", "rule_of_law"])), {})
+        self.assertIn("BB", self.left_out(self.result(there, why_move=["schools"])))
+
+    def test_cost_jobs_and_climate_do_not_count(self):
+        self.assertEqual(self.left_out(self.result(basics(cost=9999), why_move=["cost", "jobs", "climate"])), {})
+
+    def test_a_full_score_at_home_does_not_count(self):
+        here = basics()
+        here["facts"]["schools_index"]["value"] = 10
+        self.assertEqual(self.left_out(self.result(basics(), here=here, why_move=["schools"])), {})
+
+    def test_a_missing_number_does_not_count(self):
+        there = self.worse()
+        del there["facts"]["schools_index"]
+        there["facts"]["healthcare_index"]["value"] = 9
+        self.assertEqual(self.left_out(self.result(there, why_move=["schools", "health"])), {})
+
+    def test_verified_scores_count(self):
+        verified = {"BB": {"safety": 1.0}}
+        self.assertEqual(self.left_out(self.result(basics(homicide=0.5), why_move=["safety"])), {})
+        self.assertIn("safety score 1 against", self.left_out(
+            self.result(basics(homicide=0.5), verified=verified, why_move=["safety"]))["BB"])
+
+    def test_kept_by_the_person(self):
+        self.assertEqual(self.left_out(self.result(self.worse(), kept_countries=["BB"])), {})
+
+    def test_no_home_in_the_data(self):
+        self.assertEqual(self.left_out(self.result(self.worse(), current_country="ZZ")), {})
+
+
 if __name__ == "__main__":
     unittest.main()

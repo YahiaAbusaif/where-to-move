@@ -126,10 +126,14 @@ class ComparisonTest(unittest.TestCase):
         md = compare.comparison_md(["BB"], a, two_countries(self.HOME, self.THERE))
         self.assertIn("Living cost for the household a month (USD)", md)
 
+    def test_housing_says_what_it_is(self):
+        self.assertIn("Housing like yours a month (USD), average of long-standing tenants",
+                      table_rows(self.block()))
+
     def test_rows_in_order(self):
         self.assertEqual(list(table_rows(self.block()))[2:], [
             "Living cost for the household a month (USD)",
-            "Housing like yours a month (USD)",
+            "Housing like yours a month (USD), average of long-standing tenants",
             "Homicides per 100,000",
             "Conflict",
             "Political stability, 0 to 100",
@@ -155,7 +159,7 @@ class ComparisonTest(unittest.TestCase):
         self.assertIn("## Thereland compared with Homeland", md)
         self.assertEqual(rows["Measure"], ("Thereland", "Home (Homeland)", "Against home"))
         self.assertEqual(rows["Living cost for the household a month (USD)"], ("2,400", "600", "4.0 times"))
-        self.assertEqual(rows["Housing like yours a month (USD)"], ("1,000 to 2,000", "250", "4.0 to 8.0 times"))
+        self.assertEqual(rows["Housing like yours a month (USD), average of long-standing tenants"], ("1,000 to 2,000", "250", "4.0 to 8.0 times"))
         self.assertEqual(rows["Homicides per 100,000"], ("0.72", "1.31", "-0.59"))
         self.assertEqual(rows["Conflict"], ("tension", "none", "different"))
         self.assertEqual(rows["Corruption index, 0 to 100, higher is less corrupt"], ("42", "30", "+12"))
@@ -166,7 +170,7 @@ class ComparisonTest(unittest.TestCase):
     def test_missing_home_numbers_say_no_data(self):
         rows = table_rows(self.block(home={"cpi": 30}, rent_now_usd=250))
         self.assertEqual(rows["Living cost for the household a month (USD)"], ("1,600", "no data", "no data"))
-        self.assertEqual(rows["Housing like yours a month (USD)"], ("no data", "250", "no data"))
+        self.assertEqual(rows["Housing like yours a month (USD), average of long-standing tenants"], ("no data", "250", "no data"))
         self.assertEqual(rows["Homicides per 100,000"], ("0.72", "no data", "no data"))
         self.assertEqual(rows["Conflict"], ("tension", "no data", "no data"))
         self.assertEqual(rows["Freedom to speak, 0 to 100"], ("81.1", "no data", "no data"))
@@ -174,11 +178,11 @@ class ComparisonTest(unittest.TestCase):
 
     def test_no_rent_answer_leaves_housing_empty(self):
         rows = table_rows(self.block())
-        self.assertEqual(rows["Housing like yours a month (USD)"], ("no data", "no data", "no data"))
+        self.assertEqual(rows["Housing like yours a month (USD), average of long-standing tenants"], ("no data", "no data", "no data"))
 
     def test_the_home_country_itself_shows_same(self):
         rows = table_rows(self.block(codes=("AA",), rent_now_usd=250))
-        self.assertEqual(rows["Housing like yours a month (USD)"], ("250", "250", "same"))
+        self.assertEqual(rows["Housing like yours a month (USD), average of long-standing tenants"], ("250", "250", "same"))
         self.assertEqual(rows["Living cost for the household a month (USD)"], ("400", "400", "same"))
         self.assertEqual(rows["Conflict"], ("none", "none", "same"))
         self.assertEqual(rows["Coldest month (°C)"], ("no data", "no data", "no data"))
@@ -191,7 +195,7 @@ class ComparisonTest(unittest.TestCase):
         self.assertIn("Home is Passportland.", md)
         self.assertEqual(rows["Measure"], ("Thereland", "Home (Passportland)", "Against home"))
         self.assertEqual(rows["Living cost for the household a month (USD)"], ("1,600", "800", "2.0 times"))
-        self.assertEqual(rows["Housing like yours a month (USD)"],
+        self.assertEqual(rows["Housing like yours a month (USD), average of long-standing tenants"],
                          ("1,000 to 2,000", "250 in Homeland", "4.0 to 8.0 times"))
         self.assertIn("rent you pay now in Homeland", md)
 
@@ -199,7 +203,7 @@ class ComparisonTest(unittest.TestCase):
         ctx = two_countries(self.HOME, self.THERE)
         md = compare.comparison_md(["BB", "AA"], answers(), ctx)
         first, second = md.split("## Homeland compared with Homeland")
-        for part in ("long-standing tenants", "newcomer usually pays more", "inside large countries"):
+        for part in ("national averages", "newcomer usually pays more", "inside large countries"):
             self.assertIn(part, first)
             self.assertNotIn(part, second)
 

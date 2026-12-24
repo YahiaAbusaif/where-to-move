@@ -5,6 +5,7 @@ import datetime
 import json
 import pathlib
 import sys
+from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -132,6 +133,11 @@ def cmd_exclusions(args):
     skip = set(answers.get("auto_exclusions_kept", [])) | set(answers.get("blacklist", []))
     skip.add(answers.get("current_country"))
     found = [(c, r) for c, r in proposed_exclusions(countries) if c not in skip]
+    if found:
+        floor = "lowest fifth of the world on basic services and law"
+        counts = Counter(floor if reason.startswith("lowest fifth") else reason for _code, reason in found)
+        each = ", ".join(f"{reason} {n}" for reason, n in sorted(counts.items(), key=lambda c: (-c[1], c[0])))
+        print(f"Automatic exclusions: {len(found)} ({each})")
     for code, reason in found:
         print(f"{code} {countries[code]['name']}: {reason}")
     if not found:
