@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from tests.helpers import FIXTURES, REPO
 from tools.common import (
@@ -208,6 +209,17 @@ class BandsTests(unittest.TestCase):
         for key in ("cpi", "wgi_rule_of_law", "equal_law_index", "voice_score"):
             self.assertRegex(out.getvalue(), rf"(?m)^{key} \(n=\d+\): p80=[\d.]+, p60=[\d.]+, "
                                              r"p40=[\d.]+, p20=[\d.]+, lowest third=[\d.]+$")
+
+    def test_the_printout_and_the_moved_check_share_one_table(self):
+        from tools import bands
+        countries = {"PT": {"facts": {"political_stability_pct": {"value": 1.0}}}}
+        table = (("political_stability_pct", "STABILITY_BANDS", (50,)),)
+        out = io.StringIO()
+        with mock.patch.object(bands, "BANDS", table), contextlib.redirect_stdout(out):
+            bands.main()
+            moved = bands.moved(countries)
+        self.assertRegex(out.getvalue(), r"^political_stability_pct \(n=\d+\): p50=[\d.]+, p20=")
+        self.assertIn("STABILITY_BANDS: now (71.6, 57.9), data says (1.0,)", moved)
 
     def test_lowest_third(self):
         from tools.bands import lowest_third

@@ -2,6 +2,7 @@ import contextlib
 import datetime
 import io
 import pathlib
+import re
 import shutil
 import tempfile
 import unittest
@@ -9,6 +10,7 @@ from unittest import mock
 
 from tests import helpers
 from tools import bands, common, refresh
+from tools.importers import oecd, owid, worldbank
 
 TODAY = datetime.date(2026, 12, 24)
 
@@ -212,6 +214,47 @@ class RefreshTest(unittest.TestCase):
         self.assertNotIn(str(pathlib.Path.home()), self.log())
         self.assertNotIn(str(pathlib.Path.home()).replace("\\", "\\\\"), self.log())
 
+    def test_says_when_nothing_was_refreshed(self):
+        code, out = self.refresh({"worldbank": broken, "owid": broken, "oecd": broken})
+        self.assertEqual(code, 1, out)
+        self.assertEqual(out.splitlines()[-1], "Nothing was refreshed: all 3 sources failed. "
+                                               "Check the connection and run again.")
+        self.assertNotIn("Not renewed", out)
+
+    def test_says_when_the_only_source_failed(self):
+        out = self.refresh({"owid": broken}, steps=["owid"])[1]
+        self.assertEqual(out.splitlines()[-1], "Nothing was refreshed: owid failed. "
+                                               "Check the connection and run again.")
+
+    def test_names_the_sources_that_failed(self):
+        out = self.refresh({"owid": broken}, dry_run=True)[1]
+        self.assertEqual(out.splitlines()[-1], "Not refreshed: owid failed, so its old values stay.")
+        self.assertIn("Not renewed by the sources that worked", out)
+        out = self.refresh({"owid": broken, "oecd": broken})[1]
+        self.assertEqual(out.splitlines()[-1],
+                         "Not refreshed: owid, oecd failed, so their old values stay.")
+
+    def test_says_when_the_new_data_was_not_kept(self):
+        out = self.refresh({"oecd": bad_data})[1]
+        self.assertEqual(out.splitlines()[-1],
+                         "Nothing was refreshed: the new data was not kept, see Errors.")
+        self.assertNotIn("Not renewed", out)
+
+    def test_a_dry_run_does_not_count_files_of_the_copy(self):
+        self.assertNotRegex(self.refresh(dry_run=True)[1], r"wrote \d+ files")
+
+    def test_by_hand_list_works_from_the_repo_root(self):
+        text = refresh.BY_HAND
+        paths = re.findall(r"(?:skills|tools)/[\w./-]*\w", text)
+        self.assertGreaterEqual(len(paths), 5, text)
+        for path in paths:
+            self.assertTrue((helpers.REPO / path).exists(), path)
+        self.assertNotRegex(text, r"[(` ]references/")
+        for part in ("repo root", "python3 (python on Windows)", "Create the research/ folder",
+                     "python3 -m tools.importers.globalcit research/globalcit.zip",
+                     "python3 -m tools.status"):
+            self.assertIn(part, text)
+
     def test_unknown_name(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), mock.patch.object(refresh, "run") as run:
@@ -225,6 +268,56 @@ class RefreshTest(unittest.TestCase):
         with mock.patch.object(refresh, "run", return_value=0) as run:
             refresh.main(["--only", "oecd,worldbank", "--dry-run"])
         self.assertEqual(run.call_args.args[:2], (["worldbank", "oecd"], True))
+
+
+class OwnershipTest(unittest.TestCase):
+    """What each importer writes today is what `owns` knows as its own. A reworded
+    source fails here."""
+
+    INDEX = {"AAA": "AA", "BBB": "BB"}
+
+    def assert_owned(self, step, batch, keys):
+        found = set()
+        for code, entry in batch["countries"].items():
+            for key, record in entry["facts"].items():
+                found.add(key)
+                self.assertEqual([s for s in refresh.STEPS if refresh.owns(s, key, record)],
+                                 [step], f"{code} {key}: {record['source']}")
+        self.assertEqual(found, set(keys))
+
+    def test_world_bank(self):
+        series = {code: {"AAA": {2021: 50.0, 2024: 60.0}} for code in worldbank.INDICATORS}
+        series["PA.NUS.FCRF"] = {"AAA": {2019: 10.0, 2021: 10.0, 2024: 10.0},
+                                 "BBB": {2024: 10.0}}
+        series["PA.NUS.PRVT.PP"] = {"AAA": {2021: 5.0, 2024: 5.0}, "BBB": {2024: 100.0}}
+        # AAA takes the consumer price level, BBB the GDP price level.
+        series[worldbank.GDP_USD] = {"AAA": {2021: 1.0, 2024: 1.0}, "BBB": {2024: 1.0}}
+        series[worldbank.GDP_PPP] = {"AAA": {2021: 2.0, 2024: 2.0}, "BBB": {2024: 2.0}}
+        batch = worldbank.build_wb_facts(series, self.INDEX, "2026-12",
+                                         housing={"AAA": 100.0, "USA": 200.0})
+        cost = {c: e["facts"]["cost_single_usd"]["source"] for c, e in batch["countries"].items()}
+        self.assertIn("PA.NUS.PRVT.PP", cost["AA"])
+        self.assertIn(worldbank.GDP_USD, cost["BB"])
+        self.assert_owned("worldbank", batch, (
+            "inflation_pct", "unemployment_pct", "healthcare_index", "schools_index", "forests",
+            "tax_revenue_pct_gdp", "political_stability_pct", "wgi_rule_of_law", "voice_score",
+            "out_of_pocket_pct", "currency_change_5y_pct", "cost_single_usd", "housing_level",
+            "utilities_index"))
+
+    def test_our_world_in_data(self):
+        charts = owid.build_owid_facts(
+            {key: {"AAA": {2024: 0.5}} for key in owid.CHARTS}, self.INDEX, "2026-12")
+        self.assert_owned("owid", charts, owid.CHARTS)
+        religion = owid.build_religion_facts(
+            {"AAA": {2020: {"muslim": 100.0}}}, self.INDEX, "2026-12")[0]
+        self.assert_owned("owid", religion, ("religion_shares",))
+        months = {(y, m): float(m) for y in range(2016, 2026) for m in range(1, 13)}
+        temperature = owid.build_temperature_facts({"AAA": months}, self.INDEX, "2026-12")
+        self.assert_owned("owid", temperature, ("coldest_month_c", "hottest_month_c"))
+
+    def test_oecd(self):
+        batch = oecd.build_tax_facts({"AAA": {2024: 30.0}}, self.INDEX, "2026-12")
+        self.assert_owned("oecd", batch, ("tax_revenue_pct_gdp",))
 
 
 class SourcesTest(unittest.TestCase):

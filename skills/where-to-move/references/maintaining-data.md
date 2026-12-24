@@ -22,6 +22,8 @@ Every fact is `{"value": ..., "date": "YYYY-MM", "source": "...", "tier": "A" | 
 
 The matrix comes from `imorte/passport-index-data` (the maintained successor of `ilyankou/passport-index-dataset`), tidy ISO2 file.
 
+From the repo root, with `python3` (`python` on Windows):
+
 ```bash
 gh api repos/imorte/passport-index-data/contents/passport-index-tidy-iso2.csv \
   -H "Accept: application/vnd.github.raw" > skills/where-to-move/data/visa-matrix.csv
@@ -30,6 +32,8 @@ gh api "repos/imorte/passport-index-data/commits?path=passport-index-tidy-iso2.c
 ```
 
 Put the commit and its month in `visa-matrix.meta.json`. Then check it loads (an unknown requirement value raises an error; add it to `wtm/visa.py` if the dataset added a new one):
+
+From the repo root, with `python3` (`python` on Windows):
 
 ```bash
 python3 -c "import sys; sys.path.insert(0, 'skills/where-to-move/scripts'); from wtm import visa; print(len(visa.load_visa_matrix('skills/where-to-move/data/visa-matrix.csv')))"
@@ -48,9 +52,11 @@ python3 -c "import sys; sys.path.insert(0, 'skills/where-to-move/scripts'); from
 
 Facts change through the tools, not by hand. To change a fact that exists, drop it first, then merge a batch with the new one:
 
+From the repo root, with `python3` (`python` on Windows):
+
 ```bash
-python -m tools.drop_facts <key> "<text in its source>"
-python -m tools.merge_facts research/<B>.json
+python3 -m tools.drop_facts <key> "<text in its source>"
+python3 -m tools.merge_facts research/<B>.json
 ```
 
 `drop_facts` drops the key in every country whose source holds that text, so pick text only that fact has, and check the codes it prints. An imported key needs `--supplement` on the merge, which refuses a fact that still exists. Change the batch file too, or a later merge brings the old value back.
@@ -63,19 +69,21 @@ python -m tools.merge_facts research/<B>.json
 
 ## Status and provenance
 
-After every change to `countries.json`, run this and commit what it writes, or the test suite fails:
+After every change to `countries.json`, run this from the repo root, with `python3` (`python` on Windows), and commit what it writes, or the test suite fails:
 
 ```bash
-python -m tools.status
+python3 -m tools.status
 ```
 
 It writes `data/STATUS.md` and one file per country in `data/provenance/`, and removes the file of a country that is gone. Never edit those files by hand. `--check` writes nothing and exits 1 when a file differs.
 
 ## Refresh with one command
 
+From the repo root, with `python3` (`python` on Windows):
+
 ```bash
-python -m tools.refresh --dry-run    # show what would change, write nothing
-python -m tools.refresh
+python3 -m tools.refresh --dry-run    # show what would change, write nothing
+python3 -m tools.refresh
 ```
 
 It runs the World Bank, Our World in Data and OECD importers, then `check-data`, coverage and `status`, and adds an entry to `data/refresh-log.md`. `--only worldbank,owid,oecd` runs some of them. It prints:
@@ -94,19 +102,21 @@ To refresh the researched facts of one country, see `refreshing-a-country.md`.
 
 `tools.refresh` does steps 2 to 5. The other steps are by hand, and the list says what each importer does when something looks wrong.
 
-Run from the repo root, in this order. Importers write only importer-owned facts, except the citizenship law import (step 6). Research batches write only researched facts.
+Run from the repo root, in this order, with `python3` (`python` on Windows). Importers write only importer-owned facts, except the citizenship law import (step 6). Research batches write only researched facts.
 
-1. `python -m tools.importers.wikidata` sets `iso3` on every country in `countries.json` from Wikidata (CC0). It exits 1 and writes nothing if a code has no ISO3. It does not add countries. Add a new country by hand first (name and capital), then run it.
-2. `python -m tools.importers.worldbank`: rule of law and stability (WGI), inflation, unemployment, currency change, healthcare (UHC service coverage index `SH_UHC_SCI`), schools, utilities, forests, cost, tax revenue as the fallback, voice and accountability (`voice_score`), out of pocket health spending, and `housing_level` (ICP 2021 housing price level, moved to today with the consumer price level; left out when there is no price level after 2021, or when GDP figures show that price level is wrong in 2021 or in the latest year). A `World Bank API error` stops the run and writes nothing. A line saying `probable change of currency` means a gain above 50 percent was not written (an older value stays): add the country to `REDENOMINATIONS` in `tools/importers/worldbank.py` (first year of the series in the new currency, old units per new unit) and run it again. Cost uses the GDP price level (`NY.GDP.PCAP.CD` / `NY.GDP.PCAP.PP.CD`) when the consumer price level is below 0.6 or above 1.8 times it, and its `source` says so.
-3. `python -m tools.importers.owid`: homicide rate (UNODC), CPI (Transparency International, scores verbatim with attribution), religion shares (Pew Research Center), equality before the law (V-Dem) and the coldest and hottest month (Copernicus ERA5, mean of the last ten complete years). A line saying `religion_shares ... not written` means a row did not add up to 1; the older value stays.
-4. `python -m tools.bands`: print the percentile cut points, after both importers above. If they moved, update `WGI_RL_BANDS` and `STABILITY_BANDS` in `wtm/constants.py` and the date in the comment above them.
-5. `python -m tools.importers.oecd`: tax revenue from OECD Global Revenue Statistics. It replaces the World Bank fallback where it has data.
-6. `python -m tools.importers.globalcit <zip>`: `citizenship_by_birth`, `children_follow` and `spouse_follows` from the GLOBALCIT Citizenship Law Dataset. Only when a new version is out. A person downloads it in a browser from https://hdl.handle.net/1814/73190 (the repository refuses automated reading) and gives the importer the zip's path. Keep the zip out of git. The importer only fills a missing fact or replaces one whose `source` names GLOBALCIT, and prints each researched fact it kept: check those against the new version, and drop one (`tools.drop_facts`) to take the dataset's value again. A warning about the father list means a listed country's article or text changed: read the rule again, then update `BY_FATHER` in the importer and the list in `data/SOURCES.md`. When the text changed, the importer leaves the words about the father out. Then update the citation year and the law date in `data/SOURCES.md`, and the citation year in `tools/importers/globalcit.py`.
+1. `python3 -m tools.importers.wikidata` sets `iso3` on every country in `countries.json` from Wikidata (CC0). It exits 1 and writes nothing if a code has no ISO3. It does not add countries. Add a new country by hand first (name and capital), then run it.
+2. `python3 -m tools.importers.worldbank`: rule of law and stability (WGI), inflation, unemployment, currency change, healthcare (UHC service coverage index `SH_UHC_SCI`), schools, utilities, forests, cost, tax revenue as the fallback, voice and accountability (`voice_score`), out of pocket health spending, and `housing_level` (ICP 2021 housing price level, moved to today with the consumer price level; left out when there is no price level after 2021, or when GDP figures show that price level is wrong in 2021 or in the latest year). A `World Bank API error` stops the run and writes nothing. A line saying `probable change of currency` means a gain above 50 percent was not written (an older value stays): add the country to `REDENOMINATIONS` in `tools/importers/worldbank.py` (first year of the series in the new currency, old units per new unit) and run it again. Cost uses the GDP price level (`NY.GDP.PCAP.CD` / `NY.GDP.PCAP.PP.CD`) when the consumer price level is below 0.6 or above 1.8 times it, and its `source` says so.
+3. `python3 -m tools.importers.owid`: homicide rate (UNODC), CPI (Transparency International, scores verbatim with attribution), religion shares (Pew Research Center), equality before the law (V-Dem) and the coldest and hottest month (Copernicus ERA5, mean of the last ten complete years). A line saying `religion_shares ... not written` means a row did not add up to 1; the older value stays.
+4. `python3 -m tools.bands`: print the percentile cut points, after both importers above. If they moved, update `WGI_RL_BANDS` and `STABILITY_BANDS` in `wtm/constants.py` and the date in the comment above them.
+5. `python3 -m tools.importers.oecd`: tax revenue from OECD Global Revenue Statistics. It replaces the World Bank fallback where it has data.
+6. `python3 -m tools.importers.globalcit <zip>`: `citizenship_by_birth`, `children_follow` and `spouse_follows` from the GLOBALCIT Citizenship Law Dataset. Only when a new version is out. A person downloads it in a browser from https://hdl.handle.net/1814/73190 (the repository refuses automated reading) and gives the importer the zip's path. Keep the zip out of git. The importer only fills a missing fact or replaces one whose `source` names GLOBALCIT, and prints each researched fact it kept: check those against the new version, and drop one (`tools.drop_facts`) to take the dataset's value again. A warning about the father list means a listed country's article or text changed: read the rule again, then update `BY_FATHER` in the importer and the list in `data/SOURCES.md`. When the text changed, the importer leaves the words about the father out. Then update the citation year and the law date in `data/SOURCES.md`, and the citation year in `tools/importers/globalcit.py`.
 7. Research batches for stale researched facts, one batch at a time, under `research-rubric.md`. Batches are listed in `tools/batches.json`.
 
 For a country an importer cannot cover, see Supplements in `research-rubric.md`. No importer refreshes a supplement: check each one by hand.
 
 ## Check and release
+
+From the repo root, with `python3` (`python` on Windows):
 
 ```bash
 python3 skills/where-to-move/scripts/wtm.py check-data

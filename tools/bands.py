@@ -20,14 +20,18 @@ def lowest_third(values):
 JUSTICE_DECIMALS = {"cpi": 0, "wgi_rule_of_law": 1, "equal_law_index": 3, "voice_score": 1}
 
 
-# Each limit in wtm.constants: name, fact, the percentiles it is cut at.
-LIMITS = (
-    ("WGI_RL_BANDS", "wgi_rule_of_law", (80, 60, 40, 20)),
-    ("STABILITY_BANDS", "political_stability_pct", (60, 30)),
-    ("CPI_BANDS", "cpi", (80, 60, 40, 20)),
-    ("EQUAL_LAW_BANDS", "equal_law_index", (80, 60, 40, 20)),
-    ("VOICE_BANDS", "voice_score", (80, 60, 40, 20)),
+# The percentiles each fact is cut at, in the order they are printed, and the constant in wtm.constants
+# that holds them. The facts in FLOOR_LIMITS are also cut at FLOOR_PERCENTILE.
+BANDS = (
+    ("wgi_rule_of_law", "WGI_RL_BANDS", (80, 60, 40, 20)),
+    ("political_stability_pct", "STABILITY_BANDS", (60, 30)),
+    ("healthcare_index", None, ()),
+    ("utilities_index", None, ()),
+    ("cpi", "CPI_BANDS", (80, 60, 40, 20)),
+    ("equal_law_index", "EQUAL_LAW_BANDS", (80, 60, 40, 20)),
+    ("voice_score", "VOICE_BANDS", (80, 60, 40, 20)),
 )
+FLOOR_PERCENTILE = 20
 
 
 def _values(countries, key):
@@ -48,27 +52,23 @@ def moved(countries):
         if new != now:
             found.append(f"{name}: now {now}, data says {new}")
 
-    for name, key, points in LIMITS:
+    for key, name, points in BANDS:
+        if name is None:
+            continue
         check(name, key, getattr(constants, name),
               lambda values, r, points=points: tuple(r(percentile(values, p)) for p in points))
     for key, now in constants.LOWEST_THIRD.items():
         check(f"LOWEST_THIRD[{key}]", key, now, lambda values, r: r(lowest_third(values)))
     for key, now in constants.FLOOR_LIMITS.items():
-        check(f"FLOOR_LIMITS[{key}]", key, now, lambda values, r: r(percentile(values, 20)))
+        check(f"FLOOR_LIMITS[{key}]", key, now, lambda values, r: r(percentile(values, FLOOR_PERCENTILE)))
     return found
 
 
 def main():
     doc, _ = common.load_data(common.DATA_DIR)
-    for key, points in (
-        ("wgi_rule_of_law", (80, 60, 40, 20)),
-        ("political_stability_pct", (60, 30, 20)),
-        ("healthcare_index", (20,)),
-        ("utilities_index", (20,)),
-        ("cpi", (80, 60, 40, 20)),
-        ("equal_law_index", (80, 60, 40, 20)),
-        ("voice_score", (80, 60, 40, 20)),
-    ):
+    for key, _, points in BANDS:
+        if key in constants.FLOOR_LIMITS and FLOOR_PERCENTILE not in points:
+            points = (*points, FLOOR_PERCENTILE)
         values = [c["facts"][key]["value"] for c in doc["countries"].values() if key in c.get("facts", {})]
         places = JUSTICE_DECIMALS.get(key, 1)
         cuts = ", ".join(f"p{p}={percentile(values, p):.{places}f}" for p in points)

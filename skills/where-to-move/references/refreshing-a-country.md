@@ -2,7 +2,7 @@
 
 For anyone who wants newer facts about one country and has an assistant that can read web pages, such as Claude Code. Open the repo in it, paste the block below and put the country in the first line.
 
-Statistics come from open data and need no assistant: `python -m tools.refresh` (see `maintaining-data.md`).
+Statistics come from open data and need no assistant: from the repo root, `python3 -m tools.refresh` (`python` on Windows, see `maintaining-data.md`).
 
 ## Paste this
 
@@ -51,19 +51,19 @@ month, source names the page):
  }
 }
 
-Then run, from the repo root:
+Then run, from the repo root, with `python3` (`python` on Windows):
 
-1. python -m tools.merge_facts research/<CODE>.json
+1. python3 -m tools.merge_facts research/<CODE>.json
    It replaces the researched facts you list. On a problem it writes nothing.
 2. Only for a statistic filled by hand (a gap the open data leaves), in a
    second file that holds nothing else:
-   python -m tools.drop_facts <key> "<text only that source has>"
-   python -m tools.merge_facts research/<CODE>-gaps.json --supplement
+   python3 -m tools.drop_facts <key> "<text only that source has>"
+   python3 -m tools.merge_facts research/<CODE>-gaps.json --supplement
    drop_facts removes the fact in every country whose source holds the text,
    so read the codes it prints.
-3. python -m tools.coverage
-4. python skills/where-to-move/scripts/wtm.py check-data
-5. python -m tools.status
+3. python3 -m tools.coverage
+4. python3 skills/where-to-move/scripts/wtm.py check-data
+5. python3 -m tools.status
 
 Report: each fact that changed (old value, new value, page), each you checked
 and kept, and each you could not check.

@@ -8,6 +8,7 @@ import argparse
 import contextlib
 import datetime
 import importlib.util
+import io
 import os
 import pathlib
 import shutil
@@ -25,11 +26,11 @@ IMPORTERS = {"worldbank": worldbank, "owid": owid, "oecd": oecd}
 LOG = "refresh-log.md"
 LOG_HEADER = "Every run of `python -m tools.refresh` that was not a dry run, oldest first.\n"
 GLOBALCIT_VERSION = "3.1"
-BY_HAND = f"""- Visa table (`visa-matrix.csv`, `visa-matrix.meta.json`): see "Refresh the visa matrix" in references/maintaining-data.md.
-- Free movement (`free-movement.json`): see "Refresh free movement" in the same file.
-- Family citizenship: GLOBALCIT Citizenship Law Dataset, v{GLOBALCIT_VERSION} is in the data. If a newer one is out, download the zip in a browser from https://hdl.handle.net/1814/73190, save it as research/globalcit.zip and run `python -m tools.importers.globalcit research/globalcit.zip`.
-- Researched facts and hand filled gaps: research batches, see references/refreshing-a-country.md and references/research-rubric.md."""
-
+BY_HAND = f"""Commands run from the repo root, with python3 (python on Windows).
+- Visa table (skills/where-to-move/data/visa-matrix.csv and visa-matrix.meta.json): see "Refresh the visa matrix" in skills/where-to-move/references/maintaining-data.md.
+- Free movement (skills/where-to-move/data/free-movement.json): see "Refresh free movement" in the same file.
+- Family citizenship: GLOBALCIT Citizenship Law Dataset, v{GLOBALCIT_VERSION} is in the data. If a newer one is out: Create the research/ folder if it is missing (it is not in the repo), download the zip in a browser from https://hdl.handle.net/1814/73190, save it as research/globalcit.zip, run `python3 -m tools.importers.globalcit research/globalcit.zip`, then `python3 -m tools.status`.
+- Researched facts and hand filled gaps: research batches, see skills/where-to-move/references/refreshing-a-country.md and skills/where-to-move/references/research-rubric.md."""
 
 def owns(step, key, record):
     """True when this step's importer is the one that writes such a record."""
@@ -199,6 +200,20 @@ def _section(title, lines):
     print("\n".join(lines) if lines else "none")
 
 
+def _verdict(written, good):
+    """The last line when a run did not refresh everything it was asked to, else None."""
+    failed = [name for name, pairs in written.items() if pairs is None]
+    if failed and len(failed) == len(written):
+        who = f"all {len(failed)} sources" if len(failed) > 1 else failed[0]
+        return f"Nothing was refreshed: {who} failed. Check the connection and run again."
+    if not good:
+        return "Nothing was refreshed: the new data was not kept, see Errors."
+    if failed:
+        whose = "their" if len(failed) > 1 else "its"
+        return f"Not refreshed: {', '.join(failed)} failed, so {whose} old values stay."
+    return None
+
+
 def run(steps, dry_run, today, data_dir):
     data_dir = pathlib.Path(data_dir)
     errors = []
@@ -222,8 +237,11 @@ def run(steps, dry_run, today, data_dir):
         coverage.main(["--data-dir", str(kept)])
         if good:
             print("== status")
+            # A dry run throws the copy away: how many files changed in it says nothing.
+            quiet = contextlib.redirect_stdout(io.StringIO()) if dry_run else contextlib.nullcontext()
             try:
-                status.main(["--data-dir", str(stage)])
+                with quiet:
+                    status.main(["--data-dir", str(stage)])
             except Exception as error:
                 errors.append(f"status: {_clean(f'{type(error).__name__}: {error}', stage)}")
                 good = False
@@ -233,8 +251,12 @@ def run(steps, dry_run, today, data_dir):
         changes = _changes(old, new)
 
         _section("Changed values", _change_lines(changes))
-        _section("Not renewed, the old value stays",
-                 _not_renewed(new, written) if good else [])
+        # After a run that refreshed nothing, "none" would read as "all was renewed".
+        if good and any(pairs is not None for pairs in written.values()):
+            title = "Not renewed, the old value stays"
+            if None in written.values():
+                title = "Not renewed by the sources that worked, the old value stays"
+            _section(title, _not_renewed(new, written))
         _section("Older than 18 months", _old_facts(doc["countries"], today))
         _section("Band limits that moved (wtm/constants.py)", bands.moved(doc["countries"]))
         _section("By hand", BY_HAND.splitlines())
@@ -253,6 +275,9 @@ def run(steps, dry_run, today, data_dir):
             before = log.read_text(encoding="utf-8") if log.is_file() else LOG_HEADER
             data.write_text(log, before + _log_entry(today, list(written), changes, errors))
             _publish(out, data_dir, _differing(stage, data_dir) if good else [LOG])
+        verdict = _verdict(written, good)
+        if verdict:
+            print(f"\n{verdict}")
     return 1 if errors else 0
 
 

@@ -190,7 +190,7 @@ class DocsTest(unittest.TestCase):
         maintaining = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
         supplements = (REFS / "research-rubric.md").read_text(encoding="utf-8").split("## Supplements", 1)[1]
         for text in (maintaining, supplements):
-            self.assertIn("python -m tools.drop_facts", text)
+            self.assertRegex(text, r"python3? -m tools\.drop_facts")
         self.assertIn("## Refresh free movement", maintaining)
 
     def test_sources_md_names_free_movement_and_the_new_limits(self):
@@ -228,14 +228,14 @@ class DocsTest(unittest.TestCase):
 
     def test_every_command_for_refreshing_a_country_exists(self):
         text = (REFS / "refreshing-a-country.md").read_text(encoding="utf-8")
-        modules = re.findall(r"python -m ([\w.]+)([^`\n]*)", text)
+        modules = re.findall(r"python3 -m ([\w.]+)([^`\n]*)", text)
         self.assertEqual({m for m, _ in modules}, {f"tools.{n}" for n in (
             "refresh", "drop_facts", "merge_facts", "coverage", "status")})
         for module, args in modules:
             source = (helpers.REPO / (module.replace(".", "/") + ".py")).read_text(encoding="utf-8")
             for flag in re.findall(r"--[\w-]+", args):
                 self.assertIn(f'"{flag}"', source, f"{flag} of {module}")
-        scripts = re.findall(r"python (\S+\.py) ([\w-]+)", text)
+        scripts = re.findall(r"python3 (\S+\.py) ([\w-]+)", text)
         self.assertEqual([c for _, c in scripts], ["check-data"])
         for path, command in scripts:
             self.assertIn(f'"{command}"', (helpers.REPO / path).read_text(encoding="utf-8"))
@@ -249,9 +249,25 @@ class DocsTest(unittest.TestCase):
 
     def test_maintaining_data_names_the_refresh_command(self):
         text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
-        for part in ("python -m tools.refresh", "--dry-run", "--only", "not renewed",
+        for part in ("python3 -m tools.refresh", "--dry-run", "--only", "not renewed",
                      "refreshing-a-country.md"):
             self.assertIn(part, text)
+
+    def test_refresh_commands_say_where_and_with_which_python(self):
+        for name in ("maintaining-data.md", "refreshing-a-country.md"):
+            text = (REFS / name).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"python (-m|-c|skills/)", name)
+        maintaining = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
+        parts = maintaining.split("```")
+        lead_ins = [parts[i - 1][-500:] for i in range(1, len(parts), 2)]
+        lead_ins.append(maintaining.split("## Yearly refresh", 1)[1].split("\n1. ", 1)[0])
+        country = (REFS / "refreshing-a-country.md").read_text(encoding="utf-8")
+        lead_ins.append(country.split("## Paste this", 1)[0])
+        lead_ins.append(country.split("\n1. python3", 1)[0][-300:])
+        self.assertEqual(len(lead_ins), 9)
+        for lead_in in lead_ins:
+            self.assertIn("repo root", lead_in)
+            self.assertIn("`python` on Windows", lead_in)
 
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
