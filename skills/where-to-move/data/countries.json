@@ -17551,7 +17551,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 DOR 4; DOR 3(I), through the father, or a widowed or unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 DOR 4; DOR 3(I), through the father, or a mother if the father is unknown or she is the legal guardian, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "conditional",
@@ -60506,7 +60506,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SUR 10, through the father, or a widowed or unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SUR 10, through the father, or an unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",
@@ -64739,7 +64739,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2024,
-     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 TUN 25, through the father, or a widowed or unmarried mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
+     "source": "GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 TUN 25, through the father, or a widowed mother, law on 1 January 2024, https://hdl.handle.net/1814/73190"
     },
     "citizenship_by_birth": {
      "value": "no",

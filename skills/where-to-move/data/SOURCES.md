@@ -78,7 +78,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - Some statistics are years old. The ranking flags any that are more than 5 years old.
 - Tier C legal facts rest on excerpts, single commercial pages or unknown amounts, and many property and business rules on general knowledge where no page settled them. Check them live before relying on them.
 - `citizenship_by_birth`, `children_follow` and `spouse_follows` are for someone who naturalizes the ordinary way. Conditions (age, residence, a language test) are not stored. Citizenship of Hong Kong and Macao means Chinese citizenship, not the right of abode.
-- `children_follow` is through the father only in AR BH IR JO KI KW LB OM SA SD SO TG YE, and through the father, or a widowed or unmarried mother, in CI DO SR TN. The stored value is the father's.
+- `children_follow` is through the father only in AR BH IR JO KI KW LB OM SA SD SO TG YE, and through the father or, in some cases, the mother in CI (widowed or unmarried), TN (widowed), SR (unmarried) and DO (father unknown, or she is the legal guardian). The stored value is the father's.
 - GLOBALCIT describes the law on 1 January 2024. 22 countries were read again because their law changed or was disputed since, or is missing there.
 - Outside the 38 countries the skill proposes to leave out by itself, every `no` for children, and every `no` for both a wife and a husband, was checked on the law or an official page. Inside them some rest on GLOBALCIT alone. Other values may rest on GLOBALCIT alone and be out of date or wrong.
 - "General knowledge" facts were not checked against a source.

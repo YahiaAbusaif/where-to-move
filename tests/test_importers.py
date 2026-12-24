@@ -702,38 +702,61 @@ class GlobalcitRuleTests(unittest.TestCase):
 
 
 class GlobalcitFatherTests(unittest.TestCase):
-    def children(self, iso3, mode, text, **codes):
-        rows = [helpers.globalcit_row(iso3, **codes)]
-        acq = [law_acq(iso3, mode, "1", text=text)]
-        batch = globalcit.build_facts(rows, acq, {iso3: "XX"}, "2026-12", "3.1")
-        source = batch["countries"]["XX"]["facts"]["children_follow"]["source"]
-        return source, globalcit.father_warnings(rows, acq, {iso3: "XX"})
+    TEXT = "Child of a father."
 
-    def test_father_only(self):
-        source, warnings = self.children("IRN", "A14", "Minor child of a father.", A14="2")
+    def children(self, text=TEXT, article="1", mode="A14", **codes):
+        """The source and the warnings, for a list written from TEXT in article 1."""
+        listed = (mode, "1", globalcit.fingerprint(self.TEXT), globalcit.FATHER)
+        rows = [helpers.globalcit_row("IRN", **(codes or {"A14": "2"}))]
+        acq = [law_acq("IRN", mode, article, text=text)]
+        with mock.patch.dict(globalcit.BY_FATHER, {"IRN": listed}):
+            batch = globalcit.build_facts(rows, acq, {"IRN": "IR"}, "2026-12", "3.1")
+            warnings = globalcit.father_warnings(rows, acq, {"IRN": "IR"})
+        return batch["countries"]["IR"]["facts"]["children_follow"]["source"], warnings
+
+    def test_unchanged_text_gets_the_words(self):
+        source, warnings = self.children(text="  Child of a\n father. ")
         self.assertIn("A14 1, through the father only, law on", source)
         self.assertEqual(warnings, [])
 
-    def test_father_or_widowed_or_unmarried_mother(self):
-        source, _ = self.children("TUN", "A14", "Child of a father or widowed mother.", A14="2")
-        self.assertIn(", through the father, or a widowed or unmarried mother, law on", source)
-
     def test_later_through_the_father(self):
-        source, warnings = self.children("ARG", "A09", "Child of a father.", A09="1")
+        source, warnings = self.children(mode="A09", A09="1")
         self.assertIn(", through the father only, law on", source)
         self.assertEqual(warnings, [])
 
-    def test_text_that_no_longer_names_a_father_warns(self):
-        source, warnings = self.children("IRN", "A14", "Child of a female or male parent."
-                                         .replace(" or male", ""), A14="2")
+    def test_widened_text_warns_and_loses_the_words(self):
+        source, warnings = self.children(text="Child of a father or mother.")
         self.assertNotIn("through the father", source)
         self.assertEqual(len(warnings), 1)
         self.assertIn("IRN", warnings[0])
+        self.assertIn("read the rule again", warnings[0])
+
+    def test_new_article_with_the_same_text_warns_and_keeps_the_words(self):
+        source, warnings = self.children(article="2")
+        self.assertIn(", through the father only, law on", source)
+        self.assertEqual(len(warnings), 1)
+
+    def test_country_that_now_gets_it_another_way_warns(self):
+        source, warnings = self.children(mode="A09", A14="2")
+        self.assertNotIn("through the father", source)
+        self.assertEqual(len(warnings), 1)
+
+    def test_each_country_gets_the_words_its_text_supports(self):
+        words = {iso3: entry[3] for iso3, entry in globalcit.BY_FATHER.items()
+                 if entry[3] != globalcit.FATHER}
+        self.assertEqual(words, {
+            "CIV": "through the father, or a widowed or unmarried mother",
+            "DOM": "through the father, or a mother if the father is unknown or she is the "
+                   "legal guardian",
+            "SUR": "through the father, or an unmarried mother",
+            "TUN": "through the father, or a widowed mother"})
 
     def test_country_not_on_the_list_gets_no_words(self):
-        source, warnings = self.children("EGY", "A14", "Child of a father or mother.", A14="2")
-        self.assertNotIn("through the father", source)
-        self.assertEqual(warnings, [])
+        rows = [helpers.globalcit_row("EGY", A14="2")]
+        acq = [law_acq("EGY", "A14", "1", text="Child of a father or mother.")]
+        self.assertNotIn("through the father",
+                         law_facts(rows, acq)["EG"]["children_follow"]["source"])
+        self.assertEqual(globalcit.father_warnings(rows, acq, LAW_INDEX), [])
 
 
 class GlobalcitZipTests(unittest.TestCase):

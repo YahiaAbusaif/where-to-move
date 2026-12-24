@@ -6,6 +6,7 @@ zip and extracts nothing."""
 import argparse
 import csv
 import datetime
+import hashlib
 import io
 import re
 import sys
@@ -31,27 +32,28 @@ SPOUSE_AT_ONCE = {"wife": ("1", "2", "3", "4"), "husband": ("1", "2")}
 SPOUSE_LATER = {"wife": ("1", "2", "3", "4", "6"), "husband": ("1", "2", "5", "6")}
 
 FATHER = "through the father only"
-OR_MOTHER = "through the father, or a widowed or unmarried mother"
-# Children get it through a man only. The category codes do not say so, so this
-# was read from the text of the mode: (mode, words for the source).
+# Children get it through a man, or a mother only in some cases. The category
+# codes do not say so, so each entry was read from the text of the mode:
+# (mode, article, fingerprint of that text, words for the source).
 BY_FATHER = {
-    "ARG": ("A09", FATHER),     # ARG 3
-    "BHR": ("A14", FATHER),     # BAH 6(4)
-    "CIV": ("A14", OR_MOTHER),  # CIV 45, 46
-    "DOM": ("A14", OR_MOTHER),  # DOR 4
-    "IRN": ("A14", FATHER),     # IRN 984
-    "JOR": ("A14", FATHER),     # JOR 3(3), 9
-    "KIR": ("A14", FATHER),     # KIR 7(3), 7(4)
-    "LBN": ("A14", FATHER),     # LEB 4
-    "SAU": ("A14", FATHER),     # SAU 14
-    "SDN": ("A14", FATHER),     # SUD 7(4)
-    "SOM": ("A14", FATHER),     # SOM 14(1)
-    "SUR": ("A14", OR_MOTHER),  # SUR 10
-    "TGO": ("A14", FATHER),     # Children's Code 20
-    "TUN": ("A14", OR_MOTHER),  # TUN 25
-    "YEM": ("A14", FATHER),     # YEM 9
+    "ARG": ("A09", "ARG 3", "048959aeebfb", FATHER),
+    "BHR": ("A14", "BAH 6(4)", "3a52661d1e4a", FATHER),
+    "CIV": ("A14", "CIV 45, 46; CIV 28", "c0f8e1000927",
+            "through the father, or a widowed or unmarried mother"),
+    "DOM": ("A14", "DOR 4; DOR 3(I)", "6f577ae531b2",
+            "through the father, or a mother if the father is unknown or she is the legal guardian"),
+    "IRN": ("A14", "IRN 984", "28b75b111df3", FATHER),
+    "JOR": ("A14", "JOR 3(3), 9, 11", "9c4312854f3e", FATHER),
+    "KIR": ("A14", "KIR 7(3), 7(4)", "f2ec42a941d8", FATHER),
+    "LBN": ("A14", "LEB 4; LEB 4", "c6ef328ac39d", FATHER),
+    "SAU": ("A14", "SAU 14", "abfe00729d6d", FATHER),
+    "SDN": ("A14", "SUD 7(4)", "21581f6a3baa", FATHER),
+    "SOM": ("A14", "SOM 14(1)", "21581f6a3baa", FATHER),
+    "SUR": ("A14", "SUR 10", "b8b6aff5646b", "through the father, or an unmarried mother"),
+    "TGO": ("A14", "Children's Code 20", "ff9eb81c8938", FATHER),
+    "TUN": ("A14", "TUN 25", "c7b77f308bcb", "through the father, or a widowed mother"),
+    "YEM": ("A14", "YEM 9", "f465617cec8d", FATHER),
 }
-NAMES_A_FATHER = re.compile(r"\b(fathers?|male|man|men)\b", re.I)
 
 
 def _read_table(z, suffix, columns):
@@ -115,10 +117,23 @@ def _spouse(row):
 RULES = {"citizenship_by_birth": _birth, "children_follow": _children, "spouse_follows": _spouse}
 
 
+def _words(text):
+    return " ".join(text.split())
+
+
+def fingerprint(text):
+    """Short mark of a specification text, whatever its spacing."""
+    return hashlib.sha256(_words(text).encode("utf-8")).hexdigest()[:12]
+
+
+def _article(text):
+    return _words(text).rstrip("; ")
+
+
 def _cited(modes, articles, iso3):
     parts = []
     for mode in modes:
-        article = " ".join(articles.get((iso3, mode), "").split()).rstrip("; ")
+        article = _article(articles.get((iso3, mode), ""))
         parts.append(f"{mode} {article}".rstrip())
     return "; ".join(parts)
 
@@ -136,17 +151,20 @@ def _coded(rows, acq, index):
 
 
 def _by_father(row, modes):
-    """(words for the source, warning) about children getting it through a man."""
+    """(words for the source, warning) about which parent passes it on."""
     iso3 = row["iso3"]
     if iso3 not in BY_FATHER:
         return "", None
-    mode, words = BY_FATHER[iso3]
+    mode, article, mark, words = BY_FATHER[iso3]
     value, used = _children(row)
-    text = modes.get((iso3, mode), {}).get("specification", "")
-    if value != "no" and mode in used and NAMES_A_FATHER.search(text):
+    record = modes.get((iso3, mode), {})
+    now = fingerprint(record.get("specification", ""))
+    holds = value != "no" and mode in used and now == mark
+    if holds and _article(record.get("article", "")) == article:
         return words, None
-    return "", (f"warning: {iso3} is on the father list for {mode}, but the file no longer "
-                "gives it through a father there. Read the text and update BY_FATHER")
+    return words if holds else "", (
+        f"warning: {iso3} {mode} ({article}) is not as BY_FATHER was written from it, "
+        f"read the rule again (text fingerprint now {now})")
 
 
 def father_warnings(rows, acq, index):
