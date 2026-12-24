@@ -89,6 +89,19 @@ class MadeUpTest(unittest.TestCase):
             ctx.countries[code] = place(code, 0.9, False, 1)
         self.assertEqual(len(self.result("residence", "religion", ctx=ctx, **CONFLICT)["nearest"]), 5)
 
+    def test_nearest_names_only_countries_the_ranking_could_list(self):
+        # CH and MA come first by name; one is blacklisted, the other is where the person lives.
+        result = self.result("residence", "religion", "safety", blacklist=["CH"], current_country="MA", **CONFLICT)
+        self.assertEqual([(n["code"], n["keys"]) for n in result["nearest"]],
+                         [("MB", ["residence"]), ("NO", ["majority"])])
+
+    def test_nearest_takes_the_fewest_among_the_listable(self):
+        result = self.result("residence", "religion", blacklist=["CH", "MA", "MB", "NO"], **CONFLICT)
+        self.assertEqual([(n["code"], n["keys"]) for n in result["nearest"]], [("HI", ["residence", "majority"])])
+        nobody = self.result("residence", "religion", blacklist=["CH", "MA", "MB", "NO", "HI"], **CONFLICT)
+        self.assertEqual(nobody["nearest"], [])
+        self.assertNotIn("come closest", rarity_md(nobody))
+
     def two_conflicts(self):
         customs = [{"key": k, "label": k.title(), "importance": "must"} for k in ("surf", "golf")]
         mine = wanting("residence", "religion", custom_categories=customs, **CONFLICT)

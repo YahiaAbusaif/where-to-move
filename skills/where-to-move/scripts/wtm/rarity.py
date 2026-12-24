@@ -199,9 +199,16 @@ def _conflict(masks, everyone):
     return []
 
 
-def _nearest(masks, codes, ctx):
-    """The countries that miss the fewest conditions, with the ones they miss."""
-    missed = {code: [k for k in masks if not masks[k] >> i & 1] for i, code in enumerate(codes)}
+def _without_musts(answers):
+    """The same answers with no "must have", so the ranking lists every country it could list."""
+    importance = {k: "nice" if v == "must" else v for k, v in answers.get("importance", {}).items()}
+    customs = [dict(c, importance="nice") for c in answers.get("custom_categories", [])]
+    return dict(answers, importance=importance, custom_categories=customs)
+
+
+def _nearest(masks, codes, listable, ctx):
+    """Of the countries the ranking could list, those that miss the fewest conditions, with the ones they miss."""
+    missed = {code: [k for k in masks if not masks[k] >> i & 1] for i, code in enumerate(codes) if code in listable}
     fewest = min((len(keys) for keys in missed.values()), default=0)
     found = [{"code": c, "name": ctx.countries[c]["name"], "keys": k} for c, k in missed.items() if len(k) == fewest]
     return sorted(found, key=lambda n: (n["name"], n["code"]))[:NEAREST]
@@ -244,6 +251,7 @@ def rarity(answers, ctx, verified=None, custom=None):
     restored = {key: _count(_meeting(masks, [k for k in masks if k != key], everyone)) for key in conflict}
     # The ranking's own removals. Weights only change the order and the flags, so none are needed.
     listed = [row.code for row in rank(answers, {}, ctx, verified, custom).ranked]
+    listable = {row.code for row in rank(_without_musts(answers), {}, ctx).ranked} if conflict else set()
     kept = set(answers.get("kept_countries", []))
     return {
         "total": len(codes),
@@ -251,7 +259,7 @@ def rarity(answers, ctx, verified=None, custom=None):
         "together": _together(masks, everyone),
         "conflict": conflict,
         "restored": restored,
-        "nearest": _nearest(masks, codes, ctx) if conflict else [],
+        "nearest": _nearest(masks, codes, listable, ctx),
         "very": _very(survivors, answers, ctx, verified, custom),
         "livable": len(listed),
         "kept": sum(1 for code in listed if code in kept and code not in survivors),
@@ -297,8 +305,10 @@ def rarity_md(result):
                             [(labels[key], f"{n} of {total}") for key, n in result["restored"].items()])
         else:
             lines += ["Dropping one condition is not enough.", ""]
-        lines += [f"The countries that come closest miss {len(result['nearest'][0]['keys'])} of your conditions:", ""]
-        lines += [f"- {n['name']}: " + "; ".join(labels[k] for k in n["keys"]) for n in result["nearest"]] + [""]
+        if result["nearest"]:
+            missed = len(result["nearest"][0]["keys"])
+            lines += [f"The countries that come closest miss {missed} of your conditions:", ""]
+            lines += [f"- {n['name']}: " + "; ".join(labels[k] for k in n["keys"]) for n in result["nearest"]] + [""]
         if result["livable"]:
             lines += _livable_lines(result)
         return "\n".join(lines)
