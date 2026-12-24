@@ -23,7 +23,7 @@ All three write the same `answers.json` and end with the table in "What you unde
    - Savings. → `savings_usd`, `savings_band_max`
    - Family (the four options of screen 2). → `family`
 4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
-5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children), the follow-up for a top money band, how much they can spend a month when their income is 0, and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
+5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
 
 | Profile | Its own question | Values |
 | :--- | :--- | :--- |
@@ -58,7 +58,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
    - countries they want removed;
    - `need_local_job`, whenever somebody in the household may look for work there, also the partner of a remote worker. For a retired person or a remote worker with no such partner, write `"no"` without asking;
    - how much they can spend a month, when income is 0;
-   - the family citizenship points when married or with children;
+   - the family citizenship points when married or with children, never for repeated visits;
    - `keep_nationality` when citizenship is a must, because then it removes countries;
    - `safety_limit` when safety is a must.
 
@@ -208,7 +208,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Values: 5, 10, null. "No" means set `importance.citizenship` to `none`.
 - `citizenship`: Must you keep your current nationality? → `keep_nationality` (in every way of starting, asked and not guessed once citizenship is a "must have")
   Options: Yes · No
-- Only when they are married or have or plan children, asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
+- Only when they are married or have or plan children, and never for repeated visits (a visitor gets no citizenship), asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
   For a single parent offer only the first two.
   Values: `birth`, `children`, `wife`, `husband`. When an answer is "later", say what it means: a separate step after the person is a citizen.
@@ -263,7 +263,7 @@ Removed countries go to `blacklist` as ISO codes. `auto_exclusions_kept` starts 
 
 ## Continuing from a quick start
 
-Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights`, `rank`, `compare`, without `persona`.
+Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. The comparison question is the exception: it is not asked again, because no `reference_country` means where they live. When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights` (re-apply the points they changed before), `rank`, `compare`, without `persona`.
 
 ## The answers.json shape
 

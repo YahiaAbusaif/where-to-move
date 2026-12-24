@@ -343,6 +343,23 @@ class DocsTest(unittest.TestCase):
             self.assertIn("repo root", lead_in)
             self.assertIn("`python` on Windows", lead_in)
 
+    def test_small_points_of_the_first_review(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        checks = (REFS / "reality-checks.md").read_text(encoding="utf-8")
+        intake = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        dive = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
+        self.assertNotIn("(every quick start)", checks)
+        self.assertIn("First question of a new workspace", skill)
+        self.assertIn("7 to 15 short choices", skill)
+        self.assertNotIn("7 to 10 short choices", skill)
+        self.assertIn("missing or null", skill)
+        self.assertIn("never for repeated visits", intake)
+        continuing = intake.split("## Continuing from a quick start", 1)[1]
+        self.assertIn("re-apply", continuing)
+        self.assertIn("`reference_country`", continuing)
+        self.assertIn("exception to the tier A rule", dive)
+        self.assertIn("not about the list", checks)
+
     def test_skill_md_stays_under_200_lines(self):
         self.assertLess(len(SKILL.read_text(encoding="utf-8").splitlines()), 200)
 

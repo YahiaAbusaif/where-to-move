@@ -20,7 +20,7 @@ This is research help, not legal or immigration advice. Say so once at the start
 
 ## Start
 
-First question of every new session, with these three options in this order and none marked as recommended: How would you like to start?
+First question of a new workspace (never on resume), with these three options in this order and none marked as recommended: How would you like to start?
 
 Options: Quick start with a profile · Full setup · Tell me in your own words
 
@@ -28,7 +28,7 @@ Options: Quick start with a profile · Full setup · Tell me in your own words
 - Full setup: every question, about 30, one of them a list of the 16 categories.
 - Your own words: they write what bothers them now and what they want, you ask only for what is missing.
 
-If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 10 short choices. To everyone, say that what they already told you is kept and not asked again.
+If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 15 short choices. To everyone, say that what they already told you is kept and not asked again.
 
 When they have already told their story, still offer the three ways, and in the same message ask for what every way needs and they did not say: passports, the country they live in, languages. If they answer only those, go on in their own words.
 
@@ -103,7 +103,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 - **Stages 3 and 4, quick start:** run the commands without asking about them. In full setup and own words, show the points and the exclusions in one message and let them change either.
 - **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice. When they want one thing to count more, offer to move points to it in `weights.json`.
 - **Stage 4:** show the number of exclusions, then one line per reason with its count (war, sanctions, collapsed services, lowest fifth of the world on basic services and law). By name, only countries they mentioned, neighbours of their home, and at most 8 that share their language. The full list on request. They stay out unless the person asks to keep one. Extra categories have no cached data: estimate 0 to 10 for every country with facts in `data/countries.json`, in one pass, marked [C].
-- **Stage 5:** after `rank`, run `compare`, unless no country passed: then follow the reality checks instead. If `rent_now_usd` is not in `answers.json`, leave housing out of the chat, and offer the rent question in one line; save the answer and run `compare` again.
+- **Stage 5:** after `rank`, run `compare`, unless no country passed: then follow the reality checks instead. If `rent_now_usd` is missing or null in `answers.json`, leave housing out of the chat, and, only when it is missing, offer the rent question in one line; save the answer and run `compare` again.
 - **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`) and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
 
 ## Showing a result
@@ -113,7 +113,7 @@ Write it in this order. Plain words, no key names.
 1. Quick start only: `First look, based on the <profile> profile.`
 2. `Assumed:` what the profile put in. Say what it does, for example "work permit routes are checked only if you look for a job there".
 3. `Not counted:` the categories with no points.
-4. The budget used. When it was taken from their income, say so (an income band counts at its lower end).
+4. The budget used. When it was taken from their income, say so: an income band counts as one number, "Under 1,500" as 1,000 and the higher bands at their lower end.
 5. How many countries are left out before ranking, by reason.
 6. The top 10: rank, country, total, living cost for their household next to the home number, flags in words. From the `Way in` column, say it when investing is the only way in. Say each family citizenship point that comes later or not at all. Say a flag that is on most rows once, under the table.
 7. When `ranking.md` has `Within your budget` and 5 or more of the top 10 are over budget, show that section right after the ten, in the same message.
@@ -150,7 +150,7 @@ Explain each in words; `references/categories-and-scoring.md` has one line per f
 ## Source rules
 
 - Tier A: official (immigration authority, law text, embassy, government statistics). Tier B: law firms, official visa centres, reputable news. Tier C: blogs, aggregators, visa agents, social media.
-- A verdict (pass, fail, score change) needs tier A. Tier C alone is a lead, marked "unverified".
+- A verdict (pass, fail, score change) needs tier A (one exception, in the deep dive template). Tier C alone is a lead, marked "unverified".
 - Check the opposite: for every "easy" claim, find what contradicts it (extra conditions, nationality lists, quotas, end dates, local tax).
 - Note each rule's date and whether it applies to the person's passport. When sources disagree, the official one wins; record the disagreement.
 - Full rules: `references/source-rules.md`.

@@ -8,9 +8,10 @@ Run `python3 <skill folder>/scripts/wtm.py rarity relocation-plan` and show what
 
 - each "must have" with how many countries meet it, and how many are left with all of them together;
 - the line about the budget, when cost is a wish;
-- how many countries the ranking will list, and how many score 7 or more on every "very important" wish. When that is 0, say that the first places will each miss some wish.
+- how many countries the ranking will list;
+- how many of the countries that meet every "must have" score 7 or more on every "very important" wish. This count includes countries the ranking leaves out, so say it about the wishes, not about the list. When it is 0, the first places will each miss some wish.
 
-With no "must have" (every quick start) one or two lines are enough.
+With no "must have" (usual in a quick start) one or two lines are enough.
 
 Then take the section that fits:
 

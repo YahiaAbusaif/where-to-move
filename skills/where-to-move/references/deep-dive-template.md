@@ -39,7 +39,7 @@ Three points, each with its source and tier:
 - Courts and labour complaints: whether a foreigner can bring a case, and what it costs them to stay while it runs.
 - Documented cases where a citizen was, or was not, favoured over a foreigner.
 
-Only tier A or B evidence on these changes the `rule_of_law` score.
+Only tier A or B evidence on these changes the `rule_of_law` score. This is the exception to the tier A rule in `SKILL.md`: here tier B counts also where an official page exists.
 
 ## Religion and society
 Places of worship for their faith, restrictions, attitudes toward foreigners. Ask which branch of the faith they follow, if any, and check how the state and the majority treat that branch: the cached data reads a faith as a whole.
