@@ -1,6 +1,6 @@
 """Each country's numbers next to the numbers of the home country."""
 
-from .data import fact
+from .data import fact, has_fact
 from .home import reference, reference_code
 from .scoring import FAMILY_FACTS, chosen_family, household_multiplier
 
@@ -22,6 +22,7 @@ ROWS = (
     ("Equality before the law, 0 to 100", "equal_law_index", 100),
     ("Freedom to speak, 0 to 100", "voice_score", 1),
     ("Healthcare coverage, 0 to 100", "healthcare_index", 10),
+    ("Schools, 0 to 10", "schools_index", 1),
     ("Health costs patients pay (%)", "out_of_pocket_pct", 1),
     ("Power, water and internet, 0 to 100", "utilities_index", 10),
     ("Unemployment (%)", "unemployment_pct", 1),
@@ -147,6 +148,32 @@ def _family_rows(code, answers, country, home):
             yield (label, *_family_row(key, words, spouses, country, home))
 
 
+def _years_to_residence(country):
+    if not has_fact(country, "pr_path"):
+        return NO_DATA
+    if not fact(country, "pr_path"):
+        return "no path"
+    years = fact(country, "pr_years")
+    if years is None:
+        return NO_DATA
+    return "from the start" if years == 0 else f"{years:g}"
+
+
+def _years_to_citizenship(country):
+    if not has_fact(country, "naturalization_years"):
+        return NO_DATA
+    years = fact(country, "naturalization_years")
+    return "no path" if years is None else f"{years:g}"
+
+
+def _years_rows(code, answers, country):
+    """Years count for a foreigner, so the home country gets no number."""
+    held = code in answers.get("nationalities", [])
+    for label, years in (("Years to permanent residence", _years_to_residence),
+                         ("Years to citizenship", _years_to_citizenship)):
+        yield label, "you hold the passport" if held else years(country), "not compared", "not compared"
+
+
 def _rows(code, answers, ctx):
     country = ctx.countries[code]
     home = reference(answers, ctx) or {}
@@ -154,6 +181,7 @@ def _rows(code, answers, ctx):
     yield ("Housing like yours a month (USD)", *_housing(code, country, answers, ctx))
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
+    yield from _years_rows(code, answers, country)
     yield from _family_rows(code, answers, country, home)
 
 

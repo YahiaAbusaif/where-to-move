@@ -316,7 +316,10 @@ class UnknownMinimumTest(unittest.TestCase):
 
     def test_types_without_a_money_check_get_no_flag(self):
         self.assertEqual(self.gate({"type": "work_permit"}, income_source="job_seeker"), (True, []))
-        self.assertEqual(self.gate({"type": "study"}, income_source="student"), (True, []))
+
+    def test_a_study_route_with_no_amount_on_file_says_so(self):
+        flags = self.gate({"type": "study"}, income_source="student")
+        self.assertEqual(flags, (True, ["unknown-minimum:study"]))
 
     def test_unknown_minimum_still_needs_the_income_source_and_age(self):
         self.assertEqual(self.gate({"type": "digital_nomad"}, income_source="retired_passive"), (False, []))
@@ -366,8 +369,8 @@ class RouteFundsTest(unittest.TestCase):
     def test_no_flag_when_their_type_does_not_fit(self):
         self.assertEqual(self.gate(self.SEEKER, self.WORK), (True, []))
 
-    def test_no_flag_when_one_amount_of_their_type_is_unknown(self):
-        self.assertEqual(self.gate(self.STUDY, {"type": "study"}), (True, []))
+    def test_one_unknown_amount_of_their_type_is_said_as_unknown(self):
+        self.assertEqual(self.gate(self.STUDY, {"type": "study"}), (True, ["unknown-minimum:study"]))
 
     def test_no_flag_when_the_money_is_within_reach(self):
         self.assertEqual(self.gate(self.STUDY, savings_usd=12725), (True, []))

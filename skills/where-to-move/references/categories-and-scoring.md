@@ -149,14 +149,18 @@ Not a weighted category. It applies when the stay is longer than repeated 90-day
 
 The five types above also need the money. Every threshold on the route must be met, each on its own: monthly income against the minimum income, savings against the minimum funds, and savings against the minimum investment (never against their sum). Job seeker, work permit and study routes check no money.
 
-A route closed to every passport they hold does not fit. A route that fits with a known minimum, or that checks no money, gives no flag. When none does, up to two flags show:
+A route closed to every passport they hold does not fit. A route that fits with a known minimum, or that checks no money, gives no flag (but see study below). When none does, up to two flags show:
 
 - `near-threshold:<route>`: a minimum is above their band's floor but within the band's top.
 - `unknown-minimum:<route>`: the route checks money, but no income, funds or investment minimum is known.
 
 `route-funds:<type>:<usd>` shows the money the person's own way in asks for: the study route for `income_source` `student`, the job seeker route for `job_seeker`, no other income source. It shows when such a route fits, each of them has a known minimum for funds and each minimum is above their savings (the top of their band). It names the smallest. A work permit route does not silence it, because it needs a job offer first. A fitting route whose money is checked and within their reach does.
 
+A student whose study route has no amount on file gets `unknown-minimum:study`, unless a smaller known amount or a money route is within reach.
+
 A country with no cached routes passes with `unknown-route`. `route-no-pr` shows when `residence` has weight and no fitting route leads to permanent residence, counting routes whose minimum is unknown. It never shows for their own passport, a spouse, free movement or a country with no cached routes. The route screen confirms all of this live.
+
+`ranking.md` shows in `Way in` what each country is listed through: a passport, free movement, a spouse's passport, or the routes that fit. `Within your budget` appears when cost is "very important" or "nice to have" and one of the first 10 is over the budget.
 
 ## Their own passport
 
@@ -198,6 +202,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | `free-movement` | an agreement between countries lets them live there (`data/free-movement.json`); jobs and ownership scores still describe other foreigners |
 | `family-route` | their spouse holds that passport or may live there under such an agreement |
 | `dual-citizenship:restricted`, `dual-citizenship:no` | they want to keep their nationality, and the country limits or does not allow a second one |
+| `family-citizenship:<point>:<value>` | a family citizenship point they picked comes `later` or is `no` there, whatever the weight of citizenship, and not for a passport they hold |
 | `over-budget` | the cost for their household is above their budget |
 | `religious-restrictions` | most people share their faith, and the state limits its ordinary worship or has high restrictions on religion |
 | `kept-by-you` | the person brought the country back |

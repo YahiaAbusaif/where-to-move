@@ -23,6 +23,11 @@ MONEY_CHECKED = ("digital_nomad", "self_employed", "retirement", "passive_income
 MINIMUMS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd")
 # The route that is the person's own way in, by income source. Neither type looks at savings to fit.
 OWN_ROUTE = {"student": "study", "job_seeker": "job_seeker"}
+WAY_NAMES = {
+    "digital_nomad": "remote worker", "self_employed": "self employed", "retirement": "retirement",
+    "passive_income": "passive income", "investor": "investor", "job_seeker": "job search",
+    "work_permit": "work permit", "study": "study",
+}
 AGE_TOP = {"under_30": 29, "30_44": 44, "45_59": 59, "60_plus": 120}
 FLOOR_LABELS = {
     "political_stability_pct": "political stability",
@@ -506,6 +511,40 @@ def _funds_out_of_reach(fits, answers):
     return f"route-funds:{kind}:{min(amounts):.0f}"
 
 
+def _study_unknown(fits, answers):
+    """A student's study route with no amount on file, when no known amount and no money route is within reach."""
+    if answers.get("income_source") != "student":
+        return None
+    amounts = [route.get("min_funds_usd") for route, _result in fits if route["type"] == "study"]
+    if None not in amounts:
+        return None
+    if any(route["type"] in MONEY_CHECKED and result in ("yes", "near") for route, result in fits):
+        return None
+    known = [amount for amount in amounts if amount is not None]
+    savings, savings_max = answers.get("savings_usd"), answers.get("savings_band_max")
+    if known and _meets(savings, savings_max, min(known)) != "no":
+        return None
+    return "unknown-minimum:study"
+
+
+def ways_in(code, country, answers, agreements=()):
+    """In plain words, what the country is listed through: a passport, a short visit, or the routes that
+    passed the gate for this person. Empty for a country the person kept although no route fits."""
+    if code in answers.get("nationalities", []):
+        return ["your passport"]
+    if answers.get("stay") == "short_visits":
+        return ["short visits"]
+    flags = _pass_without_route(code, answers, agreements)
+    if flags is not None:
+        return ["free movement" if "free-movement" in flags else "spouse's passport"]
+    if not has_fact(country, "residence_routes"):
+        return ["no route on file"]
+    fits = _fitting_routes(country, answers)
+    sure = [route for route, result in fits if result == "yes"]
+    routes = sure or [route for route, _result in fits]
+    return list(dict.fromkeys(WAY_NAMES.get(route["type"], route["type"]) for route in routes))
+
+
 def residence_gate(code, country, answers, agreements=()):
     flags = _pass_without_route(code, answers, agreements)
     if flags is not None:
@@ -517,7 +556,7 @@ def residence_gate(code, country, answers, agreements=()):
     for route, result in fits:
         first.setdefault(result, route["type"])
     if "yes" in first:
-        funds = _funds_out_of_reach(fits, answers)
+        funds = _funds_out_of_reach(fits, answers) or _study_unknown(fits, answers)
         return True, [funds] if funds else []
     labels = (("near", "near-threshold"), ("unknown", "unknown-minimum"))
     flags = [f"{label}:{first[result]}" for result, label in labels if result in first]

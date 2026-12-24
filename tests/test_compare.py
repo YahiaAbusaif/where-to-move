@@ -102,6 +102,24 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(rows, {})
         self.assertNotIn('"Later" means', md)
 
+    def test_schools_and_years_to_residence_and_citizenship(self):
+        rows = table_rows(self.block(
+            home={"schools_index": 2.7, "pr_path": True, "pr_years": 9, "naturalization_years": 5},
+            there={"schools_index": 6.4, "pr_path": True, "pr_years": 0, "naturalization_years": 8}))
+        self.assertEqual(rows["Schools, 0 to 10"], ("6.4", "2.7", "+3.7"))
+        self.assertEqual(rows["Years to permanent residence"], ("from the start", "not compared", "not compared"))
+        self.assertEqual(rows["Years to citizenship"], ("8", "not compared", "not compared"))
+
+    def test_years_with_no_path_unknown_or_an_own_passport(self):
+        rows = table_rows(self.block(there={"pr_path": False, "pr_years": None, "naturalization_years": None}))
+        self.assertEqual(rows["Years to permanent residence"][0], "no path")
+        self.assertEqual(rows["Years to citizenship"][0], "no path")
+        rows = table_rows(self.block(there={"pr_path": True, "pr_years": None}))
+        self.assertEqual(rows["Years to permanent residence"][0], "no data")
+        self.assertEqual(rows["Years to citizenship"][0], "no data")
+        rows = table_rows(self.block(nationalities=["BB"]))
+        self.assertEqual(rows["Years to citizenship"][0], "you hold the passport")
+
     def test_rows_in_order(self):
         self.assertEqual(list(table_rows(self.block()))[2:], [
             "Living cost for the household a month (USD)",
@@ -114,12 +132,15 @@ class ComparisonTest(unittest.TestCase):
             "Equality before the law, 0 to 100",
             "Freedom to speak, 0 to 100",
             "Healthcare coverage, 0 to 100",
+            "Schools, 0 to 10",
             "Health costs patients pay (%)",
             "Power, water and internet, 0 to 100",
             "Unemployment (%)",
             "Inflation (%)",
             "Coldest month (°C)",
             "Hottest month (°C)",
+            "Years to permanent residence",
+            "Years to citizenship",
         ])
 
     def test_numbers_next_to_home(self):

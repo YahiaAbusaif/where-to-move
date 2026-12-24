@@ -15,6 +15,7 @@ from .knockouts import (
     residence_gate,
     restricted_majority,
     route_no_pr,
+    ways_in,
 )
 from .scoring import (
     FAMILY_FACTS,
@@ -25,6 +26,7 @@ from .scoring import (
     chosen_justice,
     counts_health_costs,
     entry_for,
+    household_multiplier,
     score_category,
     score_flags,
     visit_state,
@@ -33,6 +35,9 @@ from .scoring import (
 START = "<!-- rank.py start -->"
 END = "<!-- rank.py end -->"
 NO_COUNTRY = "No country passed all the filters."
+ROUTE_FIRST = 'The route check comes first, so countries counted under route_gate may also fail a "must have".'
+TOP = 10
+WITHIN_SHOWN = 5
 
 
 @dataclass
@@ -42,6 +47,7 @@ class Row:
     total: float
     scores: dict
     flags: list = field(default_factory=list)
+    ways: list = field(default_factory=list)
 
 
 @dataclass
@@ -59,6 +65,9 @@ class RankResult:
     removed: list
     knockout_counts: dict
     no_data: list
+    # The first ranked countries within the budget; None when the section does not apply.
+    within_budget: list = None
+    budget_usd: float = None
 
 
 def facts_used(key, answers):
@@ -89,6 +98,36 @@ def _nationality_flags(code, country, answers):
               and code not in answers.get("nationalities", []))
     value = fact(country, "dual_citizenship")
     return [f"dual-citizenship:{value}"] if wanted and value in ("restricted", "no") else []
+
+
+def _family_point_flags(code, country, answers):
+    """A family citizenship point they picked that comes later or not at all."""
+    if code in answers.get("nationalities", []):
+        return []
+    flags = []
+    for point in chosen_family(answers):
+        key, spouse = FAMILY_FACTS[point]
+        value = fact(country, key)
+        if spouse and value is not None:
+            value = value.get(spouse)
+        if value in ("later", "no"):
+            flags.append(f"family-citizenship:{point}:{value}")
+    return flags
+
+
+def _within_budget(ranked, answers, ctx):
+    """Only for a budget that is a wish, and only when one of the first 10 is above it."""
+    budget = answers.get("budget_usd")
+    if not budget or answers.get("importance", {}).get("cost") not in ("very", "nice"):
+        return None
+    multiplier = household_multiplier(answers.get("family"))
+    costs = [fact(ctx.countries[row.code], "cost_single_usd") for row in ranked]
+    costs = [None if cost is None else cost * multiplier for cost in costs]
+    if not any(cost is not None and cost > budget for cost in costs[:TOP]):
+        return None
+    found = [{"rank": i, "code": row.code, "name": row.name, "total": row.total, "cost": round(cost)}
+             for i, (row, cost) in enumerate(zip(ranked, costs), 1) if cost is not None and cost <= budget]
+    return found[:WITHIN_SHOWN]
 
 
 def _score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags):
@@ -123,12 +162,13 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     if answers.get("stay") == "short_visits" and zone:
         flags.append(f"shared-90-180:{zone}")
     flags.extend(_nationality_flags(code, country, answers))
+    flags.extend(_family_point_flags(code, country, answers))
     days = visit_state(code, answers, ctx)
     if days is not None:
         flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
     flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
     total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
-    return Row(code, country["name"], total, scores, flags)
+    return Row(code, country["name"], total, scores, flags, ways_in(code, country, answers, ctx.free_movement))
 
 
 def rank(answers, weights, ctx, verified=None, custom=None):
@@ -211,11 +251,25 @@ def rank(answers, weights, ctx, verified=None, custom=None):
         ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags))
 
     ranked.sort(key=lambda r: (-r.total, r.name))
-    return RankResult(run_date, ranked, removed, counts, no_data)
+    within = _within_budget(ranked, answers, ctx)
+    return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"))
 
 
 def _fmt(score):
     return f"{score:g}"
+
+
+def _within_lines(result):
+    if result.within_budget is None:
+        return []
+    budget = f"{result.budget_usd:,.0f} USD a month"
+    lines = ["## Within your budget", ""]
+    if not result.within_budget:
+        return lines + [f"No ranked country with a living cost on file is within your budget of {budget}.", ""]
+    lines += [f"The first ranked countries with a living cost for your household within {budget}.", "",
+              "| Rank | Country | Total | Living cost a month (USD) |", "| ---: | :--- | ---: | ---: |"]
+    lines += [f"| {w['rank']} | {w['name']} | {w['total']:g} | {w['cost']:,} |" for w in result.within_budget]
+    return lines + [""]
 
 
 def _ranking_md(result, ctx):
@@ -239,17 +293,21 @@ def _ranking_md(result, ctx):
     for key, n in sorted(result.knockout_counts.items(), key=lambda kv: (-kv[1], kv[0])):
         lines.append(f"| {key} | {n} |")
     lines.append("")
+    if result.knockout_counts.get("route_gate"):
+        lines += [ROUTE_FIRST, ""]
+    lines += _within_lines(result)
     if result.ranked:
         cols = list(result.ranked[0].scores)
         lines += [
             "## Ranking",
             "",
-            "| Rank | Country | Total | " + " | ".join(cols) + " | Flags |",
-            "| ---: | :--- | ---: | " + " | ".join("---:" for _ in cols) + " | :--- |",
+            "| Rank | Country | Total | " + " | ".join(cols) + " | Way in | Flags |",
+            "| ---: | :--- | ---: | " + " | ".join("---:" for _ in cols) + " | :--- | :--- |",
         ]
         for i, r in enumerate(result.ranked, 1):
             cells = " | ".join(_fmt(r.scores[c]) for c in cols)
-            lines.append(f"| {i} | {r.name} | {r.total:g} | {cells} | {', '.join(r.flags)} |")
+            way = ", ".join(r.ways) or "none on file"
+            lines.append(f"| {i} | {r.name} | {r.total:g} | {cells} | {way} | {', '.join(r.flags)} |")
         lines.append("")
     if result.no_data:
         lines += ["## Not enough data yet", "", ", ".join(result.no_data), ""]

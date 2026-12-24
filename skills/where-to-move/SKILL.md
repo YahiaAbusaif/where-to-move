@@ -137,7 +137,7 @@ If the person wants a removed country back (for example they know a route the ca
 Explain each in words; `references/categories-and-scoring.md` has one line per flag. The route screen and deep dives settle them.
 
 - Money and routes: `over-budget`, `route-funds:<type>:<usd>`, `near-threshold:<route>`, `unknown-minimum:<route>`, `unknown-route`, `route-no-pr`
-- Right to live there: `free-movement` (conditions in `data/free-movement.json`), `family-route`, `dual-citizenship:restricted`, `dual-citizenship:no`
+- Right to live there: `free-movement` (conditions in `data/free-movement.json`), `family-route`, `dual-citizenship:restricted`, `dual-citizenship:no`, `family-citizenship:<point>:<value>`
 - Visits: `shared-90-180:<zone>`, `short-visa:<days>`, `unknown-visa-length`
 - Next to home: `not-above-home`, `no-gain:<reason>`
 - Data gaps and age: `missing:<category>`, `unknown-must:<category>`, `unknown-family-citizenship`, `partial:rule_of_law`, `sources-disagree:rule_of_law`, `stale:<fact>`, `old-data:<fact>`

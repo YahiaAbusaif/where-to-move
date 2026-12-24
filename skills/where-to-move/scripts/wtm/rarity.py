@@ -6,19 +6,23 @@ from itertools import combinations
 
 from .compare import reference_code
 from .constants import CATEGORY_KEYS, CUSTOM_PASS, FAITHS, LOWEST_THIRD, SERVICE_PASS, TAX_LIMITS
-from .data import fact
+from .data import fact, has_fact
 from .home import FIXED_LIMIT, LIMITS, reference
 from .knockouts import (
     JUSTICE_LABELS,
     MAJORITY_ASKED,
     justice_musts,
+    must_fail,
     part_fail,
     part_unknown,
 )
 from .rank import rank
-from .scoring import JUSTICE_FACTS, score_category
+from .scoring import JUSTICE_FACTS, household_multiplier, score_category
 
 NEAREST = 5
+# A ranking shorter than this says what is missing from it and what would fill it.
+SHORT_LIST = 5
+NAMED = 5
 VERY_SCORE = 7
 ENTRY_LABELS = {
     "visa_free": "entry without a visa",
@@ -200,12 +204,21 @@ def _without_musts(answers):
     return dict(answers, importance=importance, custom_categories=customs)
 
 
-def _nearest(masks, codes, listable, ctx):
-    """Of the countries the ranking could list, those that miss the fewest conditions, with the ones they miss."""
+def _above_budget(country, answers):
+    return round(fact(country, "cost_single_usd") * household_multiplier(answers.get("family"))
+                 - answers["budget_usd"])
+
+
+def _nearest(masks, codes, listable, answers, ctx):
+    """Of the countries the ranking could list, those that miss the fewest conditions, with the ones they miss:
+    (how many, the first few). Where the budget is missed, the least money above it comes first."""
     missed = {code: [k for k in masks if not masks[k] >> i & 1] for i, code in enumerate(codes) if code in listable}
     fewest = min((len(keys) for keys in missed.values()), default=0)
-    found = [{"code": c, "name": ctx.countries[c]["name"], "keys": k} for c, k in missed.items() if len(k) == fewest]
-    return sorted(found, key=lambda n: (n["name"], n["code"]))[:NEAREST]
+    found = [{"code": c, "name": ctx.countries[c]["name"], "keys": k,
+              "above": _above_budget(ctx.countries[c], answers) if "cost" in k else None}
+             for c, k in missed.items() if len(k) == fewest]
+    found.sort(key=lambda n: (n["above"] or 0, n["name"], n["code"]))
+    return len(found), found[:NEAREST]
 
 
 def _very(survivors, answers, ctx, verified, custom):
@@ -229,6 +242,46 @@ def _very(survivors, answers, ctx, verified, custom):
     return {"count": sum(1 for code in survivors if high(code)), "of": len(survivors)}
 
 
+def _has_must(answers):
+    levels = list(answers.get("importance", {}).values())
+    return "must" in levels + [c.get("importance") for c in answers.get("custom_categories", [])]
+
+
+def _left_out(survivors, result, answers, ctx):
+    """The countries that meet every condition and are not ranked, with the ranking's reason."""
+    reasons = {r.code: r.reason for r in result.removed}
+    found = [{"name": ctx.countries[c]["name"], "reason": reasons[c]} for c in survivors if c in reasons]
+    current = answers.get("current_country")
+    home = ctx.countries.get(current, {}).get("name")
+    return sorted(found, key=lambda r: (r["name"] == home, r["name"]))
+
+
+def _fill(answers, ctx, verified, custom):
+    """For each "must have" category, how many countries the ranking lists when only that one is "very important"."""
+    def listed(**changed):
+        return len(rank(dict(answers, **changed), {}, ctx, verified, custom).ranked)
+
+    importance = answers.get("importance", {})
+    out = {key: listed(importance=dict(importance, **{key: "very"}))
+           for key in CATEGORY_KEYS if importance.get(key) == "must"}
+    customs = answers.get("custom_categories", [])
+    for chosen in customs:
+        if chosen.get("importance") == "must":
+            softer = [dict(c, importance="very") if c is chosen else c for c in customs]
+            out[f"custom:{chosen['key']}"] = listed(custom_categories=softer)
+    return out
+
+
+def _within_budget(codes, answers, ctx):
+    """How many countries are within a budget that is a wish and not a "must have", None when there is none."""
+    budget = answers.get("budget_usd")
+    if not budget or answers.get("importance", {}).get("cost") not in ("very", "nice"):
+        return None
+    within = [c for c in codes if not must_fail("cost", c, ctx.countries[c], answers, ctx)]
+    unknown = sum(1 for c in within if not has_fact(ctx.countries[c], "cost_single_usd"))
+    return {"usd": budget, "count": len(within), "unknown": unknown}
+
+
 def rarity(answers, ctx, verified=None, custom=None):
     verified, custom = verified or {}, custom or {}
     codes = [code for code in sorted(ctx.countries) if ctx.countries[code].get("facts")]
@@ -244,8 +297,11 @@ def rarity(answers, ctx, verified=None, custom=None):
     conflict = [] if survivors else _conflict(masks, everyone)
     restored = {key: _count(_meeting(masks, [k for k in masks if k != key], everyone)) for key in conflict}
     # The ranking's own removals. Weights only change the order and the flags, so none are needed.
-    listed = [row.code for row in rank(answers, {}, ctx, verified, custom).ranked]
+    ranking = rank(answers, {}, ctx, verified, custom)
+    listed = [row.code for row in ranking.ranked]
+    short = _has_must(answers) and len(listed) < SHORT_LIST
     listable = {row.code for row in rank(_without_musts(answers), {}, ctx).ranked} if conflict else set()
+    nearest_total, nearest = _nearest(masks, codes, listable, answers, ctx)
     kept = set(answers.get("kept_countries", []))
     return {
         "total": len(codes),
@@ -253,7 +309,11 @@ def rarity(answers, ctx, verified=None, custom=None):
         "together": _together(masks, everyone),
         "conflict": conflict,
         "restored": restored,
-        "nearest": _nearest(masks, codes, listable, ctx),
+        "nearest": nearest,
+        "nearest_total": nearest_total,
+        "left_out": _left_out(survivors, ranking, answers, ctx) if short else [],
+        "fill": _fill(answers, ctx, verified, custom) if short else {},
+        "budget": _within_budget(codes, answers, ctx),
         "very": _very(survivors, answers, ctx, verified, custom),
         "livable": len(listed),
         "kept": sum(1 for code in listed if code in kept and code not in survivors),
@@ -276,6 +336,44 @@ def _livable_lines(result):
     return [text, ""]
 
 
+def _budget_lines(result):
+    budget = result["budget"]
+    if not budget:
+        return []
+    return [f"Living cost within your budget of {budget['usd']:,.0f} USD a month: {budget['count']} of "
+            f"{result['total']} countries, {budget['unknown']} of them only because the number is missing.", ""]
+
+
+def _short_list_lines(result, labels):
+    lines = []
+    left_out = result["left_out"]
+    if left_out:
+        lines += ["These countries meet every condition and are still left out:", ""]
+        lines += [f"- {r['name']}: {r['reason']}" for r in left_out[:NAMED]] + [""]
+        if len(left_out) > NAMED:
+            lines += [f"{len(left_out)} in total, the first {NAMED} are named.", ""]
+    if result["fill"]:
+        lines += ["## What would fill the list", "",
+                  'Countries the ranking lists when only that one "must have" becomes "very important".', ""]
+        names = {key: labels[key].split(", estimate")[0] if key.startswith("custom:") else key.replace("_", " ")
+                 for key in result["fill"]}
+        lines += _table(("Make this very important", "Countries the ranking lists"),
+                        [(names[key], n) for key, n in result["fill"].items()])
+    return lines
+
+
+def _nearest_lines(result, labels):
+    total, nearest = result["nearest_total"], result["nearest"]
+    missed = len(nearest[0]["keys"])
+    subject = "1 country misses" if total == 1 else f"{total} countries miss"
+    first = f", the first {len(nearest)}" if total > len(nearest) else ""
+    lines = [f"{subject} {missed} of your conditions{first}:", ""]
+    for country in nearest:
+        parts = [labels[k] + (f" ({country['above']:,} USD above)" if k == "cost" else "") for k in country["keys"]]
+        lines.append(f"- {country['name']}: " + "; ".join(parts))
+    return lines + [""]
+
+
 def rarity_md(result):
     total = result["total"]
     labels = {row["key"]: row["label"] for row in result["alone"]}
@@ -291,6 +389,7 @@ def rarity_md(result):
         lines += _table(("Condition added", "Countries left"),
                         [(labels[r["key"]], f"{r['left']} of {total}") for r in result["together"]])
     met = result["together"][-1]["left"] if result["together"] else total
+    lines += _budget_lines(result)
     if result["conflict"]:
         lines += ["## No country meets every condition", "",
                   "Smallest set of conditions that no country meets together:", ""]
@@ -302,15 +401,14 @@ def rarity_md(result):
         else:
             lines += ["Dropping one condition is not enough.", ""]
         if result["nearest"]:
-            missed = len(result["nearest"][0]["keys"])
-            lines += [f"The countries that come closest miss {missed} of your conditions:", ""]
-            lines += [f"- {n['name']}: " + "; ".join(labels[k] for k in n["keys"]) for n in result["nearest"]] + [""]
+            lines += _nearest_lines(result, labels)
         if result["livable"]:
             lines += _livable_lines(result)
-        return "\n".join(lines)
+        return "\n".join(lines + _short_list_lines(result, labels))
     if labels:
         lines += [f"**{met} of {total}** countries meet every condition.", ""]
     lines += _livable_lines(result)
+    lines += _short_list_lines(result, labels)
     very = result["very"]
     if very:
         lines += [f'Of the {very["of"]} that meet every condition, {very["count"]} score {VERY_SCORE} or more '

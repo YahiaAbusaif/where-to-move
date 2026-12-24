@@ -124,7 +124,7 @@ class MadeUpTest(unittest.TestCase):
         md = rarity_md(result)
         self.assertIn("Dropping one condition is not enough", md)
         self.assertNotIn("If you drop", md)
-        self.assertIn("The countries that come closest miss 2 of your conditions:", md)
+        self.assertIn("4 countries miss 2 of your conditions:", md)
         self.assertIn("- Cho: a Muslim majority; Golf, estimate of 4 or more", md)
 
     def test_a_single_condition_nobody_meets_is_the_conflict(self):
@@ -206,7 +206,7 @@ class MadeUpTest(unittest.TestCase):
         self.assertIn("No country meets every condition", md)
         self.assertIn("2 of 5", md)
         self.assertIn("Cho: a Muslim majority", md)
-        self.assertIn("The countries that come closest miss 1 of your conditions:", md)
+        self.assertIn("countries miss 1 of your conditions:", md)
         self.assertIn("| If you drop |", md)
 
 
@@ -312,6 +312,84 @@ class CliTest(unittest.TestCase):
             md = (ws / "rarity.md").read_text(encoding="utf-8")
         self.assertIn("Muslim majority", md)
         self.assertIn(md.strip(), p.stdout)
+
+
+
+def priced(**costs):
+    """One country per name with that living cost, and nothing else that removes it."""
+    ctx = context()
+    ctx.countries = {name: place(name, 0.1, True, **({} if cost is None else {"cost_single_usd": cost}))
+                     for name, cost in costs.items()}
+    return ctx
+
+
+class ShortListTest(unittest.TestCase):
+    """What rarity.md says when the ranking lists fewer than 5 countries."""
+
+    def result(self, *musts, ctx=None, **overrides):
+        return rarity(wanting(*musts, **overrides), ctx or made_up())
+
+    def test_left_out_names_the_reason_the_ranking_gives(self):
+        ctx = made_up()
+        ctx.countries["MB"]["facts"]["conflict_risk"]["value"] = "active_war"
+        result = self.result("religion", ctx=ctx, blacklist=["MA"], **CONFLICT)
+        self.assertEqual([(r["name"], r["reason"]) for r in result["left_out"]],
+                         [("Mab", "on your blacklist"), ("Mib", "automatic exclusion: active war")])
+        md = rarity_md(result)
+        self.assertIn("These countries meet every condition and are still left out:", md)
+        self.assertIn("- Mib: automatic exclusion: active war", md)
+
+    def test_left_out_shows_5_and_the_total(self):
+        ctx = priced(**{f"C{i}": 500 for i in range(7)})
+        md = rarity_md(self.result("cost", ctx=ctx, budget_usd=1000, blacklist=list(ctx.countries)))
+        self.assertEqual(md.count(": on your blacklist"), 5)
+        self.assertIn("7 in total, the first 5 are named.", md)
+
+    def test_what_would_fill_the_list_has_one_row_per_must(self):
+        result = self.result("residence", "religion", **CONFLICT)
+        self.assertEqual(result["fill"], {"residence": 2, "religion": 2})
+        md = rarity_md(result)
+        self.assertIn("## What would fill the list", md)
+        self.assertIn("| residence | 2 |", md)
+
+    def test_an_extra_category_gets_its_row(self):
+        extra = [{"key": "dogs", "label": "Dogs", "importance": "must"}]
+        result = rarity(wanting(custom_categories=extra), made_up(), custom={"dogs": {"MA": 9, "MB": 1}})
+        self.assertEqual(result["fill"], {"custom:dogs": 5})
+        self.assertIn("| Dogs | 5 |", rarity_md(result))
+
+    def test_neither_section_without_a_must_or_with_5_listed(self):
+        for result in (self.result(), self.result("cost", ctx=priced(**{f"C{i}": 500 for i in range(5)}),
+                                                  budget_usd=1000)):
+            md = rarity_md(result)
+            self.assertNotIn("What would fill the list", md)
+            self.assertNotIn("still left out", md)
+
+    def test_closest_are_ordered_by_the_money_above_the_budget(self):
+        ctx = priced(Abel=3000, Bram=1500, Cato=2000)
+        md = rarity_md(self.result("cost", ctx=ctx, budget_usd=1000))
+        self.assertIn("3 countries miss 1 of your conditions:", md)
+        rows = [line for line in md.splitlines() if "USD above)" in line]
+        self.assertEqual([r.split(":")[0] for r in rows], ["- Bram", "- Cato", "- Abel"])
+        self.assertIn("(500 USD above)", rows[0])
+
+    def test_closest_says_how_many_there_are(self):
+        ctx = priced(**{f"C{i}": 1100 + i for i in range(7)})
+        md = rarity_md(self.result("cost", ctx=ctx, budget_usd=1000))
+        self.assertIn("7 countries miss 1 of your conditions, the first 5:", md)
+
+    def test_a_budget_that_is_not_a_must_is_still_counted(self):
+        ctx = priced(Abel=3000, Bram=900, Cato=None)
+        line = ("Living cost within your budget of 1,000 USD a month: 2 of 3 countries, "
+                "1 of them only because the number is missing.")
+        for level in ("very", "nice"):
+            a = wanting(budget_usd=1000)
+            a["importance"]["cost"] = level
+            self.assertIn(line, rarity_md(rarity(a, ctx)))
+        for level in ("must", "none"):
+            a = wanting(budget_usd=1000)
+            a["importance"]["cost"] = level
+            self.assertNotIn("Living cost within your budget", rarity_md(rarity(a, ctx)))
 
 
 if __name__ == "__main__":

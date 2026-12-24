@@ -1,4 +1,5 @@
 import copy
+import json
 import pathlib
 import tempfile
 import unittest
@@ -403,6 +404,131 @@ class DualCitizenshipFlagTest(unittest.TestCase):
         ctx.countries["BB"]["facts"]["dual_citizenship"]["value"] = "no"
         removed = {r.code: r.reason for r in rank(a, propose_weights(a)[0], ctx).removed}
         self.assertIn("dual nationality is not allowed", removed["BB"])
+
+
+
+class WithinBudgetTest(unittest.TestCase):
+    """The cheapest way to see that a list is over the budget: a section of those that are not."""
+
+    def result(self, budget, level="very", **overrides):
+        a, _w, ctx = build(budget_usd=budget, auto_exclusions_kept=["CC"], blacklist=[], **overrides)
+        a["importance"].update(cost=level, economy="nice")
+        weights, _ = propose_weights(a)
+        return rank(a, weights, ctx), ctx
+
+    def markdown(self, result, ctx):
+        with tempfile.TemporaryDirectory() as d:
+            write_outputs(result, pathlib.Path(d), ctx)
+            return (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8")
+
+    def test_lists_the_known_ones_within_it_with_their_rank(self):
+        result, ctx = self.result(1600)
+        ranks = {r.code: i for i, r in enumerate(result.ranked, 1)}
+        self.assertEqual([(w["code"], w["rank"], w["cost"]) for w in result.within_budget],
+                         [("BB", ranks["BB"], 1500)])
+        md = self.markdown(result, ctx)
+        self.assertIn("## Within your budget", md)
+        self.assertIn(f"| {ranks['BB']} | Betaland |", md.split("## Within your budget")[1])
+
+    def test_says_when_none_fits(self):
+        result, ctx = self.result(100)
+        self.assertEqual(result.within_budget, [])
+        self.assertIn("No ranked country with a living cost on file is within your budget of 100 USD a month.",
+                      self.markdown(result, ctx))
+
+    def test_left_out_when_nothing_is_over_or_cost_is_not_a_wish(self):
+        for budget, level in ((9000, "very"), (1600, "must"), (1600, "none")):
+            result, ctx = self.result(budget, level)
+            self.assertIsNone(result.within_budget, (budget, level))
+            self.assertNotIn("## Within your budget", self.markdown(result, ctx))
+
+
+class WayInTest(unittest.TestCase):
+    def ways(self, **overrides):
+        a, w, ctx = build(auto_exclusions_kept=["CC"], blacklist=[], **overrides)
+        a["importance"].update(cost="nice", economy="nice")
+        result = rank(a, w, ctx)
+        return {r.code: r.ways for r in result.ranked}, result, ctx
+
+    def test_names_the_routes_that_passed_for_this_person(self):
+        ways, _result, _ctx = self.ways(monthly_income_usd=3000)
+        self.assertEqual(ways["BB"], ["remote worker"])
+        ways, _result, _ctx = self.ways(income_source="retired_passive", monthly_income_usd=3000,
+                                        savings_usd=300000, age_band="60_plus")
+        self.assertEqual(ways["BB"], ["investor", "retirement"])
+
+    def test_a_passport_and_a_spouse_passport_are_ways_in(self):
+        ways, _result, _ctx = self.ways(nationalities=["BB"])
+        self.assertEqual(ways["BB"], ["your passport"])
+        ways, _result, _ctx = self.ways(family="married", spouse_nationalities=["BB"])
+        self.assertEqual(ways["BB"], ["spouse's passport"])
+
+    def test_ranking_md_and_json_carry_it(self):
+        _ways, result, ctx = self.ways()
+        with tempfile.TemporaryDirectory() as d:
+            write_outputs(result, pathlib.Path(d), ctx)
+            md = (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8")
+            saved = json.loads((pathlib.Path(d) / "ranking.json").read_text(encoding="utf-8"))
+        self.assertIn("| Way in | Flags |", md)
+        self.assertIn("| remote worker |", md)
+        self.assertEqual({r["code"]: r["ways"] for r in saved["ranked"]}["BB"], ["remote worker"])
+
+
+class FamilyPointFlagTest(unittest.TestCase):
+    def flags(self, facts, points, level="very", **overrides):
+        a, _w, ctx = build(auto_exclusions_kept=["CC"], blacklist=[], **overrides)
+        a["preferences"]["family_citizenship"] = points
+        a["importance"].update(cost="nice", economy="nice", citizenship=level)
+        weights, _ = propose_weights(a)
+        for key, value in facts.items():
+            ctx.countries["BB"]["facts"][key] = {"value": value, "date": "2026-02", "source": "t", "tier": "A"}
+        return [f for f in by_code(rank(a, weights, ctx), "BB").flags if f.startswith("family-citizenship:")]
+
+    FACTS = {"citizenship_by_birth": "no", "children_follow": "later",
+             "spouse_follows": {"wife": "with_you", "husband": "no"}}
+
+    def test_each_point_that_is_later_or_no_is_flagged(self):
+        self.assertEqual(self.flags(self.FACTS, ["birth", "children", "wife", "husband"]),
+                         ["family-citizenship:birth:no", "family-citizenship:children:later",
+                          "family-citizenship:husband:no"])
+
+    def test_flagged_also_when_citizenship_is_not_counted(self):
+        self.assertEqual(self.flags(self.FACTS, ["children"], "none"), ["family-citizenship:children:later"])
+
+    def test_not_for_a_passport_they_hold_or_a_value_not_on_file(self):
+        self.assertEqual(self.flags(self.FACTS, ["children"], nationalities=["BB"]), [])
+        self.assertEqual(self.flags({"children_follow": None}, ["children"]), [])
+
+
+class UnknownStudyMoneyTest(unittest.TestCase):
+    def flags(self, *amounts, savings=6000, **overrides):
+        a, w, ctx = build(auto_exclusions_kept=["CC"], blacklist=[], income_source="student",
+                          savings_usd=savings, **overrides)
+        a["importance"].update(cost="nice", economy="nice")
+        routes = [{"type": "study", "min_funds_usd": n, "leads_to_pr": True} for n in amounts]
+        ctx.countries["BB"]["facts"]["residence_routes"]["value"] = routes
+        return [f for f in by_code(rank(a, w, ctx), "BB").flags if f.endswith("study") or ":study:" in f]
+
+    def test_no_amount_on_file_is_flagged(self):
+        self.assertEqual(self.flags(None), ["unknown-minimum:study"])
+        self.assertEqual(self.flags(None, 10000), ["unknown-minimum:study"])
+
+    def test_a_known_amount_says_what_it_said_before(self):
+        self.assertEqual(self.flags(10000), ["route-funds:study:10000"])
+        self.assertEqual(self.flags(5000), [])
+        self.assertEqual(self.flags(None, 5000), [])
+
+
+class RouteFirstNoteTest(unittest.TestCase):
+    def test_said_under_the_filter_table_when_the_route_check_removed_countries(self):
+        a, w, ctx = build(income_source="retired_passive", monthly_income_usd=0)
+        result = rank(a, w, ctx)
+        self.assertTrue(result.knockout_counts["route_gate"])
+        with tempfile.TemporaryDirectory() as d:
+            write_outputs(result, pathlib.Path(d), ctx)
+            md = (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8")
+        self.assertIn('The route check comes first, so countries counted under route_gate may also fail a "must have".',
+                      md)
 
 
 if __name__ == "__main__":
