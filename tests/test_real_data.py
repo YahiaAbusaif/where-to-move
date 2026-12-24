@@ -74,6 +74,12 @@ class RealDataTest(unittest.TestCase):
         # Only exceptional people or family keep their old citizenship in these five.
         self.assertEqual({data.fact(self.countries[c], "dual_citizenship") for c in "AE GE KR TW VN".split()}, {"no"})
 
+    def test_dual_citizenship_sources_say_what_was_not_read(self):
+        source = {c: self.countries[c]["facts"]["dual_citizenship"]["source"] for c in ("CL", "CR")}
+        for part in ("DS 5142", "not read", "GLOBALCIT v3.1 says no"):
+            self.assertIn(part, source["CL"])
+        self.assertRegex(source["CR"], "search excerpt[^.]*Spain")
+
     def test_unsure_naturalization_facts_say_so(self):
         says_so = re.compile(r"not settled|GLOBALCIT v3\.1 (says|gives)", re.I)
         bad = [f"{code}.{key}" for code, c in self.countries.items()
