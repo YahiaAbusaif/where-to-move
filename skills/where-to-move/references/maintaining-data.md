@@ -11,6 +11,7 @@ For the maintainer of this repo, not for a person choosing a country.
 | `data/visa-matrix.csv` | passport to destination visa levels | MIT, see `data/LICENSE-passport-index.txt` |
 | `data/visa-matrix.meta.json` | the matrix's source, commit and date | |
 | `data/free-movement.json` | agreements that let nationals of one country live in another | facts with their sources |
+| `data/STATUS.md`, `data/provenance/<CODE>.md` | per country: how fresh and how trusted its facts are, and where each value came from | generated from `countries.json` |
 
 Every fact is `{"value": ..., "date": "YYYY-MM", "source": "...", "tier": "A" | "B" | "C"}`. The date is the month the value was read from its source (or the source's publication month). When the year the statistic describes differs from that month, set `data_year` (below). A fact older than 18 months is stale and flagged on every ranking that uses it.
 
@@ -59,6 +60,16 @@ python -m tools.merge_facts research/<B>.json
 4. Residence routes: official immigration pages are tier A; anything else is C. Researched facts follow `research-rubric.md`.
 5. Add any new language code to `languages.json`.
 
+## Status and provenance
+
+After every change to `countries.json`, run this and commit what it writes, or the test suite fails:
+
+```bash
+python -m tools.status
+```
+
+It writes `data/STATUS.md` and one file per country in `data/provenance/`, and removes the file of a country that is gone. Never edit those files by hand. `--check` writes nothing and exits 1 when a file differs.
+
 ## Yearly refresh
 
 Run from the repo root, in this order. Importers write only importer-owned facts, except the citizenship law import (step 6). Research batches write only researched facts.
@@ -80,4 +91,4 @@ python3 skills/where-to-move/scripts/wtm.py check-data
 python3 -m unittest discover -s tests -t .
 ```
 
-`check-data` must print `0 problems` and exit 0; it also lists stale facts to refresh next (it does not list old-data facts). Then update `data/SOURCES.md`, bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and commit.
+`check-data` must print `0 problems` and exit 0; it also lists stale facts to refresh next (it does not list old-data facts). The tests also check that `data/STATUS.md` and `data/provenance/` match the data (see Status and provenance). Then update `data/SOURCES.md`, bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and commit.

@@ -8,6 +8,11 @@ from tools.common import BATCHES_PATH, DATA_DIR, RESEARCHED_KEYS, load_data
 from wtm.constants import FACT_SPECS
 
 
+def absent(country, keys):
+    """The keys the country has no fact for. A null value is a fact."""
+    return [k for k in keys if k not in country.get("facts", {})]
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="tools.coverage")
     p.add_argument("--batch")
@@ -29,10 +34,10 @@ def main(argv=None):
         codes = [c for c in codes if c in wanted]
     missing = 0
     for code in codes:
-        absent = sorted(RESEARCHED_KEYS - set(countries[code].get("facts", {})))
-        if absent:
+        lacking = absent(countries[code], sorted(RESEARCHED_KEYS))
+        if lacking:
             missing += 1
-            print(f"{code}: {', '.join(absent)}")
+            print(f"{code}: {', '.join(lacking)}")
     print(f"{missing} countries missing researched facts")
     return 0
 
