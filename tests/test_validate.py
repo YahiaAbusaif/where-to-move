@@ -42,6 +42,15 @@ class ValidateAnswersTest(unittest.TestCase):
             self.assertEqual(len(problems), 1, (name, value))
             self.assertIn(name, problems[0])
 
+    def test_visit_days(self):
+        for good in (14, 30, 60, 90, None):
+            self.assertEqual(validate_answers(full(stay="short_visits", visit_days=good)), [], good)
+        self.assertEqual(validate_answers(full(stay="over_5y", visit_days=60)), [])
+        for bad in (45, "60", True, [60]):
+            problems = validate_answers(full(stay="short_visits", visit_days=bad))
+            self.assertEqual(len(problems), 1, bad)
+            self.assertIn("visit_days", problems[0])
+
     def test_lowercase_country_codes_are_problems(self):
         problems = validate_answers(full(nationalities=["br"], current_country="br"))
         self.assertTrue(any("nationalities" in p for p in problems))

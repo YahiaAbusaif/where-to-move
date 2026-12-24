@@ -23,10 +23,11 @@ def _load(data_dir, today):
     countries = data.load_countries(data_dir / "countries.json")
     languages = data.load_languages(data_dir / "languages.json")
     matrix = visa.load_visa_matrix(data_dir / "visa-matrix.csv")
+    visa_days = visa.load_visa_days(data_dir / "visa-matrix.csv")
     meta_path = data_dir / "visa-matrix.meta.json"
     matrix_date = data.load_json(meta_path).get("date", "") if meta_path.exists() else ""
     agreements = _optional_json(data_dir / "free-movement.json") or []
-    return make_context(countries, languages, matrix, today, matrix_date, agreements)
+    return make_context(countries, languages, matrix, today, matrix_date, agreements, visa_days)
 
 
 def _optional_json(path):

@@ -33,7 +33,8 @@ class RealDataTest(unittest.TestCase):
         matrix = visa.load_visa_matrix(common.DATA_DIR / "visa-matrix.csv")
         matrix_date = data.load_json(common.DATA_DIR / "visa-matrix.meta.json")["date"]
         return make_context(self.countries, self.languages, matrix, datetime.date(2026, 12, 23),
-                            matrix_date, self.agreements)
+                            matrix_date, self.agreements,
+                            visa.load_visa_days(common.DATA_DIR / "visa-matrix.csv"))
 
     def test_real_data_validates(self):
         self.assertEqual(data.validate(self.countries, self.languages), [])

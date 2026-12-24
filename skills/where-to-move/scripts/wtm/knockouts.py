@@ -14,6 +14,7 @@ from .scoring import (
     household_multiplier,
     own_majority,
     score_category,
+    visit_state,
 )
 from .visa import ENTRY_RANK, may_live_in
 
@@ -42,6 +43,9 @@ def _entry(code, country, answers, ctx):
     allowed = ENTRY_MAX_RANK.get(_prefs(answers).get("entry_max", "easy_visa"), 3)
     if level is not None and ENTRY_RANK[level] > allowed:
         return f"entry needs {level.replace('_', ' ')}, more than you accept"
+    days = visit_state(code, answers, ctx)
+    if isinstance(days, int):
+        return f"{days} days allowed, your visits are {answers['visit_days']}"
     return None
 
 

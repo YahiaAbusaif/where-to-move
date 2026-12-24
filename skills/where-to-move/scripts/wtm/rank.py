@@ -24,6 +24,7 @@ from .scoring import (
     entry_for,
     score_category,
     score_flags,
+    visit_state,
 )
 
 START = "<!-- rank.py start -->"
@@ -104,6 +105,9 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     zone = fact(country, "short_stay_zone")
     if answers.get("stay") == "short_visits" and zone:
         flags.append(f"shared-90-180:{zone}")
+    days = visit_state(code, answers, ctx)
+    if days is not None:
+        flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
     flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
     total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
     return Row(code, country["name"], total, scores, flags)

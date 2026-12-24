@@ -12,6 +12,7 @@
   "religion": "prefer_not",
   "why_move": [],
   "stay": "short_visits",
+  "visit_days": 60,
   "importance": {"entry": "nice", "residence": "none", "citizenship": "none", "cost": "very",
                  "taxes": "nice", "economy": "nice", "jobs": "nice", "rule_of_law": "nice",
                  "safety": "nice", "culture": "nice", "religion": "nice", "language": "nice",

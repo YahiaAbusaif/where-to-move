@@ -126,7 +126,7 @@ class DocsTest(unittest.TestCase):
             for flag in ("free-movement", "family-route", "near-threshold:<route>", "unknown-minimum:<route>",
                          "unknown-route", "route-no-pr", "over-budget", "religious-restrictions",
                          "partial:rule_of_law", "sources-disagree:rule_of_law",
-                         "not-above-home", "no-gain:<reason>"):
+                         "not-above-home", "no-gain:<reason>", "short-visa:<days>", "unknown-visa-length"):
                 self.assertIn(f"`{flag}`", text, f"{flag} in {path.name}")
             self.assertIn("free-movement.json", text, path.name)
 
@@ -134,6 +134,12 @@ class DocsTest(unittest.TestCase):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
         self.assertIn("When `stay` is `short_visits`, do not ask about `residence` and `citizenship`", text)
         self.assertNotIn("uses `stay`", text)
+
+    def test_intake_asks_how_long_each_visit_is(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("`visit_days`", text)
+        self.assertIn("Options: Up to 2 weeks · 1 month · 2 months · 3 months", text)
+        self.assertIn("Values: 14, 30, 60, 90.", text)
 
     def test_reality_checks_do_not_rank_before_weights_or_overwrite_weights(self):
         text = (REFS / "reality-checks.md").read_text(encoding="utf-8")

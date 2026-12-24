@@ -67,6 +67,14 @@ class CliTest(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("free-movement", (self.ws / "ranking.md").read_text(encoding="utf-8"))
 
+    def test_cli_rank_checks_visit_length(self):
+        self.write_answers(known(stay="short_visits", visit_days=60, auto_exclusions_kept=["CC"],
+                                 importance={k: "nice" for k in CATEGORY_KEYS}))
+        self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
+        p = self.run_cli("rank", str(self.ws))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("short-visa:30", (self.ws / "ranking.md").read_text(encoding="utf-8"))
+
     def test_cli_weights_all_none_exits_1(self):
         self.write_answers(known(importance={k: "none" for k in CATEGORY_KEYS}))
         p = self.run_cli("weights", str(self.ws))

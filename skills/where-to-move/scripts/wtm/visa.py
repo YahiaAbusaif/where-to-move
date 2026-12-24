@@ -42,6 +42,13 @@ def load_visa_matrix(path):
     return matrix
 
 
+def load_visa_days(path):
+    """Days allowed per (passport, destination). Only the pairs whose requirement is a number of days."""
+    with open(path, encoding="utf-8", newline="") as f:
+        rows = [(row["Passport"], row["Destination"], row["Requirement"].strip()) for row in csv.DictReader(f)]
+    return {(passport, dest): int(raw) for passport, dest, raw in rows if raw.isdigit()}
+
+
 def best_entry(matrix, passports, dest):
     levels = [matrix[(p, dest)] for p in passports if (p, dest) in matrix]
     if not levels:

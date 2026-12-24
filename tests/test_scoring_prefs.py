@@ -1,7 +1,7 @@
 import unittest
 
-from tests.scoring_helpers import answers, context, country
-from wtm.scoring import entry_for, score_category
+from tests.scoring_helpers import answers, context, country, free_movement
+from wtm.scoring import entry_for, score_category, visit_state
 
 
 def sc(key, c=None, code="AA", **kw):
@@ -86,6 +86,60 @@ class PreferenceScoringTest(unittest.TestCase):
 
     def test_distance_unknown_current_country_is_none(self):
         self.assertIsNone(sc("distance", code="BB", current_country="ZZ"))
+
+
+class VisitLengthTest(unittest.TestCase):
+    """Fixture pairs into CC: BB 30 days, GG 90, JJ 14, HH visa on arrival, II e-visa, AA visa required."""
+
+    def state(self, *passports, code="CC", agreements=(), **kw):
+        kw = dict({"stay": "short_visits", "visit_days": 60}, **kw)
+        return visit_state(code, answers(nationalities=list(passports), **kw), context(agreements=agreements))
+
+    def entry(self, *passports, **kw):
+        kw = dict({"stay": "short_visits", "visit_days": 60}, **kw)
+        return sc("entry", code="CC", nationalities=list(passports), **kw)
+
+    def test_too_few_days_are_the_state_and_cap_the_score_at_5(self):
+        self.assertEqual(self.state("BB"), 30)
+        self.assertEqual(self.entry("BB"), 5)
+
+    def test_enough_days_change_nothing(self):
+        self.assertIsNone(self.state("GG"))
+        self.assertEqual(self.entry("GG"), 10)
+        self.assertIsNone(self.state("BB", visit_days=30))
+
+    def test_a_lower_score_is_not_raised(self):
+        ctx = context()
+        ctx.matrix[("BB", "CC")] = "visa_required"
+        a = answers(nationalities=["BB"], stay="short_visits", visit_days=60)
+        self.assertEqual(score_category("entry", "CC", country(), a, ctx), 4)
+
+    def test_no_day_count_is_unknown_and_keeps_the_score(self):
+        for passport, points in (("HH", 8), ("II", 7)):
+            self.assertEqual(self.state(passport), "unknown", passport)
+            self.assertEqual(self.entry(passport), points, passport)
+        self.assertEqual(self.state("CC", code="BB"), "unknown")
+
+    def test_the_best_passport_counts(self):
+        self.assertIsNone(self.state("BB", "GG"))
+        self.assertIsNone(self.state("HH", "GG"))
+        self.assertEqual(self.state("BB", "HH"), "unknown")
+        self.assertEqual(self.state("JJ", "BB"), 30)
+        self.assertEqual(self.state("AA", "BB"), 30)
+
+    def test_nothing_to_check(self):
+        self.assertIsNone(self.state("BB", "CC"))
+        self.assertIsNone(self.state("BB", stay="over_5y"))
+        self.assertIsNone(self.state("BB", visit_days=None))
+        self.assertIsNone(self.state("AA"))
+        self.assertIsNone(self.state("CC", code="AA"))
+        self.assertIsNone(self.state("ZZ"))
+        self.assertEqual(self.entry("BB", stay="over_5y"), 10)
+
+    def test_free_movement_clears_it(self):
+        self.assertEqual(self.state("AA", code="BB"), "unknown")
+        self.assertIsNone(self.state("AA", code="BB", agreements=free_movement()))
+        self.assertIsNone(self.state("CC", code="BB", agreements=free_movement()))
 
 
 if __name__ == "__main__":

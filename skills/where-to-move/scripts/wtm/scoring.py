@@ -7,7 +7,7 @@ from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, STABILITY_BANDS, VOIC
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
-from .visa import best_entry
+from .visa import best_entry, may_live_in
 
 HOUSEHOLD = {"single": 1.0, "married": 1.5, "married_children": 2.1}
 
@@ -21,14 +21,15 @@ class Context:
     strength: dict = field(default_factory=dict)
     matrix_date: str = ""
     free_movement: list = field(default_factory=list)
+    visa_days: dict = field(default_factory=dict)
 
 
-def make_context(countries, languages, matrix, today, matrix_date="", agreements=()):
+def make_context(countries, languages, matrix, today, matrix_date="", agreements=(), visa_days=None):
     strength = {}
     for (passport, _dest), level in matrix.items():
         if level in ("visa_free", "on_arrival"):
             strength[passport] = strength.get(passport, 0) + 1
-    return Context(countries, languages, matrix, today, strength, matrix_date, list(agreements))
+    return Context(countries, languages, matrix, today, strength, matrix_date, list(agreements), dict(visa_days or {}))
 
 
 def household_multiplier(family):
@@ -250,9 +251,34 @@ def entry_for(code, answers, ctx):
     return best_entry(ctx.matrix, answers.get("nationalities", []), code)
 
 
+ENTERS_WITHOUT_VISA = ("visa_free", "on_arrival", "e_visa")
+TOO_SHORT_MAX = 5
+
+
+def visit_state(code, answers, ctx):
+    """How the days allowed compare with the length of a short visit. None when there is nothing to check or
+    a passport gives enough days, "unknown" when no passport is known to and one has no day count, else the
+    most days any passport gives, which is too few."""
+    visit = answers.get("visit_days")
+    passports = answers.get("nationalities", [])
+    if answers.get("stay") != "short_visits" or not visit:
+        return None
+    if code in passports or may_live_in(ctx.free_movement, passports, code):
+        return None
+    days = [ctx.visa_days.get((p, code)) for p in passports if ctx.matrix.get((p, code)) in ENTERS_WITHOUT_VISA]
+    known = [d for d in days if d is not None]
+    if not days or any(d >= visit for d in known):
+        return None
+    return "unknown" if len(known) < len(days) else max(known)
+
+
 def _score_entry(code, country, answers, ctx):
     level = entry_for(code, answers, ctx)
-    return None if level is None else ENTRY_POINTS[level]
+    if level is None:
+        return None
+    if isinstance(visit_state(code, answers, ctx), int):
+        return min(ENTRY_POINTS[level], TOO_SHORT_MAX)
+    return ENTRY_POINTS[level]
 
 
 def _score_culture(code, country, answers, ctx):

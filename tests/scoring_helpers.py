@@ -82,7 +82,8 @@ def context(strength=None, agreements=()):
     countries = data.load_countries(helpers.FIXTURES / "countries.json")
     languages = data.load_languages(helpers.FIXTURES / "languages.json")
     matrix = visa.load_visa_matrix(helpers.FIXTURES / "visa.csv")
-    ctx = make_context(countries, languages, matrix, TODAY, agreements=agreements)
+    ctx = make_context(countries, languages, matrix, TODAY, agreements=agreements,
+                       visa_days=visa.load_visa_days(helpers.FIXTURES / "visa.csv"))
     if strength is not None:
         ctx.strength = strength
     return ctx

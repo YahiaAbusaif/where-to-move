@@ -39,6 +39,9 @@ Only when they live outside their passport country (`current_country` is not in 
 - How long do you plan to stay? → `stay`
   Options: Repeated visits of up to 90 days each · Up to 3 years · 3 to 5 years · More than 5 years
   Values: `short_visits`, `up_to_3y`, `3_to_5y`, `over_5y`.
+- Only after repeated visits: How long is each visit? → `visit_days`
+  Options: Up to 2 weeks · 1 month · 2 months · 3 months
+  Values: 14, 30, 60, 90. Another length typed as "other" takes the next value up (45 days is 60).
 
 ## Screen 4: money and reasons
 

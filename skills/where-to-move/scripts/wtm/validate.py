@@ -17,6 +17,7 @@ ENUMS = {
 }
 NUMBERS = ("monthly_income_usd", "savings_usd", "budget_usd")
 BAND_MAXES = ("income_band_max", "savings_band_max")
+VISIT_DAYS = (14, 30, 60, 90)
 PREF_ENUMS = {
     "entry_max": ("visa_free", "on_arrival", "easy_visa"),
     "taxes": ("low", "balanced", "high_ok"),
@@ -161,6 +162,9 @@ def validate_answers(answers, countries=None):
     rent = answers.get("rent_now_usd")
     if rent is not None and (not _is_number(rent) or rent < 0):
         problems.append("rent_now_usd: must be a number of USD, 0 or more, or null")
+    visit = answers.get("visit_days")
+    if visit is not None and not (_is_number(visit) and visit in VISIT_DAYS):
+        problems.append(f"visit_days: must be one of {', '.join(map(str, VISIT_DAYS))}, or null")
     return problems + _importance(answers) + _preferences(answers) + _custom(answers)
 
 

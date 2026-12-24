@@ -31,6 +31,10 @@ class VisaTest(unittest.TestCase):
     def test_missing_pair_is_none(self):
         self.assertIsNone(visa.best_entry(self.m, ["AA"], "ZZ"))
 
+    def test_visa_days_holds_day_counts_only(self):
+        days = visa.load_visa_days(helpers.FIXTURES / "visa.csv")
+        self.assertEqual(days, {("BB", "CC"): 30, ("GG", "CC"): 90, ("JJ", "CC"): 14})
+
     def test_passport_strength_counts_free_and_on_arrival(self):
         self.assertEqual(visa.passport_strength(self.m, "BB"), 2)
 

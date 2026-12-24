@@ -10,3 +10,7 @@ BB,DD,visa required
 CC,AA,no admission
 CC,BB,visa free
 CC,CC,-1
+GG,CC,90
+HH,CC,visa on arrival
+II,CC,e-visa
+JJ,CC,14

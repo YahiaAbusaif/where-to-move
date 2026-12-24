@@ -18,7 +18,7 @@ The person may change any number; keep the total at 100. One category may get mo
 
 | Key | Inputs | Score 0 to 10 | "Must have" fails when |
 | :--- | :--- | :--- | :--- |
-| `entry` | best visa level over all their passports | own passport or visa-free 10, visa on arrival 8, e-visa 7, visa required 4, no admission 0 | the level is worse than the accepted one (visa-free, then on arrival or e-visa, then visa required). No admission removes the country whatever the importance |
+| `entry` | best visa level over all their passports | own passport or visa-free 10, visa on arrival 8, e-visa 7, visa required 4, no admission 0; at most 5 when the days allowed are fewer than a short visit (see Short visits) | the level is worse than the accepted one (visa-free, then on arrival or e-visa, then visa required). The days allowed are fewer than a short visit. No admission removes the country whatever the importance |
 | `residence` | permanent residence path, years to it | no path 0; 3 years or less 10, up to 5 8, up to 8 5, more 3; path with unknown years 5 | no path to permanent residence |
 | `citizenship` | years to naturalize, dual nationality, passport strength | years part of 5 (up to 5 years 5, up to 8 4, up to 10 3, more 1) + dual part of 3 (allowed 3, restricted 1, not allowed 0) + strength part of 2 (150 or more visa-free or on-arrival destinations 2, 100 or more 1). No path at all scores 0 | no path, or slower than their limit, or dual nationality not allowed when they must keep theirs |
 | `cost` | solo monthly cost in a mid-sized city x household (single 1.0, married 1.5, married with children 2.1, other 1.0), divided by budget = r | r up to 0.5 10, 0.6 9, 0.7 8, 0.8 7, 0.9 6, 1.0 5, 1.15 3, 1.3 1, more 0 | r above 1.0 |
@@ -54,6 +54,16 @@ Two flags compare a country with the home country under the same answers. Verifi
 
 - `not-above-home`: `rule_of_law`, `safety` and `services` all score no higher than at home.
 - `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services` and `rule_of_law` when that category scores no higher.
+
+## Short visits
+
+This applies when `stay` is `short_visits` and `visit_days` (14, 30, 60 or 90) is given. The visa table holds a number of days for some visa-free pairs and none for visa on arrival or e-visa.
+
+- One passport that gives enough days settles it: no flag.
+- Else, when a passport enters visa-free, on arrival or by e-visa with no known number: `unknown-visa-length`. The score and the "must have" stay as they are.
+- Else the flag is `short-visa:<days>` with the most days any passport gives. The entry score is at most 5 and the entry "must have" fails.
+
+It is not checked for their own passport, under free movement, or when every passport needs a visa or has no admission. The flags show whatever the weight of `entry`.
 
 ## Own majority faith
 
@@ -155,4 +165,5 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 - `over-budget`: the household cost is above their budget. It shows when `cost` has weight and its score is computed, not verified.
 - `religious-restrictions`: `religion` is a "must have", at least half the people share their faith, and the state limits its ordinary worship (see Own majority faith). Where that was never read, the flag needs high restrictions and "practise freely".
 - `stay` of `short_visits` in a country with a shared short-stay zone adds `shared-90-180:<zone>`.
+- `short-visa:<days>` and `unknown-visa-length`: see Short visits.
 - Scores in `verified-scores.json` replace computed ones; extra categories come from `custom-scores.json`.

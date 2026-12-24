@@ -223,6 +223,58 @@ class RankTest(unittest.TestCase):
         self.assertIn("(estimate, unverified)", reasons["CC"])
 
 
+class VisitLengthRankTest(unittest.TestCase):
+    def build(self, *passports, **kw):
+        kw = dict({"stay": "short_visits", "visit_days": 60}, **kw)
+        return build(nationalities=list(passports), **kw)
+
+    def flags(self, *passports, **kw):
+        row = by_code(rank(*self.build(*passports, **kw)), "CC")
+        return [f for f in row.flags if f.startswith(("short-visa", "unknown-visa"))]
+
+    def test_flags_and_entry_score(self):
+        row = by_code(rank(*self.build("BB")), "CC")
+        self.assertIn("short-visa:30", row.flags)
+        self.assertEqual(row.scores["entry"], 5)
+        self.assertEqual(self.flags("GG"), [])
+        self.assertEqual(self.flags("HH"), ["unknown-visa-length"])
+        self.assertEqual(self.flags("BB", stay="over_5y"), [])
+
+    def test_flag_stays_without_entry_weight_and_with_a_verified_score(self):
+        a, _w, ctx = self.build("BB")
+        a["importance"]["entry"] = "none"
+        w, _ = propose_weights(a)
+        self.assertIn("short-visa:30", by_code(rank(a, w, ctx), "CC").flags)
+        a, w, ctx = self.build("BB")
+        row = by_code(rank(a, w, ctx, verified={"CC": {"entry": 9}}), "CC")
+        self.assertEqual(row.scores["entry"], 9)
+        self.assertIn("short-visa:30", row.flags)
+
+    def test_entry_must_fails_on_too_few_days(self):
+        a, w, ctx = self.build("BB")
+        a["importance"]["entry"] = "must"
+        result = rank(a, w, ctx)
+        reasons = {r.code: r.reason for r in result.removed}
+        self.assertEqual(reasons["CC"], "entry: 30 days allowed, your visits are 60")
+        self.assertEqual(result.knockout_counts["entry"], 1)
+
+    def test_entry_must_keeps_an_unknown_length(self):
+        a, w, ctx = self.build("HH")
+        a["importance"]["entry"] = "must"
+        self.assertIn("unknown-visa-length", by_code(rank(a, w, ctx), "CC").flags)
+
+    def test_without_visit_days_nothing_changes(self):
+        for stay in ("short_visits", "over_5y"):
+            a, w, ctx = build(nationalities=["BB"], stay=stay)
+            a["importance"]["entry"] = "must"
+            self.assertNotIn("visit_days", a)
+            with_days = rank(a, w, ctx)
+            ctx.visa_days = {}
+            self.assertEqual(with_days, rank(a, w, ctx), stay)
+            self.assertEqual(by_code(with_days, "CC").scores["entry"], 10)
+            self.assertFalse([f for r in with_days.ranked for f in r.flags if "visa" in f], stay)
+
+
 class InfoDateTest(unittest.TestCase):
     """The date of a removal comes from the facts behind its reason."""
 
