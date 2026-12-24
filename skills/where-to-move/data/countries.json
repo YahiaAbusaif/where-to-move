@@ -518,8 +518,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state writes sermons, licenses mosques and Quran circles. Teaching the Quran unlicensed is a crime (law of 2018); no home case found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -4090,8 +4091,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: a 2015 rule bars headscarves for court staff, but no use of it was reported. The army bars them too. No wider ban found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -5443,9 +5445,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no state limit on dress or prayer found. Africanews 2026: main mosque of the Sunni movement in the capital shut after protests (one site), read 2026-12"
     },
     "mountains": {
      "value": false,
@@ -15587,9 +15589,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state owns mosques, pays imams, approves sermons. Shia cannot register (small group). No limit on ordinary Sunni worship found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -17983,7 +17985,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2023,
-     "source": "State Dept religious freedom report 2023: small mosques may not hold Friday prayer, mosque lessons need a licence, niqab banned in schools. Closing after prayers ended in 2022 (Ahram), read 2026-12"
+     "source": "State Dept religious freedom report 2023: Friday prayer only in larger mosques, lessons licensed, niqab barred in schools. Ahram 2022: closing after prayers ended. Police may not grow beards, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -18310,8 +18312,8 @@
      "value": true,
      "date": "2026-12",
      "tier": "B",
-     "data_year": 2023,
-     "source": "State Dept religious freedom report 2023, UN special rapporteur 2026: Quran schools and Islamic institutes closed, imams and teachers detained, read 2026-12"
+     "data_year": 2025,
+     "source": "UN special rapporteur 2026: Quran schools and institutes shut, teachers detained or missing, some old mosques closed. State Dept religious freedom report 2023: faith groups may not run schools, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -22696,9 +22698,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state sets sermon themes; 12 imams questioned over an early Eid prayer; some Wahhabi mosques (minority) may not hold Friday prayer, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -31860,9 +31862,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: only Sunni Shafi'i practice is backed by the state; limits hit Shia and Ahmadis (small groups). No limit on ordinary Sunni worship found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -33082,7 +33084,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2023,
-     "source": "State Dept religious freedom report 2023: state controls Sunni sermons. Ramadan night prayer was halted for a week in 2026 (war). Limits on Ashura and halls hit Shia (minority), read 2026-12"
+     "source": "State Dept religious freedom report 2023: state controls Sunni sermons; Ashura limits hit Shia (minority). Al Rai 2025: mosques shut 30 min after prayer. Police and army limit beards, read 2026-12"
     },
     "mountains": {
      "value": false,
@@ -34106,8 +34108,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no state limit on ordinary Sunni or Shia worship, dress or teaching found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -37468,8 +37471,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: mosques must shut soon after daily prayers, but no prayer is stopped. Sermons controlled; no hijab for police, army, state TV anchors, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -39926,9 +39930,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no state limit on ordinary worship found. Armed groups, not the state, force veils and ban festivities in areas they hold, read 2026-12"
     },
     "mountains": {
      "value": false,
@@ -42217,7 +42221,7 @@
      "date": "2026-12",
      "tier": "B",
      "data_year": 2023,
-     "source": "US State Department religious freedom report 2023: state owns mosques and licenses preachers. A school niqab ban hits a minority; state staff may wear it now. Not fasting is punishable. Read 2026-12"
+     "source": "US State Department religious freedom report 2023: state owns mosques, licenses preachers, bars niqab for pupils; not fasting is punishable. Atoll Times 2025: state staff may wear niqab. Read 2026-12"
     },
     "mountains": {
      "value": false,
@@ -44396,9 +44400,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: face veil banned in Diffa region only; open air preaching banned for all faiths. No limit on ordinary worship in mosques found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -45072,11 +45076,11 @@
      "tier": "C"
     },
     "majority_practice_restricted": {
-     "value": false,
+     "value": true,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2025,
+     "source": "USCIRF 2026: street processions banned, Holy Week kept inside churches, services watched, lay people held. State Dept religious freedom report 2023: worshippers arrested, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -47075,8 +47079,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state licenses imams and sets sermons; religious lectures need a permit. No limit on ordinary Ibadi or Sunni worship found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -49647,8 +49652,8 @@
      "value": true,
      "date": "2026-12",
      "tier": "B",
-     "data_year": 2023,
-     "source": "US State Department religious freedom report 2023 (Israeli police bar many Muslims from Al-Aqsa by age and West Bank ID; not a Palestinian Authority rule), New Arab 2026, read 2026-12"
+     "data_year": 2025,
+     "source": "WAFA 2025: 909 of 1,244 Gaza mosques destroyed in the war. US State Department religious freedom report 2023: Israel bars many from Al-Aqsa by age and ID. Not a Palestinian Authority rule. Read 2026-12"
     },
     "mountains": {
      "value": false,
@@ -50965,8 +50970,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state registers mosques and reviews sermons; eating in public in Ramadan is fined. No limit on ordinary Sunni worship found, read 2026-12"
     },
     "mountains": {
      "value": false,
@@ -58704,9 +58710,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read",
-     "data_year": 2022
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: face veil ban not enforced; one Wahhabi group banned (small). Alwihda 2026: preaching needs a permit. No limit on ordinary worship found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -60661,8 +60667,9 @@
     "majority_practice_restricted": {
      "value": false,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state vets imams, bars niqab in public buildings and sets mosque hours (by the 2014 timetable, open from noon to after night prayer), read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -67151,10 +67158,11 @@
      "tier": "C"
     },
     "majority_practice_restricted": {
-     "value": false,
+     "value": true,
      "date": "2026-12",
-     "tier": "C",
-     "source": "Restrictions below high in the Pew index, no report read"
+     "tier": "A",
+     "data_year": 2025,
+     "source": "Administrative Instruction 6/2014 bars religious uniform for pupils (upheld in court in 2025); some public schools turn away girls in hijab (State Dept religious freedom report 2023), read 2026-12"
     },
     "mountains": {
      "value": true,
