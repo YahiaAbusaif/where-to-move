@@ -2,7 +2,7 @@
 
 import re
 
-from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES
+from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES, PERSONAS
 
 CODE = re.compile(r"^[A-Z]{2}$")
 CODE_HINTS = {"UK": "GB"}
@@ -152,6 +152,8 @@ def validate_answers(answers, countries=None):
     for name, allowed in ENUMS.items():
         problems += _one_of(name, answers.get(name), allowed)
     problems += _list_of("why_move", answers.get("why_move", []), WHY_MOVE)
+    if "persona" in answers:
+        problems += _one_of("persona", answers["persona"], PERSONAS)
     for name in NUMBERS:
         v = answers.get(name)
         if not _is_number(v) or v < 0:

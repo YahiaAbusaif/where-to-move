@@ -34,6 +34,9 @@ CULTURE_REGIONS = (
     "oceanian",
 )
 
+# The starting profiles in data/personas.json.
+PERSONAS = ("early_career", "family", "retired", "remote_worker")
+
 # "none" and "other" (a mix) appear in religion shares but are not faiths.
 FAITHS = ("muslim", "christian", "jewish", "hindu", "buddhist")
 

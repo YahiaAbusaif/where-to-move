@@ -1,0 +1,196 @@
+"""Starting profiles: preset answers that the person's own answers override."""
+
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from tests import helpers, test_real_data
+from tools import common
+from wtm import data
+from wtm.constants import CATEGORY_KEYS
+from wtm.persona import build_answers
+from wtm.rank import rank
+from wtm.validate import validate_answers
+from wtm.weights import propose_weights
+
+CLI = helpers.SCRIPTS / "wtm.py"
+NAMES = ("early_career", "family", "retired", "remote_worker")
+PERSONAS = helpers.SKILL_DIR / "data" / "personas.json"
+
+
+def quick(name, **overrides):
+    """The quick answers of an invented person."""
+    a = {
+        "nationalities": ["BR"], "current_country": "BR", "languages": ["pt", "en"],
+        "monthly_income_usd": 1800, "savings_usd": 20000, "family": "single", "why_move": ["services"],
+    }
+    if name == "retired":
+        a["budget_usd"] = 1500
+    else:
+        a["income_source"] = "remote_job"
+    a.update(overrides)
+    return a
+
+
+def answered(answers, **said):
+    """What the skill writes when the person answers: the value, and its key no longer listed as assumed."""
+    return dict(answers, assumed=[k for k in answers["assumed"] if k not in said], **said)
+
+
+class PersonaTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.personas = data.load_json(PERSONAS)
+
+    def build(self, name, given):
+        return build_answers(name, given, self.personas)
+
+    def test_no_profile_sets_a_must(self):
+        for name in NAMES:
+            with self.subTest(name):
+                self.assertNotIn("must", self.personas[name]["importance"].values())
+
+    def test_every_profile_names_all_sixteen_categories(self):
+        self.assertEqual(tuple(self.personas), NAMES)
+        for name in NAMES:
+            with self.subTest(name):
+                self.assertEqual(set(self.personas[name]["importance"]), set(CATEGORY_KEYS))
+                self.assertLessEqual(set(self.personas[name]["importance"].values()), {"very", "nice", "none"})
+
+    def test_importance_follows_the_design_table(self):
+        very = {
+            "early_career": "jobs cost taxes residence language",
+            "family": "residence citizenship safety services",
+            "retired": "cost services safety economy",
+            "remote_worker": "residence taxes cost services",
+        }
+        none = {
+            "early_career": "culture religion climate distance",
+            "family": "taxes culture religion distance ownership",
+            "retired": "citizenship jobs taxes culture religion ownership",
+            "remote_worker": "jobs economy citizenship culture religion distance",
+        }
+        for name in NAMES:
+            with self.subTest(name):
+                importance = self.personas[name]["importance"]
+                self.assertEqual({k for k, v in importance.items() if v == "very"}, set(very[name].split()))
+                self.assertEqual({k for k, v in importance.items() if v == "none"}, set(none[name].split()))
+
+    def test_given_answers_win_and_survive_a_second_run(self):
+        given = quick("retired", budget_usd=900, importance={"safety": "must"},
+                      preferences={"services": ["transport"]})
+        first, _, _ = self.build("retired", given)
+        second, _, _ = self.build("family", answered(first, income_source="remote_job"))
+        for answers in (first, second):
+            self.assertEqual(answers["budget_usd"], 900)
+            self.assertEqual(answers["importance"]["safety"], "must")
+            self.assertEqual(answers["preferences"]["services"], ["transport"])
+        for key in ("budget_usd", "importance.safety", "preferences.services"):
+            self.assertNotIn(key, second["assumed"])
+
+    def test_second_run_replaces_what_the_first_profile_assumed(self):
+        first, _, _ = self.build("retired", quick("retired"))
+        self.assertIn("age_band", first["assumed"])
+        second, _, _ = self.build("remote_worker", answered(first, income_source="remote_job"))
+        self.assertEqual(second["persona"], "remote_worker")
+        self.assertEqual(second["age_band"], "30_44")
+        self.assertEqual(second["importance"]["taxes"], "very")
+        self.assertEqual(second["preferences"]["services"], ["utilities"])
+        self.assertNotIn("health_costs", second["preferences"])
+
+    def test_assumed_values_of_the_first_profile_are_not_kept_as_given(self):
+        first, _, _ = self.build("retired", quick("retired"))
+        with self.assertRaisesRegex(ValueError, "income_source"):
+            self.build("family", first)
+
+    def test_a_must_is_kept_even_when_its_key_is_still_listed_as_assumed(self):
+        first, _, _ = self.build("family", quick("family"))
+        first["importance"]["safety"] = "must"
+        second, _, _ = self.build("family", first)
+        self.assertEqual(second["importance"]["safety"], "must")
+        self.assertNotIn("importance.safety", second["assumed"])
+
+    def test_budget_is_the_income_and_the_line_says_so(self):
+        answers, assumed, _ = self.build("family", quick("family", monthly_income_usd=2400))
+        self.assertEqual(answers["budget_usd"], 2400)
+        self.assertIn("budget_usd", answers["assumed"])
+        self.assertIn("budget_usd: 2400 (your monthly income)", assumed)
+
+    def test_climate_without_a_choice_is_not_counted(self):
+        answers, _, not_counted = self.build("family", quick("family"))
+        self.assertEqual(answers["importance"]["climate"], "none")
+        self.assertIn("climate", not_counted)
+        named = quick("family", preferences={"climate": ["mild"]})
+        answers, _, not_counted = self.build("family", named)
+        self.assertEqual(answers["importance"]["climate"], "nice")
+        self.assertNotIn("climate", not_counted)
+
+    def test_completed_answers_validate_and_rank(self):
+        test_real_data.RealDataTest.setUpClass()
+        ctx = test_real_data.RealDataTest().context()
+        for name in NAMES:
+            with self.subTest(name):
+                answers, _, _ = self.build(name, quick(name))
+                self.assertEqual(validate_answers(answers, ctx.countries), [])
+                self.assertGreater(len(rank(answers, propose_weights(answers)[0], ctx).ranked), 0)
+
+    def test_persona_is_optional_and_must_be_a_known_profile(self):
+        answers, _, _ = self.build("family", quick("family"))
+        answers["persona"] = "student"
+        self.assertTrue(any(p.startswith("persona:") for p in validate_answers(answers)))
+
+
+class PersonaCliTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        self.data_dir = root / "data"
+        self.data_dir.mkdir()
+        for name in ("countries.json", "personas.json"):
+            shutil.copy(common.DATA_DIR / name, self.data_dir / name)
+        self.ws = root / "relocation-plan"
+        self.ws.mkdir()
+        self.path = self.ws / "answers.json"
+
+    def run_persona(self, name, answers):
+        self.path.write_text(json.dumps(answers), encoding="utf-8")
+        cmd = [sys.executable, str(CLI), "--data-dir", str(self.data_dir), "persona", name, str(self.ws)]
+        return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+
+    def written(self):
+        return json.loads(self.path.read_text(encoding="utf-8"))
+
+    def test_writes_completed_answers_and_says_what_was_assumed(self):
+        p = self.run_persona("family", quick("family"))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        answers = self.written()
+        self.assertEqual(answers["persona"], "family")
+        self.assertIn("importance.safety", answers["assumed"])
+        self.assertIn("First look, based on the Family with children profile", p.stdout)
+        self.assertIn("- importance.safety: very", p.stdout)
+        self.assertIn("Not counted: taxes, culture, religion, climate, distance, ownership", p.stdout)
+
+    def test_missing_quick_answer_is_named(self):
+        given = quick("retired")
+        del given["budget_usd"]
+        p = self.run_persona("retired", given)
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("budget_usd", p.stdout)
+        self.assertEqual(self.written(), given)
+
+    def test_bad_answer_is_reported_and_nothing_is_written(self):
+        given = quick("family", nationalities=["UK"], importance="very")
+        p = self.run_persona("family", given)
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("use GB", p.stdout)
+        self.assertIn("importance:", p.stdout)
+        self.assertEqual(self.written(), given)
+
+
+if __name__ == "__main__":
+    unittest.main()

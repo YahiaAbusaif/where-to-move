@@ -1,4 +1,4 @@
-"""where-to-move command line: check-data, weights, exclusions, rank, compare."""
+"""where-to-move command line: check-data, persona, weights, exclusions, rank, compare."""
 
 import argparse
 import datetime
@@ -10,7 +10,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from wtm import data, visa  # noqa: E402
 from wtm.compare import comparison_md  # noqa: E402
+from wtm.constants import PERSONAS  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
+from wtm.persona import build_answers  # noqa: E402
 from wtm.rank import rank, write_outputs  # noqa: E402
 from wtm.scoring import make_context  # noqa: E402
 from wtm.validate import CODE_HINTS, validate_answers, validate_weights  # noqa: E402
@@ -40,20 +42,28 @@ def _report(title, problems):
         print(f"- {p}")
 
 
-def _answers(args):
-    ws = args.workspace
+def _read_answers(ws):
     path = ws / "answers.json"
     if not path.exists():
         print(f"No answers.json in {ws} yet. Finish the intake first.")
         return None
     try:
-        answers = data.load_json(path)
+        return data.load_json(path)
     except ValueError as e:
         print(f"answers.json is not valid JSON: {e}")
         return None
+
+
+def _usable(args, answers):
     problems = validate_answers(answers, data.load_countries(args.data_dir / "countries.json"))
     if problems:
         _report("answers.json has problems. Fix them and run the command again:", problems)
+    return not problems
+
+
+def _answers(args):
+    answers = _read_answers(args.workspace)
+    if answers is None or not _usable(args, answers):
         return None
     return answers
 
@@ -74,6 +84,28 @@ def cmd_check_data(args):
     for code, key, date in stale[:50]:
         print(f"stale: {code} {key} {date}")
     return 1 if problems else 0
+
+
+def cmd_persona(args):
+    given = _read_answers(args.workspace)
+    if given is None:
+        return 1
+    if not isinstance(given, dict):
+        print("answers.json must hold one JSON object")
+        return 1
+    personas = data.load_json(args.data_dir / "personas.json")
+    try:
+        answers, assumed, not_counted = build_answers(args.name, given, personas)
+    except ValueError as e:
+        print(e)
+        return 1
+    if not _usable(args, answers):
+        return 1
+    data.write_text(args.workspace / "answers.json", json.dumps(answers, ensure_ascii=False, indent=2))
+    print(f"First look, based on the {personas[args.name]['label']} profile")
+    _report("Assumed:", assumed)
+    print(f"Not counted: {', '.join(not_counted) or 'nothing'}")
+    return 0
 
 
 def cmd_weights(args):
@@ -179,6 +211,9 @@ def main(argv=None):
     parser.add_argument("--today", type=datetime.date.fromisoformat, default=datetime.date.today())
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check-data")
+    persona = sub.add_parser("persona")
+    persona.add_argument("name", choices=PERSONAS)
+    persona.add_argument("workspace", type=pathlib.Path)
     for name in ("weights", "exclusions", "rank"):
         sub.add_parser(name).add_argument("workspace", type=pathlib.Path)
     compare = sub.add_parser("compare")
@@ -187,6 +222,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     handlers = {
         "check-data": cmd_check_data,
+        "persona": cmd_persona,
         "weights": cmd_weights,
         "exclusions": cmd_exclusions,
         "rank": cmd_rank,

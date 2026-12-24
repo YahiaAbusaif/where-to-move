@@ -1,0 +1,76 @@
+"""Starting profiles: complete a person's quick answers from a preset in personas.json."""
+
+import copy
+import json
+
+from .constants import CATEGORY_KEYS
+
+# Asked of everyone. Each profile names one more answer in "asks".
+QUICK = ("nationalities", "current_country", "languages", "monthly_income_usd", "savings_usd", "family", "why_move")
+# Groups whose keys are given or assumed one by one.
+NESTED = ("importance", "preferences")
+
+
+def _given_only(answers):
+    """The answers the person gave: everything not listed in `assumed`. A "must" is always theirs,
+    because no profile sets one."""
+    assumed = answers.get("assumed", [])
+    if not isinstance(assumed, list):
+        raise ValueError("assumed: must be a list of keys such as importance.safety")
+    given = {}
+    for key, value in answers.items():
+        if key in ("persona", "assumed"):
+            continue
+        if key in NESTED and isinstance(value, dict):
+            given[key] = {k: v for k, v in value.items() if f"{key}.{k}" not in assumed or v == "must"}
+        elif key not in assumed:
+            given[key] = value
+    return given
+
+
+def _text(value):
+    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+
+
+def build_answers(name, given, personas):
+    """(completed answers, one line per assumed value, categories not counted). `given` wins on every key.
+    ValueError names the quick answers that are missing."""
+    profile = personas[name]
+    answers = _given_only(given)
+    missing = [k for k in QUICK + (profile["asks"],) if answers.get(k) is None]
+    if missing:
+        raise ValueError(f"answers.json still needs, for the {profile['label']} profile: {', '.join(missing)}")
+
+    assumed, lines = [], []
+
+    def assume(target, key, value, path, note=""):
+        if key in target:
+            return
+        target[key] = copy.deepcopy(value)
+        assumed.append(path)
+        if not (path.startswith("importance.") and value == "none"):
+            lines.append(f"{path}: {_text(value)}{note}")
+
+    for key, value in profile["defaults"].items():
+        assume(answers, key, value, key)
+    assume(answers, "budget_usd", answers["monthly_income_usd"], "budget_usd", " (your monthly income)")
+
+    for group in ("preferences", "importance"):
+        own = answers.setdefault(group, {})
+        if not isinstance(own, dict):
+            continue  # validate_answers reports it
+        for key, value in profile[group].items():
+            if group == "importance" and key == "climate" and not _named_climate(answers):
+                value = "none"
+            assume(own, key, value, f"{group}.{key}")
+
+    importance = answers["importance"] if isinstance(answers["importance"], dict) else {}
+    not_counted = [k for k in CATEGORY_KEYS if importance.get(k) == "none"]
+    answers.update(persona=name, assumed=assumed)
+    return answers, lines, not_counted
+
+
+def _named_climate(answers):
+    """True when the person said which climate or nature they want, so the category has something to score."""
+    prefs = answers["preferences"]
+    return isinstance(prefs, dict) and bool(prefs.get("climate") or prefs.get("nature"))

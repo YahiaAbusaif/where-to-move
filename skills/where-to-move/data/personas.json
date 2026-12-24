@@ -1,0 +1,76 @@
+{
+  "early_career": {
+    "label": "Early career or student",
+    "asks": "income_source",
+    "importance": {
+      "entry": "nice", "residence": "very", "citizenship": "nice", "cost": "very",
+      "taxes": "very", "economy": "nice", "jobs": "very", "rule_of_law": "nice",
+      "safety": "nice", "culture": "none", "religion": "none", "language": "very",
+      "services": "nice", "climate": "none", "distance": "none", "ownership": "nice"
+    },
+    "defaults": {
+      "age_band": "under_30", "need_local_job": "yes", "career_change": "maybe",
+      "stay": "over_5y", "religion": "prefer_not"
+    },
+    "preferences": {
+      "entry_max": "easy_visa", "citizenship_within": null, "keep_nationality": true,
+      "taxes": "balanced", "language": {"mode": "close"}, "ownership": ["business"]
+    }
+  },
+  "family": {
+    "label": "Family with children",
+    "asks": "income_source",
+    "importance": {
+      "entry": "nice", "residence": "very", "citizenship": "very", "cost": "nice",
+      "taxes": "none", "economy": "nice", "jobs": "nice", "rule_of_law": "nice",
+      "safety": "very", "culture": "none", "religion": "none", "language": "nice",
+      "services": "very", "climate": "nice", "distance": "none", "ownership": "none"
+    },
+    "defaults": {
+      "age_band": "30_44", "need_local_job": "maybe", "career_change": "maybe",
+      "stay": "over_5y", "religion": "prefer_not"
+    },
+    "preferences": {
+      "entry_max": "easy_visa", "citizenship_within": null, "keep_nationality": true,
+      "taxes": "balanced", "language": {"mode": "close"}, "services": ["healthcare", "schools"]
+    }
+  },
+  "retired": {
+    "label": "Retired on savings",
+    "asks": "budget_usd",
+    "importance": {
+      "entry": "nice", "residence": "nice", "citizenship": "none", "cost": "very",
+      "taxes": "none", "economy": "very", "jobs": "none", "rule_of_law": "nice",
+      "safety": "very", "culture": "none", "religion": "none", "language": "nice",
+      "services": "very", "climate": "nice", "distance": "nice", "ownership": "none"
+    },
+    "defaults": {
+      "age_band": "60_plus", "income_source": "retired_passive", "need_local_job": "no",
+      "career_change": "maybe", "stay": "over_5y", "religion": "prefer_not"
+    },
+    "preferences": {
+      "entry_max": "easy_visa", "citizenship_within": null, "keep_nationality": true,
+      "taxes": "balanced", "language": {"mode": "close"}, "services": ["healthcare"],
+      "health_costs": true
+    }
+  },
+  "remote_worker": {
+    "label": "Remote worker",
+    "asks": "income_source",
+    "importance": {
+      "entry": "nice", "residence": "very", "citizenship": "none", "cost": "very",
+      "taxes": "very", "economy": "none", "jobs": "none", "rule_of_law": "nice",
+      "safety": "nice", "culture": "none", "religion": "none", "language": "nice",
+      "services": "very", "climate": "nice", "distance": "none", "ownership": "nice"
+    },
+    "defaults": {
+      "age_band": "30_44", "need_local_job": "no", "career_change": "maybe",
+      "stay": "over_5y", "religion": "prefer_not"
+    },
+    "preferences": {
+      "entry_max": "easy_visa", "citizenship_within": null, "keep_nationality": true,
+      "taxes": "balanced", "language": {"mode": "close"}, "services": ["utilities"],
+      "ownership": ["property", "business"]
+    }
+  }
+}
