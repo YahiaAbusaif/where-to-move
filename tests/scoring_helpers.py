@@ -23,6 +23,7 @@ PREF_KEYS = {
     "justice",
     "health_costs",
     "safety_limit",
+    "family_citizenship",
 }
 
 BASE_ANSWERS = {

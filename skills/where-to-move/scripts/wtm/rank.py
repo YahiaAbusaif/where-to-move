@@ -17,8 +17,11 @@ from .knockouts import (
     route_no_pr,
 )
 from .scoring import (
+    FAMILY_FACTS,
     JUSTICE_FACTS,
+    OWN_PASSPORT_TEN,
     SERVICE_FACTS,
+    chosen_family,
     chosen_justice,
     counts_health_costs,
     entry_for,
@@ -65,6 +68,9 @@ def facts_used(key, answers):
         return used + ("out_of_pocket_pct",) if counts_health_costs(answers) else used
     if key == "rule_of_law":
         return tuple(f for part in chosen_justice(answers) for f in JUSTICE_FACTS[part])
+    if key == "citizenship":
+        family = tuple(dict.fromkeys(FAMILY_FACTS[p][0] for p in chosen_family(answers)))
+        return CATEGORY_FACTS[key] + family
     return CATEGORY_FACTS[key]
 
 
@@ -94,7 +100,9 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
                     flags.append(f"stale:{f}")
             old = {k for _c, k, _y in old_facts({code: country}, ctx.today)}
             flags.extend(f"old-data:{f}" for f in used if f in old)
-            flags.extend(score_flags(key, country, answers))
+            # An own passport scores 10 without reading these facts, so it gets no note about them.
+            if not (key in OWN_PASSPORT_TEN and code in answers.get("nationalities", [])):
+                flags.extend(score_flags(key, country, answers))
             if key == "cost" and must_fail("cost", code, country, answers, ctx):
                 flags.append("over-budget")
         if value is None:

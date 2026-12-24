@@ -9,7 +9,14 @@ from wtm.constants import (
     VOICE_BANDS,
     WGI_RL_BANDS,
 )
-from wtm.scoring import band_points, household_multiplier, justice_parts, score_category, score_flags
+from wtm.scoring import (
+    band_points,
+    family_points,
+    household_multiplier,
+    justice_parts,
+    score_category,
+    score_flags,
+)
 
 
 def sc(key, c, code="AA", strength=None, **kw):
@@ -34,6 +41,46 @@ class IndexScoringTest(unittest.TestCase):
     def test_citizenship_without_path_is_0(self):
         c = country(naturalization_years=None, dual_citizenship="yes")
         self.assertEqual(sc("citizenship", c, strength={"AA": 160}), 0)
+
+    # 5 years, dual allowed and 160 destinations: 10 before any family fact.
+    def family(self, chosen, path=5, **facts):
+        c = country(naturalization_years=path, dual_citizenship="yes", **facts)
+        return sc("citizenship", c, strength={"AA": 160}, family_citizenship=chosen)
+
+    def test_family_citizenship_takes_three_tenths(self):
+        self.assertAlmostEqual(self.family(["birth"], citizenship_by_birth="no"), 7)
+        self.assertAlmostEqual(self.family(["birth"], citizenship_by_birth="conditional"), 0.7 * 10 + 0.3 * 5)
+        self.assertAlmostEqual(
+            self.family(["birth", "children"], citizenship_by_birth="yes", children_follow="later"),
+            0.7 * 10 + 0.3 * 7.5)
+
+    def test_family_citizenship_reads_each_spouse(self):
+        follows = {"wife": "with_you", "husband": "no"}
+        self.assertAlmostEqual(self.family(["wife"], spouse_follows=follows), 10)
+        self.assertAlmostEqual(self.family(["husband"], spouse_follows=follows), 7)
+
+    def test_family_citizenship_without_a_choice_changes_nothing(self):
+        for chosen in (None, []):
+            self.assertEqual(self.family(chosen, citizenship_by_birth="no"), 10)
+
+    def test_family_citizenship_uses_only_known_points(self):
+        for facts in ({}, {"children_follow": None, "spouse_follows": None}):
+            c = country(citizenship_by_birth="no", **facts)
+            self.assertEqual(family_points(c, ["birth", "children", "wife"]), (0, ["children", "wife"]))
+            self.assertEqual(self.family(["children", "husband"], **facts), 10)
+        self.assertEqual(family_points(country(), []), (None, []))
+
+    def test_family_citizenship_flags_an_unknown_point(self):
+        c = country(citizenship_by_birth="yes", children_follow=None)
+        flags = score_flags("citizenship", c, answers(family_citizenship=["birth", "children"]))
+        self.assertEqual(flags, ["unknown-family-citizenship"])
+        self.assertEqual(score_flags("citizenship", c, answers(family_citizenship=["birth"])), [])
+        self.assertEqual(score_flags("citizenship", c, answers()), [])
+
+    def test_family_citizenship_leaves_no_path_and_own_passport_alone(self):
+        self.assertEqual(self.family(["birth"], path=None, citizenship_by_birth="yes"), 0)
+        c = country(naturalization_years=5, dual_citizenship="yes", citizenship_by_birth="no")
+        self.assertEqual(sc("citizenship", c, code="BB", nationalities=["BB"], family_citizenship=["birth"]), 10)
 
     def test_household_multiplier(self):
         self.assertEqual(household_multiplier("married_children"), 2.1)

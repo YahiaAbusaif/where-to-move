@@ -60,6 +60,23 @@ class ComparisonTest(unittest.TestCase):
         ctx = two_countries(self.HOME if home is None else home, self.THERE if there is None else there)
         return compare.comparison_md(list(codes), answers(**overrides), ctx)
 
+    FAMILY_ROWS = ("A child born there is a citizen", "Your children become citizens",
+                   "Your wife or husband becomes a citizen")
+
+    def test_family_citizenship_rows_only_when_chosen(self):
+        home = dict(self.HOME, citizenship_by_birth="no", children_follow="yes",
+                    spouse_follows={"wife": "with_you", "husband": "no"})
+        there = dict(self.THERE, citizenship_by_birth="conditional", children_follow=None,
+                     spouse_follows={"wife": "with_you", "husband": "no"})
+        self.assertNotIn(self.FAMILY_ROWS[0], table_rows(self.block(home=home, there=there)))
+        md = self.block(home=home, there=there, family_citizenship=["birth"])
+        rows = table_rows(md)
+        self.assertEqual(rows[self.FAMILY_ROWS[0]], ("only if a parent lives there legally", "no", "different"))
+        self.assertEqual(rows[self.FAMILY_ROWS[1]], ("no data", "with you", "no data"))
+        self.assertEqual(rows[self.FAMILY_ROWS[2]],
+                         ("wife with you, husband no", "wife with you, husband no", "same"))
+        self.assertIn('"Later" means a separate step after you are a citizen.', md)
+
     def test_rows_in_order(self):
         self.assertEqual(list(table_rows(self.block()))[2:], [
             "Living cost for the household a month (USD)",

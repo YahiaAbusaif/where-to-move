@@ -31,6 +31,7 @@ PREF_LISTS = {
     "nature": ("coast", "mountains", "forests"),
     "ownership": ("property", "business"),
     "justice": ("corruption", "same_law", "speech"),
+    "family_citizenship": ("birth", "children", "wife", "husband"),
 }
 WHY_MOVE = ("climate", "cost", "services", "rule_of_law")
 LANGUAGE_MODES = ("speak", "close", "learn_any", "target")

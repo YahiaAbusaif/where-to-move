@@ -21,6 +21,12 @@ class ValidateAnswersTest(unittest.TestCase):
                  kept_countries=["BB"])
         self.assertEqual(validate_answers(a), [])
 
+    def test_family_citizenship(self):
+        self.assertEqual(validate_answers(full(family_citizenship=["birth", "children", "wife", "husband"])), [])
+        problems = validate_answers(full(family_citizenship=["birth", "parents"]))
+        self.assertTrue(any("preferences.family_citizenship" in p and "'parents'" in p for p in problems))
+        self.assertTrue(validate_answers(full(family_citizenship="birth")))
+
     def test_justice_and_health_costs(self):
         a = full(justice=["corruption", "same_law", "speech"], health_costs=True)
         self.assertEqual(validate_answers(a), [])

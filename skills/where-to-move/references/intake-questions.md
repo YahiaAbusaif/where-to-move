@@ -102,6 +102,9 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Values: 5, 10, null. "No" means set `importance.citizenship` to `none`.
 - `citizenship`: Must you keep your current nationality? → `keep_nationality`
   Options: Yes · No
+- `citizenship`, only when they are married or have or plan children: Which of these matter? (multiple) → `family_citizenship`
+  Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
+  Values: `birth`, `children`, `wife`, `husband`. When an answer is "later", say what it means: a separate step after the person is a citizen.
 - `taxes`: Which fits you? → `taxes`
   Options: Low tax even with fewer public services · Balanced · High tax is fine with strong services
   Values: `low`, `balanced`, `high_ok`.

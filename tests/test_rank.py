@@ -123,6 +123,24 @@ class RankTest(unittest.TestCase):
         a = answers(services=["schools"], health_costs=True)
         self.assertEqual(facts_used("services", a), ("schools_index",))
 
+    def test_facts_used_family_citizenship(self):
+        base = ("naturalization_years", "dual_citizenship")
+        self.assertEqual(facts_used("citizenship", answers()), base)
+        self.assertEqual(facts_used("citizenship", answers(family_citizenship=["husband", "birth", "children"])),
+                         base + ("citizenship_by_birth", "children_follow", "spouse_follows"))
+        self.assertEqual(facts_used("citizenship", answers(family_citizenship=["wife", "husband"])),
+                         base + ("spouse_follows",))
+
+    def test_family_citizenship_flag_skips_own_passport(self):
+        a, _w, ctx = build(current_country="DD", blacklist=[], nationalities=["BB"])
+        for code in ("AA", "BB"):
+            ctx.countries[code]["facts"].pop("citizenship_by_birth", None)
+        a["preferences"]["family_citizenship"] = ["birth"]
+        weights, _ = propose_weights(a)
+        result = rank(a, weights, ctx)
+        self.assertIn("unknown-family-citizenship", by_code(result, "AA").flags)
+        self.assertNotIn("unknown-family-citizenship", by_code(result, "BB").flags)
+
     def test_justice_flags_and_unknown_must_on_the_row(self):
         a, w, ctx = build(current_country="DD", blacklist=[])
         facts = ctx.countries["AA"]["facts"]

@@ -70,6 +70,13 @@ class DocsTest(unittest.TestCase):
         for key in ("`justice`", "`health_costs`", "`corruption`", "`same_law`", "`speech`"):
             self.assertIn(key, text)
 
+    def test_intake_asks_about_family_citizenship(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("Options: A child born there is a citizen · My children get it with me · "
+                      "My wife gets it · My husband gets it\n", text)
+        for key in ("`family_citizenship`", "`birth`", "`children`", "`wife`", "`husband`"):
+            self.assertIn(key, text)
+
     def test_intake_asks_about_the_home_country_and_rent(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
         self.assertIn("Options: Safer than now · About the same or safer · A little less safe is fine · "

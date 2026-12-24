@@ -2,7 +2,7 @@
 
 from .data import fact
 from .home import reference, reference_code
-from .scoring import household_multiplier
+from .scoring import chosen_family, household_multiplier
 
 NO_DATA = "no data"
 # The ratios between two countries that say how much rents differ.
@@ -28,6 +28,17 @@ ROWS = (
     ("Inflation (%)", "inflation_pct", 1),
     ("Coldest month (°C)", "coldest_month_c", 1),
     ("Hottest month (°C)", "hottest_month_c", 1),
+)
+
+
+FAMILY_NOTE = '"Later" means a separate step after you are a citizen.'
+FAMILY_WORDS = {"with_you": "with you", "later": "later", "no": "no"}
+# (label, fact, the words for each of its values)
+FAMILY_ROWS = (
+    ("A child born there is a citizen", "citizenship_by_birth",
+     {"yes": "yes", "conditional": "only if a parent lives there legally", "no": "no"}),
+    ("Your children become citizens", "children_follow", {"yes": "with you", "later": "later", "no": "no"}),
+    ("Your wife or husband becomes a citizen", "spouse_follows", FAMILY_WORDS),
 )
 
 
@@ -109,6 +120,21 @@ def _number_row(key, factor, country, home):
     return there, here, f"{round(there_value - here_value, 2):+g}"
 
 
+def _family_value(value, words):
+    if value is None:
+        return NO_DATA
+    if isinstance(value, dict):
+        return ", ".join(f"{spouse} {words[value[spouse]]}" for spouse in ("wife", "husband"))
+    return words[value]
+
+
+def _family_row(key, words, country, home):
+    there, here = (_family_value(fact(c, key), words) for c in (country, home))
+    if NO_DATA in (there, here):
+        return there, here, NO_DATA
+    return there, here, "same" if there == here else "different"
+
+
 def _rows(code, answers, ctx):
     country = ctx.countries[code]
     home = reference(answers, ctx) or {}
@@ -116,10 +142,15 @@ def _rows(code, answers, ctx):
     yield ("Housing like yours a month (USD)", *_housing(code, country, answers, ctx))
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
+    if chosen_family(answers):
+        for label, key, words in FAMILY_ROWS:
+            yield (label, *_family_row(key, words, country, home))
 
 
 def _notes(answers, ctx):
     notes = list(NOTES)
+    if chosen_family(answers):
+        notes.append(FAMILY_NOTE)
     current = answers.get("current_country")
     if reference_code(answers) != current:
         name = ctx.countries.get(current, {}).get("name", current)

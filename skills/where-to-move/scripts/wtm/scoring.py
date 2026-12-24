@@ -69,6 +69,38 @@ def _score_residence(code, country, answers, ctx):
     return _band(years, [(lambda y: y <= 3, 10), (lambda y: y <= 5, 8), (lambda y: y <= 8, 5)], 3)
 
 
+# Each family point a person can pick: the fact it reads and, for a spouse, which one.
+FAMILY_FACTS = {
+    "birth": ("citizenship_by_birth", None),
+    "children": ("children_follow", None),
+    "wife": ("spouse_follows", "wife"),
+    "husband": ("spouse_follows", "husband"),
+}
+FAMILY_MET = {"yes": 1, "with_you": 1, "conditional": 0.5, "later": 0.5, "no": 0}
+FAMILY_SHARE = 0.3
+
+
+def chosen_family(answers):
+    """The family points the person picked, none when they picked none."""
+    picked = _prefs(answers).get("family_citizenship") or []
+    return [point for point in FAMILY_FACTS if point in picked]
+
+
+def family_points(country, chosen):
+    """(share met from 0 to 1 over the known points, the unknown points). The share is None when none is known."""
+    met, unknown = [], []
+    for point in chosen:
+        key, spouse = FAMILY_FACTS[point]
+        value = fact(country, key)
+        if spouse and value is not None:
+            value = value.get(spouse)
+        if value is None:
+            unknown.append(point)
+        else:
+            met.append(FAMILY_MET[value])
+    return (sum(met) / len(met) if met else None), unknown
+
+
 def _score_citizenship(code, country, answers, ctx):
     got = _facts(country, "naturalization_years", "dual_citizenship")
     if got is None:
@@ -80,7 +112,11 @@ def _score_citizenship(code, country, answers, ctx):
     dual_part = {"yes": 3, "restricted": 1, "no": 0}[dual]
     strength = ctx.strength.get(code, 0)
     strength_part = 2 if strength >= 150 else 1 if strength >= 100 else 0
-    return years_part + dual_part + strength_part
+    score = years_part + dual_part + strength_part
+    share = family_points(country, chosen_family(answers))[0]
+    if share is None:
+        return score
+    return (1 - FAMILY_SHARE) * score + FAMILY_SHARE * 10 * share
 
 
 def _score_cost(code, country, answers, ctx):
@@ -400,6 +436,8 @@ OWN_PASSPORT_TEN = ("residence", "citizenship")
 
 def score_flags(key, country, answers):
     """Notes on how a computed score was made."""
+    if key == "citizenship" and family_points(country, chosen_family(answers))[1]:
+        return ["unknown-family-citizenship"]
     if key != "rule_of_law":
         return []
     flags = []
