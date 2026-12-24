@@ -51,7 +51,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `religion_shares`: none
 - `voice_score`: TW VA
 - `out_of_pocket_pct`: HK KP MO TW VA XK
-- `housing_level`: AD AF BB BG BI BS CU ER FM GN HR HT IR KI KP LB LI LR LY MC MH MM MO NR PG PS PW RU SB SM SO SY TL TM TO TV TW VA VE VU WS XK YE ZW
+- `housing_level`: AD AF AR BB BG BI BS CD CU ER FM GN HR HT IR KI KP LB LI LR LY MC MH MM MO NP NR PG PS PW RU SB SM SO SS SY SZ TL TM TO TV TW VA VE VU WS XK YE ZW
 - `equal_law_index`: AD AG BN BS BZ DM FM GD KI KN LC LI MC MH MO NR PS PW SM TO TV VA VC WS
 - `coldest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA
 - `hottest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA
@@ -67,7 +67,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `free-movement.json` lists only agreements a page confirmed. A right that is missing there may still exist.
 - `currency_change_5y_pct` is corrected for changes of currency.
 - `equal_law_index` also covers freedom of religion and movement, not only equal treatment in court.
-- `housing_level` is a national average that includes long-standing tenants and owners, so a newcomer may pay more, most of all in large cities. AR CD NP SS SZ have no newer price level, so theirs is the 2021 figure. It is left out where the GDP figures show that the consumer price level of 2021 or of the latest year is wrong.
+- `housing_level` is a national average that includes long-standing tenants and owners, so a newcomer may pay more, most of all in large cities. It is left out where there is no price level after 2021 (AR CD NP SS SZ) and where the GDP figures show that the consumer price level of 2021 or of the latest year is wrong.
 - `coldest_month_c` and `hottest_month_c` are national averages over land. Large countries and mountain countries differ a lot from place to place.
 - Some statistics are years old. The ranking flags any that are more than 5 years old.
 - Tier C legal facts rest on excerpts, single commercial pages or unknown amounts, and many property and business rules on general knowledge where no page settled them. Check them live before relying on them.

@@ -279,7 +279,8 @@ def _country_facts(get, run_month, redenomination=None, breaks=None, rent_level=
                           "this country")
             if cost >= MIN_COST_USD and year >= int(run_month[:4]) - 5:
                 facts["cost_single_usd"] = _fact(cost, year, source, "C", run_month)
-            if (rent_level is not None and not rejected and ppp.get(ICP_YEAR) and fx.get(ICP_YEAR)
+            if (rent_level is not None and not rejected and year > ICP_YEAR
+                    and ppp.get(ICP_YEAR) and fx.get(ICP_YEAR)
                     and not _bad_price_level(ppp, fx, usd, intl, ICP_YEAR)):
                 moved = (ppp[year] / fx[year]) / (ppp[ICP_YEAR] / fx[ICP_YEAR])
                 facts["housing_level"] = _fact(

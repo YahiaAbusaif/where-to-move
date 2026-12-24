@@ -363,6 +363,9 @@ class NewWorldBankFactTests(unittest.TestCase):
         self.assertIsNone(self.housing({2024: 0.15}))
         self.assertIsNone(self.housing({}))
 
+    def test_housing_level_needs_a_price_level_after_2021(self):
+        self.assertIsNone(self.housing({2021: 0.30}))
+
     def test_housing_level_needs_an_icp_value(self):
         series = {"PA.NUS.PRVT.PP": {"EGY": {2021: 3.0}}, "PA.NUS.FCRF": {"EGY": {2021: 10.0}}}
         batch = wb.build_wb_facts(series, {"EGY": "EG"}, "2026-12", housing={"USA": 200.0})

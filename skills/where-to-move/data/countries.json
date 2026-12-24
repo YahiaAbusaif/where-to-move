@@ -2501,13 +2501,6 @@
      "tier": "A",
      "data_year": 2025
     },
-    "housing_level": {
-     "value": 17.9,
-     "date": "2026-12",
-     "source": "Model: World Bank ICP 2021 price level of actual housing, water, electricity, gas and other fuels, United States = 100, moved to 2021 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/9060000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
-     "tier": "C",
-     "data_year": 2021
-    },
     "inflation_pct": {
      "value": 219.9,
      "date": "2026-12",
@@ -9955,13 +9948,6 @@
      "source": "Copernicus Climate Change Service ERA5 via Our World in Data (CC BY 4.0), national average of each month, mean of 2016 to 2025. Contains modified Copernicus Climate Change Service information, https://ourworldindata.org/grapher/average-monthly-surface-temperature",
      "tier": "A",
      "data_year": 2025
-    },
-    "housing_level": {
-     "value": 33.5,
-     "date": "2026-12",
-     "source": "Model: World Bank ICP 2021 price level of actual housing, water, electricity, gas and other fuels, United States = 100, moved to 2021 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/9060000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
-     "tier": "C",
-     "data_year": 2021
     },
     "inflation_pct": {
      "value": 2.9,
@@ -45203,13 +45189,6 @@
      "tier": "A",
      "data_year": 2025
     },
-    "housing_level": {
-     "value": 14.7,
-     "date": "2026-12",
-     "source": "Model: World Bank ICP 2021 price level of actual housing, water, electricity, gas and other fuels, United States = 100, moved to 2021 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/9060000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
-     "tier": "C",
-     "data_year": 2021
-    },
     "inflation_pct": {
      "value": 8.8,
      "date": "2026-12",
@@ -55943,13 +55922,6 @@
      "tier": "A",
      "data_year": 2025
     },
-    "housing_level": {
-     "value": 21.1,
-     "date": "2026-12",
-     "source": "Model: World Bank ICP 2021 price level of actual housing, water, electricity, gas and other fuels, United States = 100, moved to 2021 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/9060000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
-     "tier": "C",
-     "data_year": 2021
-    },
     "inflation_pct": {
      "value": 91.4,
      "date": "2026-12",
@@ -57226,13 +57198,6 @@
      "source": "Copernicus Climate Change Service ERA5 via Our World in Data (CC BY 4.0), national average of each month, mean of 2016 to 2025. Contains modified Copernicus Climate Change Service information, https://ourworldindata.org/grapher/average-monthly-surface-temperature",
      "tier": "A",
      "data_year": 2025
-    },
-    "housing_level": {
-     "value": 26.0,
-     "date": "2026-12",
-     "source": "Model: World Bank ICP 2021 price level of actual housing, water, electricity, gas and other fuels, United States = 100, moved to 2021 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/9060000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
-     "tier": "C",
-     "data_year": 2021
     },
     "inflation_pct": {
      "value": 2.6,
