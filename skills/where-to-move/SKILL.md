@@ -24,13 +24,16 @@ First question of a new workspace (never on resume), with these three options in
 
 Options: Quick start with a profile · Full setup · Tell me in your own words
 
-- Quick start: pick a profile, about 10 short answers, a first ranking.
-- Full setup: every question, about 30, one of them a list of the 16 categories.
-- Your own words: they write what bothers them now and what they want, you ask only for what is missing.
+Send these words, in their language, the same for everybody:
 
-If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 15 short choices. To everyone, say that what they already told you is kept and not asked again.
+> This is research help, not legal or immigration advice. How would you like to start?
+> 1. Quick start with a profile: pick a profile, about 10 short answers, a first ranking.
+> 2. Full setup: every question, about 30, one of them a list of 16 topics to rate.
+> 3. Tell me in your own words: you write what bothers you now and what you want, I ask only for what is missing.
 
-When they have already told their story, still offer the three ways, and in the same message ask for what every way needs and they did not say: passports, the country they live in, languages. If they answer only those, go on in their own words.
+When their first message already tells something about them, add these words and name only what is missing: "What you already told me is kept and not asked again. Whichever you pick, I also need, in one message: your passports, the country you live in now, and the languages you speak well enough to work in." No sentence says which way they have already half done. If they answer only those, go on in their own words.
+
+If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 15 short choices.
 
 ## Questions
 
@@ -99,8 +102,8 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 
 ### Stage notes
 
-- **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band. When the person gives an exact income or savings figure at any stage, set the value and its `*_band_max` to null, then re-run `rank`.
-- **Stages 3 and 4, quick start:** run the commands without asking about them. In full setup and own words, show the points and the exclusions in one message and let them change either.
+- **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band. When the person gives an exact income or savings figure at any stage, set the value and its `*_band_max` to null. A budget that was taken from the old income takes the new one: by `persona` in a quick start, by hand otherwise. Then re-run `rank` and `compare` (first `weights` if a category changed).
+- **Stages 3 and 4, quick start:** run the commands without asking about them. In full setup and own words, show the points and the exclusions in one message and let them change either. When the first run lists no country, show them with the first list that has countries.
 - **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice. When they want one thing to count more, offer to move points to it in `weights.json`.
 - **Stage 4:** show the number of exclusions, then one line per reason with its count (war, sanctions, collapsed services, lowest fifth of the world on basic services and law). By name, only countries they mentioned, neighbours of their home, and at most 8 that share their language. The full list on request. They stay out unless the person asks to keep one. Extra categories have no cached data: estimate 0 to 10 for every country with facts in `data/countries.json`, in one pass, marked [C].
 - **Stage 5:** after `rank`, run `compare`, unless no country passed: then follow the reality checks instead. If `rent_now_usd` is missing or null in `answers.json`, leave housing out of the chat, and, only when it is missing, offer the rent question in one line; save the answer and run `compare` again.
@@ -108,30 +111,34 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 
 ## Showing a result
 
-Write it in this order. Plain words, no key names.
+Keep it short, the files hold the rest. Write it in this order. Plain words, no key names.
 
 1. Quick start only: `First look, based on the <profile> profile.`
-2. `Assumed:` what the profile put in. Say what it does, for example "work permit routes are checked only if you look for a job there".
-3. `Not counted:` the categories with no points.
-4. The budget used. When it was taken from their income, say so: an income band counts as one number, "Under 1,500" as 1,000 and the higher bands at their lower end.
-5. How many countries are left out before ranking, by reason.
-6. The top 10: rank, country, total, living cost for their household next to the home number, flags in words. From the `Way in` column, say it when investing is the only way in. Say each family citizenship point that comes later or not at all. Say a flag that is on most rows once, under the table.
-7. When `ranking.md` has `Within your budget` and 5 or more of the top 10 are over budget, show that section right after the ten, in the same message.
-8. The numbers from `comparison.md` for the first three, for what they care about.
-9. One line, in every message with a ranking: these are stored figures, each from its own year, not checked today. The route check reads the residence rules on official pages, the deep dive checks costs and the rest.
+2. One line each, skipped when empty:
+   - `Assumed:` what the profile put in, said by what it does ("work permit routes are checked only if you look for a job there").
+   - `Not counted:` the categories with no points.
+   - The budget used. When it was taken from their income, say so: an income band counts as one number, "Under 1,500" as 1,000 and the higher bands at their lower end. When none is used, say why.
+   - How many countries are left out before ranking, by reason.
+3. The first rows: 5 in a quick start, 10 in the other ways. Rank, country, total, living cost for their household (from `ranking.md`) next to the home number, and `Way in` with what it asks. At most two notes per row, those about what they called "must have" or "very important" first. Investing as the only way in is a note. Say a note that is on most rows once, under the table. Then: "The rest is in ranking.md, ask for it."
+4. Under the table, one line for each family citizenship point they chose, also when it is met: "Your children get the citizenship with you in Italy and Albania, later in Malaysia. From stored law data, the deep dive confirms it." A country meets a point when it has no `family-citizenship` flag for it and no `unknown-family-citizenship`. In the same place, say what the data does not know for them, only what applies: whether a partner may work, whether their licence or diploma is accepted, what their job pays there.
+5. When `ranking.md` has `Within your budget` and 5 or more of the top 10 are over budget, show it right after the rows: up to 3 countries in a quick start, 5 otherwise.
+6. From `comparison.md`, the first three countries, at most 5 rows: their reasons for moving and their "very important" wishes first.
+7. One line, in every message with a ranking: these are stored figures, each from its own year, not checked today. The route check reads the residence rules on official pages, the deep dive checks costs and the rest.
 
-The early career profile adds, after point 4:
+When the stored living cost of their home is far from what they live on, say both numbers and what the stored one is: a single person's average with rent, times the household. A "must have" on cost compares with the stored one.
 
-- The budget is today's income, not a local salary.
+The early career profile adds, under point 2:
+
+- The budget is what they can spend today, not a local salary.
 - The tax number is total tax as a share of the whole economy, not their own tax bill.
 - The study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
 
 ## After the ranking
 
-After every first result, offer these three equally, with none recommended:
+After every first result, offer these equally, with none recommended:
 
-- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before. A new income also changes a budget that was taken from it (`persona` does that; without a profile, do it yourself). A new budget changes no residence route, because routes read income and savings: say so.
-- **Continue to the full setup:** only what is missing or was assumed (see the intake).
+- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before. For a new income or savings figure, follow the Stage 1 note. A new budget changes no residence route, because routes read income and savings: say so.
+- **Continue to the full setup** (only for somebody who has not done it): only what is missing or was assumed (see the intake).
 - **Go on with this list:** stage 6.
 
 If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` and re-run `rank`: it skips the route check and the "must have" filters, gets the flag `kept-by-you`, and the route screen checks it like any other.
@@ -146,6 +153,8 @@ Explain each in words; `references/categories-and-scoring.md` has one line per f
 - Next to home: `not-above-home`, `no-gain:<reason>`
 - Data gaps and age: `missing:<category>`, `unknown-must:<category>`, `unknown-family-citizenship`, `partial:rule_of_law`, `sources-disagree:rule_of_law`, `stale:<fact>`, `old-data:<fact>`
 - Other: `religious-restrictions`, `kept-by-you`
+
+For `dual-citizenship:restricted`, some nationalities may keep theirs. For each country you show with it, read the `source` of `dual_citizenship` in `data/countries.json` and say whether theirs is named (Spain names Latin Americans, Filipinos and others).
 
 ## Source rules
 

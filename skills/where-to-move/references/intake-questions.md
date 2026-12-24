@@ -50,7 +50,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
 2. Guess the rest and mark it as a guess in the table. A guess never becomes a "must have".
    - `importance`: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`.
    - In `preferences`: `entry_max` `easy_visa`, `taxes` `balanced`, `language` `{"mode": "close"}`, `keep_nationality` true (unless citizenship is a must, then ask).
-   - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`, `budget_usd` = income.
+   - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`, `budget_usd` = income (but see "When they do not know what they will earn").
 3. Ask only for these, when the text does not give them, on as few screens as possible:
    - passports, current country, languages, income source, income, savings, age;
    - family (a parent who names no spouse is not guessed to be married), and when married the spouse's passports;
@@ -61,6 +61,10 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
    - the family citizenship points when married or with children, never for repeated visits;
    - `keep_nationality` when citizenship is a must, because then it removes countries;
    - `safety_limit` when safety is a must.
+
+## When they do not know what they will earn
+
+Somebody who will live on a salary they do not know yet ("it depends what I earn there"), in every way of starting: leave `budget_usd` out and set `importance.cost` to `none`. Say why: today's money says nothing about a salary there, and countries would be counted against the wrong number. The living cost stays in the table next to home. When they still want the cost to count, ask for a budget.
 
 ## What you understood
 
@@ -152,6 +156,8 @@ Only when they live outside their passport country (`current_country` is not in 
   Options: Climate · Cost of living · Safety · Jobs
   Options: Healthcare · Schools · Power, water and internet · Corruption and rule of law
   Values, first: `climate`, `cost`, `safety`, `jobs`. Second: `health`, `schools`, `services`, `rule_of_law`. Other reasons are noted in `STATUS.md`, not here.
+  A reason or wish they already stated is taken, here too ("better pay" is `jobs`): show it as taken and ask only for further reasons.
+  A reason their home already has the full score for (they like it warm and home is warm) cannot rank any country higher. When they mean something else about it (typhoons), say the data has no number for it and offer it as their own category (see "Extra categories").
 
 An exact figure typed as "other" sets the value and the `*_band_max` to null. Convert other currencies to USD at today's rate and say which rate you used.
 
@@ -198,6 +204,8 @@ If every category comes back "Doesn't matter", say there is nothing to rank by a
 
 ## Preferences (up to 4 questions per screen)
 
+When they pick no culture or do not know, set `importance.culture` to `none` and show Culture under "Not counted" in the table. The same for `climate` when they pick no climate and no nature. When they rated it "must have", ask again.
+
 Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (a stay of over 5 years only adds weight), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`).
 
 - `entry`: Most visa hassle you accept? → `entry_max`
@@ -210,7 +218,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Options: Yes · No
 - Only when they are married or have or plan children, and never for repeated visits (a visitor gets no citizenship), asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
-  For a single parent offer only the first two.
+  Offer only the points that can apply: a child born there only when a child may still be born to them (not to a couple in their sixties), "My children get it with me" only when they have children or may, and only the spouse point that fits their spouse. A single parent gets the first two at most.
   Values: `birth`, `children`, `wife`, `husband`. When an answer is "later", say what it means: a separate step after the person is a citizen.
 - `taxes`: Which fits you? → `taxes`
   Options: Low tax even with fewer public services · Balanced · High tax is fine with strong services

@@ -8,7 +8,7 @@ Run `python3 <skill folder>/scripts/wtm.py rarity relocation-plan` and show what
 
 - each "must have" with how many countries meet it, and how many are left with all of them together;
 - the line about the budget, when cost is a wish;
-- how many countries the ranking will list;
+- how many countries the ranking will list, and the line "Left out before your conditions count": name the largest reason with its number;
 - how many of the countries that meet every "must have" score 7 or more on every "very important" wish. This count includes countries the ranking leaves out, so say it about the wishes, not about the list. When it is 0, the first places will each miss some wish.
 
 With no "must have" (usual in a quick start) one or two lines are enough.
@@ -20,7 +20,7 @@ Then take the section that fits:
 
 ## Wishes that pull against each other
 
-For each row that applies, say it in one or two sentences with the trade-off, then ask whether to adjust. Before the ranking there are counts, so give counts and no country names. Names come after it, from `ranking.md`.
+For each row that applies, say it in one or two sentences with the trade-off, then ask whether to adjust. Before the ranking, give counts, and name only countries `rarity.md` prints. Other names come after it, from `ranking.md`.
 
 | Check | When it applies | What to say |
 | :--- | :--- | :--- |
@@ -57,7 +57,7 @@ After an empty list, offer only ways that fit their life: no study or job search
 
 ## After the ranking
 
-When the ranking lists fewer than 5 countries, read `rarity.md` first (the two sections above), then "Filters that removed countries" in `ranking.md` (`knockout_counts` in `ranking.json`) and name the largest one with its number.
+When the ranking lists fewer than 5 countries and they set a "must have", read `rarity.md` first (the two sections above). Then, and at once when they set none, "Filters that removed countries" in `ranking.md` (`knockout_counts` in `ranking.json`) and name the largest one with its number.
 
 - A "must have": offer to turn it into "very important", or to loosen its preference (budget, accepted visa level, flight hours).
 - `route_gate` is not a "must have", so lowering importance changes nothing. It means no cached residence route fits, and countries counted there may also fail a "must have". Offer what changes it and fits their life: another income source they could really have, shorter repeated visits, or a passport that gives free movement or a spouse's passport, if there is one.
@@ -67,6 +67,6 @@ Then update `answers.json`. Turning "must have" into "very important" keeps the 
 | Check | When it applies | What to do |
 | :--- | :--- | :--- |
 | Long stay with few routes | `stay` is longer than repeated visits and `route_gate` is the largest filter | Say how many countries were removed for lack of a route. Entry without a visa does not allow living there. Name the route types that would fit them. |
-| Over budget at the top | 5 or more of the top 10 are over the budget | Show `Within your budget` from `ranking.md` after the ten. State their budget. Offer to leave out countries above it: that sets `cost` to "must have", and it is their choice. |
+| Over budget at the top | 5 or more of the top 10 are over the budget | Show `Within your budget` from `ranking.md` after the rows. State their budget. Offer to leave out countries above it: that sets `cost` to "must have", and it is their choice. Do not offer it to somebody who has just taken it down from "must have". |
 | "Safety matters more to me" (or any category) | they say it after seeing the result | "Very important" and "must have" get the same points. A "must have" removes countries that fail it. To count it more, move points to it in `weights.json` and keep the total at 100. |
 | Short visits in a shared zone | `stay` is `short_visits` and the top 10 has `shared-90-180` | Schengen allows 90 days in any 180 across all members, CA-4 (Guatemala, El Salvador, Honduras, Nicaragua) 90 days across the four. |

@@ -19,8 +19,8 @@ The person may change any number; keep the total at 100. One category may get mo
 | Key | Inputs | Score 0 to 10 | "Must have" fails when |
 | :--- | :--- | :--- | :--- |
 | `entry` | best visa level over all their passports | own passport or visa-free 10, visa on arrival 8, e-visa 7, visa required 4, no admission 0; at most 5 when the days allowed are fewer than a short visit (see Short visits) | the level is worse than the accepted one (visa-free, then on arrival or e-visa, then visa required). The days allowed are fewer than a short visit. No admission removes the country whatever the importance |
-| `residence` | permanent residence path, years to it | no path 0; 3 years or less 10, up to 5 8, up to 8 5, more 3; path with unknown years 5 | no path to permanent residence |
-| `citizenship` | years to naturalize, dual nationality, passport strength | years part of 5 (up to 5 years 5, up to 8 4, up to 10 3, more 1) + dual part of 3 (allowed 3, restricted 1, not allowed 0) + strength part of 2 (150 or more visa-free or on-arrival destinations 2, 100 or more 1). No path at all scores 0. Family points they pick take part of the score (see Family citizenship) | no path, or slower than their limit, or dual nationality not allowed when they must keep theirs |
+| `residence` | permanent residence path, years to it | no path 0; 3 years or less 10, up to 5 8, up to 8 5, more 3; path with unknown years 5. At most 2 when their way in leads to none (see Residence route gate) | no path to permanent residence, or none through their way in |
+| `citizenship` | years to naturalize, dual nationality, passport strength | years part of 5 (up to 5 years 5, up to 8 4, up to 10 3, more 1) + dual part of 3 (allowed 3, restricted 1, not allowed 0) + strength part of 2 (150 or more visa-free or on-arrival destinations 2, 100 or more 1). No path at all scores 0. Family points they pick take part of the score (see Family citizenship). It counts half when their way in leads to no permanent residence | no path, or slower than their limit, or dual nationality not allowed when they must keep theirs |
 | `cost` | solo monthly cost in a mid-sized city x household (see Household), divided by budget = r | r up to 0.5 10, 0.6 9, 0.7 8, 0.8 7, 0.9 6, 1.0 5, 1.15 3, 1.3 1, more 0 | r above 1.0 |
 | `taxes` | tax revenue as % of GDP, t (OECD figures include social contributions; the World Bank fallback and OM do not, so those countries look lower taxed) | low: 10 - (t - 10) / 3; balanced: 10 when t is 15 to 30, else 10 - distance to that range / 2; high is fine: 10. Clamped to 0 to 10 | low: t above 25; balanced: t above 35; high is fine: never |
 | `economy` | currency change against the US dollar over 5 years c, inflation i | 2 x the worse of: currency (c from -5 up 5, from -15 4, from -30 3, from -50 1, else 0) and inflation (under 5 5, under 10 4, under 20 3, else 0) | score 0 (currency collapse or inflation of 20% or more) |
@@ -57,7 +57,7 @@ The home country is `reference_country`, or `current_country` without it. It cha
 Two flags compare a country with the home country under the same answers. Verified scores count, except for cost, which compares the two monthly costs. `rule_of_law` compares the scores as ranked, partial ones included. A number missing on either side writes no flag, and the home country is never flagged against itself.
 
 - `not-above-home`: `rule_of_law`, `safety` and `services` all score no higher than at home.
-- `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services`, `rule_of_law` and `safety` when that category scores no higher; `health` and `schools` when the healthcare or schools fact is no higher. `jobs` writes no flag, because at home the person may work anyway.
+- `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services`, `rule_of_law` and `safety` when that category scores no higher; `health` and `schools` when the healthcare or schools fact is no higher. `jobs` writes no flag, because at home the person may work anyway. No flag either where home already has the full score for the reason, since nothing can be higher.
 
 ## Short visits
 
@@ -158,9 +158,9 @@ A route closed to every passport they hold does not fit. A route that fits with 
 
 A student whose study route has no amount on file gets `unknown-minimum:study`, unless a smaller known amount or a money route is within reach.
 
-A country with no cached routes passes with `unknown-route`. `route-no-pr` shows when `residence` has weight and no fitting route leads to permanent residence, counting routes whose minimum is unknown. It never shows for their own passport, a spouse, free movement or a country with no cached routes. The route screen confirms all of this live.
+A country with no cached routes passes with `unknown-route`. **The score follows their own way in.** When a route had to fit and none of the fitting ones (counting an unknown minimum) leads to permanent residence, `residence` scores at most 2 and `citizenship` counts half, because years on a stay that cannot last rarely count. `residence` as a "must have" removes the country: "residence: no route that fits you leads to permanent residence", and `kept_countries` still brings it back. `route-no-pr` shows when `residence` or `citizenship` has weight. None of this applies to their own passport, a spouse's passport, free movement, a country with no cached routes or repeated visits, and verified scores are not changed. The route screen confirms all of this live.
 
-`ranking.md` shows in `Way in` what each country is listed through: a passport, free movement, a spouse's passport, or the routes that fit. `Within your budget` appears when cost is "very important" or "nice to have" and one of the first 10 is over the budget.
+`ranking.md` shows in `Way in` what each country is listed through: a passport, free movement, a spouse's passport, or the routes that fit, each with the smallest money it asks for: "(3,000 USD a month)", "(12,725 USD in savings)", "(85,520 USD)" to invest, or "(amount unknown)". A work permit names no amount. `ranking.md` also gives the living cost for their household. `Within your budget` appears when cost is "very important" or "nice to have" and one of the first 10 is over the budget.
 
 ## Their own passport
 
@@ -214,7 +214,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 
 ## Missing and old data
 
-- A fact the dataset lacks scores 5 with the flag `missing:<category>`.
+- A fact the dataset lacks scores 5 with the flag `missing:<category>`. `culture` and `climate` also score 5 when they picked nothing to compare with, without the flag.
 - A "must have" that cannot be checked never removes the country; it gets `unknown-must:<category>`.
 - A fact older than 18 months adds `stale:<fact>`.
 - A used fact whose `data_year` is more than 5 years before the run year adds `old-data:<fact>`.

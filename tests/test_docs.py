@@ -372,6 +372,40 @@ class DocsTest(unittest.TestCase):
             self.assertIn(heading, checks)
         self.assertIn("not checked today", skill)
 
+    def test_the_result_is_short_and_says_what_is_not_known(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        for part in ("The rest is in ranking.md, ask for it.", "At most two notes", "at most 5 rows",
+                     "what the data does not know", "whether their licence or diploma is accepted",
+                     "also when it is met", "a single person's average with rent", "what they can spend today",
+                     "has not done it", "say whether theirs is named"):
+            self.assertIn(part, skill)
+        self.assertNotIn("today's income", skill)
+
+    def test_the_first_message_has_fixed_words(self):
+        start = SKILL.read_text(encoding="utf-8").split("## Start", 1)[1].split("## Questions", 1)[0]
+        for part in ("> 1. Quick start with a profile", "> 2. Full setup", "> 3. Tell me in your own words",
+                     "No sentence says which way they have already half done."):
+            self.assertIn(part, start)
+
+    def test_intake_takes_what_is_said_and_offers_only_what_applies(self):
+        intake = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        for part in ("ask only for further reasons", "Offer only the points that can apply",
+                     "leave `budget_usd` out and set `importance.cost` to `none`",
+                     "set `importance.culture` to `none`", "offer it as their own category"):
+            self.assertIn(part, intake)
+
+    def test_names_before_the_ranking_come_from_rarity(self):
+        checks = (REFS / "reality-checks.md").read_text(encoding="utf-8")
+        self.assertNotIn("no country names", checks)
+        for part in ("only countries `rarity.md` prints", "has just taken it down", "Left out before"):
+            self.assertIn(part, checks)
+
+    def test_scoring_reference_says_the_way_in_sets_the_score(self):
+        text = (REFS / "categories-and-scoring.md").read_text(encoding="utf-8")
+        for part in ("at most 2", "counts half", "no route that fits you leads to permanent residence",
+                     "amount unknown", "already has the full score"):
+            self.assertIn(part, text)
+
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
         self.assertIn("research-rubric.md", text)
