@@ -448,9 +448,22 @@ class DocsTest(unittest.TestCase):
 
     def test_which_rows_and_notes_are_shown(self):
         result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
-        for part in ("a `no-gain` note before every other", "whose total is higher than the first one within the budget",
+        for part in ("whose total is higher than the first one within the budget",
                      "also when no budget is used", "on the same permit"):
             self.assertIn(part, result)
+
+    def test_the_residence_count_comes_from_removed_md(self):
+        from wtm.rank import NO_PR_REASON
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        line = next(l for l in result.splitlines() if "For every ranking" in l)
+        self.assertIn(f'rows of `removed.md` that say "{NO_PR_REASON}"', line)
+
+    def test_one_no_gain_note_then_the_way_in_without_permanent_residence(self):
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        line = next(l for l in result.splitlines() if "At most two notes" in l)
+        order = [line.find(part) for part in ("one `no-gain` note first", "then `route-no-pr`", "then those about")]
+        self.assertNotIn(-1, order)
+        self.assertEqual(order, sorted(order))
 
     def test_an_empty_first_list_is_handled_the_same_in_all_three_ways(self):
         notes = SKILL.read_text(encoding="utf-8").split("### Stage notes", 1)[1].split("## Showing a result", 1)[0]
