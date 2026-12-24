@@ -3,12 +3,7 @@ import math
 
 from tools import common
 from wtm import constants
-
-
-def percentile(values, p):
-    ordered = sorted(values)
-    index = max(math.ceil(p / 100 * len(ordered)) - 1, 0)
-    return ordered[index]
+from wtm.data import percentile
 
 
 def lowest_third(values):
@@ -21,17 +16,19 @@ JUSTICE_DECIMALS = {"cpi": 0, "wgi_rule_of_law": 1, "equal_law_index": 3, "voice
 
 
 # The percentiles each fact is cut at, in the order they are printed, and the constant in wtm.constants
-# that holds them. The facts in FLOOR_LIMITS are also cut at FLOOR_PERCENTILE.
+# that holds them. The facts in FLOOR_LIMITS are also cut at FLOOR_PERCENTILE, those in TOP_FIFTH at TOP_PERCENTILE.
 BANDS = (
     ("wgi_rule_of_law", "WGI_RL_BANDS", (80, 60, 40, 20)),
     ("political_stability_pct", "STABILITY_BANDS", (60, 30)),
     ("healthcare_index", None, ()),
+    ("schools_index", None, ()),
     ("utilities_index", None, ()),
     ("cpi", "CPI_BANDS", (80, 60, 40, 20)),
     ("equal_law_index", "EQUAL_LAW_BANDS", (80, 60, 40, 20)),
     ("voice_score", "VOICE_BANDS", (80, 60, 40, 20)),
 )
 FLOOR_PERCENTILE = 20
+TOP_PERCENTILE = 80
 
 
 def _values(countries, key):
@@ -59,14 +56,17 @@ def moved(countries):
               lambda values, r, points=points: tuple(r(percentile(values, p)) for p in points))
     for key, now in constants.LOWEST_THIRD.items():
         check(f"LOWEST_THIRD[{key}]", key, now, lambda values, r: r(lowest_third(values)))
-    for key, now in constants.FLOOR_LIMITS.items():
-        check(f"FLOOR_LIMITS[{key}]", key, now, lambda values, r: r(percentile(values, FLOOR_PERCENTILE)))
+    for name, point in (("FLOOR_LIMITS", FLOOR_PERCENTILE), ("TOP_FIFTH", TOP_PERCENTILE)):
+        for key, now in getattr(constants, name).items():
+            check(f"{name}[{key}]", key, now, lambda values, r, point=point: r(percentile(values, point)))
     return found
 
 
 def main():
     doc, _ = common.load_data(common.DATA_DIR)
     for key, _, points in BANDS:
+        if key in constants.TOP_FIFTH and TOP_PERCENTILE not in points:
+            points = (TOP_PERCENTILE, *points)
         if key in constants.FLOOR_LIMITS and FLOOR_PERCENTILE not in points:
             points = (*points, FLOOR_PERCENTILE)
         values = [c["facts"][key]["value"] for c in doc["countries"].values() if key in c.get("facts", {})]

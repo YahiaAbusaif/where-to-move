@@ -60,7 +60,7 @@ After an empty list, offer only ways that fit their life: no study or job search
 
 When the ranking lists fewer than 5 countries and they set a "must have", read `rarity.md` first (the two sections above). Then, and at once when they set none, "Filters that removed countries" in `ranking.md` (`knockout_counts` in `ranking.json`) and name the largest one with its number.
 
-- `not_better_than_home`, and a residence "must have" where their way in leads to no permanent residence: said for every ranking (`SKILL.md`, "Showing a result"). Here too, they can bring one back.
+- `not_better_than_home`, and a residence "must have" where their way in leads to no permanent residence: said for every ranking (`SKILL.md`, "Showing a result"). Here too, they can bring one back. When the rule about home left fewer than 10, `ranking.md` names the reason that brings most of them back: offer to take it out of their reasons for moving.
 - A "must have": offer to turn it into "very important", or to loosen its preference (budget, accepted visa level, flight hours).
 - `route_gate` is not a "must have", so lowering importance changes nothing. It means no cached residence route fits, and countries counted there may also fail a "must have". Offer what changes it and fits their life: another income source they could really have, shorter repeated visits, or a passport that gives free movement or a spouse's passport, if there is one.
 

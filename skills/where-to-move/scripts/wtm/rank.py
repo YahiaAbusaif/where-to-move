@@ -5,7 +5,7 @@ import json
 
 from .constants import CATEGORY_FACTS, CATEGORY_KEYS, CUSTOM_PASS
 from .data import fact, fact_date, months_between, old_facts, write_text
-from .home import REASON_FACTS, home_flags, no_better_than_home, reference_scores
+from .home import REASON_FACTS, home_flags, home_numbers, no_better_than_home, short_list_reason
 from .knockouts import (
     exclusion_facts,
     must_fail,
@@ -39,6 +39,9 @@ ROUTE_FIRST = 'The route check comes first, so countries counted under route_gat
 TOP = 10
 WITHIN_SHOWN = 5
 LOWEST_SHOWN = 3
+# How the reasons for leaving that can put a country out are written.
+REASON_WORDS = {"health": "healthcare", "schools": "schools", "services": "power, water and internet",
+                "safety": "safety", "rule_of_law": "corruption and rule of law"}
 # For a way in that leads to no permanent residence: the most "residence" can score, and the part of
 # "citizenship" that is left, because years on a stay that cannot last rarely count.
 NO_PR_RESIDENCE = 2
@@ -78,6 +81,10 @@ class RankResult:
     budget_usd: float = None
     # When nothing is within the budget: the ranked countries with the lowest living cost.
     lowest_cost: list = field(default_factory=list)
+    # Removals of automatic exclusions the person had kept, by any other filter.
+    kept_out: list = field(default_factory=list)
+    # When the rule on countries no better than home leaves a short list: see short_list_reason.
+    home_rule: dict = None
 
 
 def facts_used(key, answers):
@@ -228,9 +235,9 @@ def rank(answers, weights, ctx, verified=None, custom=None):
     kept = set(answers.get("auto_exclusions_kept", []))
     kept_by_you = set(answers.get("kept_countries", []))
     auto = dict(proposed_exclusions(ctx.countries))
-    base = reference_scores(answers, ctx, verified)
+    base = home_numbers(answers, ctx, verified)
     counts = {}
-    ranked, removed, no_data = [], [], []
+    ranked, removed, no_data, no_better = [], [], [], []
 
     def remove(code, country, reason, info_date):
         removed.append(Removal(code, country["name"], reason, info_date))
@@ -292,10 +299,11 @@ def rank(answers, weights, ctx, verified=None, custom=None):
                     ckey = f"custom:{c['key']}"
                     reasons.append(f"{c.get('label', c['key'])} below {CUSTOM_PASS} (estimate, unverified)")
                     counts[ckey] = counts.get(ckey, 0) + 1
-        worse = None if reasons else no_better_than_home(
+        worse = None if reasons or code in kept else no_better_than_home(
             code, country, verified.get(code, {}), answers, ctx, base)
         if worse:
             counts["not_better_than_home"] = counts.get("not_better_than_home", 0) + 1
+            no_better.append(code)
             text, named = worse
             remove(code, country, text, _first_date(country, _compared_facts(named, answers), run_date))
             continue
@@ -310,11 +318,31 @@ def rank(answers, weights, ctx, verified=None, custom=None):
     ranked.sort(key=lambda r: (-r.total, r.name))
     within = _within_budget(ranked, answers)
     lowest = _lowest_cost(ranked) if within == [] else []
-    return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"), lowest)
+    kept_out = [r for r in removed if r.code in kept - blacklist - {answers.get("current_country")}]
+    home_rule = short_list_reason([r.code for r in ranked], no_better, kept | kept_by_you, answers, ctx, base, verified)
+    return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"), lowest,
+                      kept_out, home_rule)
 
 
 def _fmt(score):
     return f"{score:g}"
+
+
+def _short_list_lines(result):
+    rule = result.home_rule
+    if not rule:
+        return []
+    after = (f"Without {REASON_WORDS[rule['reason']]} among the reasons for moving the list has {rule['listed']}."
+             if rule["reason"] else "Taking out one reason for moving does not make the list longer.")
+    return [f"The rule on countries no better than home left out {rule['left_out']} and leaves "
+            f"{len(result.ranked)}. {after}", ""]
+
+
+def _kept_out_lines(result):
+    if not result.kept_out:
+        return []
+    return ["Automatic exclusions you kept that another filter leaves out:", "",
+            *(f"- {r.name}: {r.reason}" for r in result.kept_out), ""]
 
 
 def _within_lines(result):
@@ -359,6 +387,7 @@ def _ranking_md(result, ctx):
     lines.append("")
     if result.knockout_counts.get("route_gate"):
         lines += [ROUTE_FIRST, ""]
+    lines += _short_list_lines(result) + _kept_out_lines(result)
     lines += _within_lines(result)
     if result.ranked:
         cols = list(result.ranked[0].scores)

@@ -45,7 +45,12 @@ One adult counts 1.0, a second adult adds 0.5 and each of two children adds 0.3:
 
 The home country is `reference_country`, or `current_country` without it. It changes no score and no total.
 
-**No better than home, left out.** Of the reasons for leaving, `health`, `schools`, `services`, `safety` and `rule_of_law` count here, when both countries have the number and home does not already have the full score. A country that is no better on more than half of them is removed, under `not_better_than_home` in the filter table, with the numbers in the reason. One of two or one of three stays, with the `no-gain` flags. Cost, jobs and climate never remove a country this way. Verified scores count, and `kept_countries` brings a country back.
+**No better than home, left out.** Of the reasons for leaving, `health`, `schools`, `services`, `safety` and `rule_of_law` count here, when both countries have the number. A country is no better on a reason when it is at or below home and also below the world's top fifth. A country that is no better on more than half of them is removed, under `not_better_than_home` in the filter table, with the numbers in the reason. One of two or one of three stays, with the `no-gain` flags. Cost, jobs and climate never remove a country this way.
+
+- `health`, `schools` and `services` compare one fact each: healthcare coverage, schools, and power, water and internet (not the whole `services` score). The top fifth starts at healthcare 82 of 100, schools 6.4 of 10 and power, water and internet 96 of 100 (`TOP_FIFTH`).
+- `safety` and `rule_of_law` compare the scores as ranked, verified and partial ones included. Their top fifth is cut over all countries under the same answers.
+- `kept_countries` brings a country back. A country in `auto_exclusions_kept` skips this rule too, but not the route gate or a "must have"; when one of those removes it, `ranking.md` names it with the reason.
+- When the rule leaves fewer than 10 countries, `ranking.md` says so and names the reason that, taken out of `why_move`, brings most of them back.
 
 `safety_limit` sets when the safety "must have" fails on homicides per 100,000, h, against the home rate r. Without a home rate every choice acts as `fixed`.
 
@@ -56,10 +61,10 @@ The home country is `reference_country`, or `current_country` without it. It cha
 | `less_ok` | h is above the higher of 2 r and r + 1 |
 | `fixed` (default) | h is 8 or more |
 
-Two flags compare a country with the home country under the same answers. Verified scores count, except for cost, which compares the two monthly costs. `rule_of_law` compares the scores as ranked, partial ones included. A number missing on either side writes no flag, and the home country is never flagged against itself.
+Two flags compare a country with the home country under the same answers. A number missing on either side writes no flag, and the home country is never flagged against itself.
 
 - `not-above-home`: `rule_of_law`, `safety` and `services` all score no higher than at home.
-- `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services`, `rule_of_law` and `safety` when that category scores no higher; `health` and `schools` when the healthcare or schools fact is no higher. `jobs` writes no flag, because at home the person may work anyway. No flag either where home already has the full score for the reason, since nothing can be higher.
+- `no-gain:<reason>`, for each `why_move` choice: the five reasons above when the country is no better on them by the same rule, so never in the world's top fifth; `cost` when the solo monthly cost is at or above the home one; `climate` when that category scores no higher, unless home already has the full score, since nothing can be higher. `jobs` writes no flag, because at home the person may work anyway.
 
 ## Short visits
 
@@ -212,7 +217,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | `sources-disagree:rule_of_law` | the two indexes on the same law for everyone are 5 points or more apart |
 | `unknown-family-citizenship` | a family citizenship point they picked is not known there |
 | `not-above-home` | rule of law, safety and services all score no higher than at home |
-| `no-gain:<reason>` | no better than home on a reason they gave for moving |
+| `no-gain:<reason>` | no better than home on a reason they gave for moving, and not in the world's top fifth for it |
 
 ## Missing and old data
 

@@ -73,6 +73,10 @@ FLOOR_LIMITS = {
 }
 FLOOR_COUNT = 3
 
+# Where the world's top fifth starts, calibrated 2026-12 at p80 of each fact (python -m tools.bands). A country from
+# here up is never "no better than home".
+TOP_FIFTH = {"healthcare_index": 8.2, "schools_index": 6.4, "utilities_index": 9.6}
+
 # The tax revenue, as % of GDP, above which a taxes "must have" fails. "high_ok" has no limit.
 TAX_LIMITS = {"low": 25, "balanced": 35}
 # The estimate from 0 to 10 an extra category needs to meet a "must have".

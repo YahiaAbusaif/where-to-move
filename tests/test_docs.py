@@ -438,6 +438,20 @@ class DocsTest(unittest.TestCase):
         for part in ("more than half", "`not_better_than_home`", "lowest living costs"):
             self.assertIn(part, scoring)
 
+    def test_the_home_rule_is_explained_with_the_top_fifth(self):
+        from wtm.constants import TOP_FIFTH
+        scoring = (REFS / "categories-and-scoring.md").read_text(encoding="utf-8")
+        home = scoring.split("## Home country", 1)[1].split("\n## ", 1)[0]
+        shown = (f"healthcare {TOP_FIFTH['healthcare_index'] * 10:g} of 100, "
+                 f"schools {TOP_FIFTH['schools_index']:g} of 10 and "
+                 f"power, water and internet {TOP_FIFTH['utilities_index'] * 10:g} of 100")
+        for part in ("the world's top fifth", shown, "fewer than 10", "`auto_exclusions_kept`"):
+            self.assertIn(part, home)
+        self.assertIn("`TOP_FIFTH`", (REFS / "maintaining-data.md").read_text(encoding="utf-8"))
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        self.assertIn("which reason brings most of them back", result)
+        self.assertIn("A country they kept", result)
+
     def test_every_ranking_says_who_was_left_out_and_how_to_undo_it(self):
         result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
         for part in ("no better than home on most of what they leave for", "leads to no permanent residence",

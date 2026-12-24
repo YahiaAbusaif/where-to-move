@@ -130,8 +130,8 @@ def cmd_exclusions(args):
     if answers is None:
         return 1
     countries = data.load_countries(args.data_dir / "countries.json")
-    skip = set(answers.get("auto_exclusions_kept", [])) | set(answers.get("blacklist", []))
-    skip.add(answers.get("current_country"))
+    skip = {answers.get("current_country")}
+    skip.update(*(answers.get(key, []) for key in ("auto_exclusions_kept", "kept_countries", "blacklist")))
     found = [(c, r) for c, r in proposed_exclusions(countries) if c not in skip]
     if found:
         floor = "lowest fifth of the world on basic services and law"

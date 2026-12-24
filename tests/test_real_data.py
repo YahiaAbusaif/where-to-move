@@ -10,7 +10,7 @@ from tools import common
 from wtm import data, knockouts, visa
 from wtm.compare import comparison_md
 from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS, FAITHS
-from wtm.home import homicide_fail
+from wtm.home import FEW, LEAVING, compared, home_numbers, homicide_fail, reference
 from wtm.persona import build_answers
 from wtm.rank import rank
 from wtm.scoring import SERVICE_FACTS, make_context, score_category
@@ -296,8 +296,39 @@ class RealDataTest(unittest.TestCase):
         eg, ch = (dict(base, reference_country=c) for c in ("EG", "CH"))
         self.assertNotEqual(comparison_md(["PT"], eg, ctx), comparison_md(["PT"], ch, ctx))
         over = [{code for code, c in self.countries.items() if homicide_fail(c, a, ctx)} for a in (eg, ch)]
-        self.assertLess(over[1] - over[0], over[1])
-        self.assertNotEqual(*over)
+        # Switzerland as home is stricter: it removes every country Egypt removes, and more.
+        self.assertLess(*over)
+
+    def leaving(self, home, profile, reason):
+        """A person of one profile who leaves `home` for one reason."""
+        source, family = {"early_career": ("job_seeker", "single"), "family": ("job_seeker", "married_children"),
+                          "retired": ("retired_passive", "married"), "remote_worker": ("remote_job", "single")}[profile]
+        given = {"nationalities": [home], "current_country": home, "languages": ["en"], "why_move": [reason],
+                 "monthly_income_usd": 4000, "savings_usd": 100000, "budget_usd": 4000,
+                 "income_source": source, "family": family, "spouse_nationalities": []}
+        return build_answers(profile, given, data.load_json(common.DATA_DIR / "personas.json"))[0]
+
+    def test_the_home_rule_leaves_a_list_for_people_from_high_ranking_homes(self):
+        """Before the top fifth counted, a retired couple from the US who left for healthcare got no country."""
+        ctx = self.context()
+        for profile in ("early_career", "family", "retired", "remote_worker"):
+            for home in ("US", "CA", "KR", "CN"):
+                for reason in LEAVING:
+                    with self.subTest((profile, home, reason)):
+                        # Weights only change the order, so none are needed to count.
+                        listed = rank(self.leaving(home, profile, reason), {}, ctx).ranked
+                        self.assertGreaterEqual(len(listed), FEW)
+
+    def test_the_top_fifth_changes_nothing_for_a_home_below_it(self):
+        """What is at or below such a home is below the top fifth too, so the second half of the rule never counts."""
+        ctx = self.context()
+        for home in ("EG", "IN", "PH", "NG", "TR"):
+            for reason in LEAVING:
+                with self.subTest((home, reason)):
+                    answers = self.leaving(home, "family", reason)
+                    base = home_numbers(answers, ctx)
+                    here = compared(reason, home, reference(answers, ctx), {}, answers, ctx, base)[2]
+                    self.assertLess(here, base.top_fifth[reason])
 
     def test_quick_fixtures_hold_what_persona_writes(self):
         """A changed profile fails here, so the fixtures never go stale unseen."""

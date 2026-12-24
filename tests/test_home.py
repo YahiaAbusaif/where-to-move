@@ -21,6 +21,14 @@ def context(**countries):
     return make_context(countries, {}, {}, TODAY)
 
 
+def world():
+    """Three countries with the best scores, so that the world's top fifth is out of reach for the others."""
+    best = basics(law=95, homicide=0.5, health=9)
+    for key in ("schools_index", "utilities_index"):
+        best["facts"][key]["value"] = 9.8
+    return {code: best for code in ("X1", "X2", "X3")}
+
+
 def fail(rate, mode, ref=0.6):
     here = country() if ref is None else country(homicide_rate=ref)
     a = answers(safety_limit=mode)
@@ -96,7 +104,7 @@ class SafetyLimitTest(unittest.TestCase):
 
 class HomeFlagsTest(unittest.TestCase):
     def flags(self, there, here=None, scores=None, **overrides):
-        ctx = context(AA=basics() if here is None else here, BB=there)
+        ctx = context(AA=basics() if here is None else here, BB=there, **world())
         return home.home_flags("BB", there, scores or {}, answers(**overrides), ctx)
 
     def test_not_above_home(self):
@@ -107,15 +115,24 @@ class HomeFlagsTest(unittest.TestCase):
         for better in (basics(law=90), basics(homicide=0.5), basics(health=9)):
             self.assertEqual(self.flags(better), [])
 
-    def test_no_no_gain_when_home_already_has_the_full_score(self):
-        there = basics()
-        there["facts"]["climate"] = {"value": ["warm_hot"], "date": "2026-02"}
-        here = basics()
-        here["facts"]["climate"] = {"value": ["warm_hot"], "date": "2026-02"}
-        here["facts"]["schools_index"] = {"value": 10, "date": "2026-02"}
-        there["facts"]["schools_index"] = {"value": 9, "date": "2026-02"}
-        flags = self.flags(there, here=here, why_move=["climate", "schools"], climate=["warm_hot"])
+    def test_no_climate_flag_when_home_already_has_the_full_score(self):
+        warm = basics(climate=("warm_hot",))
+        flags = self.flags(warm, here=warm, why_move=["climate"], climate=["warm_hot"])
         self.assertEqual([f for f in flags if f.startswith("no-gain:")], [])
+
+    def test_no_no_gain_flag_in_the_top_fifth_of_the_world(self):
+        """Healthcare 82 of 100 is where the top fifth starts, so 82 against 88 at home is no reason to say no."""
+        here = basics(health=8.8)
+        self.assertNotIn("no-gain:health", self.flags(basics(health=8.2), here=here, why_move=["health"]))
+        self.assertIn("no-gain:health", self.flags(basics(health=8.1), here=here, why_move=["health"]))
+
+    def test_no_gain_on_services_compares_power_water_and_internet(self):
+        there = basics(law=90, health=9)
+        there["facts"]["schools_index"]["value"] = 9
+        self.assertIn("no-gain:services", self.flags(there, why_move=["services"]))
+        there["facts"]["utilities_index"]["value"] = 6.1
+        there["facts"]["healthcare_index"]["value"] = 1
+        self.assertNotIn("no-gain:services", self.flags(there, why_move=["services"]))
 
     def test_no_gain_per_reason(self):
         why = ["climate", "cost", "services", "rule_of_law"]
@@ -123,6 +140,7 @@ class HomeFlagsTest(unittest.TestCase):
         same = self.flags(cold, here=cold, why_move=why, climate=["mild"])
         self.assertEqual(same, ["not-above-home"] + [f"no-gain:{r}" for r in why])
         better = basics(law=90, health=9, cost=999)
+        better["facts"]["utilities_index"]["value"] = 7
         self.assertEqual(self.flags(better, here=basics(climate=("cold",)), why_move=why, climate=["mild"]), [])
 
     def test_no_gain_on_safety_compares_the_score(self):
@@ -190,8 +208,8 @@ class RankHomeTest(unittest.TestCase):
         flags = self.run_rank(reference_country="BB")
         self.assertNotIn("not-above-home", flags["BB"])
 
-    def test_reference_scores_are_computed_once(self):
-        with mock.patch("wtm.rank.reference_scores", wraps=home.reference_scores) as spy:
+    def test_home_numbers_are_computed_once(self):
+        with mock.patch("wtm.rank.home_numbers", wraps=home.home_numbers) as spy:
             self.run_rank()
         spy.assert_called_once()
 
@@ -202,8 +220,8 @@ class NoBetterThanHomeTest(unittest.TestCase):
 
     WHY = ["schools", "health", "rule_of_law"]
 
-    def result(self, there, here=None, verified=None, **overrides):
-        ctx = context(AA=dict(basics(), name="Homeland") if here is None else here, BB=there)
+    def result(self, there, here=None, verified=None, others=(), **overrides):
+        ctx = context(AA=dict(basics(), name="Homeland") if here is None else here, BB=there, **world(), **dict(others))
         overrides.setdefault("why_move", self.WHY)
         a = answers(importance={k: "nice" for k in CATEGORY_KEYS}, stay="short_visits", **overrides)
         return rank(a, {"cost": 100}, ctx, verified=verified)
@@ -238,10 +256,61 @@ class NoBetterThanHomeTest(unittest.TestCase):
     def test_cost_jobs_and_climate_do_not_count(self):
         self.assertEqual(self.left_out(self.result(basics(cost=9999), why_move=["cost", "jobs", "climate"])), {})
 
-    def test_a_full_score_at_home_does_not_count(self):
+    def test_a_high_number_at_home_counts_and_the_top_fifth_stays(self):
         here = basics()
         here["facts"]["schools_index"]["value"] = 10
-        self.assertEqual(self.left_out(self.result(basics(), here=here, why_move=["schools"])), {})
+        self.assertIn("schools 6 against 10",
+                      self.left_out(self.result(basics(), here=here, why_move=["schools"]))["BB"])
+        top = basics()
+        top["facts"]["schools_index"]["value"] = 6.4
+        self.assertEqual(self.left_out(self.result(top, here=here, why_move=["schools"])), {})
+
+    def test_the_top_fifth_of_a_score_is_taken_over_all_countries(self):
+        """Both have the best safety score there is, so nobody is told that it is no better than home."""
+        best = basics(homicide=0.5)
+        self.assertEqual(self.left_out(self.result(best, here=best, why_move=["safety"])), {})
+        self.assertIn("BB", self.left_out(self.result(basics(), here=best, why_move=["safety"])))
+
+    def test_services_compare_power_water_and_internet_only(self):
+        there = basics(law=90, health=10)
+        there["facts"]["utilities_index"]["value"] = 5.5
+        self.assertIn("power, water and internet 55 against 60",
+                      self.left_out(self.result(there, why_move=["services"]))["BB"])
+        there = basics(health=1)
+        there["facts"]["utilities_index"]["value"] = 6.1
+        self.assertEqual(self.left_out(self.result(there, why_move=["services"])), {})
+
+    def test_a_kept_automatic_exclusion_skips_the_rule(self):
+        kept = self.result(self.worse(), auto_exclusions_kept=["BB"])
+        self.assertEqual(self.left_out(kept), {})
+        self.assertIn("BB", [r.code for r in kept.ranked])
+
+    def test_a_short_list_names_the_reason_that_brings_most_back(self):
+        """Seven countries are no better on healthcare, one of them on schools too."""
+        def there(schools, health):
+            c = basics(health=health)
+            c["facts"]["schools_index"]["value"] = schools
+            return c
+        others = {f"H{i}": there(7, 5) for i in range(6)}
+        result = self.result(there(5, 5), others=others, why_move=["health"])
+        self.assertEqual(len(result.ranked), 3)
+        self.assertEqual(result.home_rule, {"left_out": 7, "reason": "health", "listed": 10})
+        both = self.result(there(5, 5), others=others, why_move=["schools", "health"])
+        self.assertEqual(both.knockout_counts["not_better_than_home"], 1)
+        self.assertEqual(both.home_rule["listed"], 9)
+
+    def test_a_short_list_that_no_single_reason_makes_longer_names_none(self):
+        there = basics(law=10, health=5)
+        there["facts"]["schools_index"]["value"] = 5
+        result = self.result(there, why_move=self.WHY)
+        self.assertEqual(result.home_rule, {"left_out": 1, "reason": None, "listed": 3})
+
+    def test_no_word_on_the_rule_for_a_list_of_ten_or_when_it_removed_nothing(self):
+        self.assertIsNone(self.result(basics(law=90), why_move=["rule_of_law"]).home_rule)
+        others = {f"H{i}": basics(health=9) for i in range(7)}
+        long = self.result(self.worse(), others=others, why_move=["health"])
+        self.assertEqual(len(long.ranked), 10)
+        self.assertIsNone(long.home_rule)
 
     def test_a_missing_number_does_not_count(self):
         there = self.worse()

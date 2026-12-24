@@ -1,6 +1,7 @@
 """Load and validate the cached country data."""
 
 import json
+import math
 import re
 
 from .constants import FACT_SPECS, ROUTE_TYPES, TIERS
@@ -33,6 +34,12 @@ def load_languages(path):
 
 def load_free_movement(path):
     return load_json(path)
+
+
+def percentile(values, p):
+    """The value p percent of the way up the sorted list, by nearest rank."""
+    ordered = sorted(values)
+    return ordered[max(math.ceil(p / 100 * len(ordered)) - 1, 0)]
 
 
 def fact(country, key):

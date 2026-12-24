@@ -201,6 +201,20 @@ class BandsTests(unittest.TestCase):
         for key, limit in FLOOR_LIMITS.items():
             self.assertRegex(out.getvalue(), rf"(?m)^{key} .*p20={limit:.1f}(,|$)")
 
+    def test_prints_where_the_top_fifth_starts(self):
+        from tools import bands
+        from wtm.constants import TOP_FIFTH
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bands.main()
+        for key, limit in TOP_FIFTH.items():
+            self.assertRegex(out.getvalue(), rf"(?m)^{key} .*p80={limit:.1f}(,|$)")
+
+    def test_a_moved_top_fifth_is_named(self):
+        from tools import bands
+        moved = bands.moved({"PT": {"facts": {"schools_index": {"value": 7.0}}}})
+        self.assertEqual(moved, ["TOP_FIFTH[schools_index]: now 6.4, data says 7.0"])
+
     def test_prints_bands_for_the_justice_scores(self):
         from tools import bands
         out = io.StringIO()

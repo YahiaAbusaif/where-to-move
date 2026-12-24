@@ -347,17 +347,14 @@ class InfoDateTest(unittest.TestCase):
         self.assertEqual(date, "2025-11")
 
     def test_no_better_than_home_takes_the_facts_of_the_reasons_it_names(self):
-        for reason, home, values in (
-            ("safety", "AA", {"homicide_rate": (30, "2025-01"), "conflict_risk": ("tension", "2025-02")}),
-            # AA has the full score for the law, so BB is home here.
-            ("rule_of_law", "BB", {"cpi": (40, "2025-01"), "wgi_rule_of_law": (45, "2025-02")}),
-            ("services", "AA", {"healthcare_index": (5, "2025-01"), "schools_index": (4, "2025-02"),
-                                "utilities_index": (5, "2025-03"), "transport_index": (4, "2025-04")}),
-            ("schools", "AA", {"schools_index": (4, "2025-01")}),
+        for reason, values in (
+            ("safety", {"homicide_rate": (30, "2025-01"), "conflict_risk": ("tension", "2025-02")}),
+            ("rule_of_law", {"cpi": (40, "2025-01"), "wgi_rule_of_law": (45, "2025-02")}),
+            ("services", {"healthcare_index": (5, "2025-02"), "utilities_index": (5, "2025-01")}),
+            ("schools", {"schools_index": (4, "2025-01")}),
         ):
             with self.subTest(reason):
-                date = self.removal_date(values, why_move=[reason], reference_country=home)
-                self.assertEqual(date, "2025-01")
+                self.assertEqual(self.removal_date(values, why_move=[reason]), "2025-01")
 
     def test_no_better_than_home_skips_the_reasons_it_does_not_name(self):
         values = {"healthcare_index": (9, "2025-01"), "schools_index": (2, "2025-02"), "homicide_rate": (30, "2025-03")}
@@ -392,6 +389,56 @@ class OutputTest(unittest.TestCase):
             self.assertIn("my note", t)
             self.assertIn("Côte Removed", t)
             self.assertTrue((ws / "ranking.json").exists())
+
+
+class LinesUnderTheCountsTest(unittest.TestCase):
+    """What ranking.md says right after the filter table."""
+
+    def written(self, change=None, **overrides):
+        a, w, ctx = build(blacklist=[], **overrides)
+        a["importance"].update(cost="nice", economy="nice")
+        if change:
+            change(a, ctx)
+        result = rank(a, w, ctx)
+        with tempfile.TemporaryDirectory() as d:
+            write_outputs(result, pathlib.Path(d), ctx)
+            saved = json.loads((pathlib.Path(d) / "ranking.json").read_text(encoding="utf-8"))
+            return (pathlib.Path(d) / "ranking.md").read_text(encoding="utf-8"), saved
+
+    KEPT = "Automatic exclusions you kept that another filter leaves out:"
+
+    def test_a_kept_country_that_stays_out_is_named_with_the_reason(self):
+        def no_route(a, ctx):
+            ctx.countries["CC"]["facts"]["residence_routes"] = {
+                "value": [{"type": "study"}], "date": "2026-02", "source": "t", "tier": "A"}
+
+        def over_budget(a, ctx):
+            a["importance"]["cost"] = "must"
+            a["budget_usd"] = 2000
+
+        for change, reason in ((no_route, "no cached residence route fits"), (over_budget, "cost: cost 2,600 USD")):
+            with self.subTest(reason):
+                md, saved = self.written(change)
+                self.assertIn(f"{self.KEPT}\n\n- Gammaland: {reason}", md)
+                self.assertEqual([r["code"] for r in saved["kept_out"]], ["CC"])
+
+    def test_nothing_is_said_when_it_is_ranked_or_they_removed_it_themselves(self):
+        self.assertNotIn(self.KEPT, self.written()[0])
+        self.assertNotIn(self.KEPT, self.written(lambda a, ctx: a.update(blacklist=["CC"]))[0])
+        self.assertNotIn(self.KEPT, self.written(lambda a, ctx: a.update(current_country="CC"))[0])
+
+    def test_a_list_cut_short_by_the_home_rule_says_what_brings_countries_back(self):
+        def low_schools(a, ctx):
+            a["why_move"] = ["schools"]
+            ctx.countries["AA"]["facts"]["schools_index"]["value"] = 9
+            for code in ("BB", "EE"):
+                ctx.countries[code]["facts"]["schools_index"] = {
+                    "value": 3, "date": "2026-02", "source": "t", "tier": "A"}
+        listed = len(self.written()[1]["ranked"])
+        md, _saved = self.written(low_schools)
+        self.assertIn(f"The rule on countries no better than home left out 2 and leaves {listed - 2}. "
+                      f"Without schools among the reasons for moving the list has {listed}.", md)
+        self.assertNotIn("The rule on countries no better than home", self.written()[0])
 
 
 class DualCitizenshipFlagTest(unittest.TestCase):

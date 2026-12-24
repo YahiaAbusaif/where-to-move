@@ -101,6 +101,13 @@ class CliTest(unittest.TestCase):
         self.assertNotIn("CC", p.stdout)
         self.assertIn("No automatic exclusions.", p.stdout)
 
+    def test_cli_exclusions_leaves_out_what_they_brought_back(self):
+        for key in ("kept_countries", "auto_exclusions_kept"):
+            self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, **{key: ["CC"]}))
+            p = self.run_cli("exclusions", str(self.ws))
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertIn("No automatic exclusions.", p.stdout, key)
+
     def test_cli_rank_exit_0_and_summary(self):
         self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, auto_exclusions_kept=["CC"]))
         self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
