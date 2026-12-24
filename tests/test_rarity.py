@@ -185,6 +185,8 @@ class MadeUpTest(unittest.TestCase):
             self.assertIs(module.TAX_LIMITS, constants.TAX_LIMITS)
         for module in (rarity_module, rank_module):
             self.assertIs(module.CUSTOM_PASS, constants.CUSTOM_PASS)
+        for module in (rarity_module, knockouts):
+            self.assertIs(module.SERVICE_PASS, constants.SERVICE_PASS)
 
     def test_kept_countries_are_counted_in_the_right_grammar(self):
         one = self.result("residence", kept_countries=["MA"])
@@ -203,6 +205,8 @@ class MadeUpTest(unittest.TestCase):
             self.assertIs(module.TAX_LIMITS, constants.TAX_LIMITS)
         for module in (rarity_module, rank_module):
             self.assertIs(module.CUSTOM_PASS, constants.CUSTOM_PASS)
+        for module in (rarity_module, knockouts):
+            self.assertIs(module.SERVICE_PASS, constants.SERVICE_PASS)
 
     def test_own_passport_meets_residence(self):
         self.assertEqual(self.alone(self.result("residence", nationalities=["MA"])), {"residence": (3, 0)})

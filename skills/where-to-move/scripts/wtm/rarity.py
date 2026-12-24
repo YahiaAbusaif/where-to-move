@@ -5,7 +5,7 @@ Each condition is an integer bitmask over the countries that have facts."""
 from itertools import combinations
 
 from .compare import reference_code
-from .constants import CATEGORY_KEYS, CUSTOM_PASS, FAITHS, LOWEST_THIRD, TAX_LIMITS
+from .constants import CATEGORY_KEYS, CUSTOM_PASS, FAITHS, LOWEST_THIRD, SERVICE_PASS, TAX_LIMITS
 from .data import fact
 from .home import FIXED_LIMIT, LIMITS, reference
 from .knockouts import (
@@ -118,7 +118,7 @@ def _parts(category, answers, ctx):
     if category == "language":
         return one(_language_label(answers, ctx))
     if category == "services":
-        return [(f"services:{s}", s, f"{s} score of 4 or more out of 10") for s in prefs.get("services") or []]
+        return [(f"services:{s}", s, f"{s} score of {SERVICE_PASS} or more out of 10") for s in prefs.get("services") or []]
     if category == "climate":
         return one(prefs.get("climate") and "a climate you chose")
     if category == "distance":

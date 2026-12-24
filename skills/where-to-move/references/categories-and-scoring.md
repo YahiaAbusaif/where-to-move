@@ -150,7 +150,7 @@ A route closed to every passport they hold does not fit. A route that fits with 
 - `near-threshold:<route>`: a minimum is above their band's floor but within the band's top.
 - `unknown-minimum:<route>`: the route checks money, but no income, funds or investment minimum is known.
 
-`route-funds:<type>:<usd>` shows when every route that fits is a study, job seeker or work permit one, each has a known minimum for funds and each minimum is above their savings (the top of their band). It names the smallest.
+`route-funds:<type>:<usd>` shows the money the person's own way in asks for: the study route for `income_source` `student`, the job seeker route for `job_seeker`, no other income source. It shows when such a route fits, each of them has a known minimum for funds and each minimum is above their savings (the top of their band). It names the smallest. A work permit route does not silence it, because it needs a job offer first. A fitting route whose money is checked and within their reach does.
 
 A country with no cached routes passes with `unknown-route`. `route-no-pr` shows when `residence` has weight and no fitting route leads to permanent residence, counting routes whose minimum is unknown. It never shows for their own passport, a spouse, free movement or a country with no cached routes. The route screen confirms all of this live.
 

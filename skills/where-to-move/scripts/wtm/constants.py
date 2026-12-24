@@ -77,6 +77,8 @@ FLOOR_COUNT = 3
 TAX_LIMITS = {"low": 25, "balanced": 35}
 # The estimate from 0 to 10 an extra category needs to meet a "must have".
 CUSTOM_PASS = 4
+# The score from 0 to 10 a chosen service needs to meet a "must have".
+SERVICE_PASS = 4
 
 # Each spec: kind, plus optional "nullable", "min", "max", "values", "keys" (all required).
 FACT_SPECS = {

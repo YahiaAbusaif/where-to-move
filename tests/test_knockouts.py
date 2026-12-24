@@ -334,34 +334,55 @@ class UnknownMinimumTest(unittest.TestCase):
 
 
 class RouteFundsTest(unittest.TestCase):
-    STUDY = {"type": "study", "min_funds_usd": 20000}
-    SEEKER = {"type": "job_seeker", "min_funds_usd": 12000}
+    STUDY = {"type": "study", "min_funds_usd": 12725}
+    SEEKER = {"type": "job_seeker", "min_funds_usd": 8000}
+    WORK = {"type": "work_permit"}
 
     def gate(self, *routes, **kw):
         a = answers(**{"income_source": "student", "need_local_job": "yes", "savings_usd": 6000, **kw})
         return residence_gate("AA", country(residence_routes=[dict(r) for r in routes]), a)
 
-    def test_the_smallest_amount_out_of_reach_is_named(self):
-        self.assertEqual(self.gate(self.STUDY), (True, ["route-funds:study:20000"]))
-        self.assertEqual(self.gate(self.STUDY, self.SEEKER), (True, ["route-funds:job_seeker:12000"]))
-        self.assertEqual(self.gate({"type": "work_permit", "min_funds_usd": 1500000.0}),
-                         (True, ["route-funds:work_permit:1500000"]))
+    def test_a_work_permit_does_not_silence_the_study_money(self):
+        for work in (self.WORK, dict(self.WORK, min_funds_usd=100)):
+            self.assertEqual(self.gate(self.STUDY, work), (True, ["route-funds:study:12725"]))
 
-    def test_no_flag_when_one_route_has_funds_within_reach_or_unknown(self):
-        self.assertEqual(self.gate(self.STUDY, savings_usd=20000), (True, []))
-        self.assertEqual(self.gate(self.STUDY, savings_band_max=20000), (True, []))
-        self.assertEqual(self.gate(self.STUDY, {"type": "job_seeker", "min_funds_usd": 5000}), (True, []))
-        self.assertEqual(self.gate(self.STUDY, {"type": "job_seeker"}), (True, []))
+    def test_the_smallest_amount_of_their_own_type_is_named(self):
+        cheaper = {"type": "study", "min_funds_usd": 9000.0}
+        self.assertEqual(self.gate(self.STUDY, cheaper, self.SEEKER), (True, ["route-funds:study:9000"]))
 
-    def test_band_below_the_funds_still_flags(self):
-        self.assertEqual(self.gate(self.STUDY, savings_band_max=10000), (True, ["route-funds:study:20000"]))
+    def test_a_job_seeker_sees_the_job_seeker_money(self):
+        result = self.gate(self.STUDY, self.SEEKER, self.WORK, income_source="job_seeker")
+        self.assertEqual(result, (True, ["route-funds:job_seeker:8000"]))
 
-    def test_a_fitting_route_of_another_type_means_no_flag(self):
-        investor = {"type": "investor", "min_investment_usd": 1000}
+    def test_no_flag_for_other_income_sources(self):
+        for source in ("remote_job", "freelance_business", "retired_passive"):
+            self.assertNotIn("route-funds", str(self.gate(self.STUDY, self.SEEKER, self.WORK,
+                                                          income_source=source)), source)
+
+    def test_no_flag_when_their_type_does_not_fit(self):
+        self.assertEqual(self.gate(self.SEEKER, self.WORK), (True, []))
+
+    def test_no_flag_when_one_amount_of_their_type_is_unknown(self):
+        self.assertEqual(self.gate(self.STUDY, {"type": "study"}), (True, []))
+
+    def test_no_flag_when_the_money_is_within_reach(self):
+        self.assertEqual(self.gate(self.STUDY, savings_usd=12725), (True, []))
+        self.assertEqual(self.gate(self.STUDY, savings_band_max=12725), (True, []))
+        self.assertEqual(self.gate(self.STUDY, {"type": "study", "min_funds_usd": 5000}), (True, []))
+        self.assertEqual(self.gate(self.STUDY, savings_band_max=10000), (True, ["route-funds:study:12725"]))
+
+    def test_a_money_route_they_meet_silences_it(self):
+        investor = {"type": "investor", "min_investment_usd": 5000}
         self.assertEqual(self.gate(self.STUDY, investor), (True, []))
+        self.assertEqual(self.gate(self.STUDY, investor, savings_usd=1000, savings_band_max=5000), (True, []))
+
+    def test_a_money_route_they_miss_or_with_unknown_money_does_not(self):
+        for investor in ({"type": "investor", "min_investment_usd": 250000}, {"type": "investor"}):
+            self.assertEqual(self.gate(self.STUDY, investor), (True, ["route-funds:study:12725"]))
 
     def test_no_flag_when_no_route_had_to_fit(self):
         self.assertEqual(self.gate(self.STUDY, nationalities=["AA"]), (True, []))
+        self.assertEqual(self.gate(self.STUDY, spouse_nationalities=["AA"]), (True, ["family-route"]))
         self.assertEqual(self.gate(self.STUDY, stay="short_visits"), (True, []))
 
 
