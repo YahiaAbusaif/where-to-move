@@ -1,5 +1,6 @@
 """Hard filters: "must have" knockouts, the residence route gate, automatic exclusions."""
 
+from .constants import FLOOR_COUNT, FLOOR_LIMITS
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score
@@ -10,6 +11,12 @@ ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
 MONEY_CHECKED = ("digital_nomad", "self_employed", "retirement", "passive_income", "investor")
 MINIMUMS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd")
 AGE_TOP = {"under_30": 29, "30_44": 44, "45_59": 59, "60_plus": 120}
+FLOOR_LABELS = {
+    "political_stability_pct": "political stability",
+    "wgi_rule_of_law": "rule of law",
+    "healthcare_index": "healthcare coverage",
+    "utilities_index": "utilities",
+}
 
 
 def _prefs(answers):
@@ -305,6 +312,16 @@ def route_no_pr(code, country, answers, agreements=()):
     return not any(route.get("leads_to_pr") and result in ("yes", "near") for route, result in fits)
 
 
+def quality_floor(country):
+    """Reason text when enough basics are below the limit, else None. A missing number never counts."""
+    low = []
+    for key, limit in FLOOR_LIMITS.items():
+        value = fact(country, key)
+        if value is not None and value < limit:
+            low.append(f"{FLOOR_LABELS[key]} {value:g} (limit {limit:g})")
+    return "lowest fifth of the world on " + ", ".join(low) if len(low) >= FLOOR_COUNT else None
+
+
 def proposed_exclusions(countries):
     out = []
     for code in sorted(countries):
@@ -315,4 +332,8 @@ def proposed_exclusions(countries):
             out.append((code, "sanctions that affect daily life"))
         elif fact(c, "collapsed_services"):
             out.append((code, "state services have collapsed"))
+        else:
+            floor = quality_floor(c)
+            if floor:
+                out.append((code, floor))
     return out

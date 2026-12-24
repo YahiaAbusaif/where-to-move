@@ -12,7 +12,12 @@ def percentile(values, p):
 
 def main():
     doc, _ = common.load_data(common.DATA_DIR)
-    for key, points in (("wgi_rule_of_law", (80, 60, 40, 20)), ("political_stability_pct", (60, 30))):
+    for key, points in (
+        ("wgi_rule_of_law", (80, 60, 40, 20)),
+        ("political_stability_pct", (60, 30, 20)),
+        ("healthcare_index", (20,)),
+        ("utilities_index", (20,)),
+    ):
         values = [c["facts"][key]["value"] for c in doc["countries"].values() if key in c.get("facts", {})]
         cuts = ", ".join(f"p{p}={percentile(values, p):.1f}" for p in points)
         print(f"{key} (n={len(values)}): {cuts}")

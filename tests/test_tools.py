@@ -1,4 +1,6 @@
+import contextlib
 import copy
+import io
 import json
 import pathlib
 import shutil
@@ -153,6 +155,15 @@ class ToolsTests(unittest.TestCase):
 
 
 class BandsTests(unittest.TestCase):
+    def test_prints_the_floor_limits(self):
+        from tools import bands
+        from wtm.constants import FLOOR_LIMITS
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bands.main()
+        for key, limit in FLOOR_LIMITS.items():
+            self.assertRegex(out.getvalue(), rf"(?m)^{key} .*p20={limit:.1f}(,|$)")
+
     def test_percentile_nearest_rank(self):
         from tools.bands import percentile
         self.assertEqual(percentile([1, 2, 3, 4, 5], 60), 3)

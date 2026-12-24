@@ -81,7 +81,16 @@ A country whose passport they hold gets entry `own`, residence 10 and citizenshi
 
 ## Automatic exclusions
 
-Proposed by `exclusions`, in this order: active war, sanctions that affect daily life, collapsed state services. The person may keep any of them.
+Proposed by `exclusions`, in this order: active war, sanctions that affect daily life, collapsed state services, the quality floor. The person may keep any of them.
+
+The quality floor takes a country that is in the world's lowest fifth on at least three of four basics. A value equal to the limit does not count, and neither does a missing number.
+
+| Basic | Fact | Below |
+|---|---|---|
+| political stability | `political_stability_pct` | 53.1 |
+| rule of law | `wgi_rule_of_law` | 41.3 |
+| healthcare coverage | `healthcare_index` | 5.2 |
+| utilities | `utilities_index` | 5.5 |
 
 ## Brought back by the person
 

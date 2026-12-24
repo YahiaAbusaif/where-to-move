@@ -11,7 +11,7 @@ Then it checks residence routes for your passport on official sources and ends w
 1. Intake: about 10 short question screens (passports, work, family, budget, what matters and how much).
 2. Reality check: wishes that contradict each other, named plainly.
 3. Weights: a proposed 100-point split you can change.
-4. Exclusions: your blacklist, plus countries at war or under sanctions if you want them out.
+4. Exclusions: your blacklist, plus proposed ones you can keep: war, sanctions, collapsed state services, or the world's lowest fifth on at least three of political stability, rule of law, healthcare and utilities.
 5. Ranking: a script scores every country from cached data and a passport visa table.
 6. Route screen: a live check that a residence route exists for you in the top countries.
 7. Deep dives: source-checked research on the countries you choose.

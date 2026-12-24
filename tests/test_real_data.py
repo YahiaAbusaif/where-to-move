@@ -41,6 +41,12 @@ class RealDataTest(unittest.TestCase):
     def test_free_movement_validates(self):
         self.assertEqual(data.validate_free_movement(self.agreements, self.countries), [])
 
+    def test_quality_floor_adds_fourteen(self):
+        out = dict(knockouts.proposed_exclusions(self.countries))
+        self.assertEqual(len(out), 38)
+        floor = sorted(c for c, r in out.items() if r.startswith("lowest fifth"))
+        self.assertEqual(floor, "AO BI CF CG CM ER GN GW MZ NE SS TD TG ZW".split())
+
     def test_italian_remote_worker_keeps_the_eu(self):
         answers = data.load_json(PERSONA_DIR / "remote_dev.json")
         answers.update(nationalities=["IT"], current_country="IT")

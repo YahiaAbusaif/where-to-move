@@ -51,6 +51,16 @@ TIERS = ("A", "B", "C")
 WGI_RL_BANDS = (72.7, 61.9, 51.1, 41.3)
 STABILITY_BANDS = (71.6, 57.9)
 
+# Quality floor, calibrated 2026-12 at p20 of each fact (python -m tools.bands). A country below FLOOR_COUNT
+# or more of these limits is proposed for exclusion.
+FLOOR_LIMITS = {
+    "political_stability_pct": 53.1,
+    "wgi_rule_of_law": 41.3,
+    "healthcare_index": 5.2,
+    "utilities_index": 5.5,
+}
+FLOOR_COUNT = 3
+
 # Each spec: kind, plus optional "nullable", "min", "max", "values".
 FACT_SPECS = {
     "pr_path": {"kind": "bool"},

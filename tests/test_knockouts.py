@@ -1,7 +1,14 @@
 import unittest
 
 from tests.scoring_helpers import answers, context, country, free_movement
-from wtm.knockouts import must_fail, proposed_exclusions, residence_gate, restricted_majority, route_no_pr
+from wtm.knockouts import (
+    must_fail,
+    proposed_exclusions,
+    quality_floor,
+    residence_gate,
+    restricted_majority,
+    route_no_pr,
+)
 
 
 class MustFailTest(unittest.TestCase):
@@ -293,6 +300,32 @@ class ExclusionsTest(unittest.TestCase):
         countries["CC"]["facts"]["collapsed_services"] = {"value": True, "date": "2026-02", "source": "test", "tier": "A"}
         self.assertIn(("CC", "active war"), proposed_exclusions(countries))
         self.assertNotIn(("CC", "state services have collapsed"), proposed_exclusions(countries))
+
+
+class QualityFloorTest(unittest.TestCase):
+    def test_floor_needs_three_of_four_below_the_limit(self):
+        low = country(political_stability_pct=50, wgi_rule_of_law=40, healthcare_index=5.0, utilities_index=9)
+        self.assertEqual(
+            quality_floor(low),
+            "lowest fifth of the world on political stability 50 (limit 53.1), rule of law 40 (limit 41.3), "
+            "healthcare coverage 5 (limit 5.2)",
+        )
+        two = country(political_stability_pct=50, wgi_rule_of_law=40, healthcare_index=6, utilities_index=9)
+        self.assertIsNone(quality_floor(two))
+
+    def test_floor_ignores_missing_numbers_and_the_limit_itself(self):
+        self.assertIsNone(quality_floor(country(political_stability_pct=50, wgi_rule_of_law=40)))
+        edge = country(political_stability_pct=50, wgi_rule_of_law=40, healthcare_index=5.2)
+        self.assertIsNone(quality_floor(edge))
+        unrated = country(political_stability_pct=50, wgi_rule_of_law=None, healthcare_index=5.0)
+        self.assertIsNone(quality_floor(unrated))
+
+    def test_floor_is_proposed_after_the_other_reasons(self):
+        low = dict(political_stability_pct=10, wgi_rule_of_law=10, healthcare_index=1)
+        countries = {"AA": country(**low), "BB": country(conflict_risk="active_war", **low)}
+        out = dict(proposed_exclusions(countries))
+        self.assertTrue(out["AA"].startswith("lowest fifth"))
+        self.assertEqual(out["BB"], "active war")
 
 
 if __name__ == "__main__":
