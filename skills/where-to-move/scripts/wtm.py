@@ -1,4 +1,4 @@
-"""where-to-move command line: check-data, persona, weights, exclusions, rank, compare."""
+"""where-to-move command line: check-data, persona, weights, exclusions, rarity, rank, compare."""
 
 import argparse
 import datetime
@@ -14,6 +14,7 @@ from wtm.constants import PERSONAS  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
 from wtm.persona import build_answers  # noqa: E402
 from wtm.rank import rank, write_outputs  # noqa: E402
+from wtm.rarity import rarity, rarity_md  # noqa: E402
 from wtm.scoring import make_context  # noqa: E402
 from wtm.validate import CODE_HINTS, validate_answers, validate_weights  # noqa: E402
 from wtm.weights import propose_weights  # noqa: E402
@@ -137,6 +138,22 @@ def cmd_exclusions(args):
     return 0
 
 
+def cmd_rarity(args):
+    answers = _answers(args)
+    if answers is None:
+        return 1
+    result = rarity(
+        answers,
+        _load(args.data_dir, args.today),
+        verified=_optional_json(args.workspace / "verified-scores.json"),
+        custom=_optional_json(args.workspace / "custom-scores.json"),
+    )
+    text = rarity_md(result)
+    data.write_text(args.workspace / "rarity.md", text)
+    print(text)
+    return 0
+
+
 def cmd_rank(args):
     ws = args.workspace
     answers = _answers(args)
@@ -214,7 +231,7 @@ def main(argv=None):
     persona = sub.add_parser("persona")
     persona.add_argument("name", choices=PERSONAS)
     persona.add_argument("workspace", type=pathlib.Path)
-    for name in ("weights", "exclusions", "rank"):
+    for name in ("weights", "exclusions", "rarity", "rank"):
         sub.add_parser(name).add_argument("workspace", type=pathlib.Path)
     compare = sub.add_parser("compare")
     compare.add_argument("workspace", type=pathlib.Path)
@@ -225,6 +242,7 @@ def main(argv=None):
         "persona": cmd_persona,
         "weights": cmd_weights,
         "exclusions": cmd_exclusions,
+        "rarity": cmd_rarity,
         "rank": cmd_rank,
         "compare": cmd_compare,
     }

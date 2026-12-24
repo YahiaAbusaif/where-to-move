@@ -1,0 +1,220 @@
+import datetime
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from tests import helpers
+from tests.scoring_helpers import answers, context, country
+from tools import common
+from wtm import data, visa
+from wtm.constants import CATEGORY_KEYS
+from wtm.knockouts import must_fail
+from wtm.rarity import rarity, rarity_md
+from wtm.scoring import make_context
+
+FAITH_FACTS = {"worship_access": {"muslim": "many"}, "religious_restrictions": "none"}
+
+
+def place(name, muslim, pr_path, homicide=None, **facts):
+    facts.update(FAITH_FACTS, religion_shares={"muslim": muslim}, pr_path=pr_path)
+    facts.setdefault("conflict_risk", "none")
+    if homicide is not None:
+        facts["homicide_rate"] = homicide
+    return dict(country(**facts), name=name)
+
+
+def made_up():
+    ctx = context()
+    ctx.countries = {
+        "MA": place("Mab", 0.9, False, 1),
+        "MB": place("Mib", 0.8, False, 1),
+        "CH": place("Cho", 0.1, True, 1, political_stability_pct=80),
+        "NO": place("Nou", 0.1, True),
+        "HI": place("Hix", 0.1, False, 20),
+        "NF": {"name": "No facts", "facts": {}},
+    }
+    return ctx
+
+
+def wanting(*musts, very=(), **overrides):
+    importance = {k: "nice" for k in CATEGORY_KEYS}
+    importance.update({k: "must" for k in musts})
+    importance.update({k: "very" for k in very})
+    return answers(importance=importance, **overrides)
+
+
+CONFLICT = dict(religion_env="muslim_majority")
+
+
+class MadeUpTest(unittest.TestCase):
+    def result(self, *musts, ctx=None, **overrides):
+        return rarity(wanting(*musts, **overrides), ctx or made_up())
+
+    def conflicting(self):
+        return self.result("residence", "religion", "safety", **CONFLICT)
+
+    def alone(self, result):
+        return {row["key"]: (row["count"], row["unknown"]) for row in result["alone"]}
+
+    def left(self, result):
+        return [(row["key"], row["left"]) for row in result["together"]]
+
+    def test_alone_and_total(self):
+        result = self.conflicting()
+        self.assertEqual(result["total"], 5)
+        self.assertEqual(self.alone(result),
+                         {"residence": (2, 0), "homicide": (4, 1), "war": (5, 0), "majority": (2, 0)})
+
+    def test_together_adds_the_one_that_leaves_fewest(self):
+        self.assertEqual(self.left(self.conflicting()),
+                         [("residence", 2), ("majority", 0), ("homicide", 0), ("war", 0)])
+
+    def test_conflict_names_the_two_and_not_the_harmless_ones(self):
+        result = self.conflicting()
+        self.assertEqual(result["conflict"], ["residence", "majority"])
+        self.assertEqual(result["restored"], {"residence": 2, "majority": 2})
+
+    def test_nearest_miss_one(self):
+        nearest = self.conflicting()["nearest"]
+        self.assertEqual([(n["code"], n["key"]) for n in nearest],
+                         [("CH", "majority"), ("MA", "residence"), ("MB", "residence"), ("NO", "majority")])
+
+    def test_nearest_is_at_most_five(self):
+        ctx = made_up()
+        for code in ("M1", "M2", "M3"):
+            ctx.countries[code] = place(code, 0.9, False, 1)
+        self.assertEqual(len(self.result("residence", "religion", ctx=ctx, **CONFLICT)["nearest"]), 5)
+
+    def test_a_single_condition_nobody_meets_is_the_conflict(self):
+        result = self.result("residence", "religion", religion_env="christian_majority")
+        self.assertEqual(result["conflict"], ["majority"])
+        self.assertEqual(result["restored"], {"majority": 2})
+
+    def test_nothing_to_explain_when_some_country_meets_all(self):
+        result = self.result("residence", "safety")
+        self.assertEqual((result["conflict"], result["restored"], result["nearest"]), ([], {}, []))
+        self.assertEqual(self.left(result)[-1][1], 2)
+
+    def test_very_important_among_survivors(self):
+        self.assertEqual(self.result("residence", very=("safety",))["very"], {"count": 1, "of": 2})
+        self.assertIsNone(self.result("residence")["very"])
+
+    def test_verified_score_counts_for_very_important(self):
+        result = rarity(wanting("residence", very=("safety",)), made_up(), verified={"NO": {"safety": 8}})
+        self.assertEqual(result["very"], {"count": 2, "of": 2})
+
+    def test_livable_applies_exclusions_and_route_gate(self):
+        ctx = made_up()
+        ctx.countries["CH"]["facts"]["sanctions_daily_life"] = {"value": True}
+        self.assertEqual(self.result("residence", ctx=ctx)["livable"], 1)
+        self.assertEqual(self.result("residence", ctx=ctx, auto_exclusions_kept=["CH"])["livable"], 2)
+        ctx.countries["NO"]["facts"]["residence_routes"] = {"value": []}
+        self.assertEqual(self.result("residence", ctx=ctx)["livable"], 0)
+
+    def test_own_passport_meets_residence(self):
+        self.assertEqual(self.alone(self.result("residence", nationalities=["MA"])), {"residence": (3, 0)})
+
+    def test_custom_must_uses_estimates(self):
+        mine = wanting(custom_categories=[{"key": "surf", "label": "Surfing", "importance": "must"}])
+        result = rarity(mine, made_up(), custom={"surf": {"MA": 8, "MB": 2}})
+        self.assertEqual(self.alone(result), {"custom:surf": (4, 3)})
+
+    def test_no_must_have_says_so(self):
+        result = self.result()
+        self.assertEqual((result["alone"], result["together"], result["conflict"]), ([], [], []))
+        self.assertIn('no "must have"', rarity_md(result))
+
+    def test_md_gives_counts_at_zero(self):
+        md = rarity_md(self.conflicting())
+        self.assertIn("No country meets every condition", md)
+        self.assertIn("2 of 5", md)
+        self.assertIn("Cho: a Muslim majority", md)
+
+
+class SplitTest(unittest.TestCase):
+    """Each separate reason a country can be removed for is its own condition."""
+
+    def keys(self, mine, **facts):
+        ctx = context()
+        ctx.countries = {"BB": country(**facts)}
+        return {row["key"]: (row["count"], row["unknown"]) for row in rarity(mine, ctx)["alone"]}
+
+    def test_citizenship(self):
+        mine = wanting("citizenship", citizenship_within=5, keep_nationality=True)
+        self.assertEqual(self.keys(mine, naturalization_years=None, dual_citizenship="yes"),
+                         {"citizenship": (0, 0), "citizenship_within": (0, 0), "keep_nationality": (1, 0)})
+        self.assertEqual(self.keys(mine, naturalization_years=10, dual_citizenship="no"),
+                         {"citizenship": (1, 0), "citizenship_within": (0, 0), "keep_nationality": (0, 0)})
+
+    def test_justice_parts(self):
+        mine = wanting("rule_of_law", justice=["corruption", "speech"])
+        self.assertEqual(self.keys(mine, cpi=20), {"corruption": (0, 0), "speech": (1, 1)})
+
+    def test_services_and_ownership_only_as_chosen(self):
+        mine = wanting("services", "ownership", "culture", "climate", "distance", "cost",
+                       services=["schools"], ownership=["business"], budget_usd=0)
+        self.assertEqual(set(self.keys(mine)), {"services:schools", "business"})
+
+    def test_entry_days_and_level(self):
+        mine = wanting("entry", stay="short_visits", visit_days=30)
+        self.assertEqual(set(self.keys(mine)), {"entry", "entry_days"})
+
+
+class AgreesWithRankTest(unittest.TestCase):
+    """The survivors are the countries that fail no "must have" of the ranking."""
+
+    def test_personas_on_real_data(self):
+        ctx = real_context()
+        for path in sorted((helpers.FIXTURES / "personas").glob("*.json")):
+            mine = json.loads(path.read_text(encoding="utf-8"))
+            mine["importance"] = {k: "must" for k in CATEGORY_KEYS}
+            expected = sum(
+                1 for code, c in ctx.countries.items()
+                if c.get("facts") and not any(must_fail(k, code, c, mine, ctx) for k in CATEGORY_KEYS))
+            with self.subTest(path.stem):
+                self.assertEqual(rarity(mine, ctx)["together"][-1]["left"], expected)
+
+
+def real_context():
+    doc, languages = common.load_data(common.DATA_DIR)
+    matrix = visa.load_visa_matrix(common.DATA_DIR / "visa-matrix.csv")
+    return make_context(doc["countries"], languages, matrix, datetime.date(2026, 12, 24),
+                        agreements=data.load_free_movement(common.DATA_DIR / "free-movement.json"),
+                        visa_days=visa.load_visa_days(common.DATA_DIR / "visa-matrix.csv"))
+
+
+class RealCountsTest(unittest.TestCase):
+    """The example of the design, section 10, counted apart from the engine. Update LEFT when data changes."""
+
+    # Countries left as each is added: Muslim majority, path to citizenship, within 10 years, corruption above 33.
+    LEFT = [51, 38, 32, 14]
+
+    def test_design_example(self):
+        ctx = real_context()
+        steps = (wanting("religion", religion_env="muslim_majority"),
+                 wanting("religion", "citizenship", religion_env="muslim_majority"),
+                 wanting("religion", "citizenship", religion_env="muslim_majority", citizenship_within=10),
+                 wanting("religion", "citizenship", "rule_of_law", religion_env="muslim_majority",
+                         citizenship_within=10))
+        self.assertEqual([rarity(mine, ctx)["together"][-1]["left"] for mine in steps], self.LEFT)
+
+
+class CliTest(unittest.TestCase):
+    def test_cli_writes_and_prints_rarity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = pathlib.Path(tmp)
+            mine = wanting("religion", nationalities=["EG"], current_country="EG", religion="muslim", **CONFLICT)
+            (ws / "answers.json").write_text(json.dumps(mine), encoding="utf-8")
+            p = subprocess.run([sys.executable, str(helpers.SCRIPTS / "wtm.py"), "rarity", str(ws)],
+                               capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            md = (ws / "rarity.md").read_text(encoding="utf-8")
+        self.assertIn("Muslim majority", md)
+        self.assertIn(md.strip(), p.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

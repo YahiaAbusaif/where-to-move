@@ -38,15 +38,28 @@ def _need(country, *keys):
     return all(has_fact(country, k) for k in keys)
 
 
-def _entry(code, country, answers, ctx):
+def _first(checks, code, country, answers, ctx):
+    """The first reason found, for a category a country can be removed from in several ways."""
+    return next((r for r in (check(code, country, answers, ctx) for check in checks) if r), None)
+
+
+def _entry_level(code, country, answers, ctx):
     level = entry_for(code, answers, ctx)
     allowed = ENTRY_MAX_RANK.get(_prefs(answers).get("entry_max", "easy_visa"), 3)
     if level is not None and ENTRY_RANK[level] > allowed:
         return f"entry needs {level.replace('_', ' ')}, more than you accept"
+    return None
+
+
+def _entry_days(code, country, answers, ctx):
     days = visit_state(code, answers, ctx)
     if isinstance(days, int):
         return f"{days} days allowed, your visits are {answers['visit_days']}"
     return None
+
+
+def _entry(code, country, answers, ctx):
+    return _first((_entry_level, _entry_days), code, country, answers, ctx)
 
 
 def _residence(code, country, answers, ctx):
@@ -55,19 +68,35 @@ def _residence(code, country, answers, ctx):
     return None
 
 
-def _citizenship(code, country, answers, ctx):
-    if not _need(country, "naturalization_years", "dual_citizenship"):
+CITIZENSHIP_FACTS = ("naturalization_years", "dual_citizenship")
+
+
+def _citizenship_path(code, country, answers, ctx):
+    if _need(country, *CITIZENSHIP_FACTS) and fact(country, "naturalization_years") is None:
+        return "no path to citizenship"
+    return None
+
+
+def _citizenship_within(code, country, answers, ctx):
+    within = _prefs(answers).get("citizenship_within")
+    if within is None or not _need(country, *CITIZENSHIP_FACTS):
         return None
     years = fact(country, "naturalization_years")
-    prefs = _prefs(answers)
     if years is None:
         return "no path to citizenship"
-    within = prefs.get("citizenship_within")
-    if within is not None and years > within:
-        return f"citizenship takes {years} years, more than your {within}"
-    if prefs.get("keep_nationality") and fact(country, "dual_citizenship") == "no":
+    return f"citizenship takes {years} years, more than your {within}" if years > within else None
+
+
+def _keep_nationality(code, country, answers, ctx):
+    keep = _prefs(answers).get("keep_nationality")
+    if keep and _need(country, *CITIZENSHIP_FACTS) and fact(country, "dual_citizenship") == "no":
         return "dual nationality is not allowed"
     return None
+
+
+def _citizenship(code, country, answers, ctx):
+    checks = (_citizenship_path, _citizenship_within, _keep_nationality)
+    return _first(checks, code, country, answers, ctx)
 
 
 def _cost(code, country, answers, ctx):
@@ -109,34 +138,47 @@ JUSTICE_LABELS = {
 }
 
 
-def _justice_musts(answers):
+def justice_musts(answers):
     """The parts a justice "must have" checks: the chosen ones, corruption alone when none is chosen."""
     return chosen_justice(answers) if _prefs(answers).get("justice") else ["corruption"]
 
 
-def _justice_failures(country, answers):
-    """(fact, value) for every index of the checked parts that sit in the lowest third."""
+def _justice_unread(country, part):
+    return all(fact(country, key) is None for key in JUSTICE_FACTS[part])
+
+
+def _justice_failures(country, parts):
+    """(fact, value) for every index of the given parts that sit in the lowest third."""
     failures = []
-    for part in _justice_musts(answers):
+    for part in parts:
         values = [(key, fact(country, key)) for key in JUSTICE_FACTS[part] if fact(country, key) is not None]
         if values and all(value <= LOWEST_THIRD[key] for key, value in values):
             failures += values
     return failures
 
 
-def _rule_of_law(code, country, answers, ctx):
+def _justice_reason(country, parts):
     reasons = [f"{JUSTICE_LABELS[key]} {value:g} is {LOWEST_THIRD[key]:g} or lower"
-               for key, value in _justice_failures(country, answers)]
+               for key, value in _justice_failures(country, parts)]
     return ", ".join(reasons) or None
 
 
-def _safety(code, country, answers, ctx):
-    reason = homicide_fail(country, answers, ctx)
-    if reason:
-        return reason
+def _rule_of_law(code, country, answers, ctx):
+    return _justice_reason(country, justice_musts(answers))
+
+
+def _homicide(code, country, answers, ctx):
+    return homicide_fail(country, answers, ctx)
+
+
+def _war(code, country, answers, ctx):
     if _need(country, "conflict_risk") and fact(country, "conflict_risk") == "active_war":
         return "active war"
     return None
+
+
+def _safety(code, country, answers, ctx):
+    return _first((_homicide, _war), code, country, answers, ctx)
 
 
 def _culture(code, country, answers, ctx):
@@ -158,23 +200,41 @@ def restricted_majority(country, answers):
     return limited
 
 
-def _religion(code, country, answers, ctx):
-    if not _need(country, "religion_shares", "worship_access", "religious_restrictions"):
+RELIGION_FACTS = ("religion_shares", "worship_access", "religious_restrictions")
+MAJORITY_ASKED = {"muslim_majority": ("muslim", "Muslim"), "christian_majority": ("christian", "Christian")}
+
+
+def _religion_env(answers):
+    return _prefs(answers).get("religion_env", "practise_freely")
+
+
+def _asked_majority(code, country, answers, ctx):
+    asked = MAJORITY_ASKED.get(_religion_env(answers))
+    if asked and _need(country, *RELIGION_FACTS) and fact(country, "religion_shares").get(asked[0], 0) < 0.5:
+        return f"not a {asked[1]} majority country"
+    return None
+
+
+def _high_restrictions(code, country, answers, ctx):
+    if not _need(country, *RELIGION_FACTS) or fact(country, "religious_restrictions") != "high":
         return None
-    env = _prefs(answers).get("religion_env", "practise_freely")
-    shares = fact(country, "religion_shares")
-    if env == "muslim_majority" and shares.get("muslim", 0) < 0.5:
-        return "not a Muslim majority country"
-    if env == "christian_majority" and shares.get("christian", 0) < 0.5:
-        return "not a Christian majority country"
     own = own_majority(country, answers)
-    if fact(country, "religious_restrictions") == "high":
-        limited = own and fact(country, "majority_practice_restricted") is True
-        if limited or (env == "practise_freely" and not own):
-            return "high restrictions on religious practice"
-    if env == "practise_freely" and fact(country, "worship_access").get(answers.get("religion")) == "none":
+    limited = own and fact(country, "majority_practice_restricted") is True
+    if limited or (_religion_env(answers) == "practise_freely" and not own):
+        return "high restrictions on religious practice"
+    return None
+
+
+def _no_worship(code, country, answers, ctx):
+    if _religion_env(answers) != "practise_freely" or not _need(country, *RELIGION_FACTS):
+        return None
+    if fact(country, "worship_access").get(answers.get("religion")) == "none":
         return "no place of worship for your faith"
     return None
+
+
+def _religion(code, country, answers, ctx):
+    return _first((_asked_majority, _high_restrictions, _no_worship), code, country, answers, ctx)
 
 
 def _language(code, country, answers, ctx):
@@ -195,14 +255,17 @@ def _language(code, country, answers, ctx):
     return None
 
 
-def _low_services(country, answers):
-    chosen = _prefs(answers).get("services") or []
+def _low_services(country, chosen):
     return [s for s in chosen if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < 4]
 
 
-def _services(code, country, answers, ctx):
-    low = [f"{s} {fact(country, SERVICE_FACTS[s]):g} is below 4" for s in _low_services(country, answers)]
+def _services_reason(country, chosen):
+    low = [f"{s} {fact(country, SERVICE_FACTS[s]):g} is below 4" for s in _low_services(country, chosen)]
     return ", ".join(low) or None
+
+
+def _services(code, country, answers, ctx):
+    return _services_reason(country, _prefs(answers).get("services") or [])
 
 
 def _climate(code, country, answers, ctx):
@@ -222,13 +285,23 @@ def _distance(code, country, answers, ctx):
     return f"about {hours:.1f} hours by air, more than {limit}" if hours > limit else None
 
 
-def _ownership(code, country, answers, ctx):
+def _property(code, country, answers, ctx):
     chosen = _prefs(answers).get("ownership") or []
     if "property" in chosen and _need(country, "foreign_property") and fact(country, "foreign_property") == "no":
         return "foreigners cannot buy property"
-    if "business" in chosen and _need(country, "business_without_partner") and not fact(country, "business_without_partner"):
+    return None
+
+
+def _business(code, country, answers, ctx):
+    chosen = _prefs(answers).get("ownership") or []
+    if ("business" in chosen and _need(country, "business_without_partner")
+            and not fact(country, "business_without_partner")):
         return "a business needs a local partner"
     return None
+
+
+def _ownership(code, country, answers, ctx):
+    return _first((_property, _business), code, country, answers, ctx)
 
 
 MUST_CHECKS = {
@@ -255,30 +328,93 @@ OWN_PASSPORT_PASSES = ("entry", "residence", "citizenship")
 FREE_MOVEMENT_PASSES = ("residence", "jobs")
 
 
-def must_fail(key, code, country, answers, ctx):
+def _exempt(key, code, answers, ctx):
+    """True when the person's own passport settles this "must have"."""
     passports = answers.get("nationalities", [])
     if key in OWN_PASSPORT_PASSES and code in passports:
-        return None
-    if key in FREE_MOVEMENT_PASSES and may_live_in(ctx.free_movement, passports, code):
+        return True
+    return key in FREE_MOVEMENT_PASSES and may_live_in(ctx.free_movement, passports, code)
+
+
+def must_fail(key, code, country, answers, ctx):
+    if _exempt(key, code, answers, ctx):
         return None
     return MUST_CHECKS[key](code, country, answers, ctx)
+
+
+def _justice_check(part):
+    return lambda code, country, answers, ctx: _justice_reason(country, [part])
+
+
+def _service_check(service):
+    return lambda code, country, answers, ctx: _services_reason(country, [service])
+
+
+# The separate reasons a category can remove a country for: the check of each, and the facts it needs.
+PARTS = {
+    "entry": {"level": (_entry_level, ()), "days": (_entry_days, ())},
+    "citizenship": {
+        "path": (_citizenship_path, CITIZENSHIP_FACTS),
+        "within": (_citizenship_within, CITIZENSHIP_FACTS),
+        "keep": (_keep_nationality, CITIZENSHIP_FACTS),
+    },
+    "rule_of_law": {part: (_justice_check(part), ()) for part in JUSTICE_FACTS},
+    "safety": {"homicide": (_homicide, ("homicide_rate",)), "war": (_war, ("conflict_risk",))},
+    "religion": {
+        "majority": (_asked_majority, RELIGION_FACTS),
+        "restrictions": (_high_restrictions, RELIGION_FACTS),
+        "worship": (_no_worship, RELIGION_FACTS),
+    },
+    "services": {s: (_service_check(s), (SERVICE_FACTS[s],)) for s in SERVICE_FACTS},
+    "ownership": {
+        "property": (_property, ("foreign_property",)),
+        "business": (_business, ("business_without_partner",)),
+    },
+}
+# Categories with one reason whose score needs more facts than their "must have" reads.
+SINGLE_FACTS = {"jobs": ("foreign_job_openness",), "climate": ("climate",)}
+
+
+def part_fail(key, part, code, country, answers, ctx):
+    """must_fail for one reason of a category; part is None for a category with one reason."""
+    if part is None:
+        return must_fail(key, code, country, answers, ctx)
+    if _exempt(key, code, answers, ctx):
+        return None
+    return PARTS[key][part][0](code, country, answers, ctx)
+
+
+def part_unknown(key, part, code, country, answers, ctx):
+    """True when a reason that did not fail could not be checked."""
+    if _exempt(key, code, answers, ctx):
+        return False
+    if part is None:
+        if key in SINGLE_FACTS:
+            return not _need(country, *SINGLE_FACTS[key])
+        return must_unknown(key, code, country, answers, ctx)
+    if key == "rule_of_law":
+        return _justice_unread(country, part)
+    if key == "entry":
+        unread_days = part == "days" and visit_state(code, answers, ctx) == "unknown"
+        return unread_days or entry_for(code, answers, ctx) is None
+    return not _need(country, *PARTS[key][part][1])
 
 
 def reason_facts(key, country, answers, ctx):
     """The facts behind a failed "must have", whose date goes with the removal."""
     if key == "rule_of_law":
-        return tuple(name for name, _value in _justice_failures(country, answers))
+        return tuple(name for name, _value in _justice_failures(country, justice_musts(answers)))
     if key == "safety":
         return ("homicide_rate",) if homicide_fail(country, answers, ctx) else ("conflict_risk",)
     if key == "services":
-        return tuple(SERVICE_FACTS[s] for s in _low_services(country, answers))
+        return tuple(SERVICE_FACTS[s] for s in _low_services(country, _prefs(answers).get("services") or []))
     return CATEGORY_FACTS[key]
 
 
 def must_unknown(key, code, country, answers, ctx):
     """True when a "must have" that did not fail could not be fully checked."""
     if key == "rule_of_law":
-        return any(all(fact(country, f) is None for f in JUSTICE_FACTS[p]) for p in _justice_musts(answers))
+        return any(_justice_unread(country, part) for part in justice_musts(answers))
     return score_category(key, code, country, answers, ctx) is None
 
 
