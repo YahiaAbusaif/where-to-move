@@ -32,7 +32,7 @@ All three write the same `answers.json` and end with the table in "What you unde
 | Remote worker | Who do you work for? Options: An employer in another country · My own business or clients | `income_source`: `remote_job`, `freelance_business` |
 | Retired on savings | Monthly living budget for your household (screen 4) | `budget_usd` |
 
-The budget is asked only of retired people and of people with no income. For the others `persona` takes their income, and the result says so. Money a student gets from family or others is the budget, not income.
+The budget is asked only of retired people and of people with no income. For the others `persona` takes their income as the budget, and the result says so.
 
 Then write only what they told you into `answers.json`, with these two additions. Do not write a level for a reason for moving: `persona` makes its category at least "very important" and says so.
 
@@ -49,21 +49,23 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
 2. Guess the rest and mark it as a guess in the table. A guess never becomes a "must have".
    - `importance`: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`.
    - In `preferences`: `entry_max` `easy_visa`, `taxes` `balanced`, `language` `{"mode": "close"}`, `keep_nationality` true (unless citizenship is a must, then ask).
-   - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`, `budget_usd` = income (but see "When they do not know what they will earn").
+   - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`. `budget_usd` = income only for somebody who will look for a job there (but see "The budget").
 3. Ask only for these, when the text does not give them, on as few screens as possible:
    - passports, current country, languages, income source, income, savings, age;
    - family (a parent who names no spouse is not guessed to be married), and when married the spouse's passports;
    - how long each visit is, for repeated visits;
    - countries they want removed;
    - `need_local_job`, whenever somebody in the household may look for work there, also the partner of a remote worker. For a retired person or a remote worker with no such partner, write `"no"` without asking;
-   - how much they can spend a month, when income is 0;
+   - how much they can spend a month, when they named no budget and their money comes from outside the country (remote work, own business, pension, savings, family) or their income is 0. Do not take the income for it: somebody who earns 3,000 may want to spend 2,500;
    - the family citizenship points when married or with children, never for repeated visits;
    - `keep_nationality` when citizenship is a must, because then it removes countries;
    - `safety_limit` when safety is a must.
 
-## When they do not know what they will earn
+## The budget
 
-Somebody who will live on a salary they do not know yet ("it depends what I earn there"), in every way of starting: leave `budget_usd` out and set `importance.cost` to `none`. Say why: today's money says nothing about a salary there, and countries would be counted against the wrong number. The living cost stays in the table next to home. When they still want the cost to count, ask for a budget.
+One rule in every way of starting: the budget is what they can spend a month, from whomever it comes (pay, pension, savings, family, a grant). Money from family or others is never income. A student who gets support has a budget, also when they want to work there later.
+
+Only somebody who will live there from the start on a salary they do not know yet ("it depends what I earn there") has none: leave `budget_usd` out and set `importance.cost` to `none`. Say why: today's money says nothing about a salary there, and countries would be counted against the wrong number. The living cost stays in the table next to home. When they still want the cost to count, ask for a budget.
 
 ## What you understood
 
@@ -128,8 +130,8 @@ Only when they live outside their passport country (`current_country` is not in 
   Values: `yes`, `maybe`, `no`. Say: "Yes" also checks work permit routes; "Maybe later" leaves them closed.
 - Monthly net income (USD; "other" for the exact figure) → `monthly_income_usd`, `income_band_max`
   Options: None · Under 1,500 · 1,500 to 3,000 · Over 3,000
-  Values: 0 / 0, 1000 / 1500, 1500 / 3000, then the next question. Money a student or anyone else gets from family or others is not income: it goes in the budget.
-- Only after "None": Then how much can you spend a month? (free number, USD) → `budget_usd`
+  Values: 0 / 0, 1000 / 1500, 1500 / 3000, then the next question. Money from family or others is not income (see "The budget").
+- Only after "None": Then how much can you spend a month, from whomever it comes? (free number, USD) → `budget_usd`
 - Only after "Over 3,000": What is your monthly net income, more exactly? → `monthly_income_usd`, `income_band_max`
   Options: 3,000 to 5,000 · 5,000 to 8,000 · 8,000 to 15,000 · Over 15,000
   Values: 3000 / 5000, 5000 / 8000, 8000 / 15000, then the next question.

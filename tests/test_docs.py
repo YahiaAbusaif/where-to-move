@@ -438,6 +438,51 @@ class DocsTest(unittest.TestCase):
         for part in ("more than half", "`not_better_than_home`", "lowest living costs"):
             self.assertIn(part, scoring)
 
+    def test_every_ranking_says_who_was_left_out_and_how_to_undo_it(self):
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        for part in ("no better than home on most of what they leave for", "leads to no permanent residence",
+                     "`kept_countries`", "`why_move`", "with every country you show"):
+            self.assertIn(part, result)
+        count = (REFS / "reality-checks.md").read_text(encoding="utf-8").split("## Count first", 1)[1]
+        self.assertIn('"Also left out', count.split("\n## ", 1)[0])
+
+    def test_which_rows_and_notes_are_shown(self):
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        for part in ("a `no-gain` note before every other", "whose total is higher than the first one within the budget",
+                     "also when no budget is used", "on the same permit"):
+            self.assertIn(part, result)
+
+    def test_an_empty_first_list_is_handled_the_same_in_all_three_ways(self):
+        notes = SKILL.read_text(encoding="utf-8").split("### Stage notes", 1)[1].split("## Showing a result", 1)[0]
+        note = next(line for line in notes.splitlines() if line.startswith("- **Stages 3 and 4"))
+        self.assertNotIn("quick start:**", note)
+        self.assertIn("In all three ways", note)
+        self.assertIn("lists no country", note)
+
+    def test_points_move_from_the_categories_they_care_least_about(self):
+        note = next(line for line in SKILL.read_text(encoding="utf-8").splitlines()
+                    if line.startswith("- **Stage 3:**"))
+        for part in ("care least about", "total at 100"):
+            self.assertIn(part, note)
+
+    def test_a_change_is_offered_with_names_and_with_what_they_miss(self):
+        checks = (REFS / "reality-checks.md").read_text(encoding="utf-8")
+        for part in ("none of these five is cold", "before they choose", "first three"):
+            self.assertIn(part, checks)
+
+    def test_one_rule_for_the_budget(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        intake = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        for text in (skill, intake):
+            self.assertIn("from whomever it comes", text)
+        own = intake.split("## Tell me in your own words", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("their money comes from outside the country", own)
+        quick = intake.split("## Quick start", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("takes their income as the budget, and the result says so", quick)
+
+    def test_the_route_check_asks_about_a_couple_on_one_permit(self):
+        self.assertIn("on the same permit", (REFS / "route-screen.md").read_text(encoding="utf-8"))
+
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
         self.assertIn("research-rubric.md", text)
