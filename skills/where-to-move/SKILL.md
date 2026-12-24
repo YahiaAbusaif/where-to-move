@@ -28,7 +28,9 @@ Options: Quick start with a profile · Full setup · Tell me in your own words
 - Full setup: every question, about 30, one of them a list of the 16 categories.
 - Your own words: they write what bothers them now and what they want, you ask only for what is missing.
 
-If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 10 short choices. Whatever they already told you is kept and not asked again, whichever way they choose.
+If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 10 short choices. To everyone, say that what they already told you is kept and not asked again.
+
+When they have already told their story, still offer the three ways, and in the same message ask for what every way needs and they did not say: passports, the country they live in, languages. If they answer only those, go on in their own words.
 
 ## Questions
 
@@ -100,7 +102,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 - **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band. When the person gives an exact income or savings figure at any stage, set the value and its `*_band_max` to null, then re-run `rank`.
 - **Stages 3 and 4, quick start:** run the commands without asking about them. In full setup and own words, show the points and the exclusions in one message and let them change either.
 - **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice. When they want one thing to count more, offer to move points to it in `weights.json`.
-- **Stage 4:** show the number of exclusions, then one line per reason with its count (war, sanctions, collapsed services, lowest fifth of the world on basic services and law). Name only countries they mentioned, speak the language of or hold a passport of, and offer the full list. They stay out unless the person asks to keep one. Extra categories have no cached data: estimate 0 to 10 for every country with facts in `data/countries.json`, in one pass, marked [C].
+- **Stage 4:** show the number of exclusions, then one line per reason with its count (war, sanctions, collapsed services, lowest fifth of the world on basic services and law). By name, only countries they mentioned, neighbours of their home, and at most 8 that share their language. The full list on request. They stay out unless the person asks to keep one. Extra categories have no cached data: estimate 0 to 10 for every country with facts in `data/countries.json`, in one pass, marked [C].
 - **Stage 5:** after `rank`, run `compare`, unless no country passed: then follow the reality checks instead. If `rent_now_usd` is not in `answers.json`, leave housing out of the chat, and offer the rent question in one line; save the answer and run `compare` again.
 - **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`) and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
 
@@ -113,8 +115,10 @@ Write it in this order. Plain words, no key names.
 3. `Not counted:` the categories with no points.
 4. The budget used. When it was taken from their income, say so (an income band counts at its lower end).
 5. How many countries are left out before ranking, by reason.
-6. The top 10: rank, country, total, living cost for their household next to the home number, flags in words. Say a flag that is on most rows once, under the table. Then the numbers from `comparison.md` for the first three, for what they care about.
-7. When 5 or more of the top 10 are over budget, say so with the numbers (see the reality checks).
+6. The top 10: rank, country, total, living cost for their household next to the home number, flags in words. From the `Way in` column, say it when investing is the only way in. Say each family citizenship point that comes later or not at all. Say a flag that is on most rows once, under the table.
+7. When `ranking.md` has `Within your budget` and 5 or more of the top 10 are over budget, show that section right after the ten, in the same message.
+8. The numbers from `comparison.md` for the first three, for what they care about.
+9. One line, in every message with a ranking: these are stored figures, each from its own year, not checked today. The route check reads the residence rules on official pages, the deep dive checks costs and the rest.
 
 The early career profile adds, after point 4:
 
@@ -126,7 +130,7 @@ The early career profile adds, after point 4:
 
 After every first result, offer these three equally, with none recommended:
 
-- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before.
+- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before. A new income also changes a budget that was taken from it (`persona` does that; without a profile, do it yourself). A new budget changes no residence route, because routes read income and savings: say so.
 - **Continue to the full setup:** only what is missing or was assumed (see the intake).
 - **Go on with this list:** stage 6.
 

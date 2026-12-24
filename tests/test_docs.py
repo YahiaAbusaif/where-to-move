@@ -197,11 +197,11 @@ class DocsTest(unittest.TestCase):
             self.assertEqual(first, WAYS, path.name)
             self.assertNotIn("(recommended)", text.lower(), path.name)
 
-    def test_quick_start_offers_the_profiles_and_no_income(self):
+    def test_quick_start_offers_the_profiles_and_asks_spending_without_income(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
         self.assertIn("Options: Early career or student · Family with children · Retired on savings · "
                       "Remote worker\n", text)
-        self.assertIn("None, only savings", text)
+        self.assertIn("how much can you spend a month", text)
 
     def test_deep_dive_covers_how_the_law_treats_foreigners(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
@@ -287,16 +287,17 @@ class DocsTest(unittest.TestCase):
     def test_intake_asks_again_above_the_top_money_bands(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
         for options, values in (
-            ("5,000 to 8,000 · 8,000 to 15,000 · 15,000 to 45,000 · Over 45,000",
-             "5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / 1000000"),
+            ("None · Under 1,500 · 1,500 to 3,000 · Over 3,000", "0 / 0, 1000 / 1500, 1500 / 3000"),
+            ("3,000 to 5,000 · 5,000 to 8,000 · 8,000 to 15,000 · Over 15,000",
+             "3000 / 5000, 5000 / 8000, 8000 / 15000"),
+            ("15,000 to 45,000 · Over 45,000", "15000 / 45000, 45000 / 1000000"),
             ("250,000 to 500,000 · 500,000 to 1,000,000 · 1,000,000 to 3,000,000 · Over 3,000,000",
              "250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / 1000000000"),
         ):
             self.assertIn(f"Options: {options}\n", text)
-            self.assertIn(f"Values: {values}.", text)
-        self.assertIn('- Only after "Over 5,000":', text)
-        self.assertIn('- Only after "Over 250,000":', text)
-        self.assertIn("Values: 1000 / 1500, 1500 / 3000, 3000 / 5000, 5000 / 1000000.", text)
+            self.assertIn(f"Values: {values}", text)
+        for follow in ("3,000", "15,000", "250,000"):
+            self.assertIn(f'- Only after "Over {follow}":', text)
         self.assertIn("Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / 1000000000.", text)
 
     def test_every_command_for_refreshing_a_country_exists(self):
@@ -341,6 +342,18 @@ class DocsTest(unittest.TestCase):
         for lead_in in lead_ins:
             self.assertIn("repo root", lead_in)
             self.assertIn("`python` on Windows", lead_in)
+
+    def test_skill_md_stays_under_200_lines(self):
+        self.assertLess(len(SKILL.read_text(encoding="utf-8").splitlines()), 200)
+
+    def test_the_texts_use_what_the_engine_now_prints(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        checks = (REFS / "reality-checks.md").read_text(encoding="utf-8")
+        for heading in ("Within your budget", "Way in"):
+            self.assertIn(heading, skill)
+        for heading in ("Within your budget", "What would fill the list", "still left out"):
+            self.assertIn(heading, checks)
+        self.assertIn("not checked today", skill)
 
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")

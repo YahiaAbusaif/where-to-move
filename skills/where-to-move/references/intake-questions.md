@@ -19,11 +19,11 @@ All three write the same `answers.json` and end with the table in "What you unde
   Values: `early_career`, `family`, `retired`, `remote_worker`. Any other answer means full setup.
 3. One screen of four:
    - The profile's own question, from the table below.
-   - Monthly net income (screen 3 of the full setup; retired people get the retired options there). Ask for the exact number when they can type it. → `monthly_income_usd`, `income_band_max`
+   - Monthly net income (screen 3 of the full setup). Ask for the exact number when they can type it. → `monthly_income_usd`, `income_band_max`
    - Savings. → `savings_usd`, `savings_band_max`
    - Family (the four options of screen 2). → `family`
 4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
-5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children), the follow-up for a top money band, and the budget when their income is 0. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
+5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children), the follow-up for a top money band, how much they can spend a month when their income is 0, and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
 
 | Profile | Its own question | Values |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@ All three write the same `answers.json` and end with the table in "What you unde
 | Remote worker | Who do you work for? Options: An employer in another country · My own business or clients | `income_source`: `remote_job`, `freelance_business` |
 | Retired on savings | Monthly living budget for your household (screen 4) | `budget_usd` |
 
-The budget is asked only of retired people and of people with no income. For the others `persona` takes their income, and the result says so.
+The budget is asked only of retired people and of people with no income. For the others `persona` takes their income, and the result says so. Money a student gets from family or others is the budget, not income.
 
 Then write only what they told you into `answers.json`, with these three additions:
 
@@ -47,8 +47,20 @@ Run `persona <profile> relocation-plan`. It adds the rest and records it under `
 Ask: "Write what bothers you where you live now and what you want instead, in your own words." (Skip it when they already did.)
 
 1. Fill `answers.json` from the text. Keep each wish at the level they used: "must", "cannot accept" → `must`; "important", "really want" → `very`; "would like" → `nice`.
-2. Guess the rest and mark it as a guess in the table: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`. Preferences: `entry_max` `easy_visa`, `taxes` `balanced`, language `close`, `keep_nationality` true, `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`, budget = income.
-3. Ask only for these, when the text does not give them, on as few screens as possible: passports, current country, languages, income source, income, savings, family (a parent who names no spouse is not guessed to be married), age, the budget when income is 0, `need_local_job` when they will not work remotely, the family citizenship points when married or with children, `safety_limit` when safety is a must.
+2. Guess the rest and mark it as a guess in the table. A guess never becomes a "must have".
+   - `importance`: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`.
+   - In `preferences`: `entry_max` `easy_visa`, `taxes` `balanced`, `language` `{"mode": "close"}`, `keep_nationality` true (unless citizenship is a must, then ask).
+   - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`, `budget_usd` = income.
+3. Ask only for these, when the text does not give them, on as few screens as possible:
+   - passports, current country, languages, income source, income, savings, age;
+   - family (a parent who names no spouse is not guessed to be married), and when married the spouse's passports;
+   - how long each visit is, for repeated visits;
+   - countries they want removed;
+   - `need_local_job`, whenever somebody in the household may look for work there, also the partner of a remote worker. For a retired person or a remote worker with no such partner, write `"no"` without asking;
+   - how much they can spend a month, when income is 0;
+   - the family citizenship points when married or with children;
+   - `keep_nationality` when citizenship is a must, because then it removes countries;
+   - `safety_limit` when safety is a must.
 
 ## What you understood
 
@@ -112,17 +124,15 @@ Only when they live outside their passport country (`current_country` is not in 
   Options: Yes · Maybe later, as a backup · No, my income does not depend on it
   Values: `yes`, `maybe`, `no`. Say: "Yes" also checks work permit routes; "Maybe later" leaves them closed.
 - Monthly net income (USD; "other" for the exact figure) → `monthly_income_usd`, `income_band_max`
-  Options: Under 1,500 · 1,500 to 3,000 · 3,000 to 5,000 · Over 5,000
-  Values: 1000 / 1500, 1500 / 3000, 3000 / 5000, 5000 / 1000000.
-- Only after "Over 5,000": What is your monthly net income, more exactly? → `monthly_income_usd`, `income_band_max`
-  Options: 5,000 to 8,000 · 8,000 to 15,000 · 15,000 to 45,000 · Over 45,000
-  Values: 5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / 1000000.
-- Retired people get these income options instead:
-  Options: None, only savings · Under 1,500 · 1,500 to 3,000 · Over 3,000
-  Values: 0 / 0, 1000 / 1500, 1500 / 3000, then the next question.
-- Only after "Over 3,000": What is your monthly net income, more exactly?
+  Options: None · Under 1,500 · 1,500 to 3,000 · Over 3,000
+  Values: 0 / 0, 1000 / 1500, 1500 / 3000, then the next question. Money a student or anyone else gets from family or others is not income: it goes in the budget.
+- Only after "None": Then how much can you spend a month? (free number, USD) → `budget_usd`
+- Only after "Over 3,000": What is your monthly net income, more exactly? → `monthly_income_usd`, `income_band_max`
   Options: 3,000 to 5,000 · 5,000 to 8,000 · 8,000 to 15,000 · Over 15,000
-  Values: 3000 / 5000, 5000 / 8000, 8000 / 15000, 15000 / 1000000.
+  Values: 3000 / 5000, 5000 / 8000, 8000 / 15000, then the next question.
+- Only after "Over 15,000": What is your monthly net income, more exactly?
+  Options: 15,000 to 45,000 · Over 45,000
+  Values: 15000 / 45000, 45000 / 1000000.
 - Savings you could put into the move (USD) → `savings_usd`, `savings_band_max`
   Options: Under 10,000 · 10,000 to 50,000 · 50,000 to 250,000 · Over 250,000
   Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / 1000000000.
@@ -196,7 +206,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
 - `citizenship`: Do you want citizenship? → `citizenship_within`
   Options: Yes, within 5 years · Yes, within 10 years · Yes, any time · No
   Values: 5, 10, null. "No" means set `importance.citizenship` to `none`.
-- `citizenship`: Must you keep your current nationality? → `keep_nationality`
+- `citizenship`: Must you keep your current nationality? → `keep_nationality` (in every way of starting, asked and not guessed once citizenship is a "must have")
   Options: Yes · No
 - Only when they are married or have or plan children, asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
