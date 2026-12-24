@@ -141,8 +141,10 @@ def _parts(category, answers, ctx):
     if category == "distance":
         hours = prefs.get("max_flight_hours")
         return one(hours is not None and f"at most {hours:g} hours by air")
-    labels = {"property": "foreigners can buy property", "business": "a business needs no local partner"}
-    return [(part, part, label) for part, label in labels.items() if part in (prefs.get("ownership") or [])]
+    if category == "ownership":
+        labels = {"property": "foreigners can buy property", "business": "a business needs no local partner"}
+        return [(part, part, label) for part, label in labels.items() if part in (prefs.get("ownership") or [])]
+    raise KeyError(category)
 
 
 def _conditions(answers, ctx, custom):

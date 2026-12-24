@@ -113,6 +113,12 @@ class DocsTest(unittest.TestCase):
         for number, key in enumerate(CATEGORY_KEYS, 1):
             self.assertRegex(text, rf"(?m)^{number}\. [^\n]*\(`{key}`\)$")
 
+    def test_the_number_of_categories_is_said_right(self):
+        """A new category changes each of these lines."""
+        for path, lines in ((SKILL, 2), (REFS / "intake-questions.md", 2)):
+            said = re.findall(r"(\d+) (?:categories|topics)\b", path.read_text(encoding="utf-8"))
+            self.assertEqual(said, [str(len(CATEGORY_KEYS))] * lines, path.name)
+
     def test_intake_asks_about_family_citizenship(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
         self.assertIn("Options: A child born there is a citizen · My children get it with me · "

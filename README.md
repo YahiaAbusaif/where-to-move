@@ -8,7 +8,7 @@ A free skill for Claude that helps anyone, of any nationality, choose a country 
 
 It asks about your passports, income, budget and what matters to you. It turns that into 100 points, ranks every country against them, and checks residence routes for your passport on official pages. It can then research the countries you choose and end with one pick and one or two backups. Everything is saved in a `relocation-plan/` folder, so you can stop and go on in a later chat.
 
-A real run for a fictional couple: British passports, retired, 2,600 USD a month, 150,000 USD saved, can spend 2,200 a month, moving for lower costs and a warmer climate. Their answers are in `tests/fixtures/personas/retired_quick.json`. Run on 2026-12-24 with version 0.3.0, so newer data gives other numbers. The first five rows, with the columns of points per topic left out:
+A real run for a fictional couple: British passports, retired, 2,600 USD a month, 150,000 USD saved, can spend 2,200 a month, moving for lower costs and a warmer climate. Their answers are in `tests/fixtures/personas/retired_quick.json`. Run on 2026-12-24 with version 0.3.0, so newer data gives other numbers. Of the 199 countries 98 were ranked and 101 left out, 62 of those because no residence route on file fits this couple. The first five rows, with the columns of points per topic left out:
 
 | Rank | Country | Total | Living cost a month (USD) | Way in | Flags |
 | ---: | :--- | ---: | ---: | :--- | :--- |
@@ -50,7 +50,7 @@ Ask something like "help me decide where to move". The first question is how you
 - **Full setup:** every question, about 30.
 - **Tell me in your own words:** you write what bothers you and what you want, and it asks only for what is missing.
 
-To run the engine by hand, start in the repo root and type `python3` (`python` on Windows). This repeats the run above:
+To run the engine by hand, start in the repo root and type `python3` (`python` on Windows). On Windows the commands are for PowerShell or Git Bash. This repeats the run above:
 
 ```bash
 mkdir relocation-plan
@@ -103,15 +103,16 @@ A fact researched by reading pages:
 4. `skills/where-to-move/data/SOURCES.md`: add its source.
 5. `python3 -m tools.status` (`test_status` fails without it).
 
-A statistic from open data differs in steps 2 and 3: add the key to `IMPORTED_KEYS` in `tools/common.py`, read it in `tools/importers/`, and list the countries it lacks under "Known gaps" in `SOURCES.md` (`test_real_data` checks the list). A new fact changes no ranking until `scoring.py` or `compare.py` reads it.
+A statistic from open data differs in steps 2 and 3: add the key to `IMPORTED_KEYS` in `tools/common.py`, read it in `tools/importers/`, and list the countries it lacks under "Known gaps" in `SOURCES.md` (`test_real_data` checks the list). A new fact changes no ranking until `scoring.py`, `knockouts.py` or `home.py` reads it. `compare.py` only shows it next to home.
 
 A category (for one person, a custom category needs no code):
 
 1. `constants.py`: add it to `CATEGORY_KEYS` and `CATEGORY_FACTS`.
-2. `scoring.py` and `knockouts.py`: write its score and its "must have" filter (tests stop with `KeyError`).
+2. `scoring.py`, `knockouts.py` and `rarity.py`: write its score, its "must have" filter and the words that name its condition (tests stop with `KeyError`).
 3. `data/personas.json`: give every profile a level (`test_persona`).
-4. `references/intake-questions.md` and `categories-and-scoring.md`: add it (`test_docs`).
+4. `references/intake-questions.md` and `categories-and-scoring.md`: add it, and change the number 16 there and in `SKILL.md` (`test_docs`).
 5. `validate.py`: let an `answers.json` without it still pass, or old ones stop working (`test_real_data`).
+6. Tests that hold a copy: the split in `tests/test_weights.py`, the table in `tests/test_persona.py`, and the levels in the four fixtures of `tests/fixtures/personas/` that `test_real_data` names.
 
 ## Run the tests
 

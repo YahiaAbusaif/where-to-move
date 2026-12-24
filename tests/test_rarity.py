@@ -226,6 +226,11 @@ class SplitTest(unittest.TestCase):
         self.assertEqual(self.keys(mine, naturalization_years=10, dual_citizenship="no"),
                          {"citizenship": (1, 0), "citizenship_within": (0, 0), "keep_nationality": (0, 0)})
 
+    def test_a_category_it_does_not_know_raises(self):
+        """A new category must not be counted with the conditions of another one."""
+        with self.assertRaises(KeyError):
+            rarity_module._parts("no_such_category", wanting("cost"), context())
+
     def test_justice_parts(self):
         mine = wanting("rule_of_law", justice=["corruption", "speech"])
         self.assertEqual(self.keys(mine, cpi=20), {"corruption": (0, 0), "speech": (1, 1)})

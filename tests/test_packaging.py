@@ -8,6 +8,8 @@ PLUGIN = helpers.REPO / ".claude-plugin" / "plugin.json"
 MARKET = helpers.REPO / ".claude-plugin" / "marketplace.json"
 README = helpers.REPO / "README.md"
 SOURCES = helpers.SKILL_DIR / "data" / "SOURCES.md"
+# The folders the project ships. Others may sit next to them: a plan of their own, an editor's or a virtual environment.
+SHIPPED = (".claude-plugin", "skills", "tests", "tools")
 
 
 def load(path):
@@ -54,7 +56,7 @@ class PackagingTest(unittest.TestCase):
     def test_readme_maps_every_folder(self):
         section = README.read_text(encoding="utf-8").split("## Map of the files", 1)[1].split("\n## ", 1)[0]
         skill = helpers.SKILL_DIR
-        tops = [p for p in helpers.REPO.iterdir() if p.is_dir() and p.name not in (".git", ".superpowers", "research")]
+        tops = [helpers.REPO / name for name in SHIPPED]
         folders = tops + [p for d in (skill, skill / "scripts", skill / "data", helpers.REPO / "tools")
                           for p in d.iterdir() if p.is_dir() and p.name != "__pycache__"]
         self.assertGreater(len(folders), 8)
