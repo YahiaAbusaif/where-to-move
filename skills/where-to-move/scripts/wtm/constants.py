@@ -50,6 +50,12 @@ TIERS = ("A", "B", "C")
 # Calibrated 2026-12 on World Bank WGI scores (python -m tools.bands): rule of law p80, p60, p40, p20; stability p60, p30.
 WGI_RL_BANDS = (72.7, 61.9, 51.1, 41.3)
 STABILITY_BANDS = (71.6, 57.9)
+# Justice, calibrated 2026-12 (python -m tools.bands): p80, p60, p40, p20 of each score, and the value one third of
+# the way up, at or below which a "must have" fails.
+CPI_BANDS = (60, 45, 34, 26)
+EQUAL_LAW_BANDS = (0.905, 0.807, 0.605, 0.336)
+VOICE_BANDS = (74.3, 62.1, 49.3, 35.1)
+LOWEST_THIRD = {"cpi": 33, "wgi_rule_of_law": 48.1, "equal_law_index": 0.545, "voice_score": 44.0}
 
 # Quality floor, calibrated 2026-12 at p20 of each fact (python -m tools.bands). A country below FLOOR_COUNT
 # or more of these limits is proposed for exclusion.
@@ -114,7 +120,7 @@ CATEGORY_FACTS = {
     "taxes": ("tax_revenue_pct_gdp",),
     "economy": ("currency_change_5y_pct", "inflation_pct"),
     "jobs": ("foreign_job_openness", "unemployment_pct"),
-    "rule_of_law": ("cpi", "wgi_rule_of_law"),
+    "rule_of_law": ("cpi", "wgi_rule_of_law", "equal_law_index", "voice_score"),
     "safety": ("homicide_rate", "conflict_risk", "political_stability_pct"),
     "culture": ("culture_regions",),
     "religion": ("religion_shares", "worship_access", "religious_restrictions"),

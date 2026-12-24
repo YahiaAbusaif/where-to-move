@@ -20,6 +20,8 @@ PREF_KEYS = {
     "nature",
     "max_flight_hours",
     "ownership",
+    "justice",
+    "health_costs",
 }
 
 BASE_ANSWERS = {

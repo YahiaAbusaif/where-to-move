@@ -10,7 +10,7 @@ from tools import common
 from wtm import data, knockouts, visa
 from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS
 from wtm.rank import rank
-from wtm.scoring import make_context
+from wtm.scoring import SERVICE_FACTS, make_context
 from wtm.validate import validate_answers
 from wtm.weights import propose_weights
 
@@ -177,6 +177,41 @@ class RealDataTest(unittest.TestCase):
                     self.assertFalse([f for f in row.flags
                                       if f.startswith("missing:") and f.split(":")[1] in researched_cats],
                                      (name, row.code))
+
+    def test_old_answers_keep_their_must_removals(self):
+        """Without the new preferences the three filters remove what they removed before."""
+
+        def old_reason(key, country, answers):
+            def value(name):
+                return data.fact(country, name)
+
+            if key == "rule_of_law":
+                return value("cpi") is not None and value("cpi") <= 33
+            if key == "safety":
+                return ((value("homicide_rate") is not None and value("homicide_rate") >= 8)
+                        or value("conflict_risk") == "active_war")
+            chosen = answers["preferences"].get("services") or []
+            return any(value(SERVICE_FACTS[s]) is not None and value(SERVICE_FACTS[s]) < 4 for s in chosen)
+
+        keys = ("rule_of_law", "safety", "services")
+        ctx = self.context()
+        for name in PERSONA_NAMES:
+            with self.subTest(name):
+                answers = data.load_json(PERSONA_DIR / f"{name}.json")
+                self.assertNotIn("justice", answers["preferences"])
+                self.assertNotIn("health_costs", answers["preferences"])
+                answers["importance"].update({k: "must" for k in keys})
+                self.assertEqual(validate_answers(answers, self.countries), [])
+                for key in keys:
+                    removed = {code for code, c in self.countries.items()
+                               if knockouts.must_fail(key, code, c, answers, ctx)}
+                    before = {code for code, c in self.countries.items() if old_reason(key, c, answers)}
+                    self.assertEqual(removed, before, key)
+                    self.assertTrue(before or key == "services", key)
+                result = rank(answers, propose_weights(answers)[0], ctx)
+                for row in result.ranked:
+                    self.assertEqual("unknown-must:rule_of_law" in row.flags,
+                                     "cpi" not in self.countries[row.code]["facts"], row.code)
 
 
 if __name__ == "__main__":

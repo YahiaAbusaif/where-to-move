@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 import datetime
 
-from .constants import STABILITY_BANDS, WGI_RL_BANDS
+from .constants import CPI_BANDS, EQUAL_LAW_BANDS, STABILITY_BANDS, VOICE_BANDS, WGI_RL_BANDS
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
@@ -138,21 +138,49 @@ def _score_jobs(code, country, answers, ctx):
     return 3 * o + _band(u, [(lambda x: x < 5, 4), (lambda x: x < 8, 3), (lambda x: x < 12, 2), (lambda x: x < 20, 1)], 0)
 
 
+# Each part of justice and the facts it reads, with the limits each fact is scored against.
+JUSTICE_FACTS = {
+    "corruption": ("cpi",),
+    "same_law": ("wgi_rule_of_law", "equal_law_index"),
+    "speech": ("voice_score",),
+}
+JUSTICE_BANDS = {
+    "cpi": CPI_BANDS,
+    "wgi_rule_of_law": WGI_RL_BANDS,
+    "equal_law_index": EQUAL_LAW_BANDS,
+    "voice_score": VOICE_BANDS,
+}
+LAW_DISAGREE_POINTS = 5
+
+
+def band_points(value, bands):
+    """10, 7.5, 5 or 2.5 for the first of four falling limits the value reaches, else 0."""
+    return next((points for points, floor in zip((10, 7.5, 5, 2.5), bands) if value >= floor), 0.0)
+
+
+def chosen_justice(answers):
+    """The parts of justice the person picked, all three when none."""
+    picked = _prefs(answers).get("justice") or list(JUSTICE_FACTS)
+    return [part for part in JUSTICE_FACTS if part in picked]
+
+
+def _fact_points(country, part):
+    return [
+        band_points(fact(country, key), JUSTICE_BANDS[key])
+        for key in JUSTICE_FACTS[part]
+        if fact(country, key) is not None
+    ]
+
+
+def justice_parts(country, answers):
+    """Points of each chosen part that has data; same_law is the mean of the indexes present."""
+    found = {part: _fact_points(country, part) for part in chosen_justice(answers)}
+    return {part: sum(points) / len(points) for part, points in found.items() if points}
+
+
 def _score_rule_of_law(code, country, answers, ctx):
-    got = _facts(country, "cpi")
-    if got is None:
-        return None
-    p = got[0]
-    cpi_part = _band(
-        p,
-        [(lambda x: x >= 80, 6), (lambda x: x >= 70, 5), (lambda x: x >= 60, 4), (lambda x: x >= 50, 3), (lambda x: x >= 40, 2), (lambda x: x >= 31, 1)],
-        0,
-    )
-    w = fact(country, "wgi_rule_of_law")
-    if w is None:
-        return cpi_part * 10 / 6
-    wgi_part = next((points for points, floor in zip((4, 3, 2, 1), WGI_RL_BANDS) if w >= floor), 0)
-    return cpi_part + wgi_part
+    parts = justice_parts(country, answers)
+    return sum(parts.values()) / len(parts) if parts else None
 
 
 def _score_safety(code, country, answers, ctx):
@@ -174,12 +202,22 @@ SERVICE_FACTS = {
 }
 
 
+def counts_health_costs(answers):
+    """True when the person asked for out of pocket costs and healthcare is among the counted services."""
+    prefs = _prefs(answers)
+    return bool(prefs.get("health_costs")) and "healthcare" in (prefs.get("services") or SERVICE_FACTS)
+
+
 def _score_services(code, country, answers, ctx):
     chosen = _prefs(answers).get("services") or list(SERVICE_FACTS)
     got = _facts(country, *(SERVICE_FACTS[s] for s in chosen))
     if got is None:
         return None
-    return round(sum(got) / len(got), 1)
+    values = dict(zip(chosen, got))
+    paid = fact(country, "out_of_pocket_pct")
+    if counts_health_costs(answers) and paid is not None:
+        values["healthcare"] = 0.7 * values["healthcare"] + 0.3 * _clamp(10 - paid / 7)
+    return round(sum(values[s] for s in chosen) / len(chosen), 1)
 
 
 def _ownership_parts(country, chosen):
@@ -320,6 +358,21 @@ SCORERS = {
 
 
 OWN_PASSPORT_TEN = ("residence", "citizenship")
+
+
+def score_flags(key, country, answers):
+    """Notes on how a computed score was made."""
+    if key != "rule_of_law":
+        return []
+    flags = []
+    parts = justice_parts(country, answers)
+    if parts and len(parts) < len(chosen_justice(answers)):
+        flags.append("partial:rule_of_law")
+    if "same_law" in parts:
+        points = _fact_points(country, "same_law")
+        if max(points) - min(points) >= LAW_DISAGREE_POINTS:
+            flags.append("sources-disagree:rule_of_law")
+    return flags
 
 
 def score_category(key, code, country, answers, ctx):

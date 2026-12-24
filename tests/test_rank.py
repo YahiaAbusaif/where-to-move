@@ -113,6 +113,29 @@ class RankTest(unittest.TestCase):
         self.assertEqual(len(facts_used("services", answers())), 4)
         self.assertEqual(facts_used("safety", a), ("homicide_rate", "conflict_risk", "political_stability_pct"))
 
+    def test_facts_used_justice_and_health_costs(self):
+        self.assertEqual(facts_used("rule_of_law", answers(justice=["speech"])), ("voice_score",))
+        self.assertEqual(facts_used("rule_of_law", answers(justice=["same_law", "corruption"])),
+                         ("cpi", "wgi_rule_of_law", "equal_law_index"))
+        self.assertEqual(len(facts_used("rule_of_law", answers())), 4)
+        a = answers(services=["healthcare"], health_costs=True)
+        self.assertEqual(facts_used("services", a), ("healthcare_index", "out_of_pocket_pct"))
+        a = answers(services=["schools"], health_costs=True)
+        self.assertEqual(facts_used("services", a), ("schools_index",))
+
+    def test_justice_flags_and_unknown_must_on_the_row(self):
+        a, w, ctx = build(current_country="DD", blacklist=[])
+        facts = ctx.countries["AA"]["facts"]
+        for key, value in (("cpi", 60), ("wgi_rule_of_law", 63), ("equal_law_index", 0.1)):
+            facts[key] = {"value": value, "date": "2026-02", "source": "t", "tier": "A"}
+        facts.pop("voice_score", None)
+        a["importance"]["rule_of_law"] = "must"
+        a["preferences"]["justice"] = ["same_law", "speech"]
+        w, _ = propose_weights(a)
+        flags = by_code(rank(a, w, ctx), "AA").flags
+        for flag in ("partial:rule_of_law", "sources-disagree:rule_of_law", "unknown-must:rule_of_law"):
+            self.assertIn(flag, flags)
+
     def test_shared_zone_flag(self):
         a, w, ctx = build(stay="short_visits")
         result = rank(a, w, ctx)

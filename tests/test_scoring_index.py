@@ -1,8 +1,15 @@
 import unittest
 
 from tests.scoring_helpers import answers, context, country
-from wtm.constants import STABILITY_BANDS, WGI_RL_BANDS
-from wtm.scoring import household_multiplier, score_category
+from wtm.constants import (
+    CPI_BANDS,
+    EQUAL_LAW_BANDS,
+    LOWEST_THIRD,
+    STABILITY_BANDS,
+    VOICE_BANDS,
+    WGI_RL_BANDS,
+)
+from wtm.scoring import band_points, household_multiplier, justice_parts, score_category, score_flags
 
 
 def sc(key, c, code="AA", strength=None, **kw):
@@ -56,19 +63,65 @@ class IndexScoringTest(unittest.TestCase):
         c = country(foreign_job_openness=2, unemployment_pct=6.5)
         self.assertEqual(sc("jobs", c), 9)
 
-    def test_rule_of_law_cpi_only_without_wgi(self):
-        c = country(cpi=75, wgi_rule_of_law=None)
-        self.assertAlmostEqual(sc("rule_of_law", c), 8.33, places=2)
+    def test_band_points(self):
+        bands = (60, 45, 34, 26)
+        for value, points in ((60, 10), (59, 7.5), (45, 7.5), (34, 5), (33, 2.5), (26, 2.5), (25, 0)):
+            self.assertEqual(band_points(value, bands), points, value)
 
-    def test_rule_of_law_uses_wgi_bands(self):
-        c = country(cpi=75, wgi_rule_of_law=WGI_RL_BANDS[1])
-        self.assertEqual(sc("rule_of_law", c), 8)
+    def test_justice_uses_the_calibrated_limits(self):
+        self.assertEqual(CPI_BANDS, (60, 45, 34, 26))
+        self.assertEqual(EQUAL_LAW_BANDS, (0.905, 0.807, 0.605, 0.336))
+        self.assertEqual(VOICE_BANDS, (74.3, 62.1, 49.3, 35.1))
+        self.assertEqual(LOWEST_THIRD, {"cpi": 33, "wgi_rule_of_law": 48.1,
+                                        "equal_law_index": 0.545, "voice_score": 44.0})
+        parts = justice_parts(country(cpi=45, wgi_rule_of_law=WGI_RL_BANDS[1], equal_law_index=0.807,
+                                      voice_score=49.3), answers())
+        self.assertEqual(parts, {"corruption": 7.5, "same_law": 7.5, "speech": 5})
 
-    def test_rule_of_law_wgi_top_and_bottom(self):
-        top = country(cpi=75, wgi_rule_of_law=WGI_RL_BANDS[0])
-        low = country(cpi=75, wgi_rule_of_law=WGI_RL_BANDS[3] - 1)
-        self.assertEqual(sc("rule_of_law", top), 9)
-        self.assertEqual(sc("rule_of_law", low), 5)
+    def test_justice_mean_of_chosen_parts(self):
+        c = country(cpi=60, wgi_rule_of_law=63, equal_law_index=0.199, voice_score=26)
+        self.assertEqual(sc("rule_of_law", c, justice=["corruption"]), 10)
+        self.assertEqual(sc("rule_of_law", c, justice=["same_law"]), 3.75)  # 7.5 and 0
+        self.assertAlmostEqual(sc("rule_of_law", c), (10 + 3.75 + 0) / 3)
+        self.assertAlmostEqual(sc("rule_of_law", c, justice=[]), (10 + 3.75 + 0) / 3)
+
+    def test_justice_uses_only_the_numbers_present(self):
+        c = country(cpi=60, wgi_rule_of_law=None, equal_law_index=0.905)
+        self.assertEqual(justice_parts(c, answers()), {"corruption": 10, "same_law": 10})
+        self.assertEqual(sc("rule_of_law", c), 10)
+        self.assertIsNone(sc("rule_of_law", c, justice=["speech"]))
+        self.assertIsNone(sc("rule_of_law", country()))
+
+    def test_partial_flag_when_a_chosen_part_has_no_data(self):
+        c = country(cpi=60, voice_score=80)
+        self.assertEqual(score_flags("rule_of_law", c, answers()), ["partial:rule_of_law"])
+        self.assertEqual(score_flags("rule_of_law", c, answers(justice=["speech"])), [])
+        self.assertEqual(score_flags("rule_of_law", country(), answers()), [])  # missing: covers it
+        self.assertEqual(score_flags("safety", c, answers()), [])
+
+    def test_law_indexes_that_disagree_are_flagged(self):
+        c = country(cpi=60, wgi_rule_of_law=63, equal_law_index=0.605, voice_score=80)  # 7.5 and 5
+        self.assertEqual(score_flags("rule_of_law", c, answers()), [])
+        c = country(cpi=60, wgi_rule_of_law=63, equal_law_index=0.336, voice_score=80)  # 7.5 and 2.5
+        self.assertEqual(score_flags("rule_of_law", c, answers()), ["sources-disagree:rule_of_law"])
+        self.assertEqual(score_flags("rule_of_law", c, answers(justice=["speech"])), [])
+
+    def test_health_costs_change_healthcare_only_when_asked(self):
+        c = country(healthcare_index=8, out_of_pocket_pct=35)
+        self.assertEqual(sc("services", c, services=["healthcare"], health_costs=True), 7.1)
+        self.assertEqual(sc("services", c, services=["healthcare"]), 8)
+        self.assertEqual(sc("services", c, services=["healthcare"], health_costs=False), 8)
+
+    def test_health_costs_without_the_number_or_the_service(self):
+        c = country(healthcare_index=8, schools_index=6, utilities_index=9, transport_index=3)
+        self.assertEqual(sc("services", c, services=["healthcare"], health_costs=True), 8)
+        c = country(healthcare_index=8, schools_index=6, out_of_pocket_pct=35)
+        self.assertEqual(sc("services", c, services=["schools"], health_costs=True), 6)
+
+    def test_health_costs_count_when_no_service_is_chosen(self):
+        c = country(healthcare_index=8, schools_index=6, utilities_index=9, transport_index=3,
+                    out_of_pocket_pct=100)
+        self.assertEqual(sc("services", c, health_costs=True), 5.9)  # (5.6 + 6 + 9 + 3) / 4
 
     def test_safety(self):
         c = country(homicide_rate=1.5, conflict_risk="tension", political_stability_pct=STABILITY_BANDS[1])

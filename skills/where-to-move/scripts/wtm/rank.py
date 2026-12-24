@@ -5,8 +5,23 @@ import json
 
 from .constants import CATEGORY_FACTS, CATEGORY_KEYS
 from .data import fact, fact_date, months_between, old_facts, write_text
-from .knockouts import must_fail, proposed_exclusions, residence_gate, restricted_majority, route_no_pr
-from .scoring import SERVICE_FACTS, entry_for, score_category
+from .knockouts import (
+    must_fail,
+    must_unknown,
+    proposed_exclusions,
+    residence_gate,
+    restricted_majority,
+    route_no_pr,
+)
+from .scoring import (
+    JUSTICE_FACTS,
+    SERVICE_FACTS,
+    chosen_justice,
+    counts_health_costs,
+    entry_for,
+    score_category,
+    score_flags,
+)
 
 START = "<!-- rank.py start -->"
 END = "<!-- rank.py end -->"
@@ -42,7 +57,10 @@ class RankResult:
 def facts_used(key, answers):
     if key == "services":
         chosen = answers.get("preferences", {}).get("services") or list(SERVICE_FACTS)
-        return tuple(SERVICE_FACTS[s] for s in chosen if s in SERVICE_FACTS)
+        used = tuple(SERVICE_FACTS[s] for s in chosen if s in SERVICE_FACTS)
+        return used + ("out_of_pocket_pct",) if counts_health_costs(answers) else used
+    if key == "rule_of_law":
+        return tuple(f for part in chosen_justice(answers) for f in JUSTICE_FACTS[part])
     return CATEGORY_FACTS[key]
 
 
@@ -77,6 +95,7 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
                     flags.append(f"stale:{f}")
             old = {k for _c, k, _y in old_facts({code: country}, ctx.today)}
             flags.extend(f"old-data:{f}" for f in used if f in old)
+            flags.extend(score_flags(key, country, answers))
             if key == "cost" and must_fail("cost", code, country, answers, ctx):
                 flags.append("over-budget")
         if value is None:
@@ -151,7 +170,7 @@ def rank(answers, weights, ctx, verified=None, custom=None):
                 reasons.append(f"{key}: {reason}")
                 failed.append(key)
                 counts[key] = counts.get(key, 0) + 1
-            elif score_category(key, code, country, answers, ctx) is None:
+            elif must_unknown(key, code, country, answers, ctx):
                 flags.append(f"unknown-must:{key}")
             if not reason and key == "religion" and restricted_majority(country, answers):
                 flags.append("religious-restrictions")

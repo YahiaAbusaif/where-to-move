@@ -25,17 +25,37 @@ The person may change any number; keep the total at 100. One category may get mo
 | `taxes` | tax revenue as % of GDP, t (OECD figures include social contributions; the World Bank fallback and OM do not, so those countries look lower taxed) | low: 10 - (t - 10) / 3; balanced: 10 when t is 15 to 30, else 10 - distance to that range / 2; high is fine: 10. Clamped to 0 to 10 | low: t above 25; balanced: t above 35; high is fine: never |
 | `economy` | currency change against the US dollar over 5 years c, inflation i | 2 x the worse of: currency (c from -5 up 5, from -15 4, from -30 3, from -50 1, else 0) and inflation (under 5 5, under 10 4, under 20 3, else 0) | score 0 (currency collapse or inflation of 20% or more) |
 | `jobs` | openness of the local market to foreigners o (0 to 2), unemployment u | 3o + (u under 5 4, under 8 3, under 12 2, under 20 1, else 0) | o = 0 (market closed to foreigners) |
-| `rule_of_law` | corruption index p (CPI), World Bank rule of law score w (0 to 100) | CPI part of 6 (80+ 6, 70+ 5, 60+ 4, 50+ 3, 40+ 2, 31+ 1) + World Bank rule of law score part of 4 (4 at 72.7 or more, 3 at 61.9, 2 at 51.1, 1 at 41.3; bands in `WGI_RL_BANDS`). No score: CPI part x 10 / 6 | p of 33 or lower |
+| `rule_of_law` | corruption index (CPI), World Bank rule of law score, equality before the law index, freedom to speak score; their `justice` choice | mean of the chosen parts, all three when none is chosen (see Justice) | a checked part is in the lowest third (see Justice) |
 | `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (2 at 71.6 or more, 1 at 57.9 or more; bands in `STABILITY_BANDS`) | h of 8 or more, or active war |
 | `culture` | the country's cultural regions (main one first), their chosen cultures | main region chosen 10, another listed region chosen 6, else 0 | score 0 |
 | `religion` | religion shares, places of worship by faith, restrictions | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 | majority wanted and share under 0.5; or practise freely and no place of worship, or high restrictions unless at least half the people share their faith |
 | `language` | the country's languages and shares, their languages, their choice | speak, close, learn any: the language score below. A named language or family: 10 when it is official or spoken by half, 6 when it is in the same branch, else 0 | speak: under 8; close: under 6; learn any: never; named: under 10 |
-| `services` | healthcare, schools, utilities (power, water, internet), public transport, each 0 to 10 | mean of the chosen services (all four when none chosen) | a chosen service under 4 |
+| `services` | healthcare, schools, utilities (power, water, internet), public transport, each 0 to 10; out of pocket share of health spending when asked | mean of the chosen services (all four when none chosen); see Health costs | a chosen service under 4 (healthcare reads coverage only) |
 | `climate` | climate types, coast, mountains, forests | 7 if a chosen climate is present, plus 3 x share of chosen nature present; no nature chosen: climate part x 10 / 7 | no chosen climate present |
 | `distance` | great-circle distance between capitals | hours = km / 800 + 0.5; up to 2 10, up to 4 8, up to 6 6, up to 9 3, more 1 | hours above their limit |
 | `ownership` | foreigners may buy property; business without a local partner | property free 10, restricted 5, no 0; business yes 10, no 0; mean of the chosen rights | a chosen right scores 0 |
 
 Political stability is the World Bank WGI score on its 0 to 100 scale (the WGI percentile ranks were retired in 2025).
+
+## Justice
+
+The `rule_of_law` score is made of three parts: corruption, the same law for everyone, and freedom to speak. Each number gets 10, 7.5, 5, 2.5 or 0 points by the limits below (the world's 80th, 60th, 40th and 20th percentile). A number equal to a limit belongs to it.
+
+| Part (`justice`) | Fact | 10, 7.5, 5, 2.5 from | "Must have" fails at or below |
+| :--- | :--- | :--- | :--- |
+| `corruption` | `cpi` | 60, 45, 34, 26 | 33 |
+| `same_law` | `wgi_rule_of_law` | 72.7, 61.9, 51.1, 41.3 | 48.1 |
+| `same_law` | `equal_law_index` | 0.905, 0.807, 0.605, 0.336 | 0.545 |
+| `speech` | `voice_score` | 74.3, 62.1, 49.3, 35.1 | 44 |
+
+- The score is the mean of the chosen parts that have data, all three when none is chosen. `same_law` is the mean of the points of the indexes present.
+- A "must have" checks each chosen part, and corruption only when none is chosen. `same_law` fails only when every index present is at or below its limit. A checked part with no data does not remove the country; it gets `unknown-must:rule_of_law`.
+- `partial:rule_of_law`: a chosen part has no data, so the score is the mean of the others.
+- `sources-disagree:rule_of_law`: the two law indexes are 5 points or more apart. The score takes their mean.
+
+## Health costs
+
+Healthcare coverage does not mean free care. When `health_costs` is true and healthcare is among the counted services, the healthcare part is `0.7 x coverage + 0.3 x (10 - p / 7)`, the second term kept between 0 and 10, where p is the percent of health spending people pay out of pocket (`out_of_pocket_pct`). Without that number it stays coverage only.
 
 ## Language score
 

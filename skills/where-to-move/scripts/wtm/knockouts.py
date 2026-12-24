@@ -1,10 +1,18 @@
 """Hard filters: "must have" knockouts, the residence route gate, automatic exclusions."""
 
-from .constants import FLOOR_COUNT, FLOOR_LIMITS
+from .constants import FLOOR_COUNT, FLOOR_LIMITS, LOWEST_THIRD
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score
-from .scoring import SERVICE_FACTS, _capital, entry_for, household_multiplier, score_category
+from .scoring import (
+    JUSTICE_FACTS,
+    SERVICE_FACTS,
+    _capital,
+    chosen_justice,
+    entry_for,
+    household_multiplier,
+    score_category,
+)
 from .visa import ENTRY_RANK, may_live_in
 
 ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
@@ -87,10 +95,27 @@ def _jobs(code, country, answers, ctx):
     return None
 
 
+JUSTICE_LABELS = {
+    "cpi": "corruption index",
+    "wgi_rule_of_law": "rule of law score",
+    "equal_law_index": "equality before the law index",
+    "voice_score": "freedom to speak score",
+}
+
+
+def _justice_musts(answers):
+    """The parts a justice "must have" checks: the chosen ones, corruption alone when none is chosen."""
+    return chosen_justice(answers) if _prefs(answers).get("justice") else ["corruption"]
+
+
 def _rule_of_law(code, country, answers, ctx):
-    if _need(country, "cpi") and fact(country, "cpi") <= 33:
-        return f"corruption index {fact(country, 'cpi')} is 33 or lower"
-    return None
+    reasons = []
+    for part in _justice_musts(answers):
+        values = {key: fact(country, key) for key in JUSTICE_FACTS[part] if fact(country, key) is not None}
+        if values and all(value <= LOWEST_THIRD[key] for key, value in values.items()):
+            reasons += [f"{JUSTICE_LABELS[key]} {value:g} is {LOWEST_THIRD[key]:g} or lower"
+                        for key, value in values.items()]
+    return ", ".join(reasons) or None
 
 
 def _safety(code, country, answers, ctx):
@@ -157,8 +182,9 @@ def _language(code, country, answers, ctx):
 
 def _services(code, country, answers, ctx):
     chosen = _prefs(answers).get("services") or []
-    weak = [s for s in chosen if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < 4]
-    return f"weak {', '.join(weak)}" if weak else None
+    low = [f"{s} {fact(country, SERVICE_FACTS[s]):g} is below 4" for s in chosen
+           if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < 4]
+    return ", ".join(low) or None
 
 
 def _climate(code, country, answers, ctx):
@@ -218,6 +244,13 @@ def must_fail(key, code, country, answers, ctx):
     if key in FREE_MOVEMENT_PASSES and may_live_in(ctx.free_movement, passports, code):
         return None
     return MUST_CHECKS[key](code, country, answers, ctx)
+
+
+def must_unknown(key, code, country, answers, ctx):
+    """True when a "must have" that did not fail could not be fully checked."""
+    if key == "rule_of_law":
+        return any(all(fact(country, f) is None for f in JUSTICE_FACTS[p]) for p in _justice_musts(answers))
+    return score_category(key, code, country, answers, ctx) is None
 
 
 def _meets(value, band_max, minimum):

@@ -28,6 +28,7 @@ PREF_LISTS = {
     "climate": ("cold", "mild", "warm_hot"),
     "nature": ("coast", "mountains", "forests"),
     "ownership": ("property", "business"),
+    "justice": ("corruption", "same_law", "speech"),
 }
 WHY_MOVE = ("climate", "cost", "services", "rule_of_law")
 LANGUAGE_MODES = ("speak", "close", "learn_any", "target")
@@ -107,8 +108,9 @@ def _preferences(answers):
         v = prefs.get(name)
         if v is not None and (not _is_number(v) or v <= 0):
             problems.append(f"preferences.{name}: must be a positive number or null")
-    if "keep_nationality" in prefs and not isinstance(prefs["keep_nationality"], bool):
-        problems.append("preferences.keep_nationality: must be true or false")
+    for name in ("keep_nationality", "health_costs"):
+        if name in prefs and not isinstance(prefs[name], bool):
+            problems.append(f"preferences.{name}: must be true or false")
     lang = prefs.get("language")
     if lang is not None:
         if not isinstance(lang, dict) or lang.get("mode") not in LANGUAGE_MODES:

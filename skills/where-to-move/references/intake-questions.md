@@ -83,7 +83,7 @@ If every category comes back "Doesn't matter", say there is nothing to rank by a
 
 ## Screens 9 and 10: preferences
 
-Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (a stay of over 5 years only adds weight), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`), `rule_of_law`, `safety`.
+Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (a stay of over 5 years only adds weight), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`), `safety`.
 
 - `entry`: Most visa hassle you accept? → `entry_max`
   Options: Visa-free only · Up to visa on arrival or e-visa · Up to an easy visa
@@ -96,6 +96,9 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
 - `taxes`: Which fits you? → `taxes`
   Options: Low tax even with fewer public services · Balanced · High tax is fine with strong services
   Values: `low`, `balanced`, `high_ok`.
+- `rule_of_law`: What matters most here? (multiple) → `justice`
+  Options: Low corruption · The same law for everyone, rich or poor · Freedom to speak
+  Values: `corruption`, `same_law`, `speech`. All three count in the score when none is chosen; a "must have" then checks corruption only.
 - `culture`: Which cultures suit you? (multiple) → `cultures`
   Options: Western · Middle Eastern or Arab · East Asian · Latin American
   Values: `western`, `middle_eastern_arab`, `east_asian`, `latin_american`. Map "other" to the closest of `eastern_european`, `southeast_asian`, `south_asian`, `african`, `caucasus_central_asian`, `oceanian`.
@@ -108,6 +111,9 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
 - `services`: Which matter most? (multiple) → `services`
   Options: Healthcare · Schools · Power, water and internet · Public transport
   Values: `healthcare`, `schools`, `utilities`, `transport`.
+- `services`, when healthcare is chosen: Do the health costs you pay yourself matter? → `health_costs`
+  Options: Yes · No
+  Values: true, false. Say that healthcare coverage does not mean free care: a country can cover many services and still leave people to pay much of the bill themselves.
 - `climate`: Which climate? (multiple) → `climate`
   Options: Cold winters · Mild, four seasons · Warm or hot
   Values: `cold`, `mild`, `warm_hot`.
@@ -160,9 +166,10 @@ Ask: "Any countries you want removed without scoring?" (free text, optional) →
     "entry_max": "easy_visa",
     "citizenship_within": null, "keep_nationality": true,
     "taxes": "balanced",
+    "justice": ["corruption", "speech"],
     "cultures": ["western", "latin_american"],
     "language": {"mode": "close"},
-    "services": ["healthcare", "utilities"],
+    "services": ["healthcare", "utilities"], "health_costs": true,
     "climate": ["mild", "warm_hot"], "nature": ["coast"]
   },
   "custom_categories": [],

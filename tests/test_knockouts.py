@@ -3,6 +3,7 @@ import unittest
 from tests.scoring_helpers import answers, context, country, free_movement
 from wtm.knockouts import (
     must_fail,
+    must_unknown,
     proposed_exclusions,
     quality_floor,
     residence_gate,
@@ -49,6 +50,11 @@ class MustFailTest(unittest.TestCase):
         self.assertIsNotNone(self.mf("distance", code="BB", current_country="AA", max_flight_hours=4))
         self.assertIsNone(self.mf("distance", code="BB", current_country="AA", max_flight_hours=6))
 
+    def test_services_reason_gives_the_number_and_the_limit(self):
+        c = country(healthcare_index=3.5, schools_index=2, utilities_index=9)
+        self.assertEqual(self.mf("services", c, services=["healthcare", "schools", "utilities"]),
+                         "healthcare 3.5 is below 4, schools 2 is below 4")
+
     def test_missing_fact_never_fails(self):
         self.assertIsNone(self.mf("safety", country()))
 
@@ -81,6 +87,58 @@ class MustFailTest(unittest.TestCase):
         kw = dict(code="BB", nationalities=["ZZ", "BB"], keep_nationality=True, citizenship_within=5, entry_max="visa_free")
         for key in ("entry", "residence", "citizenship"):
             self.assertIsNone(self.mf(key, c, **kw), key)
+
+
+class JusticeMustTest(unittest.TestCase):
+    def setUp(self):
+        self.ctx = context()
+
+    def must(self, c, **kw):
+        return must_fail("rule_of_law", "AA", c, answers(**kw), self.ctx)
+
+    def unknown(self, c, **kw):
+        return must_unknown("rule_of_law", "AA", c, answers(**kw), self.ctx)
+
+    def test_without_a_choice_checks_corruption_only(self):
+        self.assertIsNone(self.must(country(cpi=34, voice_score=10, wgi_rule_of_law=1, equal_law_index=0)))
+        self.assertEqual(self.must(country(cpi=33)), "corruption index 33 is 33 or lower")
+
+    def test_on_speech(self):
+        kw = {"justice": ["speech"]}
+        self.assertEqual(self.must(country(voice_score=44.0, cpi=90), **kw),
+                         "freedom to speak score 44 is 44 or lower")
+        self.assertIsNone(self.must(country(voice_score=44.1, cpi=10), **kw))
+        self.assertIsNone(self.must(country(cpi=10), **kw))
+
+    def test_on_same_law_needs_every_index_at_the_lowest_third(self):
+        kw = {"justice": ["same_law"]}
+        self.assertEqual(
+            self.must(country(wgi_rule_of_law=48.1, equal_law_index=0.545), **kw),
+            "rule of law score 48.1 is 48.1 or lower, equality before the law index 0.545 is 0.545 or lower",
+        )
+        self.assertIsNone(self.must(country(wgi_rule_of_law=48.2, equal_law_index=0.1), **kw))
+        self.assertIsNone(self.must(country(wgi_rule_of_law=10, equal_law_index=0.546), **kw))
+        self.assertIn("rule of law score 10", self.must(country(wgi_rule_of_law=10), **kw))
+        self.assertIn("index 0.1", self.must(country(wgi_rule_of_law=None, equal_law_index=0.1), **kw))
+        self.assertIsNone(self.must(country(wgi_rule_of_law=None), **kw))
+
+    def test_every_chosen_part_is_checked(self):
+        c = country(cpi=20, wgi_rule_of_law=63, voice_score=20)
+        reason = self.must(c, justice=["corruption", "same_law", "speech"])
+        self.assertIn("corruption index 20", reason)
+        self.assertIn("freedom to speak score 20", reason)
+        self.assertIsNone(self.must(country(cpi=20, voice_score=80), justice=["speech"]))
+
+    def test_a_checked_part_without_data_is_unknown(self):
+        full = dict(cpi=60, wgi_rule_of_law=63, voice_score=80)
+        self.assertFalse(self.unknown(country(**full), justice=["corruption", "same_law", "speech"]))
+        self.assertTrue(self.unknown(country(wgi_rule_of_law=63, voice_score=80)))
+        self.assertTrue(self.unknown(country(cpi=60), justice=["speech"]))
+        self.assertTrue(self.unknown(country(cpi=60, wgi_rule_of_law=None), justice=["corruption", "same_law"]))
+        self.assertFalse(self.unknown(country(cpi=60)))
+
+    def test_other_categories_are_unknown_when_they_have_no_score(self):
+        self.assertTrue(must_unknown("economy", "AA", country(), answers(), self.ctx))
 
 
 class ResidenceGateTest(unittest.TestCase):

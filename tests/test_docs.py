@@ -62,6 +62,14 @@ class DocsTest(unittest.TestCase):
         for line in options_lines:
             self.assertLessEqual(len(line.split("·")), 4, line)
 
+    def test_intake_asks_about_justice_and_health_costs(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("Options: Low corruption · The same law for everyone, rich or poor · Freedom to speak\n", text)
+        self.assertIn("Do the health costs you pay yourself matter?", text)
+        self.assertIn("does not mean free care", text)
+        for key in ("`justice`", "`health_costs`", "`corruption`", "`same_law`", "`speech`"):
+            self.assertIn(key, text)
+
     def test_skill_says_not_legal_advice(self):
         self.assertIn("not legal", SKILL.read_text(encoding="utf-8").lower())
 
@@ -92,7 +100,8 @@ class DocsTest(unittest.TestCase):
         for path in (SKILL, REFS / "categories-and-scoring.md"):
             text = path.read_text(encoding="utf-8")
             for flag in ("free-movement", "family-route", "near-threshold:<route>", "unknown-minimum:<route>",
-                         "unknown-route", "route-no-pr", "over-budget", "religious-restrictions"):
+                         "unknown-route", "route-no-pr", "over-budget", "religious-restrictions",
+                         "partial:rule_of_law", "sources-disagree:rule_of_law"):
                 self.assertIn(f"`{flag}`", text, f"{flag} in {path.name}")
             self.assertIn("free-movement.json", text, path.name)
 

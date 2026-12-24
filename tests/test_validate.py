@@ -21,6 +21,14 @@ class ValidateAnswersTest(unittest.TestCase):
                  kept_countries=["BB"])
         self.assertEqual(validate_answers(a), [])
 
+    def test_justice_and_health_costs(self):
+        a = full(justice=["corruption", "same_law", "speech"], health_costs=True)
+        self.assertEqual(validate_answers(a), [])
+        problems = validate_answers(full(justice=["courts"], health_costs="yes"))
+        self.assertTrue(any("preferences.justice" in p for p in problems))
+        self.assertTrue(any("preferences.health_costs" in p for p in problems))
+        self.assertTrue(validate_answers(full(justice="speech")))
+
     def test_lowercase_country_codes_are_problems(self):
         problems = validate_answers(full(nationalities=["br"], current_country="br"))
         self.assertTrue(any("nationalities" in p for p in problems))
