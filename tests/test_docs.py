@@ -80,6 +80,20 @@ class DocsTest(unittest.TestCase):
                     "`less_ok`", "`fixed`"):
             self.assertIn(key, text)
 
+    def test_skill_explains_comparison_and_the_wording_rule(self):
+        text = SKILL.read_text(encoding="utf-8")
+        rules = text.split("## Ground rules", 1)[1].split("## Questions", 1)[0]
+        self.assertIn("cheap, expensive, safe, dangerous, strong or weak", rules)
+        self.assertIn("| `comparison.md` |", text)
+        self.assertIn("wtm.py compare relocation-plan", text)
+        stage = next(line for line in text.splitlines() if line.startswith("- **Stage 5:**"))
+        self.assertIn("`compare`", stage)
+        self.assertIn("`rent_now_usd`", stage)
+
+    def test_templates_use_the_comparison(self):
+        for name in ("recommendation-template.md", "deep-dive-template.md"):
+            self.assertIn("comparison.md", (REFS / name).read_text(encoding="utf-8"), name)
+
     def test_skill_says_not_legal_advice(self):
         self.assertIn("not legal", SKILL.read_text(encoding="utf-8").lower())
 

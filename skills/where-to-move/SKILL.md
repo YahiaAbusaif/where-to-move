@@ -16,6 +16,7 @@ This is research help, not legal or immigration advice. Say so once at the start
 - Religion is asked only to check freedom to practise. It stays in their local files.
 - Every fact you add to a workspace file carries its source tier [A], [B] or [C] and its date.
 - The cached data is a rough filter. Anything that decides pass or fail is confirmed live (see Source rules).
+- Wording rule: call no country cheap, expensive, safe, dangerous, strong or weak, in chat or in a file. Give the number and the same number for their home country.
 
 ## Questions
 
@@ -37,6 +38,7 @@ All state lives in `relocation-plan/` in the person's current folder. Create it 
 | `verified-scores.json` | you, after deep dives | scores that override cached ones, optional |
 | `ranking.md`, `ranking.json` | script | the ranking |
 | `removed.md` | script (its block) and you (below it) | every removed country, reason, information date |
+| `comparison.md` | script | each country's numbers next to the home country's |
 | `route-screen.md` | you | route check for the top N |
 | `deep-dives/NN-<country>.md` | you | one file per country |
 | `recommendation.md` | you | the pick and backups |
@@ -53,10 +55,11 @@ The engine is `scripts/wtm.py` in this skill's folder. Run it with `python3`, or
 python3 <skill folder>/scripts/wtm.py weights relocation-plan      # propose the 100-point split
 python3 <skill folder>/scripts/wtm.py exclusions relocation-plan   # proposed automatic exclusions
 python3 <skill folder>/scripts/wtm.py rank relocation-plan         # write ranking.md, ranking.json, removed.md
+python3 <skill folder>/scripts/wtm.py compare relocation-plan      # write comparison.md, --codes PT,MY picks countries
 python3 <skill folder>/scripts/wtm.py check-data                   # maintainers: validate the cached data
 ```
 
-`weights` exits 1 with a plain message when every category is "Doesn't matter". `rank` exits 1 if `weights.json` is missing. Both exit 1 and list the problems when `answers.json` or `weights.json` does not match the documented shape: fix the file and run again. Otherwise both exit 0, even when no country survives.
+`weights` exits 1 with a plain message when every category is "Doesn't matter". `rank` exits 1 if `weights.json` is missing. Both exit 1 and list the problems when `answers.json` or `weights.json` does not match the documented shape: fix the file and run again. Otherwise both exit 0, even when no country survives. `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and exits 1 when there is neither or a code is not in the data.
 
 ## Stages
 
@@ -67,7 +70,7 @@ python3 <skill folder>/scripts/wtm.py check-data                   # maintainers
 | 2 | Reality check | `references/reality-checks.md` | Name wishes that contradict each other, with the trade-off; let the person adjust | updated `answers.json` |
 | 3 | Weights | `references/categories-and-scoring.md` | Run `weights`, show each line, let the person change any number; keep the total at 100 | `weights.json` |
 | 4 | Exclusions | `references/intake-questions.md` (blacklist) | Run `exclusions`, ask which of the proposed ones to keep in the ranking (`auto_exclusions_kept`); estimate extra categories into `custom-scores.json` | updated `answers.json` |
-| 5 | Ranking | `references/categories-and-scoring.md` | Run `rank`, show the top 10 with totals and flags; if nothing passed, run the after-ranking reality check | `ranking.md` |
+| 5 | Ranking | `references/categories-and-scoring.md` | Run `rank` and `compare`, show the top 10 with totals and flags; if nothing passed, run the after-ranking reality check | `ranking.md`, `comparison.md` |
 | 6 | Route screen | `references/route-screen.md` | Live check of residence routes for the top N (default 20) | `route-screen.md` |
 | 7 | Deep dives | `references/deep-dive-template.md` | Ask the scope, research each country, write verified scores, re-run `rank` | `deep-dives/` |
 | 8 | Recommendation | `references/recommendation-template.md` | One country, one or two backups, confidence, first steps | `recommendation.md` |
@@ -79,7 +82,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 - **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band. When the person gives an exact income or savings figure at any stage, set the value and its `*_band_max` to null, then re-run `rank`.
 - **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice.
 - **Stage 4:** extra categories have no cached data. Estimate 0 to 10 for every country that has facts in `data/countries.json`, in one pass, and mark them as estimates [C].
-- **Stage 5:** flags in `ranking.md` mean: `missing:<category>` (no data, scored 5), `unknown-must:<category>` (a "must have" could not be checked), `stale:<fact>` (older than 18 months), `old-data:<fact>` (the statistic describes a year more than 5 years back), `shared-90-180:<zone>` (short visits in a Schengen or CA-4 country share one 90 days in 180 allowance), `near-threshold:<route>` (passes only at the top of their income or savings band), `unknown-minimum:<route>` (a route fits, but the money it asks for is not known), `unknown-route` (no cached routes), `route-no-pr` (no route that fits them is known to lead to permanent residence), `free-movement` (they may live there under an agreement between countries; the conditions are in `data/free-movement.json`, and the jobs and ownership scores still describe other foreigners), `family-route` (their spouse holds that passport or may live there under such an agreement), `over-budget` (the cost for their household is above their budget), `religious-restrictions` (most people share their faith, but the state limits its ordinary worship, or restricts religion strongly and that was never read), `kept-by-you` (brought back by the person), `partial:rule_of_law` (a chosen part of justice has no data, so the score uses the others), `sources-disagree:rule_of_law` (the two indexes on the same law for everyone are 5 points or more apart), `not-above-home` (rule of law, safety and services all score no higher than in their home country), `no-gain:<reason>` (no better than home on a reason they gave for moving). Mention them; the route screen and deep dives settle them. If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` in `answers.json` and re-run `rank`: it skips the route gate and the "must have" filters, gets the flag `kept-by-you`, and the route screen checks it like any other.
+- **Stage 5:** after `rank`, run `compare` and show the numbers next to home. If `rent_now_usd` is not in `answers.json`, offer the rent question from the intake, save the answer and run `compare` again. Flags in `ranking.md` mean: `missing:<category>` (no data, scored 5), `unknown-must:<category>` (a "must have" could not be checked), `stale:<fact>` (older than 18 months), `old-data:<fact>` (the statistic describes a year more than 5 years back), `shared-90-180:<zone>` (short visits in a Schengen or CA-4 country share one 90 days in 180 allowance), `near-threshold:<route>` (passes only at the top of their income or savings band), `unknown-minimum:<route>` (a route fits, but the money it asks for is not known), `unknown-route` (no cached routes), `route-no-pr` (no route that fits them is known to lead to permanent residence), `free-movement` (they may live there under an agreement between countries; the conditions are in `data/free-movement.json`, and the jobs and ownership scores still describe other foreigners), `family-route` (their spouse holds that passport or may live there under such an agreement), `over-budget` (the cost for their household is above their budget), `religious-restrictions` (most people share their faith, but the state limits its ordinary worship, or restricts religion strongly and that was never read), `kept-by-you` (brought back by the person), `partial:rule_of_law` (a chosen part of justice has no data, so the score uses the others), `sources-disagree:rule_of_law` (the two indexes on the same law for everyone are 5 points or more apart), `not-above-home` (rule of law, safety and services all score no higher than in their home country), `no-gain:<reason>` (no better than home on a reason they gave for moving). Mention them; the route screen and deep dives settle them. If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` in `answers.json` and re-run `rank`: it skips the route gate and the "must have" filters, gets the flag `kept-by-you`, and the route screen checks it like any other.
 - **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`) and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
 
 ## Source rules

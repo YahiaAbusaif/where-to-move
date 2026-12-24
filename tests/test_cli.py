@@ -118,6 +118,49 @@ class CliTest(unittest.TestCase):
         self.assertEqual(p.returncode, 1)
         self.assertIn("rule of law", p.stdout)
 
+    def compare(self, *args, **overrides):
+        self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, **overrides))
+        return self.run_cli("compare", str(self.ws), *args)
+
+    def written(self):
+        return (self.ws / "comparison.md").read_text(encoding="utf-8")
+
+    def test_compare_without_ranking_or_codes_explains(self):
+        p = self.compare()
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("Run rank first or pass --codes", p.stdout)
+        self.assertFalse((self.ws / "comparison.md").exists())
+
+    def test_compare_codes_writes_comparison(self):
+        p = self.compare("--codes", "bb, AA", rent_now_usd=250)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("comparison.md", p.stdout)
+        text = self.written()
+        self.assertLess(text.index("## Betaland compared with Alphaland"),
+                        text.index("## Alphaland compared with Alphaland"))
+
+    def test_compare_defaults_to_the_first_10_of_the_ranking(self):
+        codes = ["BB"] * 10 + ["CC"]
+        ranking = {"ranked": [{"code": c} for c in codes]}
+        (self.ws / "ranking.json").write_text(json.dumps(ranking), encoding="utf-8")
+        p = self.compare()
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(self.written().count("## Betaland"), 10)
+        self.assertNotIn("Gammaland", self.written())
+
+    def test_compare_unknown_code_exits_1(self):
+        p = self.compare("--codes", "BB,UK")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("'UK' is not a country in the data, use GB", p.stdout)
+        self.assertNotIn("Traceback", p.stderr)
+
+    def test_compare_broken_ranking_exits_1_plainly(self):
+        (self.ws / "ranking.json").write_text("{", encoding="utf-8")
+        p = self.compare()
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("ranking.json is not valid", p.stdout)
+        self.assertNotIn("Traceback", p.stderr)
+
     def test_cli_missing_answers_exits_1_plainly(self):
         p = self.run_cli("weights", str(self.ws))
         self.assertEqual(p.returncode, 1)

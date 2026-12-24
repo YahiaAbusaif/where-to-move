@@ -31,7 +31,7 @@ Years to each, language or integration tests, dual nationality.
 How their income would be taxed as a resident (foreign income, special regimes, social contributions).
 
 ## Cost in a suitable mid-sized city
-Named city, rent and monthly costs for their household, against their budget.
+Named city, rent and monthly costs for their household, against their budget and against what they pay now. `comparison.md` has the national numbers next to home: say where the city differs from them.
 
 ## Religion and society
 Places of worship for their faith, restrictions, attitudes toward foreigners. Ask which branch of the faith they follow, if any, and check how the state and the majority treat that branch: the cached data reads a faith as a whole.

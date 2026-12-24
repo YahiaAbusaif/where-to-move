@@ -1,4 +1,4 @@
-"""where-to-move command line: check-data, weights, exclusions, rank."""
+"""where-to-move command line: check-data, weights, exclusions, rank, compare."""
 
 import argparse
 import datetime
@@ -9,10 +9,11 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from wtm import data, visa  # noqa: E402
+from wtm.compare import comparison_md  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
 from wtm.rank import rank, write_outputs  # noqa: E402
 from wtm.scoring import make_context  # noqa: E402
-from wtm.validate import validate_answers, validate_weights  # noqa: E402
+from wtm.validate import CODE_HINTS, validate_answers, validate_weights  # noqa: E402
 from wtm.weights import propose_weights  # noqa: E402
 
 DEFAULT_DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
@@ -133,6 +134,42 @@ def cmd_rank(args):
     return 0
 
 
+def _compared_codes(args):
+    """The codes to compare: --codes, else the first 10 of the ranking. None when there are none."""
+    if args.codes is not None:
+        codes = [c.strip().upper() for c in args.codes.split(",") if c.strip()]
+    else:
+        try:
+            ranking = _optional_json(args.workspace / "ranking.json")
+        except ValueError as e:
+            print(f"ranking.json is not valid JSON: {e}")
+            return None
+        codes = [row["code"] for row in (ranking or {}).get("ranked", [])[:10]]
+    if not codes:
+        print("No country to compare. Run rank first or pass --codes, for example --codes PT,MY")
+        return None
+    return codes
+
+
+def cmd_compare(args):
+    answers = _answers(args)
+    if answers is None:
+        return 1
+    codes = _compared_codes(args)
+    if codes is None:
+        return 1
+    ctx = _load(args.data_dir, args.today)
+    unknown = [c for c in codes if c not in ctx.countries]
+    for code in unknown:
+        hint = f", use {CODE_HINTS[code]}" if code in CODE_HINTS else ""
+        print(f"{code!r} is not a country in the data{hint}")
+    if unknown:
+        return 1
+    data.write_text(args.workspace / "comparison.md", comparison_md(codes, answers, ctx))
+    print(f"Wrote comparison.md for {', '.join(codes)}")
+    return 0
+
+
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -143,12 +180,16 @@ def main(argv=None):
     sub.add_parser("check-data")
     for name in ("weights", "exclusions", "rank"):
         sub.add_parser(name).add_argument("workspace", type=pathlib.Path)
+    compare = sub.add_parser("compare")
+    compare.add_argument("workspace", type=pathlib.Path)
+    compare.add_argument("--codes", help="country codes such as PT,MY, default the first 10 of the ranking")
     args = parser.parse_args(argv)
     handlers = {
         "check-data": cmd_check_data,
         "weights": cmd_weights,
         "exclusions": cmd_exclusions,
         "rank": cmd_rank,
+        "compare": cmd_compare,
     }
     return handlers[args.command](args)
 

@@ -1,0 +1,147 @@
+"""Each country's numbers next to the numbers of the home country."""
+
+from .data import fact
+from .home import reference, reference_code
+from .scoring import household_multiplier
+
+NO_DATA = "no data"
+# The ratios between two countries that say how much rents differ.
+HOUSING_RATIOS = ("cost_single_usd", "housing_level")
+ONE_RATIO_SPREAD = 0.3
+NOTES = (
+    "Housing figures are national averages with long-standing tenants, so a newcomer usually pays more.",
+    "Temperatures hide differences inside large countries.",
+)
+# (label, fact, what the fact is multiplied by before it is shown), after the two money rows.
+ROWS = (
+    ("Homicides per 100,000", "homicide_rate", 1),
+    ("Conflict", "conflict_risk", None),
+    ("Political stability, 0 to 100", "political_stability_pct", 1),
+    ("Corruption index, 0 to 100, higher is less corrupt", "cpi", 1),
+    ("Rule of law, 0 to 100", "wgi_rule_of_law", 1),
+    ("Equality before the law, 0 to 100", "equal_law_index", 100),
+    ("Freedom to speak, 0 to 100", "voice_score", 1),
+    ("Healthcare coverage, 0 to 100", "healthcare_index", 10),
+    ("Health costs patients pay (%)", "out_of_pocket_pct", 1),
+    ("Power, water and internet, 0 to 100", "utilities_index", 10),
+    ("Unemployment (%)", "unemployment_pct", 1),
+    ("Inflation (%)", "inflation_pct", 1),
+    ("Coldest month (°C)", "coldest_month_c", 1),
+    ("Hottest month (°C)", "hottest_month_c", 1),
+)
+
+
+def _round10(value):
+    return int(value / 10 + 0.5) * 10
+
+
+def housing_range(rent, country, home):
+    """(low, high) monthly rent in `country` for housing like the one that costs `rent` in `home`."""
+    pairs = ((fact(country, key), fact(home, key)) for key in HOUSING_RATIOS)
+    ratios = sorted(there / here for there, here in pairs if there is not None and here)
+    if not rent or not ratios:
+        return None
+    if len(ratios) == 1:
+        middle = rent * ratios[0]
+        low, high = middle * (1 - ONE_RATIO_SPREAD), middle * (1 + ONE_RATIO_SPREAD)
+    else:
+        low, high = rent * ratios[0], rent * ratios[-1]
+    return _round10(low), _round10(high)
+
+
+def _money(value):
+    return NO_DATA if value is None else f"{value:,.0f}"
+
+
+def _times(there, home):
+    if there is None or not home:
+        return NO_DATA
+    return "same" if there == home else f"{there / home:.1f} times"
+
+
+def _living_cost(country, home, answers):
+    multiplier = household_multiplier(answers.get("family"))
+    values = [fact(c, "cost_single_usd") for c in (country, home)]
+    there, here = [None if v is None else v * multiplier for v in values]
+    return _money(there), _money(here), _times(there, here)
+
+
+def _housing(code, country, answers, ctx):
+    """The rent question is about the country they live in, so the range starts from that one even when
+    another country is home, and the home column then says where the rent is paid."""
+    rent = answers.get("rent_now_usd") or None
+    current = answers.get("current_country")
+    lives_in = ctx.countries.get(current, {})
+    paid = _money(rent)
+    if rent and reference_code(answers) != current:
+        paid = f"{paid} in {lives_in.get('name', current)}"
+    if code == current:
+        return _money(rent), paid, "same" if rent else NO_DATA
+    found = housing_range(rent, country, lives_in)
+    if found is None:
+        return NO_DATA, paid, NO_DATA
+    low, high = found
+    there = _money(low) if low == high else f"{_money(low)} to {_money(high)}"
+    lowest, highest = f"{low / rent:.1f}", f"{high / rent:.1f}"
+    against = lowest if lowest == highest else f"{lowest} to {highest}"
+    return there, paid, f"{against} times"
+
+
+def _shown(value, factor):
+    """The number as printed, and the number itself so the difference matches what is read."""
+    if value is None:
+        return NO_DATA, None
+    if factor is None:
+        return value.replace("_", " "), value
+    number = round(value * factor, 2)
+    return f"{number:g}", number
+
+
+def _number_row(key, factor, country, home):
+    there, there_value = _shown(fact(country, key), factor)
+    here, here_value = _shown(fact(home, key), factor)
+    if there_value is None or here_value is None:
+        return there, here, NO_DATA
+    if there_value == here_value:
+        return there, here, "same"
+    if factor is None:
+        return there, here, "different"
+    return there, here, f"{round(there_value - here_value, 2):+g}"
+
+
+def _rows(code, answers, ctx):
+    country = ctx.countries[code]
+    home = reference(answers, ctx) or {}
+    yield ("Living cost for the household a month (USD)", *_living_cost(country, home, answers))
+    yield ("Housing like yours a month (USD)", *_housing(code, country, answers, ctx))
+    for label, key, factor in ROWS:
+        yield (label, *_number_row(key, factor, country, home))
+
+
+def _notes(answers, ctx):
+    notes = list(NOTES)
+    current = answers.get("current_country")
+    if reference_code(answers) != current:
+        name = ctx.countries.get(current, {}).get("name", current)
+        notes.append(f"Housing is compared with the rent you pay now in {name}.")
+    return notes
+
+
+def comparison_md(codes, answers, ctx):
+    """One table per country: its number, the home number and the difference."""
+    home = reference(answers, ctx) or {}
+    home_name = home.get("name", reference_code(answers))
+    lines = ["# Comparison", "", f"Home is {home_name}.", ""]
+    for i, code in enumerate(codes):
+        name = ctx.countries[code]["name"]
+        lines += [
+            f"## {name} compared with {home_name}",
+            "",
+            f"| Measure | {name} | Home ({home_name}) | Against home |",
+            "| :--- | ---: | ---: | ---: |",
+        ]
+        lines += [f"| {' | '.join(row)} |" for row in _rows(code, answers, ctx)]
+        lines.append("")
+        if i == 0:
+            lines += [f"- {note}" for note in _notes(answers, ctx)] + [""]
+    return "\n".join(lines)

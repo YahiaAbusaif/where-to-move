@@ -1,6 +1,6 @@
 # Recommendation template (stage 8)
 
-Write it when the deep dives in scope are done and `rank` has been re-run with `verified-scores.json`. Use the verified scores, not the cached ones.
+Write it when the deep dives in scope are done and `rank` has been re-run with `verified-scores.json`. Use the verified scores, not the cached ones. Run `compare --codes` with the pick and the backups, and take the numbers next to home from `comparison.md`.
 
 File: `relocation-plan/recommendation.md`
 
@@ -11,6 +11,7 @@ This is research help, not legal or immigration advice. Confirm each step on the
 
 ## Pick: <Country>
 - Why it fits: the three or four categories with the most weight where it scores well, with numbers from the ranking.
+- Next to home: living cost, housing and the numbers behind those categories, each with the home number.
 - Route: <route>, what they need to show, [tier].
 - Confidence: high, medium or low (see below).
 - What could break it: rule changes, thresholds near their band, open questions from the deep dive.

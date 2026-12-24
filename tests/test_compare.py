@@ -1,0 +1,166 @@
+import ast
+import re
+import unittest
+
+from tests import helpers
+from tests.scoring_helpers import answers, context, country
+from wtm import compare
+
+BANNED = re.compile(r"\b(cheap|expensive|safe|dangerous|strong|weak)\b", re.I)
+# References no person reads as output, with the reason.
+NOT_SHOWN = {
+    "research-rubric.md": "scale definitions for maintainers who research facts",
+}
+
+
+def table_rows(md):
+    """{label: (there, home, against)} of one comparison block."""
+    rows = {}
+    for line in md.splitlines():
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 4:
+            rows[cells[0]] = tuple(cells[1:])
+    return rows
+
+
+def two_countries(home_facts, there_facts):
+    ctx = context()
+    ctx.countries = {"AA": dict(country(**home_facts), name="Homeland"),
+                     "BB": dict(country(**there_facts), name="Thereland")}
+    return ctx
+
+
+class HousingRangeTest(unittest.TestCase):
+    def test_housing_range_uses_both_ratios(self):
+        home = country(cost_single_usd=400, housing_level=6)
+        there = country(cost_single_usd=1600, housing_level=48)
+        self.assertEqual(compare.housing_range(250, there, home), (1000, 2000))
+
+    def test_housing_range_with_one_ratio(self):
+        home = country(cost_single_usd=400)
+        there = country(cost_single_usd=1600, housing_level=48)
+        self.assertEqual(compare.housing_range(250, there, home), (700, 1300))
+
+    def test_housing_range_without_rent_or_ratio(self):
+        home, there = country(cost_single_usd=400), country(cost_single_usd=1600)
+        self.assertIsNone(compare.housing_range(None, there, home))
+        self.assertIsNone(compare.housing_range(0, there, home))
+        self.assertIsNone(compare.housing_range(250, country(), home))
+        self.assertIsNone(compare.housing_range(250, there, country(cost_single_usd=0)))
+
+
+class ComparisonTest(unittest.TestCase):
+    HOME = {"cost_single_usd": 400, "housing_level": 6, "homicide_rate": 1.31, "conflict_risk": "none",
+            "cpi": 30, "equal_law_index": 0.299, "healthcare_index": 7.1, "inflation_pct": 14.1}
+    THERE = {"cost_single_usd": 1600, "housing_level": 48, "homicide_rate": 0.72, "conflict_risk": "tension",
+             "cpi": 42, "equal_law_index": 0.807, "healthcare_index": 7.1, "inflation_pct": 2.3,
+             "voice_score": 81.1}
+
+    def block(self, codes=("BB",), home=None, there=None, **overrides):
+        ctx = two_countries(self.HOME if home is None else home, self.THERE if there is None else there)
+        return compare.comparison_md(list(codes), answers(**overrides), ctx)
+
+    def test_rows_in_order(self):
+        self.assertEqual(list(table_rows(self.block()))[2:], [
+            "Living cost for the household a month (USD)",
+            "Housing like yours a month (USD)",
+            "Homicides per 100,000",
+            "Conflict",
+            "Political stability, 0 to 100",
+            "Corruption index, 0 to 100, higher is less corrupt",
+            "Rule of law, 0 to 100",
+            "Equality before the law, 0 to 100",
+            "Freedom to speak, 0 to 100",
+            "Healthcare coverage, 0 to 100",
+            "Health costs patients pay (%)",
+            "Power, water and internet, 0 to 100",
+            "Unemployment (%)",
+            "Inflation (%)",
+            "Coldest month (°C)",
+            "Hottest month (°C)",
+        ])
+
+    def test_numbers_next_to_home(self):
+        md = self.block(family="married", rent_now_usd=250)
+        rows = table_rows(md)
+        self.assertIn("## Thereland compared with Homeland", md)
+        self.assertEqual(rows["Measure"], ("Thereland", "Home (Homeland)", "Against home"))
+        self.assertEqual(rows["Living cost for the household a month (USD)"], ("2,400", "600", "4.0 times"))
+        self.assertEqual(rows["Housing like yours a month (USD)"], ("1,000 to 2,000", "250", "4.0 to 8.0 times"))
+        self.assertEqual(rows["Homicides per 100,000"], ("0.72", "1.31", "-0.59"))
+        self.assertEqual(rows["Conflict"], ("tension", "none", "different"))
+        self.assertEqual(rows["Corruption index, 0 to 100, higher is less corrupt"], ("42", "30", "+12"))
+        self.assertEqual(rows["Equality before the law, 0 to 100"], ("80.7", "29.9", "+50.8"))
+        self.assertEqual(rows["Healthcare coverage, 0 to 100"], ("71", "71", "same"))
+        self.assertEqual(rows["Inflation (%)"], ("2.3", "14.1", "-11.8"))
+
+    def test_missing_home_numbers_say_no_data(self):
+        rows = table_rows(self.block(home={"cpi": 30}, rent_now_usd=250))
+        self.assertEqual(rows["Living cost for the household a month (USD)"], ("1,600", "no data", "no data"))
+        self.assertEqual(rows["Housing like yours a month (USD)"], ("no data", "250", "no data"))
+        self.assertEqual(rows["Homicides per 100,000"], ("0.72", "no data", "no data"))
+        self.assertEqual(rows["Conflict"], ("tension", "no data", "no data"))
+        self.assertEqual(rows["Freedom to speak, 0 to 100"], ("81.1", "no data", "no data"))
+        self.assertEqual(rows["Unemployment (%)"], ("no data", "no data", "no data"))
+
+    def test_no_rent_answer_leaves_housing_empty(self):
+        rows = table_rows(self.block())
+        self.assertEqual(rows["Housing like yours a month (USD)"], ("no data", "no data", "no data"))
+
+    def test_the_home_country_itself_shows_same(self):
+        rows = table_rows(self.block(codes=("AA",), rent_now_usd=250))
+        self.assertEqual(rows["Housing like yours a month (USD)"], ("250", "250", "same"))
+        self.assertEqual(rows["Living cost for the household a month (USD)"], ("400", "400", "same"))
+        self.assertEqual(rows["Conflict"], ("none", "none", "same"))
+        self.assertEqual(rows["Coldest month (°C)"], ("no data", "no data", "no data"))
+
+    def test_another_reference_country_keeps_rent_with_the_country_it_is_paid_in(self):
+        ctx = two_countries(self.HOME, self.THERE)
+        ctx.countries["CC"] = dict(country(cost_single_usd=800), name="Passportland")
+        md = compare.comparison_md(["BB"], answers(reference_country="CC", rent_now_usd=250), ctx)
+        rows = table_rows(md)
+        self.assertIn("Home is Passportland.", md)
+        self.assertEqual(rows["Measure"], ("Thereland", "Home (Passportland)", "Against home"))
+        self.assertEqual(rows["Living cost for the household a month (USD)"], ("1,600", "800", "2.0 times"))
+        self.assertEqual(rows["Housing like yours a month (USD)"],
+                         ("1,000 to 2,000", "250 in Homeland", "4.0 to 8.0 times"))
+        self.assertIn("rent you pay now in Homeland", md)
+
+    def test_notes_come_once_under_the_first_block(self):
+        ctx = two_countries(self.HOME, self.THERE)
+        md = compare.comparison_md(["BB", "AA"], answers(), ctx)
+        first, second = md.split("## Homeland compared with Homeland")
+        for part in ("long-standing tenants", "newcomer usually pays more", "inside large countries"):
+            self.assertIn(part, first)
+            self.assertNotIn(part, second)
+
+
+def shown_texts():
+    """(where, text) for everything the engine and its templates can put in front of a person."""
+    for path in sorted(helpers.SCRIPTS.rglob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                yield f"{path.name}:{node.lineno}", node.value
+    for path in sorted((helpers.SKILL_DIR / "references").glob("*.md")):
+        if path.name not in NOT_SHOWN:
+            lines = path.read_text(encoding="utf-8").splitlines()
+            # Options describe the person's own wish.
+            yield path.name, "\n".join(l for l in lines if not l.strip().startswith("Options:"))
+    ctx = context()
+    yield "comparison.md", compare.comparison_md(sorted(ctx.countries), answers(rent_now_usd=250), ctx)
+
+
+class WordingTest(unittest.TestCase):
+    def test_engine_messages_and_templates_follow_the_wording_rule(self):
+        found = [f"{where}: {match.group(0)}" for where, text in shown_texts() for match in BANNED.finditer(text)]
+        self.assertEqual(found, [])
+
+    def test_the_wording_check_reads_every_source(self):
+        seen = {where.split(":")[0] for where, _text in shown_texts()}
+        for name in ("wtm.py", "compare.py", "knockouts.py", "reality-checks.md", "route-screen.md",
+                     "deep-dive-template.md", "recommendation-template.md", "comparison.md"):
+            self.assertIn(name, seen)
+
+
+if __name__ == "__main__":
+    unittest.main()
