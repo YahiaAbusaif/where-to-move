@@ -13,7 +13,7 @@ All three write the same `answers.json` and end with the table in "What you unde
 
 ## Quick start
 
-1. One message, typed: your passports (all of them), the country you live in now, the languages you speak well enough to work in, and your spouse's or partner's passport when it differs. → `nationalities`, `current_country`, `languages`, `spouse_nationalities`. When they live outside their passport country, also ask the comparison question of screen 1 below.
+1. One message, typed: your passports (all of them), the country you live in now, the languages you speak well enough to work in, and your spouse's or partner's passport when it differs. → `nationalities`, `current_country`, `languages`, `spouse_nationalities`. When they live outside their passport country, also ask the comparison question and the question about moving back, both in screen 1 below.
 2. Which of these is closest to you? → the profile for `persona`
   Options: Early career or student · Family with children · Retired on savings · Remote worker
   Values: `early_career`, `family`, `retired`, `remote_worker`. Any other answer means full setup.
@@ -52,6 +52,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
    - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`. `budget_usd` = income only for somebody who will look for a job there (but see "The budget").
 3. Ask only for these, when the text does not give them, on as few screens as possible:
    - passports, current country, languages, income source, income, savings, age;
+   - when they live outside their passport country, the comparison question and the question about moving back (screen 1);
    - family (a parent who names no spouse is not guessed to be married), and when married the spouse's passports;
    - how long each visit is, for repeated visits;
    - countries they want removed;
@@ -99,6 +100,10 @@ About 30 questions, one of them the importance of all 16 categories in one messa
 Only when they live outside their passport country (`current_country` is not in `nationalities`), ask once: Which country should the others be compared with? → `reference_country`, ISO code. Leave the key out otherwise: it is then `current_country`.
   Options: Where I live now · <passport country>
   Name the country in place of `<passport country>`, one option for each passport ("Brazil", not "my passport country").
+
+In the same case, ask in every way of starting: Is moving back to <passport country> an option? → on "No", its ISO code goes in `blacklist`
+  Options: Yes · No
+  With several passports, name them all in one question ("Brazil or Portugal"). An answer that names one of them counts for that one only. Without this question the country they left often ranks first, because a citizen needs no route there.
 
 ## Screen 2: household and stay
 
@@ -276,7 +281,7 @@ Removed countries go to `blacklist` as ISO codes. `auto_exclusions_kept` starts 
 
 ## Continuing from a quick start
 
-Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. Two questions are the exception and not asked again, because a missing key is an answer: the comparison question (no `reference_country` means where they live) and investing (no `invest` means only if nothing else fits). When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights` (re-apply the points they changed before), `rank`, `compare`, without `persona`.
+Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. Three questions are the exception and not asked again, because a missing key is an answer: the comparison question (no `reference_country` means where they live), moving back (not in `blacklist` means yes) and investing (no `invest` means only if nothing else fits). When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights` (re-apply the points they changed before), `rank`, `compare`, without `persona`.
 
 ## The answers.json shape
 

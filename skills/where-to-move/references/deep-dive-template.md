@@ -28,7 +28,7 @@ The route that fits, its conditions (income, funds, proof, insurance, length, re
 Whether their licence or diploma is accepted, with the steps, exams and language level. Pay for their job from an official or statistics page, with its year. Whether a partner may work.
 
 ## Permanent residence and citizenship
-Years to each, language or integration tests, dual nationality. When they chose family citizenship points: what the law says for a child born there, for their children and for their spouse. In some countries only the father passes citizenship to children (the list is in `data/SOURCES.md`, Limits, and each fact's source is in `data/countries.json`): when the person who would naturalize is a woman, check it on the law or an official page.
+Years to each for their passport (the `source` of `naturalization_years` in `data/countries.json` may name nationalities that wait less or more), language or integration tests, dual nationality. When they chose family citizenship points: what the law says for a child born there, for their children and for their spouse. In some countries only the father passes citizenship to children (the list is in `data/SOURCES.md`, Limits, and each fact's source is in `data/countries.json`): when the person who would naturalize is a woman, check it on the law or an official page.
 
 ## Tax
 How their income would be taxed as a resident (foreign income, special regimes, social contributions).

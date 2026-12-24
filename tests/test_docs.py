@@ -6,6 +6,7 @@ import unittest
 
 from tests import helpers
 from tools.common import RESEARCHED_KEYS
+from wtm import data
 from wtm.constants import CATEGORY_KEYS
 from wtm.validate import WHY_MOVE
 
@@ -207,6 +208,34 @@ class DocsTest(unittest.TestCase):
             self.assertIn("`invest`", text.split(heading, 1)[1].split("\n## ", 1)[0], heading)
         for part in ("`invest`", "`investor-only`"):
             self.assertIn(part, (REFS / "categories-and-scoring.md").read_text(encoding="utf-8"))
+
+    def test_moving_back_is_asked_in_all_three_ways(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        screen = text.split("## Screen 1", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Is moving back to <passport country> an option?", screen)
+        self.assertIn("Options: Yes · No\n", screen)
+        self.assertIn("`blacklist`", screen)
+        self.assertIn("one question", screen)
+        for heading in ("## Quick start", "## Tell me in your own words", "## Continuing from a quick start"):
+            self.assertIn("moving back", text.split(heading, 1)[1].split("\n## ", 1)[0], heading)
+        self.assertIn("moving back", SKILL.read_text(encoding="utf-8"))
+
+    def test_what_a_passport_changes_is_said(self):
+        skill = SKILL.read_text(encoding="utf-8")
+        result = skill.split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        self.assertIn("A country whose passport they hold has no family rows", result)
+        self.assertIn("`naturalization_years`", skill)
+        self.assertIn("`naturalization_years`", (REFS / "deep-dive-template.md").read_text(encoding="utf-8"))
+        spain = data.load_countries(helpers.SKILL_DIR / "data" / "countries.json")["ES"]["facts"][
+            "naturalization_years"]
+        self.assertEqual(spain["value"], 10)
+        self.assertIn("2 years for Latin American", spain["source"])
+        self.assertIn("2 for Latin Americans and Filipinos, the score uses 10", skill)
+
+    def test_the_assumed_age_is_always_named(self):
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        line = next(l for l in result.splitlines() if "`Assumed:`" in l)
+        self.assertIn('Always name the age: "60 or older, routes with a minimum age count"', line)
 
     def test_quick_start_offers_the_profiles_and_asks_spending_without_income(self):
         text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
