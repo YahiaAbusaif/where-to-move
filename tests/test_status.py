@@ -6,7 +6,7 @@ import re
 import tempfile
 import unittest
 
-from tests import helpers  # noqa: F401  (puts wtm on the path)
+from tests import helpers  # puts wtm on the path
 from tools import common, status
 from wtm.constants import FACT_SPECS
 
@@ -37,6 +37,11 @@ class BuildTest(unittest.TestCase):
             self.assertIn("python -m tools.status", first)
             self.assertIn("lost", first)
             self.assertNotIn("\r", text)
+
+    def test_tier_legend_is_the_one_in_sources(self):
+        sources = (helpers.SKILL_DIR / "data" / "SOURCES.md").read_text(encoding="utf-8")
+        legend = re.search(r"A official, .*? and estimates\.", sources.splitlines()[2]).group(0)
+        self.assertIn(f"Tier: {legend}", self.provenance(cpi=record(61)))
 
     def test_fact_row(self):
         text = self.provenance(cpi=record(61, tier="B", date="2026-02", data_year=2024),

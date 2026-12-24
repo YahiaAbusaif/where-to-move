@@ -53,8 +53,8 @@ def _provenance(code, country):
             rows.append([key, _value(r["value"]), r["tier"], r["date"],
                          r.get("data_year", "not given"), r["source"]])
     return _page(f"{country['name']} ({code})",
-                 "Tier: A official, B law firms and reputable news, C aggregators and "
-                 "estimates. See [STATUS.md](../STATUS.md).",
+                 "Tier: A official, B law firms and reputable research or news, C guides, "
+                 "blogs, agents and estimates. See [STATUS.md](../STATUS.md).",
                  ["Fact", "Value", "Tier", "Read", "Data year", "Source"], rows)
 
 

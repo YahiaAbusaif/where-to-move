@@ -17,6 +17,7 @@ REQUIRED_REFS = (
     "deep-dive-template.md",
     "recommendation-template.md",
     "maintaining-data.md",
+    "refreshing-a-country.md",
 )
 
 
@@ -224,6 +225,33 @@ class DocsTest(unittest.TestCase):
         self.assertIn('- Only after "Over 250,000":', text)
         self.assertIn("Values: 1000 / 1500, 1500 / 3000, 3000 / 5000, 5000 / 1000000.", text)
         self.assertIn("Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / 1000000000.", text)
+
+    def test_every_command_for_refreshing_a_country_exists(self):
+        text = (REFS / "refreshing-a-country.md").read_text(encoding="utf-8")
+        modules = re.findall(r"python -m ([\w.]+)([^`\n]*)", text)
+        self.assertEqual({m for m, _ in modules}, {f"tools.{n}" for n in (
+            "refresh", "drop_facts", "merge_facts", "coverage", "status")})
+        for module, args in modules:
+            source = (helpers.REPO / (module.replace(".", "/") + ".py")).read_text(encoding="utf-8")
+            for flag in re.findall(r"--[\w-]+", args):
+                self.assertIn(f'"{flag}"', source, f"{flag} of {module}")
+        scripts = re.findall(r"python (\S+\.py) ([\w-]+)", text)
+        self.assertEqual([c for _, c in scripts], ["check-data"])
+        for path, command in scripts:
+            self.assertIn(f'"{command}"', (helpers.REPO / path).read_text(encoding="utf-8"))
+
+    def test_refreshing_a_country_is_short_and_says_what_is_not_allowed(self):
+        text = (REFS / "refreshing-a-country.md").read_text(encoding="utf-8")
+        self.assertLess(len(text.splitlines()), 80)
+        for rule in ("page you read in this session", "general knowledge for a law",
+                     "edit `countries.json` by hand"):
+            self.assertIn(rule, text)
+
+    def test_maintaining_data_names_the_refresh_command(self):
+        text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
+        for part in ("python -m tools.refresh", "--dry-run", "--only", "not renewed",
+                     "refreshing-a-country.md"):
+            self.assertIn(part, text)
 
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")

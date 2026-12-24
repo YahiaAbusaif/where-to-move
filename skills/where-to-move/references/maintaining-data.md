@@ -12,6 +12,7 @@ For the maintainer of this repo, not for a person choosing a country.
 | `data/visa-matrix.meta.json` | the matrix's source, commit and date | |
 | `data/free-movement.json` | agreements that let nationals of one country live in another | facts with their sources |
 | `data/STATUS.md`, `data/provenance/<CODE>.md` | per country: how fresh and how trusted its facts are, and where each value came from | generated from `countries.json` |
+| `data/refresh-log.md` | one entry per refresh: steps, changed values, errors | written by `tools.refresh` |
 
 Every fact is `{"value": ..., "date": "YYYY-MM", "source": "...", "tier": "A" | "B" | "C"}`. The date is the month the value was read from its source (or the source's publication month). When the year the statistic describes differs from that month, set `data_year` (below). A fact older than 18 months is stale and flagged on every ranking that uses it.
 
@@ -70,7 +71,28 @@ python -m tools.status
 
 It writes `data/STATUS.md` and one file per country in `data/provenance/`, and removes the file of a country that is gone. Never edit those files by hand. `--check` writes nothing and exits 1 when a file differs.
 
+## Refresh with one command
+
+```bash
+python -m tools.refresh --dry-run    # show what would change, write nothing
+python -m tools.refresh
+```
+
+It runs the World Bank, Our World in Data and OECD importers, then `check-data`, coverage and `status`, and adds an entry to `data/refresh-log.md`. `--only worldbank,owid,oecd` runs some of them. It prints:
+
+- every changed value
+- facts not renewed: the importer ran but no longer produces that value, so the old one stays in `countries.json`. They are listed by fact with the number of countries. A supplement is never in this list, because no importer writes it
+- facts older than 18 months, by country
+- band limits that moved: update the constants in `wtm/constants.py` and the date in the comment above them
+- what stays by hand: the visa table, free movement, the GLOBALCIT file and research batches
+
+A source that fails keeps its old values, is named in the log and makes the exit code 1. The others still run. When `check-data` finds problems, or the run is stopped with Ctrl+C, the data stays as it was.
+
+To refresh the researched facts of one country, see `refreshing-a-country.md`.
+
 ## Yearly refresh
+
+`tools.refresh` does steps 2 to 5. The other steps are by hand, and the list says what each importer does when something looks wrong.
 
 Run from the repo root, in this order. Importers write only importer-owned facts, except the citizenship law import (step 6). Research batches write only researched facts.
 
