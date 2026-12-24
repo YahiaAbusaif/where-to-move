@@ -12,6 +12,7 @@ from tools import common
 from wtm import data, visa
 from wtm.constants import CATEGORY_KEYS
 from wtm.knockouts import must_fail
+from wtm.rank import rank
 from wtm.rarity import rarity, rarity_md
 from wtm.scoring import make_context
 
@@ -79,14 +80,33 @@ class MadeUpTest(unittest.TestCase):
 
     def test_nearest_miss_one(self):
         nearest = self.conflicting()["nearest"]
-        self.assertEqual([(n["code"], n["key"]) for n in nearest],
-                         [("CH", "majority"), ("MA", "residence"), ("MB", "residence"), ("NO", "majority")])
+        self.assertEqual([(n["code"], n["keys"]) for n in nearest],
+                         [("CH", ["majority"]), ("MA", ["residence"]), ("MB", ["residence"]), ("NO", ["majority"])])
 
     def test_nearest_is_at_most_five(self):
         ctx = made_up()
         for code in ("M1", "M2", "M3"):
             ctx.countries[code] = place(code, 0.9, False, 1)
         self.assertEqual(len(self.result("residence", "religion", ctx=ctx, **CONFLICT)["nearest"]), 5)
+
+    def two_conflicts(self):
+        customs = [{"key": k, "label": k.title(), "importance": "must"} for k in ("surf", "golf")]
+        mine = wanting("residence", "religion", custom_categories=customs, **CONFLICT)
+        estimates = {"surf": {"MA": 8, "CH": 8, "MB": 1, "NO": 1, "HI": 1},
+                     "golf": {"MB": 8, "NO": 8, "MA": 1, "CH": 1, "HI": 1}}
+        return rarity(mine, made_up(), custom=estimates)
+
+    def test_two_separate_conflicts_still_show_a_way_out(self):
+        result = self.two_conflicts()
+        self.assertEqual(set(result["restored"].values()), {0})
+        self.assertEqual([(n["code"], n["keys"]) for n in result["nearest"]],
+                         [("CH", ["majority", "custom:golf"]), ("MA", ["residence", "custom:golf"]),
+                          ("MB", ["residence", "custom:surf"]), ("NO", ["majority", "custom:surf"])])
+        md = rarity_md(result)
+        self.assertIn("Dropping one condition is not enough", md)
+        self.assertNotIn("If you drop", md)
+        self.assertIn("The countries that come closest miss 2 of your conditions:", md)
+        self.assertIn("- Cho: a Muslim majority; Golf, estimate of 4 or more", md)
 
     def test_a_single_condition_nobody_meets_is_the_conflict(self):
         result = self.result("residence", "religion", religion_env="christian_majority")
@@ -114,6 +134,21 @@ class MadeUpTest(unittest.TestCase):
         ctx.countries["NO"]["facts"]["residence_routes"] = {"value": []}
         self.assertEqual(self.result("residence", ctx=ctx)["livable"], 0)
 
+    def test_livable_leaves_out_blacklist_and_current_country(self):
+        self.assertEqual(self.result("residence", blacklist=["CH"])["livable"], 1)
+        self.assertEqual(self.result("residence", current_country="CH")["livable"], 1)
+        md = rarity_md(self.result("residence"))
+        for removed in ("your current country", "your blacklist", "automatic exclusions", "residence route"):
+            self.assertIn(removed, md)
+
+    def test_a_kept_country_is_listed_although_it_misses_a_condition(self):
+        result = self.result("residence", kept_countries=["MA"])
+        self.assertEqual((result["together"][-1]["left"], result["livable"], result["kept"]), (2, 3, 1))
+        self.assertIn("1 you kept", rarity_md(result))
+        at_zero = self.result("residence", "religion", kept_countries=["HI"], **CONFLICT)
+        self.assertEqual((at_zero["livable"], at_zero["kept"]), (1, 1))
+        self.assertIn("1 you kept", rarity_md(at_zero))
+
     def test_own_passport_meets_residence(self):
         self.assertEqual(self.alone(self.result("residence", nationalities=["MA"])), {"residence": (3, 0)})
 
@@ -132,6 +167,8 @@ class MadeUpTest(unittest.TestCase):
         self.assertIn("No country meets every condition", md)
         self.assertIn("2 of 5", md)
         self.assertIn("Cho: a Muslim majority", md)
+        self.assertIn("The countries that come closest miss 1 of your conditions:", md)
+        self.assertIn("| If you drop |", md)
 
 
 class SplitTest(unittest.TestCase):
@@ -176,6 +213,28 @@ class AgreesWithRankTest(unittest.TestCase):
                 if c.get("facts") and not any(must_fail(k, code, c, mine, ctx) for k in CATEGORY_KEYS))
             with self.subTest(path.stem):
                 self.assertEqual(rarity(mine, ctx)["together"][-1]["left"], expected)
+
+
+class LivableTest(unittest.TestCase):
+    """`livable` is the length of the list the ranking will show."""
+
+    def test_same_as_the_ranking_on_real_data(self):
+        ctx = real_context()
+        weights = {k: 0 for k in CATEGORY_KEYS}
+        weights["residence"] = 100
+        egypt = dict(nationalities=["EG"], current_country="EG", religion="muslim", **CONFLICT)
+        cases = {path.stem: json.loads(path.read_text(encoding="utf-8"))
+                 for path in sorted((helpers.FIXTURES / "personas").glob("*.json"))}
+        cases["no must"] = wanting(**egypt)
+        cases["must"] = wanting("religion", "citizenship", citizenship_within=10, **egypt)
+        listed = [r.code for r in rank(cases["must"], weights, ctx).ranked]
+        cases["blacklist"] = dict(cases["must"], blacklist=listed[:2])
+        cases["kept"] = dict(cases["must"], kept_countries=["CH", "US"])
+        for name, mine in cases.items():
+            with self.subTest(name):
+                self.assertEqual(rarity(mine, ctx)["livable"], len(rank(mine, weights, ctx).ranked))
+        self.assertEqual(rarity(cases["blacklist"], ctx)["livable"], len(listed) - 2)
+        self.assertEqual(rarity(cases["kept"], ctx)["kept"], 2)
 
 
 def real_context():

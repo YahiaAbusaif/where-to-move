@@ -13,10 +13,9 @@ from .knockouts import (
     justice_musts,
     part_fail,
     part_unknown,
-    proposed_exclusions,
-    residence_gate,
 )
-from .scoring import JUSTICE_FACTS, entry_for, score_category
+from .rank import rank
+from .scoring import JUSTICE_FACTS, score_category
 
 NEAREST = 5
 VERY_SCORE = 7
@@ -200,11 +199,11 @@ def _conflict(masks, everyone):
     return []
 
 
-def _nearest(masks, everyone, codes, ctx):
-    found = []
-    for key in masks:
-        others = _meeting(masks, [k for k in masks if k != key], everyone) & ~masks[key]
-        found += [{"code": c, "name": ctx.countries[c]["name"], "key": key} for c in _members(others, codes)]
+def _nearest(masks, codes, ctx):
+    """The countries that miss the fewest conditions, with the ones they miss."""
+    missed = {code: [k for k in masks if not masks[k] >> i & 1] for i, code in enumerate(codes)}
+    fewest = min((len(keys) for keys in missed.values()), default=0)
+    found = [{"code": c, "name": ctx.countries[c]["name"], "keys": k} for c, k in missed.items() if len(k) == fewest]
     return sorted(found, key=lambda n: (n["name"], n["code"]))[:NEAREST]
 
 
@@ -229,22 +228,6 @@ def _very(survivors, answers, ctx, verified, custom):
     return {"count": sum(1 for code in survivors if high(code)), "of": len(survivors)}
 
 
-def _livable(survivors, answers, ctx):
-    """Survivors left after the automatic exclusions and the route gate, as the ranking applies them."""
-    excluded = {code for code, _reason in proposed_exclusions(ctx.countries)}
-    excluded -= set(answers.get("auto_exclusions_kept", []))
-    kept = set(answers.get("kept_countries", []))
-
-    def passes(code):
-        if code in kept:
-            return True
-        if code in excluded or entry_for(code, answers, ctx) == "no_admission":
-            return False
-        return residence_gate(code, ctx.countries[code], answers, ctx.free_movement)[0]
-
-    return sum(1 for code in survivors if passes(code))
-
-
 def rarity(answers, ctx, verified=None, custom=None):
     verified, custom = verified or {}, custom or {}
     codes = [code for code in sorted(ctx.countries) if ctx.countries[code].get("facts")]
@@ -259,21 +242,35 @@ def rarity(answers, ctx, verified=None, custom=None):
     survivors = _members(_meeting(masks, masks, everyone), codes)
     conflict = [] if survivors else _conflict(masks, everyone)
     restored = {key: _count(_meeting(masks, [k for k in masks if k != key], everyone)) for key in conflict}
+    # The ranking's own removals. Weights only change the order and the flags, so none are needed.
+    listed = [row.code for row in rank(answers, {}, ctx, verified, custom).ranked]
+    kept = set(answers.get("kept_countries", []))
     return {
         "total": len(codes),
         "alone": alone,
         "together": _together(masks, everyone),
         "conflict": conflict,
         "restored": restored,
-        "nearest": _nearest(masks, everyone, codes, ctx) if conflict else [],
+        "nearest": _nearest(masks, codes, ctx) if conflict else [],
         "very": _very(survivors, answers, ctx, verified, custom),
-        "livable": _livable(survivors, answers, ctx),
+        "livable": len(listed),
+        "kept": sum(1 for code in listed if code in kept and code not in survivors),
     }
 
 
 def _table(head, rows):
     lines = ["| " + " | ".join(head) + " |", "| :--- |" + " ---: |" * (len(head) - 1)]
     return lines + ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows] + [""]
+
+
+def _livable_lines(result):
+    """What the ranking will list, and why that differs from the countries that meet every condition."""
+    text = (f"The ranking will list {result['livable']} of {result['total']}. It leaves out your current country, "
+            "your blacklist, the automatic exclusions, countries that do not admit your passport and countries "
+            "with no residence route that fits.")
+    if result["kept"]:
+        text += f" It includes {result['kept']} you kept that miss a condition."
+    return [text, ""]
 
 
 def rarity_md(result):
@@ -295,17 +292,19 @@ def rarity_md(result):
         lines += ["## No country meets every condition", "",
                   "Smallest set of conditions that no country meets together:", ""]
         lines += [f"- {labels[key]}" for key in result["conflict"]] + [""]
-        lines += _table(("If you drop", "Countries that meet all the other conditions"),
-                        [(labels[key], f"{n} of {total}") for key, n in result["restored"].items()])
-        if result["nearest"]:
-            lines += ["Countries that miss only one condition, and the one they miss:", ""]
-            lines += [f"- {n['name']}: {labels[n['key']]}" for n in result["nearest"]] + [""]
+        if any(result["restored"].values()):
+            lines += _table(("If you drop", "Countries that meet all the other conditions"),
+                            [(labels[key], f"{n} of {total}") for key, n in result["restored"].items()])
         else:
-            lines += ["No country misses only one condition.", ""]
+            lines += ["Dropping one condition is not enough.", ""]
+        lines += [f"The countries that come closest miss {len(result['nearest'][0]['keys'])} of your conditions:", ""]
+        lines += [f"- {n['name']}: " + "; ".join(labels[k] for k in n["keys"]) for n in result["nearest"]] + [""]
+        if result["livable"]:
+            lines += _livable_lines(result)
         return "\n".join(lines)
     if labels:
         lines += [f"**{met} of {total}** countries meet every condition.", ""]
-    lines += [f"After the automatic exclusions and the residence route check: {result['livable']} of {total}.", ""]
+    lines += _livable_lines(result)
     very = result["very"]
     if very:
         lines += [f'Of the {very["of"]} that meet every condition, {very["count"]} score {VERY_SCORE} or more '
