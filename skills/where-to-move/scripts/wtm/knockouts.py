@@ -258,11 +258,13 @@ def _language(code, country, answers, ctx):
 
 
 def _low_services(country, chosen):
-    return [s for s in chosen if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < SERVICE_PASS]
+    return [s for s in chosen
+            if has_fact(country, SERVICE_FACTS[s]) and fact(country, SERVICE_FACTS[s]) < SERVICE_PASS]
 
 
 def _services_reason(country, chosen):
-    low = [f"{s} {fact(country, SERVICE_FACTS[s]):g} is below {SERVICE_PASS}" for s in _low_services(country, chosen)]
+    low = [f"{s} {fact(country, SERVICE_FACTS[s]):g} is below {SERVICE_PASS}"
+           for s in _low_services(country, chosen)]
     return ", ".join(low) or None
 
 

@@ -25,6 +25,11 @@ def _categories(answers):
     return out
 
 
+def _listed(items):
+    """"a", "a and b" or "a, b and c"."""
+    return " and ".join(filter(None, (", ".join(items[:-1]), items[-1])))
+
+
 def propose_weights(answers):
     cats = _categories(answers)
     shares = {k: IMPORTANCE_SHARES.get(level, 0) for k, level in cats}
@@ -41,7 +46,7 @@ def propose_weights(answers):
             key, what = WHY_MOVE[item]
             moving_for.setdefault(key, []).append(what)
     for key, whats in moving_for.items():
-        bonus(key, f"you move for {' and '.join(whats)}")
+        bonus(key, f"you move for {_listed(whats)}")
     if answers.get("stay") == "over_5y":
         bonus("residence", "you plan to stay over 5 years")
         bonus("citizenship", "you plan to stay over 5 years")

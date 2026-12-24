@@ -374,8 +374,6 @@ class OutputTest(unittest.TestCase):
             self.assertTrue((ws / "ranking.json").exists())
 
 
-
-
 class DualCitizenshipFlagTest(unittest.TestCase):
     def flags(self, value, keep=True, level="nice", code="BB", **overrides):
         a, _, ctx = build(blacklist=[], **overrides)

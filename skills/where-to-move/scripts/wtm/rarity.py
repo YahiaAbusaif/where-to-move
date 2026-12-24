@@ -118,7 +118,8 @@ def _parts(category, answers, ctx):
     if category == "language":
         return one(_language_label(answers, ctx))
     if category == "services":
-        return [(f"services:{s}", s, f"{s} score of {SERVICE_PASS} or more out of 10") for s in prefs.get("services") or []]
+        return [(f"services:{s}", s, f"{s} score of {SERVICE_PASS} or more out of 10")
+                for s in prefs.get("services") or []]
     if category == "climate":
         return one(prefs.get("climate") and "a climate you chose")
     if category == "distance":

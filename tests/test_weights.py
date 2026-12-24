@@ -52,8 +52,6 @@ class WeightsTest(unittest.TestCase):
         self.assertTrue(any(l.startswith("cost: 19 (very important, +1 because you move for cheaper living)") for l in lines), lines)
 
 
-
-
 class ReasonsForMovingTest(unittest.TestCase):
     def split(self, *reasons):
         a = example()
@@ -78,6 +76,9 @@ class ReasonsForMovingTest(unittest.TestCase):
         self.assertEqual(line.count("+1 because"), 1)
         for what in ("better infrastructure and services", "better healthcare", "better schools"):
             self.assertIn(what, line)
+        self.assertIn("you move for better infrastructure and services, better healthcare and better schools)", line)
+        two = self.line(self.split("health", "schools")[1], "services")
+        self.assertIn("you move for better healthcare and better schools)", two)
 
 
 if __name__ == "__main__":

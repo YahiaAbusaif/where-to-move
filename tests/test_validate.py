@@ -109,8 +109,6 @@ class ValidateWeightsTest(unittest.TestCase):
         self.assertEqual(validate_weights(weights(cost=90, **{"custom:pets": 10}), a), [])
 
 
-
-
 class WhyMoveTest(unittest.TestCase):
     def test_every_reason_is_accepted(self):
         reasons = ["climate", "cost", "services", "rule_of_law", "safety", "jobs", "health", "schools"]

@@ -188,26 +188,6 @@ class MadeUpTest(unittest.TestCase):
         for module in (rarity_module, knockouts):
             self.assertIs(module.SERVICE_PASS, constants.SERVICE_PASS)
 
-    def test_kept_countries_are_counted_in_the_right_grammar(self):
-        one = self.result("residence", kept_countries=["MA"])
-        self.assertIn("It includes 1 you kept that misses a condition.", rarity_md(one))
-        two = self.result("residence", kept_countries=["MA", "MB"])
-        self.assertIn("It includes 2 you kept that miss a condition.", rarity_md(two))
-
-    def test_the_drop_table_says_what_its_counts_leave_in(self):
-        note = "before the automatic exclusions, the route check and your blacklist"
-        self.assertIn(note, rarity_md(self.conflicting()))
-        self.assertNotIn(note, rarity_md(self.result("residence")))
-
-    def test_labels_and_limits_come_from_where_the_rules_live(self):
-        self.assertIs(rarity_module.JUSTICE_LABELS, knockouts.JUSTICE_LABELS)
-        for module in (rarity_module, knockouts):
-            self.assertIs(module.TAX_LIMITS, constants.TAX_LIMITS)
-        for module in (rarity_module, rank_module):
-            self.assertIs(module.CUSTOM_PASS, constants.CUSTOM_PASS)
-        for module in (rarity_module, knockouts):
-            self.assertIs(module.SERVICE_PASS, constants.SERVICE_PASS)
-
     def test_own_passport_meets_residence(self):
         self.assertEqual(self.alone(self.result("residence", nationalities=["MA"])), {"residence": (3, 0)})
 
