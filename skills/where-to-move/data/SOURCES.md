@@ -64,7 +64,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - A `later` for children or a spouse says nothing about how many years.
 - Laws in motion, worth reading again soon: AR (the 2025 decree on citizenship is contested in court), BB (the 2026 Act is not yet proclaimed), BW (the dual citizenship amendments were not read), TH (practice asks more than the Act does).
 - `naturalization_years` counts from arrival. GLOBALCIT counts what the law states, often from permanent residence, so the two can differ without either being wrong.
-- The 12 countries the skill proposes to leave out by itself where the two sources differ were not read again. Their rows are tier C and name both values.
+- The 12 countries the skill proposes to leave out by itself where the two sources differ were not read again. Their rows are tier C and name both values, except LY and SY `dual_citizenship`, which took the dataset's value at tier B.
 
 ## Limits
 

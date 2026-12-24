@@ -79,6 +79,13 @@ class RealDataTest(unittest.TestCase):
                if c["facts"][key]["tier"] == "C" and not says_so.search(c["facts"][key]["source"])]
         self.assertEqual(bad, [])
 
+    def test_sure_naturalization_facts_do_not_call_themselves_open(self):
+        open_words = re.compile(r"unsettled|to verify|general knowledge|conflict|does not say", re.I)
+        bad = [f"{code}.{key}" for code, c in self.countries.items()
+               for key in ("naturalization_years", "dual_citizenship")
+               if c["facts"][key]["tier"] != "C" and open_words.search(c["facts"][key]["source"])]
+        self.assertEqual(bad, [])
+
     def test_new_statistics_cover_most_countries(self):
         least = {"voice_score": 195, "out_of_pocket_pct": 190, "equal_law_index": 170,
                  "coldest_month_c": 175, "hottest_month_c": 175, "housing_level": 150}

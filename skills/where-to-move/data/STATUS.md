@@ -72,7 +72,7 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | GH | Ghana | 2026-12 | 18 | 12 | 14 | none |
 | GM | Gambia | 2026-12 | 16 | 9 | 18 | homicide_rate |
 | GN | Guinea | 2026-12 | 16 | 9 | 16 | cost_single_usd, housing_level, homicide_rate |
-| GQ | Equatorial Guinea | 2026-12 | 16 | 8 | 18 | homicide_rate, schools_index |
+| GQ | Equatorial Guinea | 2026-12 | 17 | 7 | 18 | homicide_rate, schools_index |
 | GR | Greece | 2026-12 | 17 | 12 | 15 | none |
 | GT | Guatemala | 2026-12 | 17 | 9 | 18 | none |
 | GW | Guinea-Bissau | 2026-12 | 16 | 9 | 18 | schools_index |
@@ -94,7 +94,7 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | JO | Jordan | 2026-12 | 17 | 12 | 15 | none |
 | JP | Japan | 2026-12 | 19 | 11 | 14 | none |
 | KE | Kenya | 2026-12 | 19 | 12 | 13 | none |
-| KG | Kyrgyzstan | 2026-12 | 18 | 11 | 15 | none |
+| KG | Kyrgyzstan | 2026-12 | 18 | 10 | 16 | none |
 | KH | Cambodia | 2026-12 | 17 | 10 | 17 | none |
 | KI | Kiribati | 2026-12 | 15 | 8 | 17 | housing_level, unemployment_pct, cpi, equal_law_index |
 | KM | Comoros | 2026-12 | 16 | 9 | 17 | tax_revenue_pct_gdp, homicide_rate |
@@ -155,11 +155,11 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | PY | Paraguay | 2026-12 | 19 | 11 | 14 | none |
 | QA | Qatar | 2026-12 | 16 | 11 | 16 | tax_revenue_pct_gdp |
 | RO | Romania | 2026-12 | 17 | 12 | 15 | none |
-| RS | Serbia | 2026-12 | 18 | 9 | 17 | none |
+| RS | Serbia | 2026-12 | 17 | 10 | 17 | none |
 | RU | Russia | 2026-12 | 17 | 14 | 12 | housing_level |
 | RW | Rwanda | 2026-12 | 19 | 10 | 15 | none |
-| SA | Saudi Arabia | 2026-12 | 18 | 11 | 15 | none |
-| SB | Solomon Islands | 2026-12 | 18 | 8 | 17 | housing_level |
+| SA | Saudi Arabia | 2026-12 | 17 | 12 | 15 | none |
+| SB | Solomon Islands | 2026-12 | 17 | 9 | 17 | housing_level |
 | SC | Seychelles | 2026-12 | 16 | 9 | 18 | unemployment_pct |
 | SD | Sudan | 2026-12 | 16 | 11 | 16 | homicide_rate |
 | SE | Sweden | 2026-12 | 24 | 5 | 15 | none |

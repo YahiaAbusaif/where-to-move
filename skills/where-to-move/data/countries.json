@@ -3907,7 +3907,7 @@
      "date": "2026-12",
      "tier": "A",
      "data_year": 2017,
-     "source": "Citizenship Law art. 14 and Decree 189 ask no renunciation (only nationals of treaty states add their state's view). Art. 10 ignores the other citizenship and requires notice of it (unofficial texts), read 2026-12"
+     "source": "Citizenship Law art. 14 and Decree 189 ask no renunciation (only nationals of treaty states add their state's view). Art. 10 ignores the other citizenship and requires notice of it (Decree 189 is the official text on migration.gov.az, only the translation of the law is unofficial), read 2026-12"
     },
     "equal_law_index": {
      "value": 0.301,
@@ -8662,7 +8662,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Bahamian nationality law' (fetched 2026-12): dual nationality is not permitted after age 21; the page does not say how this applies to naturalised citizens. No official page read; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "Dual nationality not permitted after age 21 (Wikipedia 'Bahamian nationality law'); GLOBALCIT v3.1 finds naturalisation asks renunciation (BAH 9, Schedule 2-3), law on 1 January 2024. No official page read, read 2026-12",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -14622,7 +14622,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Cuban nationality law' (fetched 2026-12): 1944 Decree 358 requires 5 years of continuous residence and Spanish (2 years if married to a Cuban or with Cuban born children). No page shows how often grants are made, so kept; it rests on a decree from 1944 and PR is not an ordinary route; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "Decree 358 of 1944: 5 years of continuous residence and Spanish, 2 years if married to a Cuban or with Cuban born children (Wikipedia 'Cuban nationality law'); GLOBALCIT v3.1 agrees (Const 35, CUB 8(a)), law on 1 January 2024. The decree and grant figures were not read, read 2026-12",
      "tier": "B"
     },
     "out_of_pocket_pct": {
@@ -24662,8 +24662,9 @@
     "naturalization_years": {
      "value": 40,
      "date": "2026-12",
-     "source": "Wikipedia 'Equatorial Guinean nationality law' (fetched 2026-12): the 2011 revision (Law 3/2011) requires forty years of continuous residence for general naturalization (10 years for spouses). No PR step. Effectively out of reach, stored as written. Official text not read; same in GLOBALCIT v3.1, law on 1 January 2024",
-     "tier": "B"
+     "source": "Nationality Law 3/2011 art. 7: forty years of residence for general naturalization (official Canadian IRB translation, irb-cisr.gc.ca), read 2026-12",
+     "tier": "A",
+     "data_year": 2011
     },
     "out_of_pocket_pct": {
      "value": 66.0,
@@ -27610,7 +27611,7 @@
     "naturalization_years": {
      "value": 5,
      "date": "2026-12",
-     "source": "Wikipedia 'Haitian nationality law' (fetched 2026-12): naturalisation requires 5 years of continuous residence under the 1987 Constitution; a naturalised citizen cannot hold public office until 5 years after. No page shows how often grants are made",
+     "source": "5 years of continuous residence under the 1987 Constitution (Wikipedia 'Haitian nationality law'); GLOBALCIT v3.1 agrees (Const 12, HAI 15, 22), law on 1 January 2024. A naturalised citizen waits 5 years for public office. Official text and grant figures not read, read 2026-12",
      "tier": "B"
     },
     "out_of_pocket_pct": {
@@ -32545,7 +32546,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Kenyan nationality law' (fetched 2026-12): dual nationality allowed since the 2010 Constitution, other nationality to be disclosed within 3 months, high office holders excepted; the page does not say whether naturalised citizens still have to renounce, and an older rule did require it; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "Dual nationality allowed since the 2010 Constitution, to be disclosed within 3 months (Wikipedia 'Kenyan nationality law'); GLOBALCIT v3.1 finds no renunciation condition (Const 15(2), KEN 13), law on 1 January 2024. The Act in force was not read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {
@@ -32964,8 +32965,8 @@
     "dual_citizenship": {
      "value": "restricted",
      "date": "2026-12",
-     "source": "Dualcitizenship.com 'Kyrgyzstan' (fetched 2026-12): dual citizenship only with Russia by treaty or by presidential approval. Imidaily says recognised in principle except for citizens of China, Kazakhstan, Tajikistan and Uzbekistan; Economist.kg (fetched 2026-12) reports 2026-06 Decree 219 requiring proof of leaving the previous citizenship for former citizens of neighbouring states. Sources conflict, so restricted",
-     "tier": "B"
+     "source": "Dualcitizenship.com: dual citizenship only with Russia by treaty or by presidential approval. Imidaily: recognised except for citizens of China, Kazakhstan, Tajikistan and Uzbekistan. Economist.kg: 2026 Decree 219 asks former citizens of neighbouring states to prove they left, read 2026-12; GLOBALCIT v3.1 says yes, not settled",
+     "tier": "C"
     },
     "equal_law_index": {
      "value": 0.58,
@@ -36415,7 +36416,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Lebanon does not bar dual nationality (general knowledge, page not found). Pages that failed: nationality search results did not cover it; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "Naturalising asks no renunciation: GLOBALCIT v3.1 (LEB 3), law on 1 January 2024. No official or country page on the rule was read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {
@@ -46633,7 +46634,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Mozambican nationality law' (fetched 2026-12): dual nationality allowed in most cases since the 2004 Constitution, no renunciation to naturalise. rewireabroad.com Mozambique (data dated 2026-12-18, fetched 2026-12) says naturalised citizens must renounce; the two conflict; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "No renunciation to naturalise, dual nationality since the 2004 Constitution (Wikipedia 'Mozambican nationality law'); GLOBALCIT v3.1 agrees (Const 27), law on 1 January 2024. One guide (rewireabroad.com) says to renounce; official text not read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {
@@ -55191,9 +55192,9 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "tier": "A",
+     "tier": "B",
      "data_year": 2018,
-     "source": "Citizenship Law art 14: ordinary applicant needs release from the old citizenship; waived only where release is impossible or cannot reasonably be expected (law text), read 2026-12"
+     "source": "Citizenship Law art 14: ordinary applicant needs release from the old citizenship; waived only where release is impossible or cannot reasonably be expected (law text on paragraf.rs, a law publisher), read 2026-12"
     },
     "equal_law_index": {
      "value": 0.807,
@@ -56399,9 +56400,9 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "tier": "A",
+     "tier": "B",
      "data_year": 2004,
-     "source": "Nationality Law art 9 as amended by Royal Decree M/54: residence of at least 10 consecutive years on a residence permit when applying (law text), read 2026-12"
+     "source": "Nationality Law art 9 as amended by Royal Decree M/54: residence of at least 10 consecutive years on a residence permit when applying (law text on nezams.com, a private law database), read 2026-12"
     },
     "out_of_pocket_pct": {
      "value": 14.1,
@@ -56784,7 +56785,7 @@
     "naturalization_years": {
      "value": 10,
      "date": "2026-12",
-     "tier": "A",
+     "tier": "B",
      "data_year": 2023,
      "source": "Citizenship (Amendment) Act 2023 (No. 5): ordinarily resident 10 years immediately before applying, replacing 5 in 10 (parliament Hansard), in force 2 October 2023 (search excerpt of the gazette notice), read 2026-12"
     },
@@ -58877,7 +58878,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Slovak nationality law' (read 2026-12) only says Slovak citizens lose citizenship when they voluntarily take another; it does not say naturalised persons must renounce. A search summary of guides conflicts (one says no renunciation). mzv.sk citizenship page returned 403 and the asylumineurope page was silent. slovensko.sk citizenship page https://www.slovensko.sk/en/life-situation/life-situation/_information-on-granting-slovak/ (fetched 2026-12) states no renunciation requirement either way; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "No renunciation asked of an applicant (slovensko.sk citizenship page https://www.slovensko.sk/en/life-situation/life-situation/_information-on-granting-slovak/, which sets none); GLOBALCIT v3.1 agrees (SLK 7(1)), law on 1 January 2024. The Act was not read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {
@@ -64197,7 +64198,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "General knowledge, to verify: Timor-Leste law does not bar dual nationality. No page read; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "Naturalising asks no renunciation: GLOBALCIT v3.1 (TIM 12, NR 12-16), law on 1 January 2024. No official or country page on the rule was read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {
@@ -65217,7 +65218,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Tongan nationality law' (fetched 2026-12): dual nationality allowed since 2007; the article does not say whether naturalised persons must renounce",
+     "source": "Dual nationality allowed since 2007 (Wikipedia 'Tongan nationality law'); GLOBALCIT v3.1 agrees (Const 29, TON 8), law on 1 January 2024. The Act was not read, read 2026-12",
      "tier": "B"
     },
     "foreign_job_openness": {
@@ -66114,7 +66115,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Not covered by the Rio Times page (fetched 2026-12) and no Wikipedia page fetched (nationality law URL returned 404). General knowledge says Trinidad and Tobago allows dual citizenship; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "Naturalising asks no renunciation: GLOBALCIT v3.1 (TRI 12), law on 1 January 2024. No official or country page on the rule was read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {
@@ -72207,7 +72208,7 @@
     "naturalization_years": {
      "value": null,
      "date": "2026-12",
-     "source": "No page found on Yemen's nationality law (the search returned residence pages only). Naturalisation is practically unavailable (general knowledge), null. Pages that failed: humanrts.umn.edu Yemeni Laws34 pdf and Wikipedia 'Immigration to Yemen'; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "GLOBALCIT v3.1 codes no ordinary naturalization in Yemen, law on 1 January 2024, and a search found no route, so null. The nationality law was not read, read 2026-12",
      "tier": "B"
     },
     "out_of_pocket_pct": {
@@ -73256,7 +73257,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Zimbabwean nationality law' (fetched 2026-12): dual nationality allowed for Zimbabweans by birth; the 1984 Citizenship Act bars registered adults from holding another and the 2013 Constitution leaves rules to Parliament; unsettled; same in GLOBALCIT v3.1, law on 1 January 2024",
+     "source": "A registered citizen may not keep another nationality: 1984 Citizenship Act bar (Wikipedia 'Zimbabwean nationality law'); GLOBALCIT v3.1 agrees (Const 38(2), ZIM 4), law on 1 January 2024. No Act under the 2013 Constitution was read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {
