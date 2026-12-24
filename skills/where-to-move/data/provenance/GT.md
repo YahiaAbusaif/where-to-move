@@ -2,14 +2,14 @@
 
 # Guatemala (GT)
 
-Tier: A official, B law firms and reputable news, C aggregators and estimates. See [STATUS.md](../STATUS.md).
+Tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. See [STATUS.md](../STATUS.md).
 
 | Fact | Value | Tier | Read | Data year | Source |
 | --- | --- | --- | --- | --- | --- |
 | pr_path | true | B | 2026-12 | not given | Rio Times 'Retire in Guatemala 2026' (2026-09, fetched 2026-12): the pensionado and rentista route 'leads to permanent residence from the start, not a temporary permit that converts later' (Article 33 of Acuerdo IGM-016-2025). Income is re-checked about every 5 years per guides, so permanent status is not an investment or job permit. Search summaries say temporary residents can apply for permanent residence after 5 years. No official IGM page fetched |
 | pr_years | 5 | B | 2026-12 | not given | RSM Guatemala migration guide (rsm.global/guatemala/es/node/141, fetched 2026-12): permanent residence after 5 years or more of temporary residence (1 year for other Central Americans). The direct route: pensionados and rentistas are permanent from the start (Rio Times 'Retire in Guatemala 2026', Art. 33 of Acuerdo IGM-016-2025), carried by their routes |
 | naturalization_years | 5 | B | 2026-12 | not given | Wikipedia 'Guatemalan nationality law' (fetched 2026-12): 5 consecutive years of domicile with no single absence over 6 months, or 10 years. Total from arrival 5 since a pensionado is permanent from the start |
-| dual_citizenship | yes | B | 2026-12 | not given | Wikipedia 'Guatemalan nationality law' (fetched 2026-12) says dual nationality is generally accepted if it does not invoke another sovereignty over Guatemala, and names an agreement with Spain; it does not state the rule for naturalised foreigners, no official page read; same in GLOBALCIT v3.1, law on 1 January 2024 |
+| dual_citizenship | restricted | A | 2026-12 | 1966 | Decree 1613 art. 37: solemn renunciation of prior nationalities. Exempt: Spaniards of origin (1961 treaty art. 1) and Central Americans by birth (Constitution art. 145), read 2026-12 |
 | citizenship_by_birth | yes | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A02a Const 144, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | children_follow | null | C | 2026-12 | 1966 | Not settled: Decreto 1613 art. 47 covers children, but points to an article of the 1965 Constitution that is no longer in force, read 2026-12 |
 | spouse_follows | {"husband":"later","wife":"later"} | A | 2026-12 | 1966 | Ley de Nacionalidad Decreto 1613 art 44: nationality acquired after marriage allows declaratory naturalization of the other spouse; art 43 for a foreign wife. Read 2026-12 |

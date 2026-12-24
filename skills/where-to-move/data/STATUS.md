@@ -40,11 +40,11 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | CG | Congo | 2026-12 | 16 | 9 | 18 | homicide_rate |
 | CH | Switzerland | 2026-12 | 21 | 7 | 16 | none |
 | CI | Côte d'Ivoire | 2026-12 | 17 | 9 | 17 | homicide_rate |
-| CL | Chile | 2026-12 | 18 | 12 | 14 | none |
+| CL | Chile | 2026-12 | 19 | 11 | 14 | none |
 | CM | Cameroon | 2026-12 | 17 | 10 | 17 | none |
 | CN | China | 2026-12 | 19 | 9 | 16 | none |
 | CO | Colombia | 2026-12 | 18 | 12 | 14 | none |
-| CR | Costa Rica | 2026-12 | 17 | 12 | 15 | none |
+| CR | Costa Rica | 2026-12 | 18 | 11 | 15 | none |
 | CU | Cuba | 2026-12 | 14 | 10 | 15 | cost_single_usd, housing_level, currency_change_5y_pct, inflation_pct, schools_index |
 | CV | Cape Verde | 2026-12 | 16 | 11 | 16 | schools_index |
 | CY | Cyprus | 2026-12 | 17 | 12 | 15 | none |
@@ -74,13 +74,13 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | GN | Guinea | 2026-12 | 16 | 9 | 16 | cost_single_usd, housing_level, homicide_rate |
 | GQ | Equatorial Guinea | 2026-12 | 17 | 7 | 18 | homicide_rate, schools_index |
 | GR | Greece | 2026-12 | 17 | 12 | 15 | none |
-| GT | Guatemala | 2026-12 | 17 | 9 | 18 | none |
+| GT | Guatemala | 2026-12 | 18 | 8 | 18 | none |
 | GW | Guinea-Bissau | 2026-12 | 16 | 9 | 18 | schools_index |
 | GY | Guyana | 2026-12 | 18 | 10 | 16 | none |
 | HK | Hong Kong | 2026-12 | 20 | 6 | 15 | out_of_pocket_pct, healthcare_index, forests |
 | HN | Honduras | 2026-12 | 18 | 8 | 18 | none |
 | HR | Croatia | 2026-12 | 20 | 9 | 14 | housing_level |
-| HT | Haiti | 2026-12 | 16 | 10 | 16 | housing_level, tax_revenue_pct_gdp |
+| HT | Haiti | 2026-12 | 16 | 9 | 17 | housing_level, tax_revenue_pct_gdp |
 | HU | Hungary | 2026-12 | 18 | 11 | 15 | none |
 | ID | Indonesia | 2026-12 | 17 | 14 | 13 | none |
 | IE | Ireland | 2026-12 | 17 | 12 | 15 | none |

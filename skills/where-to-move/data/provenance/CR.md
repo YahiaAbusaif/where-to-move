@@ -2,14 +2,14 @@
 
 # Costa Rica (CR)
 
-Tier: A official, B law firms and reputable news, C aggregators and estimates. See [STATUS.md](../STATUS.md).
+Tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. See [STATUS.md](../STATUS.md).
 
 | Fact | Value | Tier | Read | Data year | Source |
 | --- | --- | --- | --- | --- | --- |
 | pr_path | true | B | 2026-12 | not given | Rio Times 'Costa Rica permanent residency and citizenship 2026' (2026-09, fetched 2026-12) and Expatden 'Costa Rica permanent residency' (fetched 2026-12): permanent residence after 3 consecutive years as a temporary resident (Article 78, Ley 8764), pensionado, rentista and inversionista time counts, the digital nomad stay does not. Permanent residence carries no income test, so it is renewed as of right. No official DGME page fetched |
 | pr_years | 3 | B | 2026-12 | not given | Rio Times 'Costa Rica permanent residency and citizenship 2026' (2026-09, fetched 2026-12) and Expatden 'Costa Rica permanent residency' (fetched 2026-12): permanent residence after 3 consecutive years as a temporary resident (Article 78, Ley 8764), pensionado, rentista and inversionista time counts, the digital nomad stay does not. Permanent residence carries no income test, so it is renewed as of right. No official DGME page fetched |
 | naturalization_years | 7 | B | 2026-12 | not given | Rio Times 'Costa Rica permanent residency and citizenship 2026' (fetched 2026-12): ordinary foreigners need 7 years of official residence (5 for Central Americans, Spaniards and Ibero-Americans by birth), Spanish and civics exam. Global Citizen Solutions Costa Rica 2026 report (fetched) agrees on 7 and 5. Residence years run from the first temporary permit, so 7 total from arrival |
-| dual_citizenship | yes | B | 2026-12 | not given | Rio Times 'Costa Rica permanent residency and citizenship 2026' (fetched 2026-12): dual nationality allowed, you are not required to give up your first nationality; Wikipedia 'Costa Rican nationality law' (fetched) cites Law 7514 of 1995 |
+| dual_citizenship | restricted | A | 2026-12 | 2025 | Law 1155 art. 11: the applicant states in writing that they renounce their nationality, except nationals of countries with a dual nationality treaty. The electoral tribunal form says it too, read 2026-12 |
 | citizenship_by_birth | yes | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A02a Const 13(3), COS 1(3), 10, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | children_follow | yes | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 Const 17, COS 4, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | spouse_follows | {"husband":"later","wife":"later"} | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A13 No provision; A08 Const 14(4), 14(5), 15, law on 1 January 2024, https://hdl.handle.net/1814/73190 |

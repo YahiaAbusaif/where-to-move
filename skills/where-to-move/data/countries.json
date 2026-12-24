@@ -12602,8 +12602,9 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "Wikipedia 'Chilean nationality law' (fetched 2026-12): Chile allows dual nationality, since 2005 acquiring Chilean nationality has not required giving up another one. The page does not treat naturalized citizens separately, so the general rule is applied",
-     "tier": "B"
+     "tier": "A",
+     "data_year": 2021,
+     "source": "Constitution art. 10(3) asks no renunciation of a naturalized foreigner, and the National Migration Service says naturalization does not end the old nationality under Chilean law, read 2026-12"
     },
     "equal_law_index": {
      "value": 0.94,
@@ -14173,10 +14174,11 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "yes",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Rio Times 'Costa Rica permanent residency and citizenship 2026' (fetched 2026-12): dual nationality allowed, you are not required to give up your first nationality; Wikipedia 'Costa Rican nationality law' (fetched) cites Law 7514 of 1995",
-     "tier": "B"
+     "tier": "A",
+     "data_year": 2025,
+     "source": "Law 1155 art. 11: the applicant states in writing that they renounce their nationality, except nationals of countries with a dual nationality treaty. The electoral tribunal form says it too, read 2026-12"
     },
     "equal_law_index": {
      "value": 0.962,
@@ -14620,9 +14622,9 @@
      "tier": "C"
     },
     "naturalization_years": {
-     "value": 5,
+     "value": null,
      "date": "2026-12",
-     "source": "Decree 358 of 1944: 5 years of continuous residence and Spanish, 2 years if married to a Cuban or with Cuban born children (Wikipedia 'Cuban nationality law'); GLOBALCIT v3.1 agrees (Const 35, CUB 8(a)), law on 1 January 2024. The decree and grant figures were not read, read 2026-12",
+     "source": "GLOBALCIT v3.1 (Const 35, CUB 8(a)) says naturalisation is in practice very rare and only in exceptional cases, so null, law on 1 January 2024. Decree 358 of 1944 asks 5 years of continuous residence on paper (Wikipedia 'Cuban nationality law'), read 2026-12",
      "tier": "B"
     },
     "out_of_pocket_pct": {
@@ -23083,7 +23085,7 @@
     "dual_citizenship": {
      "value": "no",
      "date": "2026-12",
-     "source": "Matsne Organic Law on Georgian Citizenship Art. 3(3), 17, 21-1 (fetched 2026-12): dual citizenship only by presidential grant (exceptional merit, investment) or prior state consent to retain; no general right; the grant is for people of exceptional value to the state, so an ordinary applicant renounces",
+     "source": "Matsne Organic Law on Georgian Citizenship Art. 3(3), 17, 21-1: an applicant keeps the old citizenship only by presidential grant for people of exceptional value to the state (merit, investment). Prior state consent is for Georgians who take another citizenship, not for an applicant, read 2026-12",
      "tier": "A"
     },
     "equal_law_index": {
@@ -25324,10 +25326,11 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "yes",
+     "value": "restricted",
      "date": "2026-12",
-     "source": "Wikipedia 'Guatemalan nationality law' (fetched 2026-12) says dual nationality is generally accepted if it does not invoke another sovereignty over Guatemala, and names an agreement with Spain; it does not state the rule for naturalised foreigners, no official page read; same in GLOBALCIT v3.1, law on 1 January 2024",
-     "tier": "B"
+     "tier": "A",
+     "data_year": 1966,
+     "source": "Decree 1613 art. 37: solemn renunciation of prior nationalities. Exempt: Spaniards of origin (1961 treaty art. 1) and Central Americans by birth (Constitution art. 145), read 2026-12"
     },
     "equal_law_index": {
      "value": 0.615,
@@ -27519,10 +27522,11 @@
      "data_year": 2025
     },
     "dual_citizenship": {
-     "value": "yes",
+     "value": "no",
      "date": "2026-12",
-     "source": "Wikipedia 'Haitian nationality law' (fetched 2026-12): the 1987 ban on dual nationality was removed by the 2011 amendments, in force since 2012-06-19",
-     "tier": "B"
+     "tier": "C",
+     "data_year": 1984,
+     "source": "Decree of 6 November 1984 art. 22: the naturalized oath renounces every other homeland. Not settled: the 2011/2012 amendment ended the constitutional ban on dual nationality, no repeal of art. 22 found, read 2026-12"
     },
     "equal_law_index": {
      "value": 0.486,
@@ -58878,7 +58882,7 @@
     "dual_citizenship": {
      "value": "yes",
      "date": "2026-12",
-     "source": "No renunciation asked of an applicant (slovensko.sk citizenship page https://www.slovensko.sk/en/life-situation/life-situation/_information-on-granting-slovak/, which sets none); GLOBALCIT v3.1 agrees (SLK 7(1)), law on 1 January 2024. The Act was not read, read 2026-12",
+     "source": "The official slovensko.sk citizenship page is silent on renunciation (https://www.slovensko.sk/en/life-situation/life-situation/_information-on-granting-slovak/). GLOBALCIT v3.1 finds no requirement (SLK 7(1)), law on 1 January 2024. The Act was not read, read 2026-12",
      "tier": "B"
     },
     "equal_law_index": {

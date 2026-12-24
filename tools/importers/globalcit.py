@@ -55,8 +55,10 @@ BY_FATHER = {
     "YEM": ("A14", "YEM 9", "f465617cec8d", FATHER),
 }
 
-# A06b, what naturalizing asks of the old citizenship. 9: nobody naturalizes.
-DUAL = {"0": "yes", "1": "yes", "2": "restricted", "3": "no", "9": None}
+# A06b, what naturalizing asks of the old citizenship. 1: a declaration or oath of
+# renunciation without proof of it, which still counts as no. 9: nobody naturalizes.
+DUAL = {"0": "yes", "1": "no", "2": "restricted", "3": "no", "9": None}
+DECLARATION_ONLY = "1"
 COMPARE_PATH = common.REPO / "research" / "globalcit-compare.md"
 
 
@@ -210,11 +212,18 @@ def compare(rows, countries):
                 state = "differs"
             out.append({"code": code, "fact": fact, "ours": ours, "theirs": theirs,
                         "tier": facts[fact]["tier"], "state": state})
+            if fact == "dual_citizenship" and row["A06b_cat"] == DECLARATION_ONLY:
+                out[-1]["note"] = "declaration only"
     return sorted(out, key=lambda r: (r["fact"] != "naturalization_years", r["code"]))
 
 
 def _cell(value):
     return "none" if value is None else value
+
+
+def _their_cell(result):
+    note = f" ({result['note']})" if "note" in result else ""
+    return f"{_cell(result['theirs'])}{note}"
 
 
 def _write_comparison(results, version, path):
@@ -225,7 +234,7 @@ def _write_comparison(results, version, path):
     totals = [f"{fact}: {state} {tier} {n}" for (fact, state, tier), n in sorted(counts.items())]
     lines = [f"# Our values next to GLOBALCIT v{version}", "", *[f"- {t}" for t in totals], "",
              "| code | fact | ours | theirs | tier | state |", "|---|---|---|---|---|---|"]
-    lines += [f"| {r['code']} | {r['fact']} | {_cell(r['ours'])} | {_cell(r['theirs'])} "
+    lines += [f"| {r['code']} | {r['fact']} | {_cell(r['ours'])} | {_their_cell(r)} "
               f"| {r['tier']} | {r['state']} |" for r in results]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

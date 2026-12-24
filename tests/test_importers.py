@@ -798,12 +798,20 @@ class GlobalcitCompareTests(unittest.TestCase):
         self.assertEqual(self.state("naturalization_years", 10, 5, **codes), (None, "differs"))
 
     def test_dual(self):
-        for code, theirs in (("0", "yes"), ("1", "yes"), ("2", "restricted"), ("3", "no")):
+        for code, theirs in (("0", "yes"), ("1", "no"), ("2", "restricted"), ("3", "no")):
             with self.subTest(code):
                 self.assertEqual(self.state("dual_citizenship", theirs, A06b=code), (theirs, "same"))
                 other = "yes" if theirs != "yes" else "no"
                 self.assertEqual(self.state("dual_citizenship", other, A06b=code),
                                  (theirs, "differs"))
+
+    def test_declaration_alone_is_no_and_the_row_says_so(self):
+        for code, note in (("1", "declaration only"), ("3", None)):
+            with self.subTest(code):
+                got = globalcit.compare([helpers.globalcit_row("EGY", A06b=code)],
+                                        {"EG": law_country("EGY", 5, "yes")})
+                row = next(r for r in got if r["fact"] == "dual_citizenship")
+                self.assertEqual((row["theirs"], row.get("note")), ("no", note))
 
     def test_dual_without_naturalization(self):
         self.assertEqual(self.state("dual_citizenship", "no", A06="0", A06a_yrs="NA", A06b="9"),
@@ -905,6 +913,18 @@ class GlobalcitZipTests(unittest.TestCase):
         self.assertIn("| EG | naturalization_years | 7 | 5 | C | differs |", text)
         self.assertIn("| EG | dual_citizenship | yes | yes | C | same |", text)
         self.assertIn("naturalization_years: differs C 1", out.getvalue())
+
+    def test_compare_file_names_a_declaration_only_row(self):
+        helpers.build_globalcit_zip(self.zip, [helpers.globalcit_row("EGY", A06b="1")], self.acq)
+        doc, languages = common.load_data(self.dir)
+        doc["countries"]["EG"] = law_country("EGY", years=5, dual="yes")
+        common.write_data(self.dir, doc, languages)
+        target = self.dir / "compare.md"
+        with mock.patch.object(globalcit, "COMPARE_PATH", target), \
+                contextlib.redirect_stdout(io.StringIO()):
+            globalcit.main([str(self.zip), "--compare", "--data-dir", str(self.dir)])
+        self.assertIn("| EG | dual_citizenship | yes | no (declaration only) | C | differs |",
+                      target.read_text(encoding="utf-8"))
 
     def test_wrong_file_exits_1_and_writes_nothing(self):
         other = self.dir / "other.zip"

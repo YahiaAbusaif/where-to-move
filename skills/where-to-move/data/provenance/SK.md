@@ -2,14 +2,14 @@
 
 # Slovakia (SK)
 
-Tier: A official, B law firms and reputable news, C aggregators and estimates. See [STATUS.md](../STATUS.md).
+Tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. See [STATUS.md](../STATUS.md).
 
 | Fact | Value | Tier | Read | Data year | Source |
 | --- | --- | --- | --- | --- | --- |
 | pr_path | true | B | 2026-12 | not given | AKMV law firm long-term residence https://www.akmv.sk/en/long-term-residence-permit-in-slovakia/ (fetched 2026-12): five years of lawful continuous temporary residence immediately before the application |
 | pr_years | 5 | B | 2026-12 | not given | AKMV law firm long-term residence https://www.akmv.sk/en/long-term-residence-permit-in-slovakia/ (fetched 2026-12): five years of lawful continuous temporary residence immediately before the application |
 | naturalization_years | 13 | B | 2026-12 | not given | Wikipedia Slovak nationality law https://en.wikipedia.org/wiki/Slovak_nationality_law (fetched 2026-12): 8 years of continuous permanent residence, which itself takes 5 years, total 13 from arrival; Slovak language exam |
-| dual_citizenship | yes | B | 2026-12 | not given | No renunciation asked of an applicant (slovensko.sk citizenship page https://www.slovensko.sk/en/life-situation/life-situation/_information-on-granting-slovak/, which sets none); GLOBALCIT v3.1 agrees (SLK 7(1)), law on 1 January 2024. The Act was not read, read 2026-12 |
+| dual_citizenship | yes | B | 2026-12 | not given | The official slovensko.sk citizenship page is silent on renunciation (https://www.slovensko.sk/en/life-situation/life-situation/_information-on-granting-slovak/). GLOBALCIT v3.1 finds no requirement (SLK 7(1)), law on 1 January 2024. The Act was not read, read 2026-12 |
 | citizenship_by_birth | no | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A02a No provision, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | children_follow | yes | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 SLK 8(11), law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | spouse_follows | {"husband":"later","wife":"later"} | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A13 No provision; A08 SLK 7(2)(a), law on 1 January 2024, https://hdl.handle.net/1814/73190 |

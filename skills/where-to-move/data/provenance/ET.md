@@ -2,7 +2,7 @@
 
 # Ethiopia (ET)
 
-Tier: A official, B law firms and reputable news, C aggregators and estimates. See [STATUS.md](../STATUS.md).
+Tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. See [STATUS.md](../STATUS.md).
 
 | Fact | Value | Tier | Read | Data year | Source |
 | --- | --- | --- | --- | --- | --- |

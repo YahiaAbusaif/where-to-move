@@ -2,14 +2,14 @@
 
 # Chile (CL)
 
-Tier: A official, B law firms and reputable news, C aggregators and estimates. See [STATUS.md](../STATUS.md).
+Tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. See [STATUS.md](../STATUS.md).
 
 | Fact | Value | Tier | Read | Data year | Source |
 | --- | --- | --- | --- | --- | --- |
 | pr_path | true | B | 2026-12 | not given | Rio Times 'Residency in Chile for foreigners 2026' (as of 2026-09-20, fetched 2026-12): residencia definitiva needs at least 24 months of temporary residence for applications filed after 2022-05-14, 12 months in some cases (pension, investment, family), more with absences or low income. Definitive residence has no income or job condition, so it is renewed as of right. No SERMIG definitive residence page fetched, so B |
 | pr_years | 2 | B | 2026-12 | not given | Rio Times 'Residency in Chile for foreigners 2026' (as of 2026-09-20, fetched 2026-12): residencia definitiva needs at least 24 months of temporary residence for applications filed after 2022-05-14, 12 months in some cases (pension, investment, family), more with absences or low income. Definitive residence has no income or job condition, so it is renewed as of right. No SERMIG definitive residence page fetched, so B |
 | naturalization_years | 5 | B | 2026-12 | not given | Rio Times 'Residency in Chile for foreigners 2026' (fetched 2026-12): age 18+, valid definitive residence and 5 years of living in Chile, counted from the first temporary permit, so 5 total from arrival including the PR step; Wikipedia 'Chilean nationality law' (fetched) agrees, permanent residence plus 5 years continuous residence |
-| dual_citizenship | yes | B | 2026-12 | not given | Wikipedia 'Chilean nationality law' (fetched 2026-12): Chile allows dual nationality, since 2005 acquiring Chilean nationality has not required giving up another one. The page does not treat naturalized citizens separately, so the general rule is applied |
+| dual_citizenship | yes | A | 2026-12 | 2021 | Constitution art. 10(3) asks no renunciation of a naturalized foreigner, and the National Migration Service says naturalization does not end the old nationality under Chilean law, read 2026-12 |
 | citizenship_by_birth | conditional | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A02a Const 10(1), law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | children_follow | later | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 No provision; A09 CHI 2, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | spouse_follows | {"husband":"later","wife":"later"} | A | 2026-12 | 2023 | Law 21.325 art. 85(1): spouse of a Chilean (marriage 2 years, registered in Chile, shared home) may naturalise after 2 years as permanent resident, not 5. serviciomigraciones.cl agrees, read 2026-12 |

@@ -2,13 +2,13 @@
 
 # Cuba (CU)
 
-Tier: A official, B law firms and reputable news, C aggregators and estimates. See [STATUS.md](../STATUS.md).
+Tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. See [STATUS.md](../STATUS.md).
 
 | Fact | Value | Tier | Read | Data year | Source |
 | --- | --- | --- | --- | --- | --- |
 | pr_path | false | C | 2026-12 | not given | No page settles it, tier C. Search summaries (expat guides, 2014 Havana Times) say foreigners historically could get permanent residence only by marrying a Cuban or having Cuban children, and a draft law would extend it to wealthy foreigners; no page fetched. Rio Times 'Cuba visa residency' returned 404. Wikipedia 'Cuban nationality law' (fetched 2026-12) does not discuss PR |
 | pr_years | null | C | 2026-12 | not given | No page settles it, tier C. Search summaries (expat guides, 2014 Havana Times) say foreigners historically could get permanent residence only by marrying a Cuban or having Cuban children, and a draft law would extend it to wealthy foreigners; no page fetched. Rio Times 'Cuba visa residency' returned 404. Wikipedia 'Cuban nationality law' (fetched 2026-12) does not discuss PR |
-| naturalization_years | 5 | B | 2026-12 | not given | Decree 358 of 1944: 5 years of continuous residence and Spanish, 2 years if married to a Cuban or with Cuban born children (Wikipedia 'Cuban nationality law'); GLOBALCIT v3.1 agrees (Const 35, CUB 8(a)), law on 1 January 2024. The decree and grant figures were not read, read 2026-12 |
+| naturalization_years | null | B | 2026-12 | not given | GLOBALCIT v3.1 (Const 35, CUB 8(a)) says naturalisation is in practice very rare and only in exceptional cases, so null, law on 1 January 2024. Decree 358 of 1944 asks 5 years of continuous residence on paper (Wikipedia 'Cuban nationality law'), read 2026-12 |
 | dual_citizenship | restricted | C | 2026-12 | not given | Wikipedia 'Cuban nationality law' (fetched 2026-12): the 2019 Constitution (Article 36) provides for dual nationality but says only Cuban law applies inside Cuba; it does not state the rule for naturalised foreigners. Tier C; GLOBALCIT v3.1 says yes, not settled |
 | citizenship_by_birth | yes | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A02a Const 34(a), law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | children_follow | yes | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 Const 35, CUB 8(g), law on 1 January 2024, https://hdl.handle.net/1814/73190 |

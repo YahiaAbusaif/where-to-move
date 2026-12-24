@@ -2,14 +2,14 @@
 
 # Georgia (GE)
 
-Tier: A official, B law firms and reputable news, C aggregators and estimates. See [STATUS.md](../STATUS.md).
+Tier: A official, B law firms and reputable research or news, C guides, blogs, agents and estimates. See [STATUS.md](../STATUS.md).
 
 | Fact | Value | Tier | Read | Data year | Source |
 | --- | --- | --- | --- | --- | --- |
 | pr_path | true | B | 2026-12 | not given | Libertymundo 'Residency in Georgia' (fetched 2026-12): after 6 years of continuous temporary residence apply for permanent residence, valid 11 years and renewable; counted as renewed as of right (page gives no renewal conditions, so tier B not A). sda.gov.ge residence pages fetch failed (DNS), so no official page |
 | pr_years | 6 | B | 2026-12 | not given | Libertymundo 'Residency in Georgia' (fetched 2026-12): after 6 years of continuous temporary residence apply for permanent residence, valid 11 years and renewable; counted as renewed as of right (page gives no renewal conditions, so tier B not A). sda.gov.ge residence pages fetch failed (DNS), so no official page |
 | naturalization_years | 10 | A | 2026-12 | not given | Matsne Organic Law on Georgian Citizenship Art. 12(1)(a) and sda.gov.ge citizenship page (fetched 2026-12): 10 consecutive years of lawful residence plus language, history and law test, and a job, real estate or business in Georgia. 5 years for spouses and stateless persons. Matsne lists amendments dated 2026-06 and 2026-12 whose content was not shown |
-| dual_citizenship | no | A | 2026-12 | not given | Matsne Organic Law on Georgian Citizenship Art. 3(3), 17, 21-1 (fetched 2026-12): dual citizenship only by presidential grant (exceptional merit, investment) or prior state consent to retain; no general right; the grant is for people of exceptional value to the state, so an ordinary applicant renounces |
+| dual_citizenship | no | A | 2026-12 | not given | Matsne Organic Law on Georgian Citizenship Art. 3(3), 17, 21-1: an applicant keeps the old citizenship only by presidential grant for people of exceptional value to the state (merit, investment). Prior state consent is for Georgians who take another citizenship, not for an applicant, read 2026-12 |
 | citizenship_by_birth | no | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A02a No provision, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | children_follow | later | A | 2026-12 | 2025 | Organic Law on Georgian Citizenship art 13(1): a minor is granted citizenship under the regular procedure if one parent is a Georgian citizen. matsne.gov.ge consolidated text of 2025, read 2026-12 |
 | spouse_follows | {"husband":"later","wife":"later"} | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A13 No provision; A08 GEO 14-15, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
