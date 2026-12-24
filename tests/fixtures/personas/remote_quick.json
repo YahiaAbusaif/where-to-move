@@ -1,0 +1,104 @@
+{
+  "nationalities": [
+    "TR"
+  ],
+  "current_country": "TR",
+  "languages": [
+    "tr",
+    "en"
+  ],
+  "spouse_nationalities": [],
+  "income_source": "remote_job",
+  "monthly_income_usd": 4200,
+  "income_band_max": null,
+  "savings_usd": 30000,
+  "savings_band_max": null,
+  "family": "single_children",
+  "why_move": [
+    "rule_of_law",
+    "schools"
+  ],
+  "importance": {
+    "citizenship": "nice",
+    "entry": "nice",
+    "residence": "very",
+    "cost": "very",
+    "taxes": "very",
+    "economy": "none",
+    "jobs": "none",
+    "rule_of_law": "very",
+    "safety": "nice",
+    "culture": "none",
+    "religion": "none",
+    "language": "nice",
+    "services": "very",
+    "climate": "none",
+    "distance": "none",
+    "ownership": "nice"
+  },
+  "preferences": {
+    "family_citizenship": [
+      "children"
+    ],
+    "entry_max": "easy_visa",
+    "citizenship_within": null,
+    "keep_nationality": true,
+    "taxes": "balanced",
+    "language": {
+      "mode": "close"
+    },
+    "services": [
+      "schools",
+      "utilities"
+    ],
+    "ownership": [
+      "property",
+      "business"
+    ]
+  },
+  "age_band": "30_44",
+  "need_local_job": "no",
+  "career_change": "maybe",
+  "stay": "over_5y",
+  "religion": "prefer_not",
+  "budget_usd": 4200,
+  "persona": "remote_worker",
+  "assumed": {
+    "age_band": "30_44",
+    "need_local_job": "no",
+    "career_change": "maybe",
+    "stay": "over_5y",
+    "religion": "prefer_not",
+    "budget_usd": 4200,
+    "preferences.entry_max": "easy_visa",
+    "preferences.citizenship_within": null,
+    "preferences.keep_nationality": true,
+    "preferences.taxes": "balanced",
+    "preferences.language": {
+      "mode": "close"
+    },
+    "preferences.services": [
+      "schools",
+      "utilities"
+    ],
+    "preferences.ownership": [
+      "property",
+      "business"
+    ],
+    "importance.entry": "nice",
+    "importance.residence": "very",
+    "importance.cost": "very",
+    "importance.taxes": "very",
+    "importance.economy": "none",
+    "importance.jobs": "none",
+    "importance.rule_of_law": "very",
+    "importance.safety": "nice",
+    "importance.culture": "none",
+    "importance.religion": "none",
+    "importance.language": "nice",
+    "importance.services": "very",
+    "importance.climate": "none",
+    "importance.distance": "none",
+    "importance.ownership": "nice"
+  }
+}

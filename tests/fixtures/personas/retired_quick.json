@@ -1,0 +1,99 @@
+{
+  "nationalities": [
+    "GB"
+  ],
+  "current_country": "GB",
+  "languages": [
+    "en"
+  ],
+  "spouse_nationalities": [],
+  "monthly_income_usd": 2600,
+  "income_band_max": null,
+  "savings_usd": 150000,
+  "savings_band_max": null,
+  "family": "married",
+  "budget_usd": 2200,
+  "why_move": [
+    "cost",
+    "climate"
+  ],
+  "religion": "none",
+  "preferences": {
+    "climate": [
+      "warm_hot"
+    ],
+    "nature": [
+      "coast"
+    ],
+    "family_citizenship": [],
+    "entry_max": "easy_visa",
+    "citizenship_within": null,
+    "keep_nationality": true,
+    "taxes": "balanced",
+    "language": {
+      "mode": "close"
+    },
+    "services": [
+      "healthcare"
+    ],
+    "health_costs": true
+  },
+  "age_band": "60_plus",
+  "income_source": "retired_passive",
+  "need_local_job": "no",
+  "career_change": "maybe",
+  "stay": "over_5y",
+  "importance": {
+    "entry": "nice",
+    "residence": "nice",
+    "citizenship": "none",
+    "cost": "very",
+    "taxes": "none",
+    "economy": "very",
+    "jobs": "none",
+    "rule_of_law": "nice",
+    "safety": "very",
+    "culture": "none",
+    "religion": "none",
+    "language": "nice",
+    "services": "very",
+    "climate": "very",
+    "distance": "nice",
+    "ownership": "none"
+  },
+  "persona": "retired",
+  "assumed": {
+    "age_band": "60_plus",
+    "income_source": "retired_passive",
+    "need_local_job": "no",
+    "career_change": "maybe",
+    "stay": "over_5y",
+    "preferences.entry_max": "easy_visa",
+    "preferences.citizenship_within": null,
+    "preferences.keep_nationality": true,
+    "preferences.taxes": "balanced",
+    "preferences.language": {
+      "mode": "close"
+    },
+    "preferences.services": [
+      "healthcare"
+    ],
+    "preferences.health_costs": true,
+    "importance.entry": "nice",
+    "importance.residence": "nice",
+    "importance.citizenship": "none",
+    "importance.cost": "very",
+    "importance.taxes": "none",
+    "importance.economy": "very",
+    "importance.jobs": "none",
+    "importance.rule_of_law": "nice",
+    "importance.safety": "very",
+    "importance.culture": "none",
+    "importance.religion": "none",
+    "importance.language": "nice",
+    "importance.services": "very",
+    "importance.climate": "very",
+    "importance.distance": "nice",
+    "importance.ownership": "none"
+  }
+}

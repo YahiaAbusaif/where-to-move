@@ -1,39 +1,137 @@
 # where-to-move
 
 A free skill for Claude that helps anyone, of any nationality, choose a country to move to.
-It asks about your passports, income, budget and what matters to you, turns that into a 100-point weighting, and ranks every country.
-Then it checks residence routes for your passport on official sources and ends with one recommended country and one or two backups.
 
-**This is not legal or immigration advice.** Always confirm on official sources, and with a licensed immigration lawyer before you act.
+**This is not legal or immigration advice.** Confirm on official pages, and with a licensed immigration lawyer, before you act.
 
-## How it works
+## What it does
 
-1. Intake: about 10 short question screens (passports, work, family, budget, what matters and how much).
-2. Reality check: wishes that contradict each other, named plainly.
-3. Weights: a proposed 100-point split you can change.
-4. Exclusions: your blacklist, plus proposed ones you can keep: war, sanctions, collapsed state services, or the world's lowest fifth on at least three of political stability, rule of law, healthcare and utilities.
-5. Ranking: a script scores every country from cached data and a passport visa table.
-6. Route screen: a live check that a residence route exists for you in the top countries.
-7. Deep dives: source-checked research on the countries you choose.
-8. Recommendation: one pick, backups, confidence and first steps.
+It asks about your passports, income, budget and what matters to you. It turns that into 100 points, ranks every country against them, and checks residence routes for your passport on official pages. It can then research the countries you choose and end with one pick and one or two backups. Everything is saved in a `relocation-plan/` folder, so you can stop and go on in a later chat.
 
-Everything is saved in a `relocation-plan/` folder in your current directory, so you can stop and continue in a later chat.
+A real run for a fictional couple: British passports, retired, 2,600 USD a month, 150,000 USD saved, can spend 2,200 a month, moving for lower costs and a warmer climate. Their answers are in `tests/fixtures/personas/retired_quick.json`. Run on 2026-12-24 with version 0.3.0, so newer data gives other numbers. The first five rows, with the columns of points per topic left out:
 
-## Install (Claude Code)
+| Rank | Country | Total | Living cost a month (USD) | Way in | Flags |
+| ---: | :--- | ---: | ---: | :--- | :--- |
+| 1 | Malaysia | 81.2 | 1,252 | retirement (135,746 USD in savings) | route-no-pr |
+| 2 | Greece | 77.8 | 2,458 | passive income (134,694 USD in savings); retirement (134,694 USD in savings) | over-budget |
+| 3 | Cyprus | 76.6 | 2,510 | passive income (852 USD a month); retirement (852 USD a month) | over-budget, not-above-home |
+| 4 | Indonesia | 76.4 | 1,154 | passive income (108,516 USD in savings) | not-above-home |
+| 5 | El Salvador | 76.2 | 1,758 | retirement (1,226 USD a month); passive income (1,635 USD a month); investor (10,000 USD) | not-above-home |
+
+`route-no-pr`: that way in leads to no permanent residence. `over-budget`: living there costs more than they can spend. `not-above-home`: rule of law, safety and services score no higher than at home.
+
+Each country is also set next to home. Some rows for the first one:
+
+| Measure | Malaysia | Home (United Kingdom) | Against home |
+| :--- | ---: | ---: | ---: |
+| Living cost for the household a month (USD) | 1,252 | 3,464 | 0.4 times |
+| Homicides per 100,000 | 0.73 | 1.12 | -0.39 |
+| Corruption index, 0 to 100, higher is less corrupt | 50 | 71 | -21 |
+| Healthcare coverage, 0 to 100 | 80 | 88 | -8 |
+| Health costs patients pay (%) | 37.1 | 14.6 | +22.5 |
+| Coldest month (°C) | 25.4 | 4.6 | +20.8 |
+
+## Install
+
+In Claude Code:
 
 ```
 /plugin marketplace add YahiaAbusaif/where-to-move
 /plugin install where-to-move@where-to-move
 ```
 
-Then ask something like "help me decide where to move". The ranking script needs Python 3.9 or newer (`python3`, or `python` on Windows), standard library only.
+The scripts need Python 3.9 or newer and nothing else.
 
-## Data
+## Your first run
 
-- Cached facts cover all 199 countries. Some statistics are missing and many facts are estimates.
-- Each fact has its source, date and a tier: A official, B law firms and reputable news, C aggregators and estimates.
-- Sources, licenses, known gaps and limits: [`skills/where-to-move/data/SOURCES.md`](skills/where-to-move/data/SOURCES.md).
+Ask something like "help me decide where to move". The first question is how you want to start, and none of the three is recommended:
 
-## License
+- **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 7 to 15 short choices.
+- **Full setup:** every question, about 30.
+- **Tell me in your own words:** you write what bothers you and what you want, and it asks only for what is missing.
 
-MIT, see [LICENSE](LICENSE). The visa table is MIT licensed by its authors, see `skills/where-to-move/data/LICENSE-passport-index.txt`.
+To run the engine by hand, start in the repo root and type `python3` (`python` on Windows). This repeats the run above:
+
+```bash
+mkdir relocation-plan
+cp tests/fixtures/personas/retired_quick.json relocation-plan/answers.json
+python3 skills/where-to-move/scripts/wtm.py weights relocation-plan
+python3 skills/where-to-move/scripts/wtm.py rank relocation-plan
+python3 skills/where-to-move/scripts/wtm.py compare relocation-plan
+```
+
+## How fresh the data is
+
+The ranking uses stored figures, not checked today. Each fact has its source, the month it was read and a tier: A official, B law firms and reputable research or news, C guides, agents and estimates.
+
+[STATUS.md](skills/where-to-move/data/STATUS.md) shows each country's newest month, its count per tier and what is missing. Where every value of a country came from is in `skills/where-to-move/data/provenance/<CODE>.md`.
+
+## How to refresh it
+
+From the repo root, with `python3` (`python` on Windows):
+
+```bash
+python3 -m tools.refresh --dry-run              # show what would change, write nothing
+python3 -m tools.refresh                        # World Bank, Our World in Data and OECD
+python3 -m tools.refresh --only worldbank,owid  # some of them
+```
+
+This renews statistics only. What stays by hand (visa table, laws and other researched facts) is in [maintaining-data.md](skills/where-to-move/references/maintaining-data.md). To redo one country with an assistant that reads web pages, see [refreshing-a-country.md](skills/where-to-move/references/refreshing-a-country.md).
+
+## Map of the files
+
+| Folder | What is in it |
+| :--- | :--- |
+| `.claude-plugin/` | plugin name and version |
+| `skills/` | the skill. `skills/where-to-move/SKILL.md` is what Claude follows |
+| `skills/where-to-move/references/` | questions, scoring rules, research rules, templates |
+| `skills/where-to-move/scripts/` | the command line, `wtm.py` |
+| `skills/where-to-move/scripts/wtm/` | the engine: filters, scores, ranking, comparison |
+| `skills/where-to-move/data/` | facts, visa table, profiles, sources |
+| `skills/where-to-move/data/provenance/` | one file per country: where each value came from |
+| `tools/` | for maintainers: merge, check, report and refresh data |
+| `tools/importers/` | one reader for each open data source |
+| `tests/` | the tests and their test people, all fictional |
+
+## How to add a fact or a category
+
+A fact researched by reading pages:
+
+1. `skills/where-to-move/scripts/wtm/constants.py`: add its shape to `FACT_SPECS`.
+2. `skills/where-to-move/references/research-rubric.md`: add a line saying what it means (`test_docs` fails without it).
+3. Put a value for every country in `research/<name>.json`, then run `python3 -m tools.merge_facts research/<name>.json` (`test_real_data` fails while one is missing).
+4. `skills/where-to-move/data/SOURCES.md`: add its source.
+5. `python3 -m tools.status` (`test_status` fails without it).
+
+A statistic from open data differs in steps 2 and 3: add the key to `IMPORTED_KEYS` in `tools/common.py`, read it in `tools/importers/`, and list the countries it lacks under "Known gaps" in `SOURCES.md` (`test_real_data` checks the list). A new fact changes no ranking until `scoring.py` or `compare.py` reads it.
+
+A category (for one person, a custom category needs no code):
+
+1. `constants.py`: add it to `CATEGORY_KEYS` and `CATEGORY_FACTS`.
+2. `scoring.py` and `knockouts.py`: write its score and its "must have" filter (tests stop with `KeyError`).
+3. `data/personas.json`: give every profile a level (`test_persona`).
+4. `references/intake-questions.md` and `categories-and-scoring.md`: add it (`test_docs`).
+5. `validate.py`: let an `answers.json` without it still pass, or old ones stop working (`test_real_data`).
+
+## Run the tests
+
+From the repo root, with `python3` (`python` on Windows). No test uses the network.
+
+```bash
+python3 -m unittest discover -s tests -t .
+python3 skills/where-to-move/scripts/wtm.py check-data
+python3 -m tools.coverage
+python3 -m tools.status --check
+```
+
+## Sources and licences
+
+The code is MIT, see [LICENSE](LICENSE). The data comes from the World Bank, Our World in Data, the OECD, Wikidata, GLOBALCIT, Wikipedia, official pages and others, each under its own licence. The visa table is MIT licensed by its authors, see [LICENSE-passport-index.txt](skills/where-to-move/data/LICENSE-passport-index.txt). Every source and licence: [SOURCES.md](skills/where-to-move/data/SOURCES.md).
+
+## Limits
+
+- Stored figures are not live. Each is from its own year, and the visa table is from February 2026.
+- Laws were read by an AI from the pages named in the provenance files. It can misread a page, and a law can change the next day.
+- Tier C facts are estimates or rest on excerpts and single commercial pages. Living cost is a model from price levels, and some facts rest on general knowledge, which their source says.
+- A ranking is a filter, not a decision. Check the route and the costs for your own case.
+- It is not legal or immigration advice.

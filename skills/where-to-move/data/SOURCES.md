@@ -86,3 +86,4 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - GLOBALCIT describes the law on 1 January 2024. 23 countries were read again because their law changed or was disputed since, or is missing there.
 - Outside the 38 countries the skill proposes to leave out by itself, every `no` for children, and every `no` for both a wife and a husband, was checked on the law or an official page. Inside them some rest on GLOBALCIT alone. Other values may rest on GLOBALCIT alone and be out of date or wrong.
 - "General knowledge" facts were not checked against a source.
+- Researched facts were read by an AI from the pages their sources name. No person checked them all.

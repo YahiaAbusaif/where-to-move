@@ -8,7 +8,10 @@ import unittest
 from tests import helpers
 from tools import common
 from wtm import data, knockouts, visa
+from wtm.compare import comparison_md
 from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS, FAITHS
+from wtm.home import homicide_fail
+from wtm.persona import build_answers
 from wtm.rank import rank
 from wtm.scoring import SERVICE_FACTS, make_context, score_category
 from wtm.validate import validate_answers
@@ -19,7 +22,12 @@ SKILL = helpers.SKILL_DIR / "SKILL.md"
 README = helpers.REPO / "README.md"
 MANIFESTS = helpers.REPO / ".claude-plugin"
 PERSONA_DIR = helpers.FIXTURES / "personas"
-PERSONA_NAMES = ("remote_dev", "family_job_seeker", "retiree_short_visits")
+# Written by hand as a full setup, and without any key newer than the first release.
+FULL_PERSONAS = ("remote_dev", "family_job_seeker", "retiree_short_visits")
+# What a quick start stores after `persona` ran, one per profile.
+QUICK_PERSONAS = {"student": "early_career", "family_quick": "family", "retired_quick": "retired",
+                  "remote_quick": "remote_worker"}
+PERSONA_NAMES = FULL_PERSONAS + tuple(QUICK_PERSONAS)
 
 
 class RealDataTest(unittest.TestCase):
@@ -225,11 +233,11 @@ class RealDataTest(unittest.TestCase):
                            "savings_usd": floor, "savings_band_max": ceiling}
                 self.assertEqual(knockouts._route_result(kuwait, answers), "near")
 
-    def test_version_is_0_2_0(self):
+    def test_version_is_0_3_0(self):
         with open(MANIFESTS / "plugin.json", encoding="utf-8") as f:
-            self.assertEqual(json.load(f)["version"], "0.2.0")
+            self.assertEqual(json.load(f)["version"], "0.3.0")
         with open(MANIFESTS / "marketplace.json", encoding="utf-8") as f:
-            self.assertEqual(json.load(f)["plugins"][0]["version"], "0.2.0")
+            self.assertEqual(json.load(f)["plugins"][0]["version"], "0.3.0")
 
     def test_no_seed_coverage_text(self):
         for path in (README, SKILL):
@@ -284,6 +292,36 @@ class RealDataTest(unittest.TestCase):
         self.assertTrue(both)
         self.assertEqual([t for t in totals["EG"] if t[0] in both],
                          [t for t in totals["CH"] if t[0] in both])
+        # The comparison and the safety limit do follow the reference.
+        eg, ch = (dict(base, reference_country=c) for c in ("EG", "CH"))
+        self.assertNotEqual(comparison_md(["PT"], eg, ctx), comparison_md(["PT"], ch, ctx))
+        over = [{code for code, c in self.countries.items() if homicide_fail(c, a, ctx)} for a in (eg, ch)]
+        self.assertLess(over[1] - over[0], over[1])
+        self.assertNotEqual(*over)
+
+    def test_quick_fixtures_hold_what_persona_writes(self):
+        """A changed profile fails here, so the fixtures never go stale unseen."""
+        personas = data.load_json(common.DATA_DIR / "personas.json")
+        self.assertEqual(sorted(QUICK_PERSONAS.values()), sorted(personas))
+        for name, profile in QUICK_PERSONAS.items():
+            with self.subTest(name):
+                stored = data.load_json(PERSONA_DIR / f"{name}.json")
+                self.assertEqual(stored["persona"], profile)
+                self.assertEqual(build_answers(profile, stored, personas)[0], stored)
+
+    def test_the_test_people_differ(self):
+        people = [data.load_json(PERSONA_DIR / f"{name}.json") for name in PERSONA_NAMES]
+        self.assertEqual(len({p["nationalities"][0] for p in people}), len(people))
+        self.assertLessEqual({"muslim", "christian", "none", "prefer_not"}, {p["religion"] for p in people})
+        self.assertEqual({p["family"] for p in people},
+                         {"single", "married", "married_children", "single_children"})
+
+    def test_muslim_and_christian_get_different_religion_scores_in_egypt(self):
+        ctx = self.context()
+        base = data.load_json(PERSONA_DIR / "student.json")
+        scores = [score_category("religion", "EG", self.countries["EG"], dict(base, religion=faith), ctx)
+                  for faith in ("muslim", "christian")]
+        self.assertGreater(scores[0], scores[1])
 
     def test_old_answers_keep_their_must_removals(self):
         """Without the new preferences the three filters remove what they removed before."""
@@ -302,7 +340,7 @@ class RealDataTest(unittest.TestCase):
 
         keys = ("rule_of_law", "safety", "services")
         ctx = self.context()
-        for name in PERSONA_NAMES:
+        for name in FULL_PERSONAS:
             with self.subTest(name):
                 answers = data.load_json(PERSONA_DIR / f"{name}.json")
                 self.assertNotIn("justice", answers["preferences"])

@@ -1,0 +1,90 @@
+{
+  "nationalities": [
+    "ID"
+  ],
+  "current_country": "ID",
+  "languages": [
+    "id",
+    "en"
+  ],
+  "spouse_nationalities": [],
+  "income_source": "student",
+  "monthly_income_usd": 0,
+  "income_band_max": 0,
+  "savings_usd": 4000,
+  "savings_band_max": null,
+  "family": "single",
+  "budget_usd": 700,
+  "why_move": [
+    "jobs",
+    "cost"
+  ],
+  "religion": "muslim",
+  "importance": {
+    "religion": "very",
+    "entry": "nice",
+    "residence": "very",
+    "citizenship": "nice",
+    "cost": "very",
+    "taxes": "very",
+    "economy": "nice",
+    "jobs": "very",
+    "rule_of_law": "nice",
+    "safety": "nice",
+    "culture": "none",
+    "language": "very",
+    "services": "nice",
+    "climate": "none",
+    "distance": "none",
+    "ownership": "nice"
+  },
+  "preferences": {
+    "religion_env": "practise_freely",
+    "entry_max": "easy_visa",
+    "citizenship_within": null,
+    "keep_nationality": true,
+    "taxes": "balanced",
+    "language": {
+      "mode": "close"
+    },
+    "ownership": [
+      "business"
+    ]
+  },
+  "age_band": "under_30",
+  "need_local_job": "yes",
+  "career_change": "maybe",
+  "stay": "over_5y",
+  "persona": "early_career",
+  "assumed": {
+    "age_band": "under_30",
+    "need_local_job": "yes",
+    "career_change": "maybe",
+    "stay": "over_5y",
+    "preferences.entry_max": "easy_visa",
+    "preferences.citizenship_within": null,
+    "preferences.keep_nationality": true,
+    "preferences.taxes": "balanced",
+    "preferences.language": {
+      "mode": "close"
+    },
+    "preferences.ownership": [
+      "business"
+    ],
+    "importance.entry": "nice",
+    "importance.residence": "very",
+    "importance.citizenship": "nice",
+    "importance.cost": "very",
+    "importance.taxes": "very",
+    "importance.economy": "nice",
+    "importance.jobs": "very",
+    "importance.rule_of_law": "nice",
+    "importance.safety": "nice",
+    "importance.culture": "none",
+    "importance.language": "very",
+    "importance.services": "nice",
+    "importance.climate": "none",
+    "importance.distance": "none",
+    "importance.ownership": "nice"
+  }
+}

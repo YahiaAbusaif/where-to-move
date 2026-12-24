@@ -6,7 +6,7 @@
       "name": "where-to-move",
       "source": "./",
       "description": "Helps a person choose which country to move to, ranked against their passports, income, budget and priorities, with residence routes checked on official sources.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }
