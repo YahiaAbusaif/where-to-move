@@ -1,6 +1,75 @@
 # Intake questions
 
-Ask in this order. Each choice question lists its options in the `Options:` line (at most 4; the question tool adds "other"). The field after each question is where the answer goes in `answers.json`. Skip any question an earlier answer already settles.
+Each choice question lists its options in the `Options:` line (at most 4; the question tool adds "other"). The field after a question is where the answer goes in `answers.json`.
+
+Before each question: skip it when their words or an earlier answer already settle it.
+
+## Start
+
+How would you like to start?
+  Options: Quick start with a profile · Full setup · Tell me in your own words
+
+All three write the same `answers.json` and end with the table in "What you understood". Note the way in `STATUS.md`.
+
+## Quick start
+
+1. One message, typed: your passports (all of them), the country you live in now, the languages you speak well enough to work in, and your spouse's or partner's passport when it differs. → `nationalities`, `current_country`, `languages`, `spouse_nationalities`. When they live outside their passport country, also ask the comparison question of screen 1 below.
+2. Which of these is closest to you? → the profile for `persona`
+  Options: Early career or student · Family with children · Retired on savings · Remote worker
+  Values: `early_career`, `family`, `retired`, `remote_worker`. Any other answer means full setup.
+3. One screen of four:
+   - The profile's own question, from the table below.
+   - Monthly net income (screen 3 of the full setup; retired people get the retired options there). Ask for the exact number when they can type it. → `monthly_income_usd`, `income_band_max`
+   - Savings. → `savings_usd`, `savings_band_max`
+   - Family. → `family`
+4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
+5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children), the follow-up for a top money band, and the budget when their income is 0. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
+
+| Profile | Its own question | Values |
+| :--- | :--- | :--- |
+| Early career or student | Study first or work first? Options: Study first · Work first · I already work remotely | `income_source`: `student`, `job_seeker`, `remote_job` |
+| Family with children | Where does your income come from? (the income source question of screen 3) | `income_source` |
+| Remote worker | Who do you work for? Options: An employer in another country · My own business or clients | `income_source`: `remote_job`, `freelance_business` |
+| Retired on savings | Monthly living budget for your household (screen 4) | `budget_usd` |
+
+The budget is asked only of retired people and of people with no income. For the others `persona` takes their income, and the result says so.
+
+Then write only what they told you into `answers.json`, with these three additions:
+
+- A reason or wish whose category the profile does not count gets `"nice"` in `importance`: climate for early career, jobs for retired and remote worker.
+- Picking family citizenship points with the retired or remote worker profile: write `"importance": {"citizenship": "nice"}`.
+- Anything else they said (a faith, a culture, a flight time) goes in `importance` and `preferences` at the level they used.
+
+Run `persona <profile> relocation-plan`. It adds the rest and records it under `assumed`. Then show the table.
+
+## Tell me in your own words
+
+Ask: "Write what bothers you where you live now and what you want instead, in your own words." (Skip it when they already did.)
+
+1. Fill `answers.json` from the text. Keep each wish at the level they used: "must", "cannot accept" → `must`; "important", "really want" → `very`; "would like" → `nice`.
+2. Guess the rest and mark it as a guess in the table: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`. Preferences: `entry_max` `easy_visa`, `taxes` `balanced`, language `close`, `keep_nationality` true, `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`, budget = income.
+3. Ask only for these, when the text does not give them, on as few screens as possible: passports, current country, languages, income source, income, savings, family, age, the budget when income is 0, `need_local_job` when they will not work remotely, the family citizenship points when married or with children, `safety_limit` when safety is a must.
+
+## What you understood
+
+End every way with this table, before `rarity`. Levels on one row each, so it stays short. Ask: "Correct anything in one message, or say go."
+
+| What I understood | Value | From |
+| :--- | :--- | :--- |
+| Passports and home | Kenyan passport, living in Kenya, English and Swahili | you |
+| Work and money | nurse looking for a job there; 900 USD a month; savings under 10,000 | you |
+| Monthly budget | 900 USD | my guess: your income |
+| Must have | schools | you |
+| Very important | job market; safety | you; my guess |
+| Nice to have | visa, long-term residence, taxes, language | profile |
+| Not counted | culture, religion, distance | profile |
+| Also assumed | you stay over 5 years, you keep your passport, age 30 to 44 | profile |
+
+"From" is `you`, `my guess` or `profile`. When they correct a value, write it and delete its key from `assumed`.
+
+## Full setup
+
+About 50 questions. Skip those already answered.
 
 ## Screen 1: about you (free text, in chat)
 
@@ -10,28 +79,15 @@ Ask in this order. Each choice question lists its options in the `Options:` line
 4. Which languages do you speak well enough to live and work in? List all. → `languages`, codes from `data/languages.json` (for example `pt`, `en`). A language missing from that file still goes in; it simply scores 0 for closeness.
 
 Only when they live outside their passport country (`current_country` is not in `nationalities`), ask once: Which country should the others be compared with? → `reference_country`, ISO code. Leave the key out otherwise: it is then `current_country`.
-  Options: Where I live now · My passport country
+  Options: Where I live now · <passport country>
+  Name the country in place of `<passport country>`, one option for each passport ("Brazil", not "my passport country").
 
-## Screen 2: work and age
-
-- Where does your income come from? → `income_source`
-  Options: Remote job for a foreign employer · Freelance or own business · I will look for a job there · Retired, passive income or savings
-  Values: `remote_job`, `freelance_business`, `job_seeker`, `retired_passive`. A student answering "other" gets `student`.
-- Do you need a local job market there? → `need_local_job`
-  Options: Yes, I need a local job · Maybe later, as a backup · No, my income does not depend on it
-  Values: `yes`, `maybe`, `no`.
-- Are you open to changing career? → `career_change`
-  Options: Yes · Maybe · No
-- Age → `age_band`
-  Options: Under 30 · 30 to 44 · 45 to 59 · 60 or over
-  Values: `under_30`, `30_44`, `45_59`, `60_plus`.
-
-## Screen 3: household and stay
+## Screen 2: household and stay
 
 - Family → `family`
   Options: Single · Married, no children · Married with children
   Values: `single`, `married`, `married_children`; anything typed as "other" is `other`.
-- If married: does your spouse hold a different passport? → `spouse_nationalities` (empty list when no)
+- If married, and not already said: does your spouse hold a different passport? → `spouse_nationalities` (empty list when no)
   Options: No · Yes (type it)
 - Your religion (used only to check freedom to practise; stays in your local files) → `religion`
   Options: Muslim · Christian · None · Prefer not to say
@@ -42,36 +98,55 @@ Only when they live outside their passport country (`current_country` is not in 
 - Only after repeated visits: How long is each visit? → `visit_days`
   Options: Up to 2 weeks · 1 month · 2 months · 3 months
   Values: 14, 30, 60, 90. Another length typed as "other" takes the next value up (45 days is 60).
+- Age → `age_band`
+  Options: Under 30 · 30 to 44 · 45 to 59 · 60 or over
+  Values: `under_30`, `30_44`, `45_59`, `60_plus`.
 
-## Screen 4: money and reasons
+## Screen 3: work and money
 
-- Monthly living budget for your household (USD; other currencies accepted as "other" and converted) → `budget_usd`
-  Options: Under 1,000 · 1,000 to 2,000 · 2,000 to 3,500 · Over 3,500
-  Values: the band's ceiling: 1000, 2000, 3500, 6000.
-- Savings you could put into the move (USD) → `savings_usd`, `savings_band_max`
-  Options: Under 10,000 · 10,000 to 50,000 · 50,000 to 250,000 · Over 250,000
-  Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / 1000000000.
-- Only after "Over 250,000": How much savings, more exactly? → `savings_usd`, `savings_band_max`
-  Options: 250,000 to 500,000 · 500,000 to 1,000,000 · 1,000,000 to 3,000,000 · Over 3,000,000
-  Values: 250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / 1000000000.
+- Where does your income come from? → `income_source`
+  Options: Work I do remotely · I will look for a job there · Student · Retired, passive income or savings
+  Values: `job_seeker`, `student`, `retired_passive`. After "Work I do remotely": For a foreign employer or your own business? → `remote_job`, `freelance_business`.
+- Do you or your spouse need a local job there? when married, "Do you need a local job there?" otherwise → `need_local_job`
+  Options: Yes · Maybe later, as a backup · No, my income does not depend on it
+  Values: `yes`, `maybe`, `no`. Say: "Yes" also checks work permit routes; "Maybe later" leaves them closed.
 - Monthly net income (USD; "other" for the exact figure) → `monthly_income_usd`, `income_band_max`
   Options: Under 1,500 · 1,500 to 3,000 · 3,000 to 5,000 · Over 5,000
   Values: 1000 / 1500, 1500 / 3000, 3000 / 5000, 5000 / 1000000.
 - Only after "Over 5,000": What is your monthly net income, more exactly? → `monthly_income_usd`, `income_band_max`
   Options: 5,000 to 8,000 · 8,000 to 15,000 · 15,000 to 45,000 · Over 45,000
   Values: 5000 / 8000, 8000 / 15000, 15000 / 45000, 45000 / 1000000.
+- Retired people get these income options instead:
+  Options: None, only savings · Under 1,500 · 1,500 to 3,000 · Over 3,000
+  Values: 0 / 0, 1000 / 1500, 1500 / 3000, then the next question.
+- Only after "Over 3,000": What is your monthly net income, more exactly?
+  Options: 3,000 to 5,000 · 5,000 to 8,000 · 8,000 to 15,000 · Over 15,000
+  Values: 3000 / 5000, 5000 / 8000, 8000 / 15000, 15000 / 1000000.
+- Savings you could put into the move (USD) → `savings_usd`, `savings_band_max`
+  Options: Under 10,000 · 10,000 to 50,000 · 50,000 to 250,000 · Over 250,000
+  Values: 0 / 10000, 10000 / 50000, 50000 / 250000, 250000 / 1000000000.
+- Only after "Over 250,000": How much savings, more exactly? → `savings_usd`, `savings_band_max`
+  Options: 250,000 to 500,000 · 500,000 to 1,000,000 · 1,000,000 to 3,000,000 · Over 3,000,000
+  Values: 250000 / 500000, 500000 / 1000000, 1000000 / 3000000, 3000000 / 1000000000.
+
+## Screen 4: money and reasons
+
+- Monthly living budget for your household (USD; other currencies accepted as "other" and converted) → `budget_usd`
+  Options: Under 1,000 · 1,000 to 2,000 · 2,000 to 3,500 · Over 3,500
+  Values: the band's ceiling: 1000, 2000, 3500, 6000.
 - What do you pay for rent now? (USD a month, "other" for the exact number) → `rent_now_usd`
   Options: Under 300 · 300 to 800 · Over 800 · I pay no rent
   Values: 200, 550, 1200, null.
-- Why do you want to move? (multiple) → `why_move`
-  Options: Better climate · Cheaper living · Better infrastructure and services (power, water, internet) · Rule of law without corruption
-  Values: `climate`, `cost`, `services`, `rule_of_law`. Other reasons are noted in `STATUS.md`, not here.
+- Why do you want to move? Two questions on one screen, both multiple → `why_move`
+  Options: Climate · Cost of living · Safety · Jobs
+  Options: Healthcare · Schools · Power, water and internet · Corruption and rule of law
+  Values, first: `climate`, `cost`, `safety`, `jobs`. Second: `health`, `schools`, `services`, `rule_of_law`. Other reasons are noted in `STATUS.md`, not here.
 
 An exact figure typed as "other" sets the value and the `*_band_max` to null. Convert other currencies to USD at today's rate and say which rate you used.
 
 A top band ("Over ...") has a very large maximum that no route reaches, not null. Null means the figure is exact, so the person would count as having only the floor and lose every route that asks for more. With the large maximum such a route stays, flagged `near-threshold`.
 
-## Screens 5 to 8: importance (4 categories per screen)
+## Importance (4 categories per screen)
 
 Same question for each category: "How much does <category> matter?"
 Options: Must have · Very important · Nice to have · Doesn't matter
@@ -79,18 +154,20 @@ Values in `importance`: `must`, `very`, `nice`, `none`.
 
 Explain once: "Must have" removes every country that fails it. "Doesn't matter" gives the category 0 points.
 
+A category they already spoke about keeps the level they used and is not asked.
+
 When `stay` is `short_visits`, do not ask about `residence` and `citizenship`: a visitor gets neither. Set both to `none`.
 
-| Screen | Categories (key, how to name it) |
+| Group | Categories (key, how to name it) |
 | :---: | :--- |
-| 5 | `entry` (getting in: visa), `residence` (long-term residence), `citizenship` (citizenship), `cost` (cost of living) |
-| 6 | `taxes` (taxes), `economy` (economic stability), `jobs` (job market), `rule_of_law` (corruption and rule of law) |
-| 7 | `safety` (safety), `culture` (culture), `religion` (religion), `language` (language) |
-| 8 | `services` (services and infrastructure), `climate` (climate and nature), `distance` (distance from home), `ownership` (property and business freedom) |
+| 1 | `entry` (getting in: visa), `residence` (long-term residence), `citizenship` (citizenship), `cost` (cost of living) |
+| 2 | `taxes` (taxes), `economy` (economic stability), `jobs` (job market), `rule_of_law` (corruption and rule of law) |
+| 3 | `safety` (safety), `culture` (culture), `religion` (religion), `language` (language) |
+| 4 | `services` (services and infrastructure), `climate` (climate and nature), `distance` (distance from home), `ownership` (property and business freedom) |
 
 If every category comes back "Doesn't matter", say there is nothing to rank by and ask again.
 
-## Screens 9 and 10: preferences
+## Preferences (up to 4 questions per screen)
 
 Ask only for categories not set to `none`. Values go in `preferences`; leave the key out for `none` categories. Categories with no preference question: `residence` (a stay of over 5 years only adds weight), `cost` (uses `budget_usd`), `economy`, `jobs` (uses `income_source` and `job`).
 
@@ -102,7 +179,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Values: 5, 10, null. "No" means set `importance.citizenship` to `none`.
 - `citizenship`: Must you keep your current nationality? → `keep_nationality`
   Options: Yes · No
-- `citizenship`, only when they are married or have or plan children: Which of these matter? (multiple) → `family_citizenship`
+- Only when they are married or have or plan children, asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
   Values: `birth`, `children`, `wife`, `husband`. When an answer is "later", say what it means: a separate step after the person is a citizen.
 - `taxes`: Which fits you? → `taxes`
@@ -142,19 +219,21 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Options: Buy property · Open a business without a local partner · Both
   Values: `["property"]`, `["business"]`, `["property", "business"]`.
 
-## Extra categories
+## Extra categories and blacklist
 
-Ask: "Is there anything else that matters to you that we did not ask about?" (free text, optional).
+One typed message, both optional: "Is there anything else that matters to you? Are there countries you want removed without scoring?"
 
-1. First check whether it fits one of the 16 categories (halal food sits in religion, a school in their language sits in services and language) and suggest that instead.
+1. First check whether a wish fits one of the 16 categories (halal food sits in religion, a school in their language sits in services and language) and suggest that instead.
 2. If it is truly new, add it to `custom_categories` with a short `key`, a `label` and its importance (same four options). At most 2.
 3. In stage 4, estimate 0 to 10 for every country with facts, in one pass, into `custom-scores.json` (`{"pets": {"PT": 8, "NL": 6}}`). Each is an estimate [C]; a "must have" removal on it is marked unverified.
 
-## Blacklist
+Removed countries go to `blacklist` as ISO codes. `auto_exclusions_kept` starts empty; stage 4 fills it with the automatic exclusions the person wants kept in the ranking. `kept_countries` starts empty; it holds countries the person brings back after a removal they dispute.
 
-Ask: "Any countries you want removed without scoring?" (free text, optional) → `blacklist`, ISO codes.
+`career_change` is not asked: write `maybe` unless they said otherwise.
 
-`auto_exclusions_kept` starts empty; stage 4 fills it with the proposed automatic exclusions the person wants kept in the ranking. `kept_countries` starts empty; it holds countries the person brings back after a removal they dispute (see `categories-and-scoring.md`).
+## Continuing from a quick start
+
+Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights`, `rank`, `compare`, without `persona`.
 
 ## The answers.json shape
 

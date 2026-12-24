@@ -5,7 +5,7 @@ description: Use when someone asks where to move, relocate, emigrate or live abr
 
 # where-to-move
 
-Help one person choose a country to move to: a short intake, a 100-point weighting, a ranking of every country, a live check of residence routes, source-checked deep dives, then one pick with backups.
+Help one person choose a country to move to: a short intake, a count of how many countries meet their conditions, a ranking of every country, a live check of residence routes, source-checked deep dives, then one pick with backups.
 
 This is research help, not legal or immigration advice. Say so once at the start, and again in the recommendation.
 
@@ -13,17 +13,28 @@ This is research help, not legal or immigration advice. Say so once at the start
 
 - Chat in the person's language. Write workspace files in English unless they ask otherwise.
 - Never ask for or store ID numbers, passport numbers, passwords or bank account numbers. Nationality, budget bands and savings bands are enough.
-- Religion is asked only to check freedom to practise. It stays in their local files.
+- Religion is used only to check freedom to practise. It stays in their local files.
 - Every fact you add to a workspace file carries its source tier [A], [B] or [C] and its date.
 - The cached data is a rough filter. Anything that decides pass or fail is confirmed live (see Source rules).
 - Wording rule: call no country cheap, expensive, safe, dangerous, strong or weak, in chat or in a file. Give the number and the same number for their home country.
 
+## Start
+
+First question of every new session, with these three options in this order and none marked as recommended: How would you like to start?
+
+Options: Quick start with a profile · Full setup · Tell me in your own words
+
+- Quick start: pick a profile, about 10 short answers, a first ranking.
+- Full setup: every question, about 50.
+- Your own words: they write what bothers them now and what they want, you ask only for what is missing.
+
+If they say they have no time, add only this: the quick start has the fewest questions, one typed message and 7 to 10 short choices. Whatever they already told you is kept and not asked again, whichever way they choose.
+
 ## Questions
 
-- Use the question tool when there is one (`AskUserQuestion` in Claude Code): at most 4 options per question, the tool adds "other" itself, up to 4 questions per screen.
-- Without a question tool, ask numbered lists in chat, one screen at a time.
-- Free text only for nationalities, current country, job and languages.
-- Skip any question an earlier answer already settles.
+- Use the question tool when there is one (`AskUserQuestion` in Claude Code): at most 4 options per question, the tool adds "other" itself, up to 4 questions per screen. Without one, ask numbered lists in chat, one screen at a time.
+- Free text only for nationalities, current country, job, languages, extra wishes and their own story.
+- A stated wish settles its question. Write it down with the level they said it in, show it in the table of what you understood, and do not ask it again. Never guess a "must have": it removes countries.
 
 ## Workspace
 
@@ -31,8 +42,9 @@ All state lives in `relocation-plan/` in the person's current folder. Create it 
 
 | File | Written by | Holds |
 | :--- | :--- | :--- |
-| `STATUS.md` | you | stage number, last thing done, next step |
-| `answers.json` | you | intake answers, exact shape in `references/intake-questions.md` |
+| `STATUS.md` | you | the way they chose, stage number, last thing done, next step |
+| `answers.json` | you, `persona` | intake answers, exact shape in `references/intake-questions.md` |
+| `rarity.md` | script | how many countries meet each "must have" |
 | `weights.json` | script, then you if the person changes a number | 100-point split |
 | `custom-scores.json` | you | estimates for extra categories, optional |
 | `verified-scores.json` | you, after deep dives | scores that override cached ones, optional |
@@ -52,25 +64,31 @@ All state lives in `relocation-plan/` in the person's current folder. Create it 
 The engine is `scripts/wtm.py` in this skill's folder. Run it with `python3`, or `python` on Windows. It needs only the Python standard library (3.9 or newer).
 
 ```bash
-python3 <skill folder>/scripts/wtm.py weights relocation-plan      # propose the 100-point split
-python3 <skill folder>/scripts/wtm.py exclusions relocation-plan   # proposed automatic exclusions
-python3 <skill folder>/scripts/wtm.py rank relocation-plan         # write ranking.md, ranking.json, removed.md
-python3 <skill folder>/scripts/wtm.py compare relocation-plan      # write comparison.md, --codes PT,MY picks countries
-python3 <skill folder>/scripts/wtm.py check-data                   # maintainers: validate the cached data
+python3 <skill folder>/scripts/wtm.py persona family relocation-plan  # quick start: fill answers.json from a profile
+python3 <skill folder>/scripts/wtm.py rarity relocation-plan          # write rarity.md, how many countries fit
+python3 <skill folder>/scripts/wtm.py weights relocation-plan         # propose the 100-point split
+python3 <skill folder>/scripts/wtm.py exclusions relocation-plan      # list the automatic exclusions
+python3 <skill folder>/scripts/wtm.py rank relocation-plan            # write ranking.md, ranking.json, removed.md
+python3 <skill folder>/scripts/wtm.py compare relocation-plan         # write comparison.md, --codes PT,MY picks countries
+python3 <skill folder>/scripts/wtm.py check-data                      # maintainers: validate the cached data
 ```
 
-`weights` exits 1 with a plain message when every category is "Doesn't matter". `rank` exits 1 if `weights.json` is missing. Both exit 1 and list the problems when `answers.json` or `weights.json` does not match the documented shape: fix the file and run again. Otherwise both exit 0, even when no country survives. `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and exits 1 when there is neither or a code is not in the data.
+- `persona` takes `early_career`, `family`, `retired` or `remote_worker`. It keeps every answer you wrote, adds the rest, lists what it assumed and what is not counted, and exits 1 naming the answers it still needs.
+- `rarity` exits 0 also when no country fits.
+- `weights` overwrites `weights.json`, and exits 1 when every category is "Doesn't matter". `rank` exits 1 without `weights.json`.
+- `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and overwrites `comparison.md`. It exits 1 when there is no country or a code is not in the data.
+- Every command exits 1 and lists the problems when `answers.json` does not match its shape, `rank` also for `weights.json`: fix the file and run again.
 
 ## Stages
 
 | # | Stage | Read first | Do | Output |
 | :---: | :--- | :--- | :--- | :--- |
-| 0 | Start or resume | this file | Read `STATUS.md` if it exists; else create `relocation-plan/` and say what is coming (about 10 question screens) | `STATUS.md` |
-| 1 | Intake | `references/intake-questions.md` | Profile, importance for all 16 categories (4 per screen), preferences only for categories not set to "Doesn't matter", extra categories, blacklist | `answers.json` |
-| 2 | Reality check | `references/reality-checks.md` | Name wishes that contradict each other, with the trade-off; let the person adjust | updated `answers.json` |
-| 3 | Weights | `references/categories-and-scoring.md` | Run `weights`, show each line, let the person change any number; keep the total at 100 | `weights.json` |
-| 4 | Exclusions | `references/intake-questions.md` (blacklist) | Run `exclusions`, ask which of the proposed ones to keep in the ranking (`auto_exclusions_kept`); estimate extra categories into `custom-scores.json` | updated `answers.json` |
-| 5 | Ranking | `references/categories-and-scoring.md` | Run `rank` and `compare`, show the top 10 with totals and flags; if nothing passed, run the after-ranking reality check | `ranking.md`, `comparison.md` |
+| 0 | Start or resume | this file | Read `STATUS.md` if it exists; else create `relocation-plan/` and ask how to start | `STATUS.md` |
+| 1 | Intake | `references/intake-questions.md` | Follow the chosen way; end with the table of what you understood and let them correct it | `answers.json` |
+| 2 | Reality check | `references/reality-checks.md` | For everyone: run `rarity`, show the counts, name wishes that contradict each other | `rarity.md` |
+| 3 | Weights | `references/categories-and-scoring.md` | Run `weights`. Full setup: show each line, let them change any number, keep the total at 100 | `weights.json` |
+| 4 | Exclusions | `references/intake-questions.md` | Run `exclusions`; say how many and why; put kept ones in `auto_exclusions_kept`; estimate extra categories into `custom-scores.json` | updated `answers.json` |
+| 5 | Ranking | `references/categories-and-scoring.md` | Run `rank` and `compare`, show the result, then the three offers | `ranking.md`, `comparison.md` |
 | 6 | Route screen | `references/route-screen.md` | Live check of residence routes for the top N (default 20) | `route-screen.md` |
 | 7 | Deep dives | `references/deep-dive-template.md` | Ask the scope, research each country, write verified scores, re-run `rank` | `deep-dives/` |
 | 8 | Recommendation | `references/recommendation-template.md` | One country, one or two backups, confidence, first steps | `recommendation.md` |
@@ -80,10 +98,50 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 ### Stage notes
 
 - **Stage 1:** write `answers.json` exactly in the documented shape. Bands map to fixed numbers; an exact figure typed as "other" replaces the band. When the person gives an exact income or savings figure at any stage, set the value and its `*_band_max` to null, then re-run `rank`.
-- **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice.
-- **Stage 4:** extra categories have no cached data. Estimate 0 to 10 for every country that has facts in `data/countries.json`, in one pass, and mark them as estimates [C].
-- **Stage 5:** after `rank`, run `compare` and show the numbers next to home. If `rent_now_usd` is not in `answers.json`, offer the rent question from the intake, save the answer and run `compare` again. Flags in `ranking.md` mean: `missing:<category>` (no data, scored 5), `unknown-must:<category>` (a "must have" could not be checked), `stale:<fact>` (older than 18 months), `old-data:<fact>` (the statistic describes a year more than 5 years back), `shared-90-180:<zone>` (short visits in a Schengen or CA-4 country share one 90 days in 180 allowance), `short-visa:<days>` (they may stay that many days, fewer than their visits last), `unknown-visa-length` (they can get in, but the days allowed are not in the data), `near-threshold:<route>` (passes only at the top of their income or savings band), `unknown-minimum:<route>` (a route fits, but the money it asks for is not known), `unknown-route` (no cached routes), `route-no-pr` (no route that fits them leads to permanent residence), `route-funds:<type>:<usd>` (a student's study route or a job seeker's job seeker route asks for that much in savings, in USD, more than theirs; a work permit needs a job offer first), `dual-citizenship:restricted` and `dual-citizenship:no` (they want to keep their nationality, and the country limits or does not allow a second one), `free-movement` (they may live there under an agreement between countries; the conditions are in `data/free-movement.json`, and the jobs and ownership scores still describe other foreigners), `family-route` (their spouse holds that passport or may live there under such an agreement), `over-budget` (the cost for their household is above their budget), `religious-restrictions` (most people share their faith, but the state limits its ordinary worship, or restricts religion strongly and that was never read), `kept-by-you` (brought back by the person), `partial:rule_of_law` (a chosen part of justice has no data, so the score uses the others), `sources-disagree:rule_of_law` (the two indexes on the same law for everyone are 5 points or more apart), `unknown-family-citizenship` (a family citizenship point they picked is not known there), `not-above-home` (rule of law, safety and services all score no higher than in their home country), `no-gain:<reason>` (no better than home on a reason they gave for moving). Mention them; the route screen and deep dives settle them. If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` in `answers.json` and re-run `rank`: it skips the route gate and the "must have" filters, gets the flag `kept-by-you`, and the route screen checks it like any other.
+- **Stages 3 and 4, quick start:** run the commands without asking about them. In full setup and own words, show the points and the exclusions in one message and let them change either.
+- **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice. When they want one thing to count more, offer to move points to it in `weights.json`.
+- **Stage 4:** show the number of exclusions, then one line per reason with its count (war, sanctions, collapsed services, lowest fifth of the world on basic services and law). Name only countries they mentioned, speak the language of or hold a passport of, and offer the full list. They stay out unless the person asks to keep one. Extra categories have no cached data: estimate 0 to 10 for every country with facts in `data/countries.json`, in one pass, marked [C].
+- **Stage 5:** after `rank`, run `compare`, unless no country passed: then follow the reality checks instead. If `rent_now_usd` is not in `answers.json`, leave housing out of the chat, and offer the rent question in one line; save the answer and run `compare` again.
 - **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`) and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
+
+## Showing a result
+
+Write it in this order. Plain words, no key names.
+
+1. Quick start only: `First look, based on the <profile> profile.`
+2. `Assumed:` what the profile put in. Say what it does, for example "work permit routes are checked only if you look for a job there".
+3. `Not counted:` the categories with no points.
+4. The budget used. When it was taken from their income, say so (an income band counts at its lower end).
+5. How many countries are left out before ranking, by reason.
+6. The top 10: rank, country, total, living cost for their household next to the home number, flags in words. Say a flag that is on most rows once, under the table. Then the numbers from `comparison.md` for the first three, for what they care about.
+7. When 5 or more of the top 10 are over budget, say so with the numbers (see the reality checks).
+
+The early career profile adds, after point 4:
+
+- The budget is today's income, not a local salary.
+- The tax number is total tax as a share of the whole economy, not their own tax bill.
+- The study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
+
+## After the ranking
+
+After every first result, offer these three equally, with none recommended:
+
+- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before.
+- **Continue to the full setup:** only what is missing or was assumed (see the intake).
+- **Go on with this list:** stage 6.
+
+If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` and re-run `rank`: it skips the route check and the "must have" filters, gets the flag `kept-by-you`, and the route screen checks it like any other.
+
+## Flags
+
+Explain each in words; `references/categories-and-scoring.md` has one line per flag. The route screen and deep dives settle them.
+
+- Money and routes: `over-budget`, `route-funds:<type>:<usd>`, `near-threshold:<route>`, `unknown-minimum:<route>`, `unknown-route`, `route-no-pr`
+- Right to live there: `free-movement` (conditions in `data/free-movement.json`), `family-route`, `dual-citizenship:restricted`, `dual-citizenship:no`
+- Visits: `shared-90-180:<zone>`, `short-visa:<days>`, `unknown-visa-length`
+- Next to home: `not-above-home`, `no-gain:<reason>`
+- Data gaps and age: `missing:<category>`, `unknown-must:<category>`, `unknown-family-citizenship`, `partial:rule_of_law`, `sources-disagree:rule_of_law`, `stale:<fact>`, `old-data:<fact>`
+- Other: `religious-restrictions`, `kept-by-you`
 
 ## Source rules
 
@@ -100,7 +158,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 ## Common mistakes
 
 - Restarting the intake on resume instead of reading `STATUS.md`.
-- Asking a preference question for a category set to "Doesn't matter".
+- Asking again what they already said, or asking a preference for a category set to "Doesn't matter".
 - Treating the visa matrix or a cached route as final. Confirm on an official page before calling a route a pass.
 - Writing a deep dive without asking its scope first.
 - Leaving `STATUS.md` stale at the end of a stage.

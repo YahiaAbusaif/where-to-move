@@ -8,7 +8,9 @@ The top N countries of `ranking.md`, default 20. Ask whether they want a differe
 
 ## For each country
 
-Flagged `free-movement`: check the agreement's conditions (`data/free-movement.json`) on an official page instead of a route. Flagged `unknown-minimum:<route>`: find the amount first.
+Flagged `free-movement`: check the agreement's conditions (`data/free-movement.json`) on an official page instead of a route. Flagged `unknown-minimum:<route>`: find the amount first. Flagged `route-funds:<type>:<usd>`: confirm the amount, which is more than their savings. Flagged `dual-citizenship:restricted` or `dual-citizenship:no`: note the rule, it matters only if they naturalize.
+
+Early career or student: for the first ten countries also look up the income tax and social contributions on a salary in their field, and the right to work during study and after it. Add both under Notes.
 
 1. List the routes that could fit their `income_source`, income band, savings band, age band and family (the cached routes are in `data/countries.json`; also look for routes the cache lacks).
 2. Find the official page for the best candidate route. Note its income or funds threshold, how income is proven (months of statements, contract), nationality restrictions, length, renewal and whether it leads to permanent residence.

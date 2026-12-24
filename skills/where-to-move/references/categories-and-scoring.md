@@ -50,7 +50,7 @@ The home country is `reference_country`, or `current_country` without it. It cha
 | `less_ok` | h is above the higher of 2 r and r + 1 |
 | `fixed` (default) | h is 8 or more |
 
-Two flags compare a country with the home country under the same answers. Verified scores count. A number missing on either side writes no flag, and the home country is never flagged against itself.
+Two flags compare a country with the home country under the same answers. Verified scores count, except for cost, which compares the two monthly costs. `rule_of_law` compares the scores as ranked, partial ones included. A number missing on either side writes no flag, and the home country is never flagged against itself.
 
 - `not-above-home`: `rule_of_law`, `safety` and `services` all score no higher than at home.
 - `no-gain:<reason>`, for each `why_move` choice: `cost` when the solo monthly cost is at or above the home one; `climate`, `services`, `rule_of_law` and `safety` when that category scores no higher; `health` and `schools` when the healthcare or schools fact is no higher. `jobs` writes no flag, because at home the person may work anyway.
@@ -174,6 +174,34 @@ The quality floor takes a country that is in the world's lowest fifth on at leas
 ## Brought back by the person
 
 Codes in `kept_countries` skip the automatic exclusions, the no admission rule, the route gate and every "must have" filter. They are scored as usual and flagged `kept-by-you`. The blacklist and the current country still remove them.
+
+## Flags
+
+| Flag | Meaning |
+| :--- | :--- |
+| `missing:<category>` | no data for the category, scored 5 |
+| `unknown-must:<category>` | a "must have" could not be checked, the country stays |
+| `stale:<fact>` | the value is older than 18 months |
+| `old-data:<fact>` | the statistic describes a year more than 5 years back |
+| `shared-90-180:<zone>` | short visits in a Schengen or CA-4 country share one allowance of 90 days in 180 |
+| `short-visa:<days>` | they may stay that many days, fewer than their visits last |
+| `unknown-visa-length` | they can get in, the days allowed are not in the data |
+| `near-threshold:<route>` | a route fits only at the top of their income or savings band |
+| `unknown-minimum:<route>` | a route fits, the money it asks for is not known |
+| `unknown-route` | no cached routes for the country |
+| `route-funds:<type>:<usd>` | their study or job seeker route asks for more savings than they have |
+| `route-no-pr` | no route that fits them leads to permanent residence |
+| `free-movement` | an agreement between countries lets them live there (`data/free-movement.json`); jobs and ownership scores still describe other foreigners |
+| `family-route` | their spouse holds that passport or may live there under such an agreement |
+| `dual-citizenship:restricted`, `dual-citizenship:no` | they want to keep their nationality, and the country limits or does not allow a second one |
+| `over-budget` | the cost for their household is above their budget |
+| `religious-restrictions` | most people share their faith, and the state limits its ordinary worship or has high restrictions on religion |
+| `kept-by-you` | the person brought the country back |
+| `partial:rule_of_law` | a chosen part of justice has no data, the score uses the others |
+| `sources-disagree:rule_of_law` | the two indexes on the same law for everyone are 5 points or more apart |
+| `unknown-family-citizenship` | a family citizenship point they picked is not known there |
+| `not-above-home` | rule of law, safety and services all score no higher than at home |
+| `no-gain:<reason>` | no better than home on a reason they gave for moving |
 
 ## Missing and old data
 

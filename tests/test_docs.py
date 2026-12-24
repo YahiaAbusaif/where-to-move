@@ -1,4 +1,7 @@
+import ast
 import re
+import subprocess
+import sys
 import unittest
 
 from tests import helpers
@@ -19,6 +22,30 @@ REQUIRED_REFS = (
     "maintaining-data.md",
     "refreshing-a-country.md",
 )
+
+
+# Kebab-case strings in the engine that are not flags.
+NOT_FLAGS = {"e-visa", "utf-8", "utf-8-sig", "custom", "services"}
+FLAG_SHAPE = re.compile(r"[a-z]+(-[a-z0-9]+)+(:\S*)?|[a-z]+:<x>")
+WAYS = "Options: Quick start with a profile · Full setup · Tell me in your own words"
+
+
+def engine_flags():
+    """The name of every flag in the engine's source: the part before the colon."""
+    names = set()
+    for path in sorted((helpers.SKILL_DIR / "scripts" / "wtm").glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        inside = {id(v) for n in ast.walk(tree) if isinstance(n, ast.JoinedStr) for v in n.values}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.JoinedStr):
+                text = "".join(v.value if isinstance(v, ast.Constant) else "<x>" for v in node.values)
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in inside:
+                text = node.value
+            else:
+                continue
+            if FLAG_SHAPE.fullmatch(text):
+                names.add(text.split(":")[0])
+    return names - NOT_FLAGS
 
 
 def parse_frontmatter(path):
@@ -130,15 +157,48 @@ class DocsTest(unittest.TestCase):
         self.assertIn("kept-by-you", text)
 
     def test_every_flag_is_explained(self):
+        flags = engine_flags()
+        # Guards the collector: one flag of each way the engine writes them.
+        self.assertLessEqual({"missing", "stale", "over-budget", "near-threshold", "route-funds", "no-gain",
+                              "not-above-home", "family-route", "unknown-family-citizenship"}, flags)
         for path in (SKILL, REFS / "categories-and-scoring.md"):
             text = path.read_text(encoding="utf-8")
-            for flag in ("free-movement", "family-route", "near-threshold:<route>", "unknown-minimum:<route>",
-                         "unknown-route", "route-no-pr", "over-budget", "religious-restrictions",
-                         "partial:rule_of_law", "sources-disagree:rule_of_law",
-                         "not-above-home", "no-gain:<reason>", "short-visa:<days>", "unknown-visa-length",
-                         "dual-citizenship:restricted", "dual-citizenship:no", "route-funds:<type>:<usd>"):
-                self.assertIn(f"`{flag}`", text, f"{flag} in {path.name}")
+            for flag in sorted(flags):
+                self.assertRegex(text, f"`{flag}(:[^`]*)?`", f"{flag} in {path.name}")
             self.assertIn("free-movement.json", text, path.name)
+
+    def test_every_command_is_in_skill_md(self):
+        script = helpers.SKILL_DIR / "scripts" / "wtm.py"
+        shown = subprocess.run([sys.executable, "-B", str(script), "--help"], capture_output=True,
+                               text=True, check=True).stdout
+        commands = re.search(r"\{([a-z,-]+)\}", shown).group(1).split(",")
+        self.assertIn("rarity", commands)
+        text = SKILL.read_text(encoding="utf-8")
+        for command in commands:
+            self.assertIn(f"wtm.py {command}", text)
+
+    def test_the_first_question_offers_three_ways(self):
+        for path in (SKILL, REFS / "intake-questions.md"):
+            text = path.read_text(encoding="utf-8")
+            first = next(l.strip() for l in text.splitlines() if l.strip().startswith("Options:"))
+            self.assertEqual(first, WAYS, path.name)
+            self.assertNotIn("(recommended)", text.lower(), path.name)
+
+    def test_quick_start_offers_the_profiles_and_no_income(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        self.assertIn("Options: Early career or student · Family with children · Retired on savings · "
+                      "Remote worker\n", text)
+        self.assertIn("None, only savings", text)
+
+    def test_deep_dive_covers_how_the_law_treats_foreigners(self):
+        text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
+        self.assertIn("## How foreigners are treated by the law", text)
+
+    def test_rarity_runs_before_the_weights(self):
+        text = SKILL.read_text(encoding="utf-8")
+        stage = next(line for line in text.splitlines() if line.startswith("| 2 |"))
+        self.assertIn("`rarity`", stage)
+        self.assertIn("`rarity.md`", text)
 
     def test_scoring_reference_names_every_reason_for_moving(self):
         text = (REFS / "categories-and-scoring.md").read_text(encoding="utf-8")
@@ -156,9 +216,9 @@ class DocsTest(unittest.TestCase):
         self.assertIn("Options: Up to 2 weeks · 1 month · 2 months · 3 months", text)
         self.assertIn("Values: 14, 30, 60, 90.", text)
 
-    def test_reality_checks_do_not_rank_before_weights_or_overwrite_weights(self):
+    def test_reality_checks_count_with_rarity_and_keep_changed_weights(self):
         text = (REFS / "reality-checks.md").read_text(encoding="utf-8")
-        self.assertIn("no weights yet", text)
+        self.assertIn("`rarity`", text)
         self.assertIn("re-apply", text)
 
     def test_skill_md_names_new_flags(self):
