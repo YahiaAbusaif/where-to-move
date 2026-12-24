@@ -155,6 +155,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -508,6 +514,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -871,6 +883,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "A",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023 (Taliban decrees on women's dress, movement), Amnesty 2025 (morality law: hair, prayer attendance, women kept from mosques), read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -1166,6 +1185,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -1489,6 +1515,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -1857,6 +1889,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no limit on Armenian Apostolic worship, the church has legal privileges; its quarrel with the government is political, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -2196,6 +2235,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -2524,6 +2570,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -2988,6 +3041,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -3345,6 +3404,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -3669,6 +3734,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "A",
+     "data_year": 2026,
+     "source": "RFE/RL 2026 (cabinet rule of September 2026 used to turn girls in hijab away from schools), Forum 18 2026 (Muslims fined for Quran study at home), State Dept 2023, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -4015,6 +4087,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -4323,6 +4401,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -4651,6 +4736,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: government guides imams' sermons but sets no limit on Muslims' attendance, dress, fasting or private teaching, read 2026-12"
     },
     "mountains": {
      "value": false,
@@ -4986,6 +5078,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -5342,6 +5440,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -5658,6 +5763,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -6015,6 +6126,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2025,
+     "source": "HRW 2026 (Ashura arrests 2025), Semafor 2026 (Ashura cut by half), State Dept 2023 (Shia kept from main Friday prayer). Hits Shia, over a third of Muslims; Sunni not limited, read 2026-12"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -6352,6 +6470,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -6685,6 +6810,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -7010,6 +7142,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2024,
+     "source": "State Dept human rights report 2024: teaching Islam needs written approval but no charges reported; the law exempts family at home. Fasting and Friday prayer are compelled, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -7338,6 +7477,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -7660,6 +7806,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -7994,6 +8147,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -8340,6 +8500,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state supports Buddhism; no limits on Buddhists' worship. Unregistered minority groups, mainly Christians, are limited, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -8656,6 +8823,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -9000,6 +9174,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: Orthodox worship is not limited; state controls groups, permits and literature. Limits fall on Protestants and other minorities, read 2026-12"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -9319,6 +9500,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -9647,6 +9835,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -9988,6 +10183,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -10307,6 +10509,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -10620,6 +10829,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -10952,6 +11168,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -11286,6 +11508,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -11606,6 +11834,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -11951,6 +12186,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -12269,6 +12511,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": true,
@@ -12601,6 +12849,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -13062,6 +13317,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -13381,6 +13643,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state controls churches and stops some activists from attending Mass, but no general limit on ordinary Christians' worship, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -13690,6 +13959,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -14041,6 +14317,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -14404,6 +14686,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": true,
@@ -14935,6 +15223,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -15290,6 +15584,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -15619,6 +15920,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -15928,6 +16235,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -16242,6 +16556,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -16591,6 +16912,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state licenses mosques, imams and sermons. Hijab is allowed in state jobs; only the armed forces bar it and long beards, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -16921,6 +17249,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -17280,6 +17615,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -17637,6 +17978,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: small mosques may not hold Friday prayer, mosque lessons need a licence, niqab banned in schools. Closing after prayers ended in 2022 (Ahram), read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -17958,6 +18306,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023, UN special rapporteur 2026: Quran schools and Islamic institutes closed, imams and teachers detained, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -18276,6 +18631,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -18649,6 +19010,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -18978,6 +19346,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -19310,6 +19684,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -19623,6 +20004,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -19940,6 +20328,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": true,
@@ -20288,6 +20682,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -20600,6 +21001,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -20909,6 +21316,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -21234,6 +21648,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -21589,6 +22010,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -21936,6 +22364,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -22257,6 +22692,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -22586,6 +23028,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -22904,6 +23353,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -23280,6 +23735,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -23628,6 +24090,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -23938,6 +24407,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -24266,6 +24742,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": false,
@@ -24613,6 +25095,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -24951,6 +25440,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -25287,6 +25782,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -25597,6 +26099,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -25934,6 +26442,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no limit on Sunni worship. Aceh and local rules compel hijab; limits fall on Ahmadi, Shia and non Muslim minorities, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -26287,6 +26802,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -26653,6 +27174,13 @@
      "source": "Basic Law on the nation state, 2018-07-19, section 4 (adalah.org translation, read 2026-12): the state's language is Hebrew, Arabic has a special status, so it is not stored as official. Shares are general knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no general limit on Jewish worship. Temple Mount prayer is banned; Western Wall rules limit women and non Orthodox movements, read 2026-12"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -26975,6 +27503,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no limit on ordinary Hindu worship; anti conversion laws are enforced against converts to Islam or Christianity, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -27319,6 +27854,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no limit on ordinary Shia or Sunni worship; a ban on the Wahhabi branch of Sunni Islam is on the books, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -27641,6 +28183,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: no limit found on ordinary Shia worship (hijab is compelled). Limits fall on Sunni Muslims, Sufis and non Muslims, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -27955,6 +28504,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -28389,6 +28944,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -28747,6 +29308,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -29081,6 +29649,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state sets sermon themes, approves imams, limits Quran centres. No limit on ordinary Sunni worship, dress or home teaching found, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -29424,6 +29999,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": true,
@@ -29944,6 +30525,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -30312,6 +30900,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "A",
+     "data_year": 2025,
+     "source": "USCIRF 2026 (2025 law bans teaching religion outside registered schools), Kabar 2024 (fine for teaching 12 children at home). Also: niqab ban, some 70 mosques shut in 2023, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -30638,6 +31233,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -30931,6 +31533,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -31248,6 +31857,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -31534,6 +32150,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -31812,6 +32435,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -32083,6 +32712,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": true,
@@ -32442,6 +33077,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state controls Sunni sermons. Ramadan night prayer was halted for a week in 2026 (war). Limits on Ashura and halls hit Shia (minority), read 2026-12"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -32773,6 +33415,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "A",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023 (uniform decree bans hijab in schools; limits on under 18s and private teaching), RFE/RL report on the school ban, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -33103,6 +33752,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "State Dept religious freedom report 2023: state supports Buddhism and puts no limit on lay Buddhist worship. Limits fall on Christians, read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -33447,6 +34103,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -33737,6 +34399,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -34003,6 +34672,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -34309,6 +34984,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: no limits on Buddhist worship found. State registers places of worship; limits fall mainly on minority groups. Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -34639,6 +35321,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -34964,6 +35653,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -35300,6 +35996,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -35649,6 +36351,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -35979,6 +36687,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -36423,6 +37137,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: state runs mosques and tells imams to warn against Mawlid. Curbs hit Sufis and Ibadis (minorities); dress rules are imposed on women. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -36744,6 +37465,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -37039,6 +37766,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -37364,6 +38097,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -37712,6 +38451,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -38050,6 +38795,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -38342,6 +39094,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -38669,6 +39428,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -39158,6 +39923,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -39466,6 +40238,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: monks' organisations and politics are controlled; army raids tied to the conflict. No limit on lay Buddhist worship found. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -39759,6 +40538,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -40054,6 +40840,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": false,
@@ -40375,6 +41167,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: state monitors mosques, controls fatwas, licenses Quranic schools. No limit on ordinary Sunni worship, dress or home teaching found. Read 2026-12"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -40688,6 +41487,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -41062,6 +41867,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -41401,6 +42212,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: state owns mosques and licenses preachers. A school niqab ban hits a minority; state staff may wear it now. Not fasting is punishable. Read 2026-12"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -41729,6 +42547,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -42068,6 +42893,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -42433,6 +43265,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: state enforces fasting. Teaching Islam needs a permit (own family exempt); preachers fined. Bans hit small groups (Shia, Ahmadis). Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -42817,6 +43656,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -43177,6 +44023,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -43540,6 +44393,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -43876,6 +44736,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: some states license preachers and Islamic schools. Restrictions fall on the Shia Islamic Movement of Nigeria, not Sunni worship. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -44203,6 +45070,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -44547,6 +45421,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": false,
@@ -44893,6 +45773,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -45218,6 +46104,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: no state limit on Hindu worship found. Caste exclusion at some temples is done by priests and residents and is a crime by law. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -45511,6 +46404,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -45813,6 +46713,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": true,
@@ -46166,6 +47072,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -46498,6 +47410,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -47014,6 +47933,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -47354,6 +48280,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -47683,6 +48616,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -48069,6 +49009,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: no limit on ordinary Sunni worship found. Severe limits fall on Ahmadis; Shia report curbs on Muharram ceremonies. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -48396,6 +49343,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -48690,6 +49643,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023 (Israeli police bar many Muslims from Al-Aqsa by age and West Bank ID; not a Palestinian Authority rule), New Arab 2026, read 2026-12"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -48977,6 +49937,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -49301,6 +50267,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -49627,6 +50600,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -49982,6 +50962,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -50314,6 +51300,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -50661,6 +51653,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -50988,6 +51986,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: no limit on Orthodox worship found. Jehovah's Witnesses are banned and Protestant evangelism is restricted. Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -51323,6 +52328,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -51672,6 +52684,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: state directs mosques and sermons. Public Mawlid and tomb visits are banned (Sufi practice); Shia (10 to 12 percent) face wide limits. Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -52026,6 +53045,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -52355,6 +53381,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -52698,6 +53731,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: no state rule limiting Sunni worship found. War damaged mosques and the RSF blocked prayer at one. Limits noted for Shia. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -53022,6 +54062,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": true,
@@ -53354,6 +54400,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": false,
@@ -53704,6 +54756,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -54041,6 +55099,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -54375,6 +55439,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -54663,6 +55734,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
     },
     "mountains": {
      "value": false,
@@ -54990,6 +56067,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -55300,6 +56384,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: government and states set no limit on Sunni worship. Al Shabaab, not the state, imposes strict rules in rural areas it holds. Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -55633,6 +56724,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -55956,6 +57054,13 @@
      "source": "English share: axl.cefan.ulaval.ca 'Soudan du Sud' (read 2026-12) says very few people can speak it and about 85% cannot read, and Wikipedia 'Languages of South Sudan' (read 2026-12) that people who went to school speak it. No page gives a share, so 0.15 is an upper estimate. Other shares are general knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -56268,6 +57373,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -56583,6 +57695,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -56920,6 +58039,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023 (Assad era): state policed religious discourse and banned Salafist and Brotherhood groups. No limit on Sunni worship found. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -57222,6 +58348,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -57568,6 +58701,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -57882,6 +59022,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -58208,6 +59355,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: no limit on lay Buddhist worship found. Monks are barred from voting and temples from political use. Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -58567,6 +59721,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "A",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023 (law bars under 18s from public worship, private religious teaching is punished), Forum 18 2023, read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -58881,6 +60042,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -59167,6 +60335,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "A",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023 (religious teaching at home is illegal, group Quran study outside mosques banned), Forum 18 2024 (mosque goers questioned, beards), read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -59483,6 +60658,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -59787,6 +60968,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -60138,6 +61326,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: no limit on Sunni worship found. Limits fall on Alevis (cemevis not recognized) and other minorities. Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -60639,6 +61834,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -60922,6 +62124,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -61196,6 +62405,12 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
     },
     "mountains": {
      "value": true,
@@ -61778,6 +62993,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023: churches must register and some unregistered or political ones were shut. No limit on ordinary Christian worship found. Read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -62128,6 +63350,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -62470,6 +63698,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -62815,6 +64050,13 @@
      "date": "2026-12",
      "source": "Executive Order 14224 of 2025-03-01, section 3 (Federal Register on govinfo.gov, read 2026-12): English is the official language. Shares are general knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -63434,6 +64676,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -63792,6 +65040,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "A",
+     "data_year": 2023,
+     "source": "US State Department religious freedom report 2023 (law bans private religious teaching and face coverings), Forum 18 2025 (under 18s kept from Ramadan prayers, beards), read 2026-12"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -64048,6 +65303,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": false,
      "date": "2026-12",
@@ -64273,6 +65534,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": false,
@@ -64571,6 +65839,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -64898,6 +66173,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": null,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "No faith holds half the people"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -65222,6 +66503,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -65544,6 +66832,13 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -65855,6 +67150,12 @@
      "source": "General knowledge, to verify",
      "tier": "C"
     },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read"
+    },
     "mountains": {
      "value": true,
      "date": "2026-12",
@@ -66145,6 +67446,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": true,
+     "date": "2026-12",
+     "tier": "B",
+     "data_year": 2023,
+     "source": "US State Department religious freedom reports 2022 and 2023 (Houthis, ruling 70 to 80 percent of people, stop Sunni Ramadan prayers), Yemen Monitor 2026. Read 2026-12"
     },
     "mountains": {
      "value": true,
@@ -66498,6 +67806,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -66863,6 +68178,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,
@@ -67260,6 +68582,13 @@
      "date": "2026-12",
      "source": "General knowledge, to verify",
      "tier": "C"
+    },
+    "majority_practice_restricted": {
+     "value": false,
+     "date": "2026-12",
+     "tier": "C",
+     "source": "Restrictions below high in the Pew index, no report read",
+     "data_year": 2022
     },
     "mountains": {
      "value": true,

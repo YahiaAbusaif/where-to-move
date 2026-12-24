@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 import datetime
 
-from .constants import CPI_BANDS, EQUAL_LAW_BANDS, STABILITY_BANDS, VOICE_BANDS, WGI_RL_BANDS
+from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, STABILITY_BANDS, VOICE_BANDS, WGI_RL_BANDS
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
@@ -270,6 +270,15 @@ def _majority(share):
     return 10 if share >= 0.5 else 5 if share >= 0.2 else 2
 
 
+def own_majority(country, answers):
+    """Half the people or more share the person's faith, and they ask to practise it or to live among it."""
+    faith = answers.get("religion")
+    env = _prefs(answers).get("religion_env", "practise_freely")
+    if faith not in FAITHS or env not in ("practise_freely", f"{faith}_majority"):
+        return False
+    return (fact(country, "religion_shares") or {}).get(faith, 0) >= 0.5
+
+
 def _score_religion(code, country, answers, ctx):
     got = _facts(country, "religion_shares", "worship_access", "religious_restrictions")
     if got is None:
@@ -285,6 +294,9 @@ def _score_religion(code, country, answers, ctx):
         score = {"many": 10, "some": 7, "one": 4, "none": 0}[access[faith]]
     else:
         score = {"none": 10, "some": 6, "high": 3}[restrictions]
+    # Restrictions that leave the majority's ordinary worship alone do not cap a person of that faith.
+    if own_majority(country, answers) and fact(country, "majority_practice_restricted") is False:
+        return score
     cap = {"none": 10, "some": 6, "high": 3}[restrictions]
     return min(score, cap)
 

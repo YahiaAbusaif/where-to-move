@@ -54,6 +54,10 @@ For the maintainer. Every research batch and every deep dive uses these definiti
   - `one`: one or two in the country.
   - `none`: no public place, or the practice is banned.
 - `religious_restrictions`: from the Pew Government Restrictions Index category. Low gives `none`, moderate gives `some`, high or very high gives `high`. Tier B.
+- `majority_practice_restricted`: true (bool) when the state limits ordinary worship by ordinary believers of the majority faith, on at least one of six points: (1) attendance (adults, women or minors barred from places of worship), (2) closures (places closed in numbers or locked against private prayer, and still so), (3) dress (headscarf or ordinary beard banned in public, schools or state jobs), (4) fasting and personal practice stopped, (5) teaching (ordinary teaching at home or among friends punished), (6) a branch holding at least a third of the country's believers of that faith is hit by 1 to 5.
+  - False when the state only controls the institution (sermons, clergy, foundations, licences for buildings, lessons or religious schools, political religious groups). Say what is controlled.
+  - A rule nobody applies is a no. Compelling a practice is a no, but name it. So are a face veil ban on its own, a ban binding only soldiers or police, and limits on a smaller branch: name them.
+  - Null when no faith holds half the people (`none` and `other` are not faiths). Read the US State Department religious freedom report, plus a second source when true.
 - `languages`: a list of `{"code", "share", "official"}`. `official` is true or false.
   - List every official language, plus any language at least 10% of residents speak well enough for daily life.
   - `share` is rounded to 0.05. English and French are always listed when their share is 0.10 or more.

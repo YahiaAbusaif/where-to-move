@@ -8,9 +8,9 @@ import unittest
 from tests import helpers
 from tools import common
 from wtm import data, knockouts, visa
-from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS
+from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS, FAITHS
 from wtm.rank import rank
-from wtm.scoring import SERVICE_FACTS, make_context
+from wtm.scoring import SERVICE_FACTS, make_context, score_category
 from wtm.validate import validate_answers
 from wtm.weights import propose_weights
 
@@ -74,6 +74,33 @@ class RealDataTest(unittest.TestCase):
     def test_every_country_has_religion_shares(self):
         self.assertEqual([c for c, v in self.countries.items()
                           if "religion_shares" not in v.get("facts", {})], [])
+
+    def majority_faith(self, country):
+        shares = country["facts"]["religion_shares"]["value"]
+        return next((f for f in FAITHS if shares.get(f, 0) >= 0.5), None)
+
+    def test_majority_practice_is_known_exactly_where_a_faith_holds_half(self):
+        bad = [code for code, c in self.countries.items()
+               if (data.fact(c, "majority_practice_restricted") is None) != (self.majority_faith(c) is None)]
+        self.assertEqual(bad, [])
+
+    def test_majority_and_minority_faith_differ_where_majority_worship_is_free(self):
+        ctx = self.context()
+        base = data.load_json(PERSONA_DIR / "remote_dev.json")
+        base["preferences"]["religion_env"] = "practise_freely"
+        high = [(code, c, self.majority_faith(c)) for code, c in self.countries.items()
+                if data.fact(c, "religious_restrictions") == "high" and self.majority_faith(c)]
+        self.assertTrue(high)
+        for code, c, majority in high:
+            scores = {faith: score_category("religion", code, c, dict(base, religion=faith), ctx)
+                      for faith in FAITHS}
+            own = scores.pop(majority)
+            with self.subTest(code):
+                self.assertLessEqual(max(scores.values()), 3)
+                if data.fact(c, "majority_practice_restricted"):
+                    self.assertLessEqual(own, 3)
+                else:
+                    self.assertGreater(own, 3)
 
     def test_no_numbeo_or_heritage_sources(self):
         bad = [f"{code}.{key}" for code, c in self.countries.items()

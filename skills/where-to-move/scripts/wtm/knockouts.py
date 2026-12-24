@@ -11,6 +11,7 @@ from .scoring import (
     chosen_justice,
     entry_for,
     household_multiplier,
+    own_majority,
     score_category,
 )
 from .visa import ENTRY_RANK, may_live_in
@@ -132,17 +133,17 @@ def _culture(code, country, answers, ctx):
 
 
 def restricted_majority(country, answers):
-    """High restrictions, but at least half the people share the person's own faith."""
-    if _prefs(answers).get("religion_env", "practise_freely") != "practise_freely":
-        return False
+    """The majority faith is theirs and the state limits its ordinary worship. When that was never read, high
+    restrictions count for a person who asks to practise freely."""
     if not _need(country, "religion_shares", "worship_access", "religious_restrictions"):
         return False
-    faith = answers.get("religion")
-    return (
-        fact(country, "religious_restrictions") == "high"
-        and faith in fact(country, "worship_access")
-        and fact(country, "religion_shares").get(faith, 0) >= 0.5
-    )
+    if not own_majority(country, answers):
+        return False
+    limited = fact(country, "majority_practice_restricted")
+    if limited is None:
+        env = _prefs(answers).get("religion_env", "practise_freely")
+        return env == "practise_freely" and fact(country, "religious_restrictions") == "high"
+    return limited
 
 
 def _religion(code, country, answers, ctx):
@@ -154,11 +155,13 @@ def _religion(code, country, answers, ctx):
         return "not a Muslim majority country"
     if env == "christian_majority" and shares.get("christian", 0) < 0.5:
         return "not a Christian majority country"
-    if env == "practise_freely":
-        if fact(country, "religious_restrictions") == "high" and not restricted_majority(country, answers):
+    own = own_majority(country, answers)
+    if fact(country, "religious_restrictions") == "high":
+        limited = own and fact(country, "majority_practice_restricted") is True
+        if limited or (env == "practise_freely" and not own):
             return "high restrictions on religious practice"
-        if fact(country, "worship_access").get(answers.get("religion")) == "none":
-            return "no place of worship for your faith"
+    if env == "practise_freely" and fact(country, "worship_access").get(answers.get("religion")) == "none":
+        return "no place of worship for your faith"
     return None
 
 

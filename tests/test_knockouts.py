@@ -58,9 +58,9 @@ class MustFailTest(unittest.TestCase):
     def test_missing_fact_never_fails(self):
         self.assertIsNone(self.mf("safety", country()))
 
-    def religion(self, faith, shares, access="many", restrictions="high", env="practise_freely"):
+    def religion(self, faith, shares, access="many", restrictions="high", env="practise_freely", **facts):
         c = country(religion_shares=shares, worship_access={"muslim": access, "hindu": access},
-                    religious_restrictions=restrictions)
+                    religious_restrictions=restrictions, **facts)
         a = answers(religion=faith, religion_env=env)
         return must_fail("religion", "AA", c, a, self.ctx), restricted_majority(c, a)
 
@@ -78,9 +78,28 @@ class MustFailTest(unittest.TestCase):
     def test_religion_no_place_of_worship_still_fails_the_majority_faith(self):
         self.assertIn("place of worship", self.religion("muslim", {"muslim": 0.9}, access="none")[0])
 
+    def test_religion_open_majority_passes_without_a_flag(self):
+        for env in ("practise_freely", "muslim_majority"):
+            self.assertEqual(self.religion("muslim", {"muslim": 0.9}, env=env,
+                                           majority_practice_restricted=False), (None, False), env)
+
+    def test_religion_restricted_majority_fails_when_restrictions_are_high(self):
+        for env in ("practise_freely", "muslim_majority"):
+            reason, _ = self.religion("muslim", {"muslim": 0.9}, env=env, majority_practice_restricted=True)
+            self.assertIn("restrictions", reason or "", env)
+
+    def test_religion_restricted_majority_is_flagged_below_high(self):
+        self.assertEqual(self.religion("muslim", {"muslim": 0.9}, restrictions="some",
+                                       majority_practice_restricted=True), (None, True))
+
     def test_religion_majority_flag_only_for_high_restrictions_when_practising_freely(self):
         self.assertEqual(self.religion("muslim", {"muslim": 0.9}, restrictions="some"), (None, False))
         self.assertEqual(self.religion("muslim", {"muslim": 0.9}, env="muslim_majority"), (None, False))
+
+    def test_religion_open_majority_does_not_help_another_faith(self):
+        reason, majority = self.religion("christian", {"muslim": 0.9}, majority_practice_restricted=False)
+        self.assertIn("restrictions", reason or "")
+        self.assertFalse(majority)
 
     def test_own_passport_country_never_fails_entry_residence_citizenship(self):
         c = country(pr_path=False, naturalization_years=None, dual_citizenship="no")

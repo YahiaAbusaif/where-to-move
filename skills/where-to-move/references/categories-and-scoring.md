@@ -28,7 +28,7 @@ The person may change any number; keep the total at 100. One category may get mo
 | `rule_of_law` | corruption index (CPI), World Bank rule of law score, equality before the law index, freedom to speak score; their `justice` choice | mean of the chosen parts, all three when none is chosen (see Justice) | a checked part is in the lowest third (see Justice) |
 | `safety` | homicides per 100,000 h, conflict risk, political stability s (0 to 100) | h part of 5 (under 1 5, under 2 4, under 4 3, under 8 2, under 20 1) + conflict part of 3 (none 3, tension 1, war 0) + stability part of 2 (2 at 71.6 or more, 1 at 57.9 or more; bands in `STABILITY_BANDS`) | h of 8 or more, or active war |
 | `culture` | the country's cultural regions (main one first), their chosen cultures | main region chosen 10, another listed region chosen 6, else 0 | score 0 |
-| `religion` | religion shares, places of worship by faith, restrictions | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 | majority wanted and share under 0.5; or practise freely and no place of worship, or high restrictions unless at least half the people share their faith |
+| `religion` | religion shares, places of worship by faith, restrictions, whether the majority faith's ordinary worship is limited | Muslim or Christian majority wanted: that share 0.5+ 10, 0.2+ 5, else 2. Practise freely: worship for their faith many 10, some 7, one 4, none 0; no faith given or not in the data: restrictions none 10, some 6, high 3. Then capped: some restrictions at most 6, high at most 3 (no cap for the own majority, see Own majority faith) | majority wanted and share under 0.5; or practise freely and no place of worship; or high restrictions when practising freely and not the own majority, or when the own majority's worship is limited |
 | `language` | the country's languages and shares, their languages, their choice | speak, close, learn any: the language score below. A named language or family: 10 when it is official or spoken by half, 6 when it is in the same branch, else 0 | speak: under 8; close: under 6; learn any: never; named: under 10 |
 | `services` | healthcare, schools, utilities (power, water, internet), public transport, each 0 to 10; out of pocket share of health spending when asked | mean of the chosen services (all four when none chosen); see Health costs | a chosen service under 4 (healthcare reads coverage only) |
 | `climate` | climate types, coast, mountains, forests | 7 if a chosen climate is present, plus 3 x share of chosen nature present; no nature chosen: climate part x 10 / 7 | no chosen climate present |
@@ -36,6 +36,18 @@ The person may change any number; keep the total at 100. One category may get mo
 | `ownership` | foreigners may buy property; business without a local partner | property free 10, restricted 5, no 0; business yes 10, no 0; mean of the chosen rights | a chosen right scores 0 |
 
 Political stability is the World Bank WGI score on its 0 to 100 scale (the WGI percentile ranks were retired in 2025).
+
+## Own majority faith
+
+This applies when at least half the people share their faith (`muslim`, `christian`, `jewish`, `hindu` or `buddhist`) and `religion_env` is "practise freely" or that faith's majority. `majority_practice_restricted` then decides:
+
+| Value | Score | "Must have" |
+| :--- | :--- | :--- |
+| false | no cap | passes |
+| true | capped | fails when restrictions are high; else passes with `religious-restrictions` |
+| not on file | capped | passes; `religious-restrictions` when restrictions are high and they chose "practise freely" |
+
+The value reads the majority faith as a whole, not its branches.
 
 ## Justice
 
@@ -123,6 +135,6 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 - A fact older than 18 months adds `stale:<fact>`.
 - A used fact whose `data_year` is more than 5 years before the run year adds `old-data:<fact>`.
 - `over-budget`: the household cost is above their budget. It shows when `cost` has weight and its score is computed, not verified.
-- `religious-restrictions`: `religion` is a "must have" with "practise freely", restrictions are high, and the country stays because at least half the people share their faith. The score is still capped at 3.
+- `religious-restrictions`: `religion` is a "must have", at least half the people share their faith, and the state limits its ordinary worship (see Own majority faith). Where that was never read, the flag needs high restrictions and "practise freely".
 - `stay` of `short_visits` in a country with a shared short-stay zone adds `shared-90-180:<zone>`.
 - Scores in `verified-scores.json` replace computed ones; extra categories come from `custom-scores.json`.

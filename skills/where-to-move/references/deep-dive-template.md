@@ -34,7 +34,7 @@ How their income would be taxed as a resident (foreign income, special regimes, 
 Named city, rent and monthly costs for their household, against their budget.
 
 ## Religion and society
-Places of worship for their faith, restrictions, attitudes toward foreigners.
+Places of worship for their faith, restrictions, attitudes toward foreigners. Ask which branch of the faith they follow, if any, and check how the state and the majority treat that branch: the cached data reads a faith as a whole.
 
 ## Climate
 Seasons in the named city, against their climate and nature choices.

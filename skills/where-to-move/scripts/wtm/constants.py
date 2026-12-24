@@ -34,6 +34,9 @@ CULTURE_REGIONS = (
     "oceanian",
 )
 
+# "none" and "other" (a mix) appear in religion shares but are not faiths.
+FAITHS = ("muslim", "christian", "jewish", "hindu", "buddhist")
+
 ROUTE_TYPES = (
     "digital_nomad",
     "self_employed",
@@ -93,6 +96,7 @@ FACT_SPECS = {
     "religion_shares": {"kind": "dict_number", "min": 0, "max": 1},
     "worship_access": {"kind": "dict_enum", "values": ("many", "some", "one", "none")},
     "religious_restrictions": {"kind": "enum", "values": ("none", "some", "high")},
+    "majority_practice_restricted": {"kind": "bool", "nullable": True},
     "languages": {"kind": "languages"},
     "healthcare_index": {"kind": "number", "min": 0, "max": 10},
     "schools_index": {"kind": "number", "min": 0, "max": 10},
@@ -123,7 +127,7 @@ CATEGORY_FACTS = {
     "rule_of_law": ("cpi", "wgi_rule_of_law", "equal_law_index", "voice_score"),
     "safety": ("homicide_rate", "conflict_risk", "political_stability_pct"),
     "culture": ("culture_regions",),
-    "religion": ("religion_shares", "worship_access", "religious_restrictions"),
+    "religion": ("religion_shares", "worship_access", "religious_restrictions", "majority_practice_restricted"),
     "language": ("languages",),
     "services": ("healthcare_index", "schools_index", "utilities_index", "transport_index"),
     "climate": ("climate", "coast", "mountains", "forests"),

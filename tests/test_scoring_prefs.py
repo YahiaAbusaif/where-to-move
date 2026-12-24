@@ -40,6 +40,32 @@ class PreferenceScoringTest(unittest.TestCase):
         c = country(religion_shares={}, worship_access={}, religious_restrictions="none")
         self.assertEqual(sc("religion", c, religion="prefer_not", religion_env="practise_freely"), 10)
 
+    def restricted_country(self, **facts):
+        return country(religion_shares={"muslim": 0.9, "christian": 0.1}, religious_restrictions="high",
+                       worship_access={"muslim": "many", "christian": "some"}, **facts)
+
+    def test_own_majority_is_not_capped(self):
+        c = self.restricted_country(majority_practice_restricted=False)
+        self.assertEqual(sc("religion", c, religion="muslim"), 10)
+        self.assertEqual(sc("religion", c, religion="muslim", religion_env="muslim_majority"), 10)
+        self.assertEqual(sc("religion", c, religion="christian"), 3)
+
+    def test_restricted_or_unread_majority_stays_capped(self):
+        for c in (self.restricted_country(majority_practice_restricted=True), self.restricted_country()):
+            self.assertEqual(sc("religion", c, religion="muslim"), 3)
+            self.assertEqual(sc("religion", c, religion="muslim", religion_env="muslim_majority"), 3)
+
+    def test_majority_wish_for_another_faith_stays_capped(self):
+        c = self.restricted_country(majority_practice_restricted=False)
+        self.assertEqual(sc("religion", c, religion="muslim", religion_env="christian_majority"), 2)
+        self.assertEqual(sc("religion", c, religion="christian", religion_env="muslim_majority"), 3)
+
+    def test_none_and_other_are_not_a_majority_faith(self):
+        for faith in ("none", "other"):
+            c = country(religion_shares={faith: 0.9}, worship_access={}, religious_restrictions="high",
+                        majority_practice_restricted=False)
+            self.assertEqual(sc("religion", c, religion=faith), 3, faith)
+
     def test_language_speak_mode(self):
         self.assertEqual(sc("language", code="BB", languages=["en"], language={"mode": "speak"}), 8)
 
