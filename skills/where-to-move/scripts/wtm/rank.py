@@ -32,6 +32,7 @@ from .scoring import (
     score_flags,
     visit_state,
 )
+from .visa import NO_TABLE
 
 START = "<!-- rank.py start -->"
 END = "<!-- rank.py end -->"
@@ -403,7 +404,7 @@ def _ranking_md(result, ctx):
     old = {f for r in result.ranked for f in r.flags if f.startswith("old-data:")}
     lines += [
         f"Run date: {result.run_date}",
-        f"Visa data date: {ctx.matrix_date or 'unknown'}",
+        f"Visa data date: {ctx.matrix_date or 'unknown'}" if ctx.matrix else NO_TABLE,
         f"Stale facts used (older than 18 months): {len(stale)} kinds, flagged per country as stale:<fact>",
         f"Old data used (data year more than 5 years back): {len(old)} kinds, flagged per country as old-data:<fact>",
         f"Ranked: {len(result.ranked)} · Removed: {len(result.removed)} · Not enough data yet: {len(result.no_data)}",

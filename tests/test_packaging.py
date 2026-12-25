@@ -87,6 +87,16 @@ class PackagingTest(unittest.TestCase):
         self.assertIn("passport-index-dataset", text)
         self.assertIn("MIT", text)
 
+    def test_visa_table_names_both_authors(self):
+        licence = (SOURCES.parent / "LICENSE-passport-index.txt").read_text(encoding="utf-8")
+        self.assertIn("Copyright (c) 2019 Ilya Ilyankou", licence)
+        self.assertIn("Copyright (c) 2026 imorte", licence)
+        for page in (README, SOURCES):
+            text = page.read_text(encoding="utf-8")
+            self.assertIn("Passport Index", text)
+            self.assertIn("842d43c", text)
+            self.assertNotIn("MIT licensed by its authors", text)
+
 
 if __name__ == "__main__":
     unittest.main()

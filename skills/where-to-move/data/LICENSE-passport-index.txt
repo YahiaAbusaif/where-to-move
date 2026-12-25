@@ -1,6 +1,15 @@
+This is the licence that came with the copy of visa-matrix.csv in this folder: commit 842d43c of
+https://github.com/imorte/passport-index-data (18 February 2026), successor of
+https://github.com/ilyankou/passport-index-dataset. The licence file in that commit gives the year 2019 and
+no name. The names below are from the licence files of the two projects, read on 25 December 2026.
+
+Since 23 December 2026 the author of the first project applies MIT to the code only and claims no ownership
+of the data, which comes from Passport Index (Arton Capital). See SOURCES.md.
+
 MIT License
 
-Copyright (c) 2019
+Copyright (c) 2019 Ilya Ilyankou
+Copyright (c) 2026 imorte
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

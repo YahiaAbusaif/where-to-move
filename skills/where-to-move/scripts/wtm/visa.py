@@ -25,6 +25,9 @@ _WORDS = {
 _PREFERENCE = ("own", "visa_free", "on_arrival", "e_visa", "visa_required", "no_admission")
 
 
+NO_TABLE = "No visa table: check entry rules live."
+
+
 def entry_level(requirement):
     raw = requirement.strip().lower()
     if raw in _WORDS:

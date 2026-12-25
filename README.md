@@ -127,7 +127,7 @@ python3 -m tools.status --check
 
 ## Sources and licences
 
-The code is MIT, see [LICENSE](LICENSE). The data comes from the World Bank, Our World in Data, the OECD, Wikidata, GLOBALCIT, Wikipedia, official pages and others, each under its own licence. The visa table is MIT licensed by its authors, see [LICENSE-passport-index.txt](skills/where-to-move/data/LICENSE-passport-index.txt). Every source and licence: [SOURCES.md](skills/where-to-move/data/SOURCES.md).
+The code is MIT, see [LICENSE](LICENSE). The data comes from the World Bank, Our World in Data, the OECD, Wikidata, GLOBALCIT, Wikipedia, official pages and others, each under its own licence. The visa table is a copy from February 2026 (commit `842d43c` of [imorte/passport-index-data](https://github.com/imorte/passport-index-data)), published under MIT at the time. Its author has since limited MIT to the code. The data comes from Passport Index (Arton Capital), this project is not affiliated with either, and an owner who objects can open an issue. The skill also runs without that table, see [LICENSE-passport-index.txt](skills/where-to-move/data/LICENSE-passport-index.txt). Every source and licence: [SOURCES.md](skills/where-to-move/data/SOURCES.md).
 
 ## Limits
 

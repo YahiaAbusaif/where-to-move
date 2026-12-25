@@ -39,6 +39,11 @@ class IndexScoringTest(unittest.TestCase):
         c = country(naturalization_years=5, dual_citizenship="yes")
         self.assertEqual(sc("citizenship", c, strength={"AA": 120}), 9)
 
+    def test_citizenship_without_the_visa_table_leaves_passport_strength_out(self):
+        c = country(naturalization_years=5, dual_citizenship="restricted")
+        self.assertEqual(sc("citizenship", c, strength={"BB": 120}), 6)
+        self.assertEqual(sc("citizenship", c, strength={}), 7.5)
+
     def test_citizenship_without_path_is_0(self):
         c = country(naturalization_years=None, dual_citizenship="yes")
         self.assertEqual(sc("citizenship", c, strength={"AA": 160}), 0)

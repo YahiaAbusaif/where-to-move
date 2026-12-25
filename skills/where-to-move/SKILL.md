@@ -173,7 +173,7 @@ When citizenship counts for them, read the `source` of `naturalization_years` in
 
 ## Data
 
-`data/countries.json` holds cached facts (value, date, source, tier). `data/visa-matrix.csv` is the passport visa table, tier C, dated in `data/visa-matrix.meta.json`. `data/free-movement.json` lists the agreements that let a passport live in another country, with their conditions. Every country has facts, with some gaps (`data/SOURCES.md`); a category with no data scores 5 and is flagged `missing:<category>`. Never write facts into the skill's `data/` folder from a conversation. Maintainers: `references/maintaining-data.md`.
+`data/countries.json` holds cached facts (value, date, source, tier). `data/visa-matrix.csv` is the passport visa table, tier C, dated in `data/visa-matrix.meta.json`. When a command prints `No visa table: check entry rules live.`, say so with the ranking and check the entry rules of every country you show on official pages. `data/free-movement.json` lists the agreements that let a passport live in another country, with their conditions. Every country has facts, with some gaps (`data/SOURCES.md`); a category with no data scores 5 and is flagged `missing:<category>`. Never write facts into the skill's `data/` folder from a conversation. Maintainers: `references/maintaining-data.md`.
 
 ## Common mistakes
 

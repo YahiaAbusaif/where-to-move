@@ -8,7 +8,7 @@ For the maintainer of this repo, not for a person choosing a country.
 | :--- | :--- | :--- |
 | `data/countries.json` | names, capitals and cached facts | facts with their sources; see `data/SOURCES.md` |
 | `data/languages.json` | language family, branch and script | this repo |
-| `data/visa-matrix.csv` | passport to destination visa levels | MIT, see `data/LICENSE-passport-index.txt` |
+| `data/visa-matrix.csv` | passport to destination visa levels | published under MIT when we took it, see `data/SOURCES.md` |
 | `data/visa-matrix.meta.json` | the matrix's source, commit and date | |
 | `data/free-movement.json` | agreements that let nationals of one country live in another | facts with their sources |
 | `data/STATUS.md`, `data/provenance/<CODE>.md` | per country: how fresh and how trusted its facts are, and where each value came from | generated from `countries.json` |
@@ -20,7 +20,9 @@ Every fact is `{"value": ..., "date": "YYYY-MM", "source": "...", "tier": "A" | 
 
 ## Refresh the visa matrix
 
-The matrix comes from `imorte/passport-index-data` (the maintained successor of `ilyankou/passport-index-dataset`), tidy ISO2 file.
+The matrix comes from `imorte/passport-index-data` (the maintained successor of `ilyankou/passport-index-dataset`), tidy ISO2 file. The stored copy (commit `842d43c`) was published under MIT. A newer copy carries no licence for the data, which comes from Passport Index (Arton Capital): it is for your own use, not for a public fork.
+
+The skill also runs without the table: delete `visa-matrix.csv` and `visa-matrix.meta.json`. Every ranking then says `No visa table: check entry rules live.`, `entry` counts as missing data, no country fails on it, and passport strength is left out of `citizenship`.
 
 From the repo root, with `python3` (`python` on Windows):
 

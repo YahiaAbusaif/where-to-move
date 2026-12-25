@@ -112,9 +112,11 @@ def _score_citizenship(code, country, answers, ctx):
         return 0
     years_part = _band(years, [(lambda y: y <= 5, 5), (lambda y: y <= 8, 4), (lambda y: y <= 10, 3)], 1)
     dual_part = {"yes": 3, "restricted": 1, "no": 0}[dual]
-    strength = ctx.strength.get(code, 0)
-    strength_part = 2 if strength >= 150 else 1 if strength >= 100 else 0
-    score = years_part + dual_part + strength_part
+    if ctx.strength:
+        strength = ctx.strength.get(code, 0)
+        score = years_part + dual_part + (2 if strength >= 150 else 1 if strength >= 100 else 0)
+    else:
+        score = (years_part + dual_part) * 10 / 8  # no visa table: the strength of a passport is not known
     share = family_points(country, chosen_family(answers))[0]
     if share is None:
         return score

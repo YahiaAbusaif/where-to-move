@@ -26,12 +26,20 @@ DEFAULT_DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 def _load(data_dir, today):
     countries = data.load_countries(data_dir / "countries.json")
     languages = data.load_languages(data_dir / "languages.json")
-    matrix = visa.load_visa_matrix(data_dir / "visa-matrix.csv")
-    visa_days = visa.load_visa_days(data_dir / "visa-matrix.csv")
+    table = data_dir / "visa-matrix.csv"
+    matrix = visa.load_visa_matrix(table) if table.exists() else {}
+    visa_days = visa.load_visa_days(table) if table.exists() else {}
     meta_path = data_dir / "visa-matrix.meta.json"
     matrix_date = data.load_json(meta_path).get("date", "") if meta_path.exists() else ""
     agreements = _optional_json(data_dir / "free-movement.json") or []
     return make_context(countries, languages, matrix, today, matrix_date, agreements, visa_days)
+
+
+def _load_to_rank(args):
+    ctx = _load(args.data_dir, args.today)
+    if not ctx.matrix:
+        print(visa.NO_TABLE)
+    return ctx
 
 
 def _optional_json(path):
@@ -151,7 +159,7 @@ def cmd_rarity(args):
         return 1
     result = rarity(
         answers,
-        _load(args.data_dir, args.today),
+        _load_to_rank(args),
         verified=_optional_json(args.workspace / "verified-scores.json"),
         custom=_optional_json(args.workspace / "custom-scores.json"),
     )
@@ -174,7 +182,7 @@ def cmd_rank(args):
     if problems:
         _report("weights.json has problems. Fix them and run the command again:", problems)
         return 1
-    ctx = _load(args.data_dir, args.today)
+    ctx = _load_to_rank(args)
     result = rank(
         answers,
         weights,

@@ -116,6 +116,39 @@ class CliTest(unittest.TestCase):
         self.assertIn("Ranked", p.stdout)
         self.assertTrue((self.ws / "ranking.md").exists())
 
+    def ranked(self, **overrides):
+        """The countries of ranking.json by code, and what the command printed."""
+        self.write_answers(known(auto_exclusions_kept=["CC"], **overrides))
+        self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
+        p = self.run_cli("rank", str(self.ws))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        rows = json.loads((self.ws / "ranking.json").read_text(encoding="utf-8"))["ranked"]
+        return {row["code"]: row for row in rows}, p.stdout
+
+    def test_rank_without_the_visa_table(self):
+        nice = {k: "nice" for k in CATEGORY_KEYS}
+        _rows, said = self.ranked(importance=nice)
+        self.assertNotIn("No visa table", said)
+        (self.data_dir / "visa-matrix.csv").unlink()
+        rows, said = self.ranked(importance=nice, nationalities=["BB"], current_country="AA")
+        self.assertEqual(said.count("No visa table: check entry rules live."), 1)
+        self.assertIn("No visa table: check entry rules live.", (self.ws / "ranking.md").read_text(encoding="utf-8"))
+        self.assertGreater(len(rows), 1)
+        for code, row in rows.items():
+            self.assertEqual("missing:entry" in row["flags"], code != "BB", code)
+        self.assertEqual(self.run_cli("rarity", str(self.ws)).stdout.count("No visa table"), 1)
+
+    def test_an_entry_must_without_the_visa_table_removes_nobody(self):
+        wants = {k: "nice" for k in CATEGORY_KEYS}
+        before, _said = self.ranked(importance=wants)
+        (self.data_dir / "visa-matrix.csv").unlink()
+        after, _said = self.ranked(importance=dict(wants, entry="must"))
+        self.assertEqual(set(after), set(before))
+        others = [row for code, row in after.items() if code != "BB"]
+        self.assertTrue(others)
+        for row in others:
+            self.assertTrue({"missing:entry", "unknown-must:entry"} <= set(row["flags"]), row["flags"])
+
     def test_cli_rank_with_nothing_left_does_not_blame_a_must_have(self):
         self.write_answers(known(importance={k: "nice" for k in CATEGORY_KEYS}, auto_exclusions_kept=["CC"],
                                  blacklist=["BB", "CC", "DD"]))

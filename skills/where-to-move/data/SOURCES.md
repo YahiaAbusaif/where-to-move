@@ -4,7 +4,7 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 
 | Data | Source | License | Date |
 | :--- | :--- | :--- | :--- |
-| Visa level by passport (`visa-matrix.csv`), tier C | [imorte/passport-index-data](https://github.com/imorte/passport-index-data), successor of [ilyankou/passport-index-dataset](https://github.com/ilyankou/passport-index-dataset), commit `842d43c` | MIT (`LICENSE-passport-index.txt`) | 2026-02 |
+| Visa level by passport (`visa-matrix.csv`), tier C | [imorte/passport-index-data](https://github.com/imorte/passport-index-data), successor of [ilyankou/passport-index-dataset](https://github.com/ilyankou/passport-index-dataset), commit `842d43c` | The copy we took (commit 842d43c, 18 February 2026) was published under MIT (`LICENSE-passport-index.txt`). Since 23 December 2026 its author applies MIT to the code only and claims no ownership of the data, which comes from [Passport Index](https://www.passportindex.org) (Arton Capital). Not affiliated with either. An owner who objects can open an issue. | 2026-02 |
 | Free movement agreements (`free-movement.json`) | Official pages (EU, Switzerland, Norway, UK, New Zealand, UAE, India, OECS, Saint Vincent, US, Mercosur hosts), Wikipedia, Newland Chase and others, named per agreement | cited as facts, Wikipedia CC BY-SA 4.0 | read 2026-12 |
 | Country names, capitals, coordinates, ISO codes | [Wikidata](https://www.wikidata.org) | CC0 | read 2026-12 |
 | `cpi` | [Transparency International](https://www.transparency.org/en/cpi) Corruption Perceptions Index, via [Our World in Data](https://ourworldindata.org) | CC BY-ND 4.0, scores unchanged | data 2024 (BN 2020) |
