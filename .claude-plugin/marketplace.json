@@ -1,12 +1,12 @@
 {
   "name": "where-to-move",
+  "description": "One free plugin: a skill that helps anyone choose a country to move to.",
   "owner": {"name": "Yahia Abusaif"},
   "plugins": [
     {
       "name": "where-to-move",
       "source": "./",
-      "description": "Helps a person choose which country to move to, ranked against their passports, income, budget and priorities, with residence routes checked on official sources.",
-      "version": "0.3.0"
+      "description": "Helps a person choose which country to move to, ranked against their passports, income, budget and priorities, with residence routes checked on official sources."
     }
   ]
 }

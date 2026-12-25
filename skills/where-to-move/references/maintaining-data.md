@@ -125,4 +125,4 @@ python3 skills/where-to-move/scripts/wtm.py check-data
 python3 -m unittest discover -s tests -t .
 ```
 
-`check-data` must print `0 problems` and exit 0; it also lists stale facts to refresh next (it does not list old-data facts). The tests also check that `data/STATUS.md` and `data/provenance/` match the data (see Status and provenance). Then update `data/SOURCES.md`, bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, and commit.
+`check-data` must print `0 problems` and exit 0; it also lists stale facts to refresh next (it does not list old-data facts). The tests also check that `data/STATUS.md` and `data/provenance/` match the data (see Status and provenance). Then update `data/SOURCES.md`, bump `version` in `.claude-plugin/plugin.json` (people who installed the skill get an update only when it changes), and commit.

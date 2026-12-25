@@ -1,5 +1,6 @@
 import json
 import re
+import struct
 import unittest
 
 from tests import helpers
@@ -9,7 +10,7 @@ MARKET = helpers.REPO / ".claude-plugin" / "marketplace.json"
 README = helpers.REPO / "README.md"
 SOURCES = helpers.SKILL_DIR / "data" / "SOURCES.md"
 # The folders the project ships. Others may sit next to them: a plan of their own, an editor's or a virtual environment.
-SHIPPED = (".claude-plugin", "skills", "tests", "tools")
+SHIPPED = (".claude-plugin", ".github", "skills", "tests", "tools")
 
 
 def load(path):
@@ -25,14 +26,40 @@ class PackagingTest(unittest.TestCase):
         entry = market["plugins"][0]
         self.assertEqual(entry["name"], "where-to-move")
         self.assertEqual(entry["source"], "./")
-        self.assertEqual(entry["version"], plugin["version"])
+        self.assertRegex(plugin["version"], r"^\d+\.\d+\.\d+$")
+        self.assertNotIn("version", entry, "Claude Code reads the version of plugin.json and ignores this one")
         self.assertEqual(plugin["license"], "MIT")
+        self.assertTrue(market["description"])
+        self.assertEqual(plugin["homepage"], "https://github.com/YahiaAbusaif/where-to-move#readme")
+
+    def test_icon_is_a_square_png(self):
+        icon = helpers.REPO / load(PLUGIN)["icon"]
+        head = icon.read_bytes()[:24]
+        self.assertEqual(head[:8], b"\x89PNG\r\n\x1a\n")
+        width, height = struct.unpack(">II", head[16:24])
+        self.assertEqual(width, height)
+        self.assertTrue(512 <= width <= 2048, width)
+        self.assertLess(icon.stat().st_size, 256 * 1024)
+
+    def test_workflow_runs_the_commands_of_the_readme(self):
+        workflow = (helpers.REPO / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+        section = README.read_text(encoding="utf-8").split("## Run the tests", 1)[1].split("\n## ", 1)[0]
+        commands = re.findall(r"^python3 (.+)$", section, re.M)
+        self.assertEqual(len(commands), 4)
+        for command in commands:
+            self.assertIn(f"python {command}", workflow)
+        for part in ("ubuntu-latest", "windows-latest", '"3.9"', "contents: read"):
+            self.assertIn(part, workflow)
+        self.assertNotIn("secrets", workflow)
 
     def test_readme(self):
         text = README.read_text(encoding="utf-8")
         self.assertIn("not legal", text.lower())
         self.assertIn("/plugin marketplace add YahiaAbusaif/where-to-move", text)
         self.assertIn("/plugin install where-to-move@where-to-move", text)
+        for command in ("marketplace add YahiaAbusaif/where-to-move", "install where-to-move@where-to-move",
+                        "update where-to-move@where-to-move"):
+            self.assertIn(f"claude plugin {command}", text)
 
     def test_readme_is_short_and_in_order(self):
         text = README.read_text(encoding="utf-8")

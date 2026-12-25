@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.x"
+          # The newest Ubuntu image has no Python 3.9, the oldest version the skill promises.
+          - os: ubuntu-24.04
+            python: "3.9"
+          - os: windows-latest
+            python: "3.x"
+          - os: windows-latest
+            python: "3.9"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -t .
+      - run: python skills/where-to-move/scripts/wtm.py check-data
+      - run: python -m tools.coverage
+      - run: python -m tools.status --check

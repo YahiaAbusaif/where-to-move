@@ -40,7 +40,16 @@ In Claude Code:
 /plugin install where-to-move@where-to-move
 ```
 
-The scripts need Python 3.9 or newer and nothing else.
+The same from a terminal, and later the update:
+
+```bash
+claude plugin marketplace add YahiaAbusaif/where-to-move
+claude plugin install where-to-move@where-to-move
+claude plugin marketplace update where-to-move
+claude plugin update where-to-move@where-to-move
+```
+
+The scripts need Python 3.9 or newer and nothing else. The skill was tested in Claude Code only, not in the chat on the web or in the desktop app.
 
 ## Your first run
 
@@ -82,7 +91,8 @@ This renews statistics only. What stays by hand (visa table, laws and other rese
 
 | Folder | What is in it |
 | :--- | :--- |
-| `.claude-plugin/` | plugin name and version |
+| `.claude-plugin/` | plugin name, version and icon |
+| `.github/` | the tests that run on every push |
 | `skills/` | the skill. `skills/where-to-move/SKILL.md` is what Claude follows |
 | `skills/where-to-move/references/` | questions, scoring rules, research rules, templates |
 | `skills/where-to-move/scripts/` | the command line, `wtm.py` |
