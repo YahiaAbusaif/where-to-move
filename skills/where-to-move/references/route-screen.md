@@ -4,7 +4,7 @@ A quick live check, before any deep dive, that a residence route exists for this
 
 ## Scope
 
-The top N countries of `ranking.md`, default 20. Ask whether they want a different N. Skip this stage when `stay` is `short_visits` (the visa level is enough) and for countries whose passport they hold.
+The top N countries of `ranking.md`, default 20. Ask whether they want a different N. Skip this stage when `stay` is `short_visits` (the visa level is enough, unless there is no visa table: then read the entry rule of each on an official page) and for countries whose passport they hold.
 
 ## For each country
 

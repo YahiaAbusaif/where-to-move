@@ -6,6 +6,10 @@ no name. The names below are from the licence files of the two projects, read on
 Since 23 December 2026 the author of the first project applies MIT to the code only and claims no ownership
 of the data, which comes from Passport Index (Arton Capital). See SOURCES.md.
 
+You get this copy under the same MIT text it came with. The owner of the underlying data has not confirmed
+it, so if you republish the table or sell something with it and want to be sure, delete the file. The skill
+runs without it.
+
 MIT License
 
 Copyright (c) 2019 Ilya Ilyankou

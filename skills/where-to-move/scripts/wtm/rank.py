@@ -304,7 +304,7 @@ def rank(answers, weights, ctx, verified=None, custom=None):
             remove(
                 code,
                 country,
-                "no cached residence route fits your income source and funds (unverified until the route screen)",
+                "no cached residence route fits your passport, income source and funds (unverified until the route screen)",
                 fact_date(country, "residence_routes") or run_date,
             )
             continue

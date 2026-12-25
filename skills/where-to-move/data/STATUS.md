@@ -94,7 +94,7 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | JO | Jordan | 2026-12 | 17 | 12 | 15 | none |
 | JP | Japan | 2026-12 | 19 | 11 | 14 | none |
 | KE | Kenya | 2026-12 | 19 | 12 | 13 | none |
-| KG | Kyrgyzstan | 2026-12 | 18 | 10 | 16 | none |
+| KG | Kyrgyzstan | 2026-12 | 18 | 9 | 17 | none |
 | KH | Cambodia | 2026-12 | 17 | 10 | 17 | none |
 | KI | Kiribati | 2026-12 | 15 | 8 | 17 | housing_level, unemployment_pct, cpi, equal_law_index |
 | KM | Comoros | 2026-12 | 16 | 9 | 17 | tax_revenue_pct_gdp, homicide_rate |

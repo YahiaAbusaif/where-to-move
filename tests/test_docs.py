@@ -141,7 +141,7 @@ class DocsTest(unittest.TestCase):
         rules = text.split("## Ground rules", 1)[1].split("## Questions", 1)[0]
         self.assertIn("cheap, expensive, safe, dangerous, strong or weak", rules)
         self.assertIn("| `comparison.md` |", text)
-        self.assertIn("wtm.py compare relocation-plan", text)
+        self.assertIn('wtm.py" compare relocation-plan', text)
         stage = next(line for line in text.splitlines() if line.startswith("- **Stage 5:**"))
         self.assertIn("`compare`", stage)
         self.assertIn("`rent_now_usd`", stage)
@@ -195,7 +195,7 @@ class DocsTest(unittest.TestCase):
         self.assertIn("rarity", commands)
         text = SKILL.read_text(encoding="utf-8")
         for command in commands:
-            self.assertIn(f"wtm.py {command}", text)
+            self.assertIn(f'wtm.py" {command}', text)
 
     def test_the_first_question_offers_three_ways(self):
         for path in (SKILL, REFS / "intake-questions.md"):
@@ -578,6 +578,25 @@ class DocsTest(unittest.TestCase):
         checks = (REFS / "reality-checks.md").read_text(encoding="utf-8")
         self.assertNotIn("name countries from `Within your budget`", checks)
         self.assertIn("follow the first line under `Within your budget`", checks)
+
+    def test_commands_work_from_a_folder_with_a_space(self):
+        for path in (SKILL, *REFS.glob("*.md")):
+            self.assertNotIn("python3 <skill folder>", path.read_text(encoding="utf-8"), path.name)
+        self.assertIn('python3 "<skill folder>/scripts/wtm.py" rank', SKILL.read_text(encoding="utf-8"))
+
+    def test_entry_rules_are_checked_live_when_there_is_no_visa_table(self):
+        scope = (REFS / "route-screen.md").read_text(encoding="utf-8").split("## For each country", 1)[0]
+        self.assertIn("unless there is no visa table", scope)
+
+    def test_the_texts_say_what_a_stranger_may_do_with_the_visa_table(self):
+        readme = (helpers.REPO / "README.md").read_text(encoding="utf-8")
+        licence = (helpers.REPO / "skills/where-to-move/data/LICENSE-passport-index.txt").read_text(encoding="utf-8")
+        for text in (readme, " ".join(licence.split())):
+            self.assertIn("The owner of the underlying data has not confirmed it", text)
+            self.assertIn("runs without it", text)
+        keep = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
+        for part in ("tools/refresh.py", "LICENSE-passport-index.txt", "SOURCES.md", "README.md", "git history"):
+            self.assertIn(part, keep.split("## Refresh the visa matrix", 1)[1].split("From the repo root", 1)[0])
 
     def test_a_wish_is_not_a_reason_to_leave(self):
         intake = (REFS / "intake-questions.md").read_text(encoding="utf-8")

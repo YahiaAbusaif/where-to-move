@@ -19,6 +19,8 @@ from .scoring import (
 from .visa import ENTRY_RANK, may_live_in
 
 ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
+# Stands for a stay with no known end, longer than any number of months.
+NO_END = float("inf")
 MONEY_CHECKED = ("digital_nomad", "self_employed", "retirement", "passive_income", "investor")
 MINIMUMS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd")
 # The route that is the person's own way in, by income source. Neither type looks at savings to fit.
@@ -544,20 +546,24 @@ def _study_unknown(fits, answers):
     return "unknown-minimum:study"
 
 
+def _ends(months):
+    return "" if months == NO_END else f", up to {months} months"
+
+
 def _way(kind, routes):
-    """One kind of route with what the smallest of its routes asks for, and the longest stay when each of them
-    ends. A work permit names no amount."""
+    """One kind of route with what the smallest of its routes asks for and when the stay on that one ends. Where
+    several ask for the same, or name no amount, the longest stay counts. A work permit names no amount."""
     name, keys = WAY_NAMES.get(kind, kind), ASKED_FIRST.get(kind, MINIMUMS)
-    months = [route.get("max_months") for route in routes]
-    ends = "" if None in months else f", up to {max(months)} months"
+    longest = max(route.get("max_months") or NO_END for route in routes)
     if not keys:
-        return name
+        return name if longest == NO_END else f"{name} (up to {longest} months)"
     known = [route for route in routes if any(route.get(key) is not None for key in keys)]
     if not known:
-        return f"{name} (amount unknown{ends})"
-    smallest = min(known, key=lambda route: next(route[key] for key in keys if route.get(key) is not None))
+        return f"{name} (amount unknown{_ends(longest)})"
+    smallest = min(known, key=lambda route: (next(route[key] for key in keys if route.get(key) is not None),
+                                             -(route.get("max_months") or NO_END)))
     asked = " and ".join(AMOUNTS[key].format(smallest[key]) for key in keys if smallest.get(key) is not None)
-    return f"{name} ({asked}{ends})"
+    return f"{name} ({asked}{_ends(smallest.get('max_months') or NO_END)})"
 
 
 def ways_in(code, country, answers, agreements=()):

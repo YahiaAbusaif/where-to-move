@@ -4,7 +4,7 @@ Stage 2 is for everyone, before the weights. Never block: the person decides.
 
 ## Count first
 
-Run `python3 <skill folder>/scripts/wtm.py rarity relocation-plan` and show what `rarity.md` says:
+Run `python3 "<skill folder>/scripts/wtm.py" rarity relocation-plan` and show what `rarity.md` says:
 
 - each "must have" with how many countries meet it, and how many are left with all of them together;
 - the line about the budget, when cost is a wish;

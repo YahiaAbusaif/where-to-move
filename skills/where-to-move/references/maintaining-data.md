@@ -22,7 +22,7 @@ Every fact is `{"value": ..., "date": "YYYY-MM", "source": "...", "tier": "A" | 
 
 The matrix comes from `imorte/passport-index-data` (the maintained successor of `ilyankou/passport-index-dataset`), tidy ISO2 file. The stored copy (commit `842d43c`) was published under MIT. A newer copy carries no licence for the data, which comes from Passport Index (Arton Capital): it is for your own use, not for a public fork.
 
-The skill also runs without the table: delete `visa-matrix.csv` and `visa-matrix.meta.json`. Every ranking then says `No visa table: check entry rules live.`, `entry` counts as missing data, no country fails on it, and passport strength is left out of `citizenship`.
+The skill also runs without the table: delete `visa-matrix.csv` and `visa-matrix.meta.json`. Every ranking then says `No visa table: check entry rules live.`, `entry` counts as missing data, no country fails on it, and passport strength is left out of `citizenship`. The tests that rest on the real table are skipped. In the same commit, take the table out of `README.md`, `SOURCES.md`, `LICENSE-passport-index.txt` and the list in `tools/refresh.py`. The file stays in the git history, so an owner who wants it gone there too needs the history rewritten.
 
 From the repo root, with `python3` (`python` on Windows):
 

@@ -283,6 +283,7 @@ class LivableTest(unittest.TestCase):
 
 
 def real_context():
+    helpers.need_visa_table()
     doc, languages = common.load_data(common.DATA_DIR)
     matrix = visa.load_visa_matrix(common.DATA_DIR / "visa-matrix.csv")
     return make_context(doc["countries"], languages, matrix, datetime.date(2026, 12, 24),

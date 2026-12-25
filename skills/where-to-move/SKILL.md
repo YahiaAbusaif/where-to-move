@@ -69,13 +69,13 @@ All state lives in `relocation-plan/` in the person's current folder. Create it 
 The engine is `scripts/wtm.py` in this skill's folder. Run it with `python3`, or `python` on Windows. It needs only the Python standard library (3.9 or newer).
 
 ```bash
-python3 <skill folder>/scripts/wtm.py persona family relocation-plan  # quick start: fill answers.json from a profile
-python3 <skill folder>/scripts/wtm.py rarity relocation-plan          # write rarity.md, how many countries fit
-python3 <skill folder>/scripts/wtm.py weights relocation-plan         # propose the 100-point split
-python3 <skill folder>/scripts/wtm.py exclusions relocation-plan      # list the automatic exclusions
-python3 <skill folder>/scripts/wtm.py rank relocation-plan            # write ranking.md, ranking.json, removed.md
-python3 <skill folder>/scripts/wtm.py compare relocation-plan         # write comparison.md, --codes PT,MY picks countries
-python3 <skill folder>/scripts/wtm.py check-data                      # maintainers: validate the cached data
+python3 "<skill folder>/scripts/wtm.py" persona family relocation-plan  # quick start: fill answers.json from a profile
+python3 "<skill folder>/scripts/wtm.py" rarity relocation-plan          # write rarity.md, how many countries fit
+python3 "<skill folder>/scripts/wtm.py" weights relocation-plan         # propose the 100-point split
+python3 "<skill folder>/scripts/wtm.py" exclusions relocation-plan      # list the automatic exclusions
+python3 "<skill folder>/scripts/wtm.py" rank relocation-plan            # write ranking.md, ranking.json, removed.md
+python3 "<skill folder>/scripts/wtm.py" compare relocation-plan         # write comparison.md, --codes PT,MY picks countries
+python3 "<skill folder>/scripts/wtm.py" check-data                      # maintainers: validate the cached data
 ```
 
 - `persona` takes `early_career`, `family`, `retired` or `remote_worker`. It keeps every answer you wrote, adds the rest, lists what it assumed and what is not counted, and exits 1 naming the answers it still needs.

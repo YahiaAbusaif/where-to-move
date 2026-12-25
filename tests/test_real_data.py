@@ -38,6 +38,7 @@ class RealDataTest(unittest.TestCase):
         cls.agreements = data.load_free_movement(common.DATA_DIR / "free-movement.json")
 
     def context(self):
+        helpers.need_visa_table()
         matrix = visa.load_visa_matrix(common.DATA_DIR / "visa-matrix.csv")
         matrix_date = data.load_json(common.DATA_DIR / "visa-matrix.meta.json")["date"]
         return make_context(self.countries, self.languages, matrix, datetime.date(2026, 12, 23),
@@ -303,6 +304,25 @@ class RealDataTest(unittest.TestCase):
             fact = self.countries[code]["facts"]["residence_routes"]
             self.assertNotIn("self_employed", [route["type"] for route in fact["value"]], code)
             self.assertIn("not stored as self_employed", fact["source"], code)
+
+    def test_the_stay_shown_goes_with_the_money_shown(self):
+        """Croatia: 43,470 EUR in savings buy 12 months, 18 months ask for 65,205 EUR."""
+        person = {"nationalities": ["US"], "income_source": "remote_job", "stay": "over_5y",
+                  "monthly_income_usd": 2000, "savings_usd": 50000}
+        self.assertEqual(knockouts.ways_in("HR", self.countries["HR"], person),
+                         ["remote worker (46,469 USD in savings, up to 12 months)"])
+        self.assertIn("remote worker (69,704 USD in savings, up to 18 months)", [
+            way for route in self.countries["HR"]["facts"]["residence_routes"]["value"] if route.get("min_funds_usd")
+            for way in knockouts.ways_in("HR", {"facts": {"residence_routes": {"value": [route]}}},
+                                         dict(person, savings_usd=70000))])
+        self.assertEqual(knockouts.ways_in("BG", self.countries["BG"], dict(person, monthly_income_usd=2950)),
+                         ["remote worker (2,940 USD a month, up to 24 months)"])
+
+    def test_a_passport_the_page_does_not_settle_is_not_excluded(self):
+        excluded = {code for route in self.countries["CV"]["facts"]["residence_routes"]["value"]
+                    for code in route["excluded_nationalities"]}
+        self.assertFalse(excluded & {"US", "CA", "MX", "JM", "CR", "CU", "PA", "TR"})
+        self.assertLessEqual({"EG", "IN"}, excluded)
 
     def test_a_family_sees_first_what_it_can_pay(self):
         """A freelancer with 2,800 USD a month and three dependants saw ten countries that cost more than that."""

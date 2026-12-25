@@ -2,6 +2,7 @@ import csv
 import io
 import pathlib
 import sys
+import unittest
 import zipfile
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -11,6 +12,15 @@ SKILL_DIR = REPO / "skills" / "where-to-move"
 
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
+
+
+VISA_TABLE = SKILL_DIR / "data" / "visa-matrix.csv"
+
+
+def need_visa_table():
+    """The numbers of some tests rest on the real visa table, which may be deleted (see maintaining-data.md)."""
+    if not VISA_TABLE.exists():
+        raise unittest.SkipTest("no visa table")
 
 
 GLOBALCIT_CODES = {"A02a_cat": "0", "A06_cat": "1", "A08_cat": "0", "A09_cat": "0",

@@ -423,7 +423,7 @@ class LinesUnderTheCountsTest(unittest.TestCase):
             a["importance"]["cost"] = "must"
             a["budget_usd"] = 2000
 
-        for change, reason in ((no_route, "no cached residence route fits"), (over_budget, "cost: cost 2,600 USD")):
+        for change, reason in ((no_route, "no cached residence route fits your passport, income source and funds"), (over_budget, "cost: cost 2,600 USD")):
             with self.subTest(reason):
                 md, saved = self.written(change)
                 self.assertIn(f"{self.KEPT}\n\n- Gammaland: {reason}", md)
@@ -602,10 +602,17 @@ class WayInTest(unittest.TestCase):
         self.assertEqual(way({"type": "digital_nomad", "max_months": 12}),
                          ["remote worker (amount unknown, up to 12 months)"])
         savings = {"type": "digital_nomad", "min_funds_usd": 18000, "max_months": 24}
+        # The end belongs to the amount that is shown, not to a longer stay that asks for more.
         self.assertEqual(way(dict(nomad, max_months=12), savings),
-                         ["remote worker (2,000 USD a month, up to 24 months)"])
+                         ["remote worker (2,000 USD a month, up to 12 months)"])
         self.assertEqual(way(dict(nomad, max_months=12), {"type": "digital_nomad", "min_funds_usd": 18000}),
-                         ["remote worker (2,000 USD a month)"])
+                         ["remote worker (2,000 USD a month, up to 12 months)"])
+        self.assertEqual(way(dict(nomad, max_months=12), dict(nomad, max_months=18)),
+                         ["remote worker (2,000 USD a month, up to 18 months)"])
+        self.assertEqual(way(dict(nomad, max_months=12), nomad), ["remote worker (2,000 USD a month)"])
+        self.assertEqual(knockouts.ways_in(
+            "BB", {"facts": {"residence_routes": {"value": [{"type": "work_permit", "max_months": 36}]}}},
+            answers(need_local_job="yes")), ["work permit (up to 36 months)"])
 
     def test_a_passport_and_a_spouse_passport_are_ways_in(self):
         ways, _result, _ctx = self.ways(nationalities=["BB"])

@@ -248,7 +248,8 @@ class RefreshTest(unittest.TestCase):
         paths = re.findall(r"(?:skills|tools)/[\w./-]*\w", text)
         self.assertGreaterEqual(len(paths), 5, text)
         for path in paths:
-            self.assertTrue((helpers.REPO / path).exists(), path)
+            if "visa-matrix" not in path or helpers.VISA_TABLE.exists():
+                self.assertTrue((helpers.REPO / path).exists(), path)
         self.assertNotRegex(text, r"[(` ]references/")
         for part in ("repo root", "python3 (python on Windows)", "Create the research/ folder",
                      "python3 -m tools.importers.globalcit research/globalcit.zip",
