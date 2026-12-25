@@ -545,16 +545,19 @@ def _study_unknown(fits, answers):
 
 
 def _way(kind, routes):
-    """One kind of route with what the smallest of its routes asks for. A work permit names no amount."""
+    """One kind of route with what the smallest of its routes asks for, and the longest stay when each of them
+    ends. A work permit names no amount."""
     name, keys = WAY_NAMES.get(kind, kind), ASKED_FIRST.get(kind, MINIMUMS)
+    months = [route.get("max_months") for route in routes]
+    ends = "" if None in months else f", up to {max(months)} months"
     if not keys:
         return name
     known = [route for route in routes if any(route.get(key) is not None for key in keys)]
     if not known:
-        return f"{name} (amount unknown)"
+        return f"{name} (amount unknown{ends})"
     smallest = min(known, key=lambda route: next(route[key] for key in keys if route.get(key) is not None))
     asked = " and ".join(AMOUNTS[key].format(smallest[key]) for key in keys if smallest.get(key) is not None)
-    return f"{name} ({asked})"
+    return f"{name} ({asked}{ends})"
 
 
 def ways_in(code, country, answers, agreements=()):

@@ -25,7 +25,8 @@ For the maintainer. Every research batch and every deep dive uses these definiti
   - Thresholds are in USD at the research date. Put the original amount, currency and rate in `source`.
   - Monthly income is for a single applicant. Funds are one sum.
   - `min_age` is a whole number or null. `leads_to_pr` is true when time on this route counts toward permanent residence.
-  - `excluded_nationalities` are ISO2 codes named on the official page.
+  - `excluded_nationalities` are ISO2 codes named on the official page. When the page names who may apply instead, list everybody else, and leave out of the list a country the page does not settle.
+  - `max_months` is the longest total stay on this route in whole months, extensions included. Leave it out when no page says that the stay ends.
   - Every money threshold on an entry must be met, so alternatives (income or savings) are separate entries.
   - An unknown threshold is null, and then the fact's tier is C.
 - `foreign_property`: `free` means a foreigner can buy a home in their own name. `restricted` means some types or areas only, a permit, or only through a company or leasehold. `no` means not allowed.

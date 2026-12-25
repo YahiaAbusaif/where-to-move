@@ -165,6 +165,9 @@ def _check_value(where, value, spec, languages, problems):
                 v = route.get(k)
                 if v is not None and not _is_number(v):
                     problems.append(f"{rw}.{k}: expected a number or null")
+            months = route.get("max_months")
+            if months is not None and (isinstance(months, bool) or not isinstance(months, int) or months < 1):
+                problems.append(f"{rw}.max_months: expected a whole number above 0")
             if not isinstance(route.get("leads_to_pr"), bool):
                 problems.append(f"{rw}.leads_to_pr: expected true or false")
             if not isinstance(route.get("excluded_nationalities", []), list):

@@ -593,6 +593,20 @@ class WayInTest(unittest.TestCase):
                               {"type": "investor"}], savings_usd=100000), ["investor (85,520 USD)"])
         self.assertEqual(way([{"type": "work_permit"}], need_local_job="yes"), ["work permit"])
 
+    def test_a_way_in_that_ends_says_after_how_many_months(self):
+        def way(*routes):
+            return knockouts.ways_in("BB", {"facts": {"residence_routes": {"value": list(routes)}}},
+                                     answers(savings_usd=20000))
+        nomad = {"type": "digital_nomad", "min_income_usd_month": 2000}
+        self.assertEqual(way(dict(nomad, max_months=6)), ["remote worker (2,000 USD a month, up to 6 months)"])
+        self.assertEqual(way({"type": "digital_nomad", "max_months": 12}),
+                         ["remote worker (amount unknown, up to 12 months)"])
+        savings = {"type": "digital_nomad", "min_funds_usd": 18000, "max_months": 24}
+        self.assertEqual(way(dict(nomad, max_months=12), savings),
+                         ["remote worker (2,000 USD a month, up to 24 months)"])
+        self.assertEqual(way(dict(nomad, max_months=12), {"type": "digital_nomad", "min_funds_usd": 18000}),
+                         ["remote worker (2,000 USD a month)"])
+
     def test_a_passport_and_a_spouse_passport_are_ways_in(self):
         ways, _result, _ctx = self.ways(nationalities=["BB"])
         self.assertEqual(ways["BB"], ["your passport"])

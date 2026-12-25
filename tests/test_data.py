@@ -65,6 +65,15 @@ class DataTest(unittest.TestCase):
         c["AA"]["facts"]["languages"]["value"].append({"code": "xx", "share": 0.1, "official": False})
         self.assertTrue(any("xx" in p for p in data.validate(c, self.languages)))
 
+    def test_a_route_length_is_whole_months(self):
+        routes = self.countries["BB"]["facts"]["residence_routes"]["value"]
+        routes[0]["max_months"] = 18
+        self.assertEqual(data.validate(self.countries, self.languages), [])
+        for wrong in (0, 1.5, "18", True):
+            routes[0]["max_months"] = wrong
+            self.assertTrue(any("max_months: expected a whole number above 0" in p
+                                for p in data.validate(self.countries, self.languages)), wrong)
+
     def test_missing_fact_returns_none(self):
         self.assertIsNone(data.fact(self.countries["DD"], "cpi"))
 
