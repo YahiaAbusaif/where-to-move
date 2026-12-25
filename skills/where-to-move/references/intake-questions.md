@@ -49,6 +49,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
 2. Guess the rest and mark it as a guess in the table. A guess never becomes a "must have".
    - `importance`: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`.
    - In `preferences`: `entry_max` `easy_visa`, `taxes` `balanced`, `language` `{"mode": "close"}`, `keep_nationality` true (unless citizenship is a must, then ask).
+   - `why_move`: only what they say is bad where they live now. A wish is not a reason (screen 4), and neither is what drove them out of a country they have left.
    - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`. `budget_usd` = income only for somebody who will look for a job there (but see "The budget").
 3. Ask only for these, when the text does not give them, on as few screens as possible:
    - passports, current country, languages, income source, income, savings, age;
@@ -166,7 +167,7 @@ In the same case, ask in every way of starting: Is moving back to <passport coun
   Options: Climate · Cost of living · Safety · Jobs
   Options: Healthcare · Schools · Power, water and internet · Corruption and rule of law
   Values, first: `climate`, `cost`, `safety`, `jobs`. Second: `health`, `schools`, `services`, `rule_of_law`. Other reasons are noted in `STATUS.md`, not here.
-  A reason or wish they already stated is taken, here too ("better pay" is `jobs`): show it as taken and ask only for further reasons.
+  A reason they already stated is taken, here too ("I leave for better pay" is `jobs`): show it as taken and ask only for further reasons. A wish is not a reason: "good schools" is a reason only when they say that schools are bad where they live now, because each reason removes the countries that are no better than home on it.
   A reason their home already has the full score for (they like it warm and home is warm) cannot rank any country higher. When they mean something else about it (typhoons), say the data has no number for it and offer it as their own category (see "Extra categories").
 
 An exact figure typed as "other" sets the value and the `*_band_max` to null. Convert other currencies to USD at today's rate and say which rate you used.
@@ -226,6 +227,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Values: 5, 10, null. "No" means set `importance.citizenship` to `none`.
 - `citizenship`: Must you keep your current nationality? → `keep_nationality` (in every way of starting, asked and not guessed once citizenship is a "must have")
   Options: Yes · No
+  "If possible" is No when citizenship is a "must have", because Yes removes countries, and Yes otherwise. In the result say for each country you show whether it lets them keep it (`comparison.md`).
 - Only when they are married or have or plan children, and never for repeated visits (a visitor gets no citizenship), asked in every way of starting and also when `citizenship` is `none` (then set it to `nice` if they pick a point): Which of these matter? (multiple) → `family_citizenship`
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
   Offer only the points that can apply: a child born there only when a child may still be born to them (not to a couple in their sixties), "My children get it with me" only when they have children or may, and only the spouse point that fits their spouse. A single parent gets the first two at most. "The two of us get citizenship" already answers the point about the wife or husband.
@@ -272,6 +274,7 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
 One typed message, both optional: "Is there anything else that matters to you? Are there countries you want removed without scoring?"
 
 1. First check whether a wish fits one of the 16 categories (halal food sits in religion, a school in their language sits in services and language) and suggest that instead.
+   A wish about the permit itself (the whole family on one permit, the partner may work, no visa runs) is no extra category: the route check looks it up. Say so.
 2. If it is truly new, add it to `custom_categories` with a short `key`, a `label` and its importance (same four options). At most 2.
 3. Before `rarity` when it is "must have" or "very important", otherwise in stage 4, estimate 0 to 10 for every country with facts, in one pass, into `custom-scores.json` (`{"pets": {"PT": 8, "NL": 6}}`). Each is an estimate [C]; a "must have" removal on it is marked unverified.
 

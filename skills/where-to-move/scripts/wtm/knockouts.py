@@ -578,6 +578,14 @@ def ways_in(code, country, answers, agreements=()):
             for kind in dict.fromkeys(route["type"] for route in routes)]
 
 
+def route_text(code, country, answers, agreements=()):
+    """The stored source text of the residence routes, None when a passport or short visits settle the gate or
+    nothing is on file."""
+    if _pass_without_route(code, answers, agreements) is not None or not has_fact(country, "residence_routes"):
+        return None
+    return country["facts"]["residence_routes"]["source"]
+
+
 def residence_gate(code, country, answers, agreements=()):
     flags = _pass_without_route(code, answers, agreements)
     if flags is not None:

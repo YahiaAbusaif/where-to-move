@@ -22983,15 +22983,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
        "type": "job_seeker",
        "min_income_usd_month": null,
        "min_funds_usd": 1624,
@@ -23011,7 +23002,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Skilled Worker GBP 41,700, reduced GBP 33,400 a year (not for health or education), https://www.gov.uk/skilled-worker-visa/your-job (fetched 2026-12). Self-employed: Innovator Founder, endorsed business, no fixed investment, settlement after 3 years, https://www.gov.uk/innovator-founder-visa (fetched 2026-12). job_seeker: High Potential Individual, graduates of listed universities only, GBP 1,270 savings, no settlement, https://www.gov.uk/high-potential-individual-visa/how-much-it-costs (fetched 2026-12). Study: GBP 1,203 a month outside London for up to 9 months, https://www.gov.uk/student-visa/money (fetched 2026-12). Absent: digital_nomad, retirement, passive_income, investor (no such route open; from general knowledge, the investor visa closed in 2022). Rate: 1 GBP=1.27857 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
+     "source": "Skilled Worker GBP 41,700, reduced GBP 33,400 a year (not for health or education), https://www.gov.uk/skilled-worker-visa/your-job (fetched 2026-12). Innovator Founder, not stored as self_employed because it is only for founders of a start-up that an approved body endorses, no fixed investment, settlement after 3 years, https://www.gov.uk/innovator-founder-visa (fetched 2026-12). job_seeker: High Potential Individual, graduates of listed universities only, GBP 1,270 savings, no settlement, https://www.gov.uk/high-potential-individual-visa/how-much-it-costs (fetched 2026-12). Study: GBP 1,203 a month outside London for up to 9 months, https://www.gov.uk/student-visa/money (fetched 2026-12). Absent: self_employed, digital_nomad, retirement, passive_income, investor (no such route open; from general knowledge, the investor visa closed in 2022). Rate: 1 GBP=1.27857 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Tier C because some routes have no published amount.",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -39037,15 +39028,6 @@
     "residence_routes": {
      "value": [
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -39074,7 +39056,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Deloitte Lithuania 'TRP for business and work purposes' dated 2020-03-03 (read 2026-12, salary figures outdated): Start-up Visa has no capital requirement, 1 year extendable twice (remoteworkeurope.eu 2026 says 2 years plus 3, fee EUR 220), needs Startup Lithuania/Versli Lietuva approval; shareholder/CEO permit needs company equity EUR 28,000 with the applicant investing at least EUR 14,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)), a third of the capital, full-time staff, 2 years. EU Immigration Portal Lithuania pages dated 2025-04-01 (read 2026-12): work permits up to 2 years, PR after 5 years, no amounts. LRT 2026-11-03: inside-Lithuania applications limited since 2026-11-01. Study funds EUR 577/month 2026. Absent: digital nomad (remoteworkeurope.eu 'Lithuania non-EU remote workers', read 2026-12: no official digital nomad visa in 2026, the EUR 5,460 figure is an extrapolation); retirement, passive income and job seeker: the remoteworkeurope and Deloitte pages do not list them, none found. Business thresholds come from a 2020 page, so tier C. imidaily.com Lithuania business residence permit https://www.imidaily.com/lithuania-business-residence-permit/ (fetched 2026-12): applicant invests at least EUR 14,000 and holds a third of a company with EUR 28,000 equity that has traded 6 months and pays full time EU or permanent resident staff at least twice the average wage in total",
+     "source": "Deloitte Lithuania 'TRP for business and work purposes' dated 2020-03-03 (read 2026-12, salary figures outdated): Start-up Visa, not stored as self_employed because it is only for founders of a start-up that a state body approves, has no capital requirement, 1 year extendable twice (remoteworkeurope.eu 2026 says 2 years plus 3, fee EUR 220), needs Startup Lithuania/Versli Lietuva approval; shareholder/CEO permit needs company equity EUR 28,000 with the applicant investing at least EUR 14,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)), a third of the capital, full-time staff, 2 years. EU Immigration Portal Lithuania pages dated 2025-04-01 (read 2026-12): work permits up to 2 years, PR after 5 years, no amounts. LRT 2026-11-03: inside-Lithuania applications limited since 2026-11-01. Study funds EUR 577/month 2026. Absent: digital nomad (remoteworkeurope.eu 'Lithuania non-EU remote workers', read 2026-12: no official digital nomad visa in 2026, the EUR 5,460 figure is an extrapolation); retirement, passive income and job seeker: the remoteworkeurope and Deloitte pages do not list them, none found. Business thresholds come from a 2020 page, so tier C. imidaily.com Lithuania business residence permit https://www.imidaily.com/lithuania-business-residence-permit/ (fetched 2026-12): applicant invests at least EUR 14,000 and holds a third of a company with EUR 28,000 equity that has traded 6 months and pays full time EU or permanent resident staff at least twice the average wage in total",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -46856,15 +46838,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": 119746,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "passive_income",
        "min_income_usd_month": 9580,
        "min_funds_usd": 287391,
@@ -46893,7 +46866,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 1 EUR=MYR 4.4636=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. The same page (fetched 2026-12) says MOTAC allows up to 50% of the fixed deposit to be withdrawn for a home purchase once the pass is approved, as a general rule with no tier excluded (SEZ is not named separately), so each figure is deposit plus home plus fee minus half the deposit. A home purchase is compulsory. Stored, lowest tier: retirement SEZ age 50 (32,000 + 119,746 - 16,000 = USD 135,746) and passive_income SEZ age 21 (65,000 + 119,746 - 32,500 = USD 152,246), SEZ fee not stated; plus retirement Silver, which opens ages 25 to 49 (150,000 + RM 601,000 for home and fee = 143,935, - 75,000 = USD 218,935). Not stored as entries, being dearer: Silver for passive_income (USD 218,935), Gold USD 490,211 (deposit 500,000, home RM 1,000,000, fee RM 3,000) and Platinum USD 1,026,884 (deposit 1,000,000, home RM 2,000,000, fee RM 200,000), age 25. State price floors can raise the home price (Kuala Lumpur RM 1,000,000). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC paused new applications for November 2026 and search summaries of law firm alerts say they resumed on 2026-12-01 under the new thresholds. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). self_employed: MTEP (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,746 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,493, income RM 40,000 a month = USD 9,580 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,899), compulsory, so stored funds = deposit plus fee RM 1,200,000 = USD 287,391, up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: investor (PVIP is a deposit, MM2H stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
+     "source": "asialifestylemagazine.com 'MM2H 2026 requirements' (fetched 2026-12, rules as of Oct 2026) and imidaily.com 'Malaysia digital nomad visa' (fetched 2026-12); rate 1 EUR=MYR 4.4636=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). MM2H: Silver fixed deposit USD 150,000, Gold 500,000, Platinum 1,000,000, SEZ/SFZ tier USD 65,000 (USD 32,000 from age 50) with a property purchase (SEZ RM 500,000), age 25 (SEZ 21), no work rights except Platinum, not PR. The same page (fetched 2026-12) says MOTAC allows up to 50% of the fixed deposit to be withdrawn for a home purchase once the pass is approved, as a general rule with no tier excluded (SEZ is not named separately), so each figure is deposit plus home plus fee minus half the deposit. A home purchase is compulsory. Stored, lowest tier: retirement SEZ age 50 (32,000 + 119,746 - 16,000 = USD 135,746) and passive_income SEZ age 21 (65,000 + 119,746 - 32,500 = USD 152,246), SEZ fee not stated; plus retirement Silver, which opens ages 25 to 49 (150,000 + RM 601,000 for home and fee = 143,935, - 75,000 = USD 218,935). Not stored as entries, being dearer: Silver for passive_income (USD 218,935), Gold USD 490,211 (deposit 500,000, home RM 1,000,000, fee RM 3,000) and Platinum USD 1,026,884 (deposit 1,000,000, home RM 2,000,000, fee RM 200,000), age 25. State price floors can raise the home price (Kuala Lumpur RM 1,000,000). digital_nomad: DE Rantau tech track USD 36,000 a year (raised from 24,000 on 2026-12-01) = USD 3,000 a month, non-tech track USD 60,000, age 18, up to 12 months renewable to a maximum of 4 years, not PR; MDEC paused new applications for November 2026 and search summaries of law firm alerts say they resumed on 2026-12-01 under the new thresholds. work_permit: Employment Pass (MIDA guidelines from 1 June 2026 seen only in search results). study: student pass (not read). leads_to_pr True only for the Employment Pass (tier C PR claim, selective). MTEP, not stored as self_employed because it is only for founders of a start-up in tech and investors in tech (Malaysia Tech Entrepreneur Programme, MDEC, mdec.my/mtep page fetched but without criteria; MDEC FAQ PDF unreadable) via citizenremote.com 'Malaysia Tech Entrepreneur Programme' (fetched 2026-12): 5-year Residence Pass for established tech founders and tech investors, savings or assets of about MYR 500,000 = USD 119,746 (approximate, single commercial page, exact threshold may change), not PR, insurance required; a 1-year Professional Visit Pass exists for new founders (search excerpts). Experience years conflict between sources (2 or 3 years). passive_income second route: PVIP Premium Visa Programme (visaatlas.org 'Malaysia premium visa programme', reviewed 2026-12-09, and ASEAN Briefing, both fetched 2026-12): RM 1,000,000 fixed deposit in a Malaysian bank (not an investment, up to 50% withdrawable after year 1) = USD 239,493, income RM 40,000 a month = USD 9,580 (net worth alternative RM 1 billion), participation fee RM 200,000 (USD 47,899), compulsory, so stored funds = deposit plus fee RM 1,200,000 = USD 287,391, up to 20 years in 5-year blocks, can work and study, not PR; stored as passive_income, not investor. Absent: self_employed, investor (PVIP is a deposit, MM2H stored as retirement and passive_income), job_seeker (none found). Official MOTAC page returned 404 and MDEC FAQ was unreadable",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -55061,19 +55034,10 @@
        "min_age": null,
        "leads_to_pr": false,
        "excluded_nationalities": []
-      },
-      {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": 10027,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
       }
      ],
      "date": "2026-12",
-     "source": "Wego, Qatar Living and Fragomen (2026-02-05) (all fetched 2026-12) and a Business Today (2026-02-05) search summary: property residence from QAR 730,000 (USD 200,549 at 3.64), renewable temporary permit, owner must spend 90 days a year in Qatar; QAR 3.65 million gives PR-type privileges; one report says the PR card route needs about USD 1 million in property plus Arabic. Fragomen 'Qatar long-term residence permit for executives and entrepreneurs' (fetched 2026-12): 10-year residence permits (announced 2026-02), not PR. Executives need a Qatar employment contract (salary QAR 50,000 or 80,000 a month) and existing residency; entrepreneurs need nomination by an approved Qatar business incubator and a bank balance of QAR 36,500 kept for 3 months (USD 10,027 at 3.64), stored as self_employed. PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), freelance visa (none; only the incubator-backed entrepreneur permit), job seeker (none found). Rate 1 USD=QAR 3.64 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). work_permit leads_to_pr False to match pr_path (the PR card can be revoked if income is lost)",
+     "source": "Wego, Qatar Living and Fragomen (2026-02-05) (all fetched 2026-12) and a Business Today (2026-02-05) search summary: property residence from QAR 730,000 (USD 200,549 at 3.64), renewable temporary permit, owner must spend 90 days a year in Qatar; QAR 3.65 million gives PR-type privileges; one report says the PR card route needs about USD 1 million in property plus Arabic. Fragomen 'Qatar long-term residence permit for executives and entrepreneurs' (fetched 2026-12): 10-year residence permits (announced 2026-02), not PR. Executives need a Qatar employment contract (salary QAR 50,000 or 80,000 a month) and existing residency; entrepreneurs need nomination by an approved Qatar business incubator and a bank balance of QAR 36,500 kept for 3 months (USD 10,027 at 3.64), not stored as self_employed because it is only for founders of a start-up that an incubator nominates. PR card after 20 years. Work permits (employer sponsor) and study exist, amounts not read. Absent: digital nomad (none found), retirement (nothing found), passive income (none), freelance visa (none; only the incubator-backed entrepreneur permit), job seeker (none found). Rate 1 USD=QAR 3.64 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). work_permit leads_to_pr False to match pr_path (the PR card can be revoked if income is lost)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -56901,15 +56865,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "passive_income",
        "min_income_usd_month": null,
        "min_funds_usd": 26667,
@@ -56947,7 +56902,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Centuro Global 'Saudi Premium Residency' https://www.centuroglobal.com/article/saudi-premium-residency/ (fetched 2026-12); rate 1 USD=SAR 3.75 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: Real Estate Owner needs a residential property of at least SAR 4,000,000 (USD 1,066,667), tied to the property, not PR; Investor residency needs SAR 7,000,000 (USD 1,866,667) of capital and 10 jobs within two years and is direct permanent residency (Entrepreneur category 2: SAR 15,000,000, permanent). self_employed: Entrepreneur category 1, licence, at least SAR 400,000 (USD 106,667) invested in the business by an accredited entity, a recommendation letter and 20% ownership, 5 years renewable once, not PR. That money is outside funding and not the applicant's own, so no threshold is stored (tier C): the condition is accredited funding plus a recommendation. passive_income: Limited Duration, a fee of SAR 100,000 a year (USD 26,667), renewable, or Unlimited Duration, a one-time fee of SAR 800,000 (USD 213,333), permanent; the stored funds are these fees; both ask proof of financial capability (no amount) and are open to any foreigner, so they are the only routes for a person living on their own means. work_permit: employer sponsored work visas; Special Talent residency (salary from SAR 14,000 a month with other conditions) allows permanent residency after 30 months. study: visas exist, amounts not read. All products carry a SAR 4,000 fee except Limited and Unlimited. Absent: digital_nomad, retirement, job_seeker (none found on the page)",
+     "source": "Centuro Global 'Saudi Premium Residency' https://www.centuroglobal.com/article/saudi-premium-residency/ (fetched 2026-12); rate 1 USD=SAR 3.75 (x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22, fetched 2026-12). investor: Real Estate Owner needs a residential property of at least SAR 4,000,000 (USD 1,066,667), tied to the property, not PR; Investor residency needs SAR 7,000,000 (USD 1,866,667) of capital and 10 jobs within two years and is direct permanent residency (Entrepreneur category 2: SAR 15,000,000, permanent). Entrepreneur category 1, not stored as self_employed because it is only for founders of a start-up that an accredited investor funds: licence, at least SAR 400,000 (USD 106,667) invested in the business by an accredited entity, a recommendation letter and 20% ownership, 5 years renewable once, not PR. That money is outside funding and not the applicant's own. passive_income: Limited Duration, a fee of SAR 100,000 a year (USD 26,667), renewable, or Unlimited Duration, a one-time fee of SAR 800,000 (USD 213,333), permanent; the stored funds are these fees; both ask proof of financial capability (no amount) and are open to any foreigner, so they are the only routes for a person living on their own means. work_permit: employer sponsored work visas; Special Talent residency (salary from SAR 14,000 a month with other conditions) allows permanent residency after 30 months. study: visas exist, amounts not read. All products carry a SAR 4,000 fee except Limited and Unlimited. Absent: self_employed, digital_nomad, retirement, job_seeker (none found on the page)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -58733,15 +58688,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "self_employed",
-       "min_income_usd_month": null,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": true,
-       "excluded_nationalities": []
-      },
-      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -58761,7 +58707,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1 EUR=SGD 1.3909=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,304, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR; EDB 'Changes to Global Investor Programme' (official, fetched 2026-12, from 2023-03-15): Option A at least S$10 million invested in a Singapore business (USD 7,685,671), Option B S$25 million in a select fund, needs a business track record. study: Student's Pass exists, not read. self_employed: EntrePass, MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,857) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; the S$100,000 is money raised from investors, not the applicant's own, so no threshold is stored (tier C): the condition is outside funding, an incubator or one of the other endorsements. The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR, so leads_to_pr True (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found).",
+     "source": "MOM 'Employment Pass eligibility' https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility (official, fetched 2026-12), ICA PR page and EDB residency page (fetched 2026-12); rate 1 EUR=SGD 1.3909=USD 1.069 (ECB reference rates 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). work_permit: Employment Pass, qualifying salary S$5,600 a month in 2026 (S$6,000 from 2027-01-01, S$6,200 financial services) = USD 4,304, 40 COMPASS points needed, EP holders can apply for PR (discretionary), so leads_to_pr True. investor: Global Investor Programme grants PR; EDB 'Changes to Global Investor Programme' (official, fetched 2026-12, from 2023-03-15): Option A at least S$10 million invested in a Singapore business (USD 7,685,671), Option B S$25 million in a select fund, needs a business track record. study: Student's Pass exists, not read. EntrePass, not stored as self_employed because it is only for founders of a start-up that investors, an incubator or a research body back: MOM 'EntrePass' and 'EntrePass eligibility' pages (official, fetched 2026-12, page updated 2026-08-14): for founders of a venture-backed or innovative private limited company, applicant holds at least 30% of the company, and meets one of: raised at least S$100,000 (USD 76,857) in a single funding round, backing by a recognised incubator or accelerator, a founded-and-sold tech business, registered IP, or a research collaboration with a Singapore university or institute; the S$100,000 is money raised from investors, not the applicant's own. The MOM pages do not mention PR; LeapScholar (fetched 2026-12) lists EntrePass among passes eligible to apply for PR (discretionary). Absent: retirement and passive_income (no retirement or passive income visa, EDB and MOM pages list none), digital_nomad (no nomad visa; ONE Pass is for top earners and was not read), job_seeker (none found).",
      "tier": "C"
     },
     "sanctions_daily_life": {

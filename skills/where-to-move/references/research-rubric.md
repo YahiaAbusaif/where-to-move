@@ -24,6 +24,7 @@ For the maintainer. Every research batch and every deep dive uses these definiti
 - `residence_routes`: a list with one object per route a foreigner can apply for. Leave out types that do not exist. Allowed `type` values (8): `digital_nomad`, `self_employed`, `retirement`, `passive_income`, `investor`, `job_seeker`, `work_permit`, `study`. Each object has `type`, `min_income_usd_month`, `min_funds_usd`, `min_investment_usd`, `min_age`, `leads_to_pr` (bool) and `excluded_nationalities` (list, may be empty).
   - Thresholds are in USD at the research date. Put the original amount, currency and rate in `source`.
   - Monthly income is for a single applicant. Funds are one sum.
+  - A permit only for founders of a start-up that investors, an incubator or a state body must back is not `self_employed`, because no ordinary freelancer or owner gets it. Leave it out and describe it in `source`.
   - `min_age` is a whole number or null. `leads_to_pr` is true when time on this route counts toward permanent residence.
   - `excluded_nationalities` are ISO2 codes named on the official page. When the page names who may apply instead, list everybody else, and leave out of the list a country the page does not settle.
   - `max_months` is the longest total stay on this route in whole months, extensions included. Leave it out when no page says that the stay ends.

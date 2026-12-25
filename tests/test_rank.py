@@ -522,18 +522,18 @@ class WhichListFirstTest(unittest.TestCase):
         ranked = [Row(name[:2].upper(), name, total, {}, cost=cost) for name, total, cost in rows]
         return which_list_first(ranked, answers(budget_usd=budget, income_source="student", **overrides))
 
-    def test_the_budget_leads_up_to_fifteen_points(self):
-        first, line = self.order(("Malta", 83.8, 1724), ("Sierra Leone", 68.8, 650))
+    def test_the_budget_leads_up_to_twenty_points(self):
+        first, line = self.order(("Malta", 83.8, 1724), ("Sierra Leone", 63.8, 650))
         self.assertTrue(first)
-        self.assertEqual(line, "This list comes first: it starts with 68.8 points against 83.8 for the first ranked "
+        self.assertEqual(line, "This list comes first: it starts with 63.8 points against 83.8 for the first ranked "
                                "country.")
 
     def test_the_ranking_leads_beyond_and_the_line_says_what_money_changes_it(self):
         first, line = self.order(("Australia", 83.8, 2359), ("Malta", 76.1, 1724), ("Oman", 70, None),
-                                 ("Sierra Leone", 68.7, 650))
+                                 ("Sierra Leone", 63.7, 650))
         self.assertFalse(first)
         self.assertEqual(line, "The ranking comes first. The first country within 700 USD is number 4 of 4, with "
-                               "68.7 points against 83.8. The lowest living cost among the first 4 is 650 USD "
+                               "63.7 points against 83.8. The lowest living cost among the first 4 is 650 USD "
                                "(Sierra Leone).")
 
     def test_the_lowest_cost_is_that_of_the_first_ten(self):

@@ -41,7 +41,7 @@ ROUTE_FIRST = 'The route check comes first, so countries counted under route_gat
 TOP = 10
 WITHIN_SHOWN = 5
 # How many points the first country within the budget may be behind the first ranked one and still lead.
-CLOSE = 15
+CLOSE = 20
 LOWEST_SHOWN = 3
 # How the reasons for leaving that can put a country out are written.
 REASON_WORDS = {"health": "healthcare", "schools": "schools", "services": "power, water and internet",

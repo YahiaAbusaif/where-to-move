@@ -2,7 +2,7 @@
 
 from .data import fact, has_fact
 from .home import reference, reference_code
-from .knockouts import route_no_pr
+from .knockouts import route_no_pr, route_text, ways_in
 from .scoring import FAMILY_FACTS, chosen_family, household_multiplier
 
 NO_DATA = "no data"
@@ -36,6 +36,10 @@ ROWS = (
 )
 
 
+SECOND_PASSPORT = "You may keep your other passport"
+SECOND_PASSPORT_WORDS = {"yes": "yes", "restricted": "with limits", "no": "no"}
+WAYS_HEADING = "## What the way in asks for"
+WAYS_NOTE = "The stored text on the residence routes of each country. It covers all of them, not only yours."
 FAMILY_NOTE = '"Later" means a separate step after you are a citizen.'
 FAMILY_WORDS = {"with_you": "with you", "later": "later", "no": "no"}
 # (label, fact, the words for each of its values)
@@ -182,6 +186,25 @@ def _years_rows(code, answers, country, ctx):
         yield label, shown, "not compared", "not compared"
 
 
+def _second_passport_rows(code, answers, country):
+    """The law there about a second nationality, for a person who counts citizenship."""
+    if code in answers.get("nationalities", []) or answers.get("importance", {}).get("citizenship", "none") == "none":
+        return
+    value = fact(country, "dual_citizenship")
+    yield (SECOND_PASSPORT, SECOND_PASSPORT_WORDS.get(value, NO_DATA), "not compared", "not compared")
+
+
+def _ways_section(codes, answers, ctx):
+    """What stands behind each way in, so that a permit meant for somebody else is seen before it is shown."""
+    lines = []
+    for code in codes:
+        country = ctx.countries[code]
+        text, ways = (part(code, country, answers, ctx.free_movement) for part in (route_text, ways_in))
+        if text and ways:
+            lines.append(f"- **{country['name']}**, {'; '.join(ways)}: {text}")
+    return [WAYS_HEADING, "", WAYS_NOTE, "", *lines, ""] if lines else []
+
+
 def _rows(code, answers, ctx):
     country = ctx.countries[code]
     home = reference(answers, ctx) or {}
@@ -190,6 +213,7 @@ def _rows(code, answers, ctx):
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
     yield from _years_rows(code, answers, country, ctx)
+    yield from _second_passport_rows(code, answers, country)
     yield from _family_rows(code, answers, country, home)
 
 
@@ -221,4 +245,5 @@ def comparison_md(codes, answers, ctx):
         lines.append("")
         if i == 0:
             lines += [f"- {note}" for note in _notes(codes, answers, ctx)] + [""]
+    lines += _ways_section(codes, answers, ctx)
     return "\n".join(lines)

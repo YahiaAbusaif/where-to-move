@@ -297,6 +297,26 @@ class RealDataTest(unittest.TestCase):
         # Switzerland as home is stricter: it removes every country Egypt removes, and more.
         self.assertLess(*over)
 
+    def test_a_permit_for_backed_start_ups_is_no_way_in_for_a_freelancer(self):
+        """These ask for investors, an incubator or a state body behind the company, so no freelancer gets one."""
+        for code in ("GB", "LT", "MY", "QA", "SA", "SG"):
+            fact = self.countries[code]["facts"]["residence_routes"]
+            self.assertNotIn("self_employed", [route["type"] for route in fact["value"]], code)
+            self.assertIn("not stored as self_employed", fact["source"], code)
+
+    def test_a_family_sees_first_what_it_can_pay(self):
+        """A freelancer with 2,800 USD a month and three dependants saw ten countries that cost more than that."""
+        ctx = self.context()
+        a = self.leaving("KR", "family", "schools")
+        a.update(income_source="freelance_business", monthly_income_usd=2800, savings_usd=26000, budget_usd=2400,
+                 invest="no", need_local_job="no", why_move=[])
+        a["importance"] = dict(dict.fromkeys(a["importance"], "nice"), residence="very", citizenship="very",
+                               safety="very", services="very", taxes="none", culture="none", religion="none",
+                               distance="none", ownership="none")
+        result = rank(a, propose_weights(a)[0], ctx)
+        self.assertGreater(result.ranked[0].cost, 2800)
+        self.assertTrue(result.budget_first, result.budget_line)
+
     def test_a_far_away_first_country_within_the_budget_does_not_lead(self):
         ctx = self.context()
         student = data.load_json(PERSONA_DIR / "student.json")

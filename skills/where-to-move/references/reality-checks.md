@@ -26,7 +26,7 @@ For each row that applies, say it in one or two sentences with the trade-off, th
 | Check | When it applies | What to say |
 | :--- | :--- | :--- |
 | Low tax and full public services | `taxes` is `low` and `services` is "must have" or "very important" | Taxes and public services rise together. With low taxes, healthcare and schools are often private and paid by the family. Ask which matters more. |
-| Budget and the other wishes | few countries are within the budget: the "must have" count when cost is one, else the "within your budget" line | Give that count next to the counts of the other wishes. After the ranking, name countries from `Within your budget` in `ranking.md`. |
+| Budget and the other wishes | few countries are within the budget: the "must have" count when cost is one, else the "within your budget" line | Give that count next to the counts of the other wishes. After the ranking, follow the first line under `Within your budget` in `ranking.md`, as "Showing a result" in `SKILL.md` says. |
 | Fast citizenship and dual nationality | `citizenship_within` is 5, `keep_nationality` is true, and `citizenship` is "must have" | Give the `rarity` counts of both conditions. |
 | Too many "must have" | 6 or more "must have" categories, or `rarity` leaves fewer than 10 countries | Give the counts and name the condition that leaves the fewest. Offer to turn some into "very important", which keeps the points but removes no country. |
 | Job market with remote income | `jobs` is "must have" but `need_local_job` is `no` | A local job market adds little when income does not depend on it. Offer to lower it. |

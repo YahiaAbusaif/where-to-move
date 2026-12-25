@@ -135,6 +135,37 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(years(False, pr_path=False, naturalization_years=None), ("no path", "no path"))
         self.assertEqual(years(False, pr_years=None)[0], "no data")
 
+    def test_a_second_passport_row_only_when_citizenship_counts(self):
+        there = dict(self.THERE, dual_citizenship="no")
+        label = "You may keep your other passport"
+        levels = dict(answers()["importance"])
+        rows = table_rows(self.block(there=there, importance=dict(levels, citizenship="nice")))
+        self.assertEqual(rows[label], ("no", "not compared", "not compared"))
+        there["dual_citizenship"] = "restricted"
+        rows = table_rows(self.block(there=there, importance=dict(levels, citizenship="must")))
+        self.assertEqual(rows[label][0], "with limits")
+        self.assertEqual(table_rows(self.block(importance=dict(levels, citizenship="nice")))[label][0], "no data")
+        self.assertNotIn(label, table_rows(self.block(there=there, importance=dict(levels, citizenship="none"))))
+        self.assertNotIn(label, table_rows(self.block(there=there, nationalities=["BB"])))
+
+    ROUTE = {"type": "retirement", "min_income_usd_month": None, "min_funds_usd": None, "min_investment_usd": None,
+             "min_age": None, "leads_to_pr": True, "excluded_nationalities": []}
+
+    def test_the_text_behind_the_way_in_stands_at_the_end(self):
+        there = dict(self.THERE, residence_routes=[self.ROUTE])
+        md = self.block(there=there, income_source="retired_passive")
+        text = md.split("## What the way in asks for", 1)[1]
+        self.assertIn("- **Thereland**, retirement (amount unknown): test", text)
+
+    def test_no_text_where_no_route_is_needed(self):
+        there = dict(self.THERE, residence_routes=[self.ROUTE])
+        cases = ({"nationalities": ["BB"]}, {"stay": "short_visits"}, {"spouse_nationalities": ["BB"]})
+        for case in cases:
+            with self.subTest(case):
+                md = self.block(there=there, income_source="retired_passive", **case)
+                self.assertNotIn("## What the way in asks for", md)
+        self.assertNotIn("## What the way in asks for", self.block(income_source="retired_passive"))
+
     def test_no_budget_is_needed(self):
         a = answers()
         del a["budget_usd"]

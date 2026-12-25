@@ -517,7 +517,7 @@ class DocsTest(unittest.TestCase):
         result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
         for part in ("says which list comes first", "Follow that line", "say that line with its numbers"):
             self.assertIn(part, result)
-        self.assertIn("15 points", (REFS / "categories-and-scoring.md").read_text(encoding="utf-8"))
+        self.assertIn("20 points", (REFS / "categories-and-scoring.md").read_text(encoding="utf-8"))
 
     def test_the_residence_count_comes_from_removed_md(self):
         from wtm.rank import NO_PR_REASON
@@ -561,8 +561,37 @@ class DocsTest(unittest.TestCase):
         quick = intake.split("## Quick start", 1)[1].split("\n## ", 1)[0]
         self.assertIn("takes their income as the budget, and the result says so", quick)
 
-    def test_the_route_check_asks_about_a_couple_on_one_permit(self):
-        self.assertIn("on the same permit", (REFS / "route-screen.md").read_text(encoding="utf-8"))
+    def test_the_route_check_asks_about_the_whole_family_and_the_time_it_takes(self):
+        screen = (REFS / "route-screen.md").read_text(encoding="utf-8")
+        for part in ("on the same permit", "how much more money it asks for each family member",
+                     "how long a decision takes", "before that date"):
+            self.assertIn(part, screen)
+
+    def test_the_first_country_is_one_the_person_can_defend(self):
+        """Two test conversations put a country first that cost more than the person's whole income, through a
+        permit that was not for them, and the message said neither."""
+        skill = SKILL.read_text(encoding="utf-8")
+        for part in ("What the way in asks for", "above their whole monthly income", "how long their savings",
+                     'their "must have" and "very important" wishes first', "all of them when there are at most 10",
+                     "tables not counted"):
+            self.assertIn(part, skill)
+        checks = (REFS / "reality-checks.md").read_text(encoding="utf-8")
+        self.assertNotIn("name countries from `Within your budget`", checks)
+        self.assertIn("follow the first line under `Within your budget`", checks)
+
+    def test_a_wish_is_not_a_reason_to_leave(self):
+        intake = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        own = intake.split("## Tell me in your own words", 1)[1].split("\n## ", 1)[0]
+        for text in (own, intake.split("## Screen 4", 1)[1].split("\n## ", 1)[0]):
+            self.assertIn("A wish is not a reason", text)
+        self.assertNotIn("A reason or wish they already stated", intake)
+
+    def test_wishes_with_no_field_have_one_place(self):
+        intake = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        for part in ('"If possible" is No', "is no extra category: the route check looks it up"):
+            self.assertIn(part, intake)
+        for name in ("research-rubric.md", "categories-and-scoring.md"):
+            self.assertIn("only for founders of a start-up", (REFS / name).read_text(encoding="utf-8"), name)
 
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
