@@ -2964,7 +2964,8 @@
         "YE",
         "ZM",
         "ZW"
-       ]
+       ],
+       "max_months": 12
       },
       {
        "type": "work_permit",
@@ -8431,7 +8432,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 24
       },
       {
        "type": "digital_nomad",
@@ -8440,7 +8442,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 24
       },
       {
        "type": "retirement",
@@ -10256,7 +10259,177 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AD",
+        "AE",
+        "AF",
+        "AG",
+        "AL",
+        "AM",
+        "AO",
+        "AR",
+        "AU",
+        "AZ",
+        "BA",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BJ",
+        "BN",
+        "BO",
+        "BR",
+        "BS",
+        "BT",
+        "BW",
+        "BY",
+        "CD",
+        "CF",
+        "CG",
+        "CH",
+        "CI",
+        "CL",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "CV",
+        "DJ",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GE",
+        "GH",
+        "GM",
+        "GN",
+        "GQ",
+        "GT",
+        "GW",
+        "GY",
+        "HK",
+        "HN",
+        "HT",
+        "ID",
+        "IL",
+        "IN",
+        "IQ",
+        "IR",
+        "IS",
+        "JM",
+        "JO",
+        "JP",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KR",
+        "KW",
+        "KZ",
+        "LA",
+        "LB",
+        "LC",
+        "LI",
+        "LK",
+        "LR",
+        "LS",
+        "LY",
+        "MA",
+        "MC",
+        "MD",
+        "ME",
+        "MG",
+        "MH",
+        "MK",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MU",
+        "MV",
+        "MW",
+        "MX",
+        "MY",
+        "MZ",
+        "NA",
+        "NE",
+        "NG",
+        "NI",
+        "NO",
+        "NP",
+        "NR",
+        "NZ",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "PW",
+        "PY",
+        "QA",
+        "RS",
+        "RU",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SG",
+        "SL",
+        "SM",
+        "SN",
+        "SO",
+        "SR",
+        "SS",
+        "ST",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TG",
+        "TH",
+        "TJ",
+        "TL",
+        "TM",
+        "TN",
+        "TO",
+        "TR",
+        "TT",
+        "TV",
+        "TW",
+        "TZ",
+        "UA",
+        "UG",
+        "UY",
+        "UZ",
+        "VA",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "XK",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ],
+       "max_months": 6
       },
       {
        "type": "work_permit",
@@ -10278,7 +10451,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Belize Tourism Board QRP page (belizetourismboard.org, fetched 2026-12), Rio Times 'Retire in Belize 2026' (fetched) and Belize Immigration and Nationality Department page immigration.gov.bz/?p=405 (fetched 2026-12). retirement: Qualified Retired Persons programme, age 40 and over (the 2023 amendment lowered it from 45; one published Act text still says 45), USD 2,000 a month from outside Belize (USD 24,000 a year), 30 days a year in Belize, no local gainful work, fees USD 150 plus USD 1,000, tax exemptions on foreign income, does not lead to PR or citizenship per the Tourism Board page, leads_to_pr false. work_permit: Temporary Employment Permit, applied for at a Labour Department office by the employer or the self employed person (Labour approval, income tax and social security letters), issued by the Immigration Office for one week or less, one crop season or one year; leads_to_pr true (PR follows one year of physical presence, see pr_years, and no page excludes permit holders). study: presumed (rule), no page read. digital_nomad: Work Where You Vacation (travelbelize.org/work-where-you-vacation/, fetched 2026-12), employment outside Belize with USD 75,000 a year for one person = USD 6,250 a month, up to 180 days, leads_to_pr false. Absent: passive_income, investor, self_employed, job_seeker, because no page read covers them",
+     "source": "Belize Tourism Board QRP page (belizetourismboard.org, fetched 2026-12), Rio Times 'Retire in Belize 2026' (fetched) and Belize Immigration and Nationality Department page immigration.gov.bz/?p=405 (fetched 2026-12). retirement: Qualified Retired Persons programme, age 40 and over (the 2023 amendment lowered it from 45; one published Act text still says 45), USD 2,000 a month from outside Belize (USD 24,000 a year), 30 days a year in Belize, no local gainful work, fees USD 150 plus USD 1,000, tax exemptions on foreign income, does not lead to PR or citizenship per the Tourism Board page, leads_to_pr false. work_permit: Temporary Employment Permit, applied for at a Labour Department office by the employer or the self employed person (Labour approval, income tax and social security letters), issued by the Immigration Office for one week or less, one crop season or one year; leads_to_pr true (PR follows one year of physical presence, see pr_years, and no page excludes permit holders). study: presumed (rule), no page read. digital_nomad: Work Where You Vacation (travelbelize.org/work-where-you-vacation/, fetched 2026-12), employment outside Belize with USD 75,000 a year for one person = USD 6,250 a month, up to 180 days, leads_to_pr false. Absent: passive_income, investor, self_employed, job_seeker, because no page read covers them. The digital nomad permit is open to nationals and permanent residents of 30 countries only (the EU, the United Kingdom, the United States and Canada), 6 months, not renewable (EY Digital Nomad and Remote Work Guide (https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/workforce/documents/ey-gl-digital-nomad-and-remote-work-guide-07-2026.pdf, fetched 2026-12, Belize page of June 2026)), all other passports excluded.",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -14357,7 +14530,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 24
       },
       {
        "type": "work_permit",
@@ -15021,7 +15195,136 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AE",
+        "AF",
+        "AG",
+        "AR",
+        "AU",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BN",
+        "BO",
+        "BS",
+        "BT",
+        "BW",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CL",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "DJ",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GT",
+        "GY",
+        "HK",
+        "HN",
+        "HT",
+        "ID",
+        "IL",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "JP",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KR",
+        "KW",
+        "LA",
+        "LB",
+        "LC",
+        "LK",
+        "LS",
+        "LY",
+        "MA",
+        "MG",
+        "MH",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MU",
+        "MV",
+        "MW",
+        "MY",
+        "NA",
+        "NE",
+        "NI",
+        "NP",
+        "NR",
+        "NZ",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "PW",
+        "PY",
+        "QA",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SG",
+        "SO",
+        "SR",
+        "SS",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TH",
+        "TJ",
+        "TM",
+        "TN",
+        "TO",
+        "TT",
+        "TV",
+        "TW",
+        "TZ",
+        "UG",
+        "UY",
+        "UZ",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ],
+       "max_months": 12
       },
       {
        "type": "digital_nomad",
@@ -15030,7 +15333,136 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [
+        "AE",
+        "AF",
+        "AG",
+        "AR",
+        "AU",
+        "BB",
+        "BD",
+        "BF",
+        "BH",
+        "BI",
+        "BN",
+        "BO",
+        "BS",
+        "BT",
+        "BW",
+        "BZ",
+        "CD",
+        "CF",
+        "CG",
+        "CL",
+        "CM",
+        "CN",
+        "CO",
+        "CR",
+        "CU",
+        "DJ",
+        "DM",
+        "DO",
+        "DZ",
+        "EC",
+        "EG",
+        "ER",
+        "ET",
+        "FJ",
+        "FM",
+        "GA",
+        "GD",
+        "GT",
+        "GY",
+        "HK",
+        "HN",
+        "HT",
+        "ID",
+        "IL",
+        "IN",
+        "IQ",
+        "IR",
+        "JM",
+        "JO",
+        "JP",
+        "KE",
+        "KG",
+        "KH",
+        "KI",
+        "KM",
+        "KN",
+        "KP",
+        "KR",
+        "KW",
+        "LA",
+        "LB",
+        "LC",
+        "LK",
+        "LS",
+        "LY",
+        "MA",
+        "MG",
+        "MH",
+        "ML",
+        "MM",
+        "MN",
+        "MO",
+        "MR",
+        "MU",
+        "MV",
+        "MW",
+        "MY",
+        "NA",
+        "NE",
+        "NI",
+        "NP",
+        "NR",
+        "NZ",
+        "OM",
+        "PA",
+        "PE",
+        "PG",
+        "PH",
+        "PK",
+        "PS",
+        "PW",
+        "PY",
+        "QA",
+        "RW",
+        "SA",
+        "SB",
+        "SC",
+        "SD",
+        "SG",
+        "SO",
+        "SR",
+        "SS",
+        "SV",
+        "SY",
+        "SZ",
+        "TD",
+        "TH",
+        "TJ",
+        "TM",
+        "TN",
+        "TO",
+        "TT",
+        "TV",
+        "TW",
+        "TZ",
+        "UG",
+        "UY",
+        "UZ",
+        "VC",
+        "VE",
+        "VN",
+        "VU",
+        "WS",
+        "YE",
+        "ZA",
+        "ZM",
+        "ZW"
+       ],
+       "max_months": 12
       },
       {
        "type": "retirement",
@@ -15070,7 +15502,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "nomad.watch Cape Verde Remote Working Program (fetched 2026-12): income USD 1,615/month, 6 months renewable to a maximum 12, no path to residency; imidaily.com 'Cape Verde digital nomad visa' (fetched 2026-12): USD 19,200 a year (about 1,600/month) or an average balance of about EUR 1,500, 6 months renewable once, application fee about CVE 5,000; official remoteworkingcaboverde.com did not resolve (DNS) and the nationality restriction is not stated. digital_nomad: min_income 1615, leads_to_pr false. retirement: wheretoemigrate.io 'Cape Verde retirement' (fetched 2026-12) lists a retired foreign national residence on own income, no amount published, veles-club.com excerpt says 3 year renewable permit, so thresholds null (tier C), leads_to_pr true. investor: the Green Card (Law 31/IX/2018), a property purchase of EUR 80,000 in lower income municipalities (EUR 120,000 elsewhere), permanent residence issued for an indefinite period (mirandalawfirm.com alert, fetched 2026-12), USD 85,520 at 1.069 USD per EUR (ECB, 22 Dec 2026), leads_to_pr true. work_permit: General Directorate of Labour authorization (Rivermate, fetched 2026-12), thresholds none, leads_to_pr true if time counts (unverified). study: presumed (rule). The income is published in USD, so no rate is used (CVE 103.0372 per USD on 2026-12-22, xe.com currency table). The nomad income and savings are alternatives, so two digital_nomad entries (EUR 1,500 = USD 1,604). Absent: self_employed, passive_income (own means folds into retirement), job_seeker",
+     "source": "nomad.watch Cape Verde Remote Working Program (fetched 2026-12): income USD 1,615/month, 6 months renewable to a maximum 12, no path to residency; imidaily.com 'Cape Verde digital nomad visa' (fetched 2026-12): USD 19,200 a year (about 1,600/month) or an average balance of about EUR 1,500, 6 months renewable once, application fee about CVE 5,000; open to nationals of Europe, North America, the Community of Portuguese Speaking Countries and ECOWAS only (EY Digital Nomad and Remote Work Guide (https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/workforce/documents/ey-gl-digital-nomad-and-remote-work-guide-07-2026.pdf, fetched 2026-12, Cabo Verde page of June 2026)), all others excluded; Turkey, Georgia, Armenia, Azerbaijan and Kazakhstan are left open because the page does not say where Europe ends, Burkina Faso, Mali and Niger left ECOWAS in January 2025. digital_nomad: min_income 1615, leads_to_pr false. retirement: wheretoemigrate.io 'Cape Verde retirement' (fetched 2026-12) lists a retired foreign national residence on own income, no amount published, veles-club.com excerpt says 3 year renewable permit, so thresholds null (tier C), leads_to_pr true. investor: the Green Card (Law 31/IX/2018), a property purchase of EUR 80,000 in lower income municipalities (EUR 120,000 elsewhere), permanent residence issued for an indefinite period (mirandalawfirm.com alert, fetched 2026-12), USD 85,520 at 1.069 USD per EUR (ECB, 22 Dec 2026), leads_to_pr true. work_permit: General Directorate of Labour authorization (Rivermate, fetched 2026-12), thresholds none, leads_to_pr true if time counts (unverified). study: presumed (rule). The income is published in USD, so no rate is used (CVE 103.0372 per USD on 2026-12-22, xe.com currency table). The nomad income and savings are alternatives, so two digital_nomad entries (EUR 1,500 = USD 1,604). Absent: self_employed, passive_income (own means folds into retirement), job_seeker",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -15402,7 +15834,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 36
       },
       {
        "type": "passive_income",
@@ -17440,7 +17873,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 18
       },
       {
        "type": "passive_income",
@@ -20000,7 +20434,7 @@
      "value": [
       {
        "type": "digital_nomad",
-       "min_income_usd_month": 3047,
+       "min_income_usd_month": 2610,
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
@@ -20054,7 +20488,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Spain exteriores.gob.es consulate digital nomad visa page (read 2026-12, no figures); Global Citizen Solutions Spain DNV page: EUR 2,850/month (200% SMI, 2026); Pellicer Heredia non-lucrative page: EUR 28,800/year (400% IPREM, 2026), no work allowed, long-term residence after 5 years. Golden visa abolished by Organic Law 1/2025, new applications ended 3 April 2025 (idealista.com 2025-04-04, KPMG flash alert 2025-008), so no investor route; the entrepreneur visa is listed as self_employed. No general job seeker visa (only for some graduates). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Non-lucrative visa listed as both passive_income and retirement (no separate retirement visa). Self-employed and work-permit thresholds not read.",
+     "source": "Spain exteriores.gob.es consulate digital nomad visa page (read 2026-12, no figures); the Houston consulate (https://www.exteriores.gob.es/Consulados/houston/en/ServiciosConsulares/Paginas/Consular/TELEWORK-Visa-(Digital-Nomad-Visa)-.aspx, official, fetched 2026-12) asks 200% of the 2026 minimum wage, EUR 2,442 a month = USD 2,610, stored; The Local (2026-02-21) and Global Citizen Solutions count 14 payments and say EUR 2,849 = USD 3,046, so ask the consulate; Pellicer Heredia non-lucrative page: EUR 28,800/year (400% IPREM, 2026), no work allowed, long-term residence after 5 years. Golden visa abolished by Organic Law 1/2025, new applications ended 3 April 2025 (idealista.com 2025-04-04, KPMG flash alert 2025-008), so no investor route; the entrepreneur visa is listed as self_employed. No general job seeker visa (only for some graduates). Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12). Non-lucrative visa listed as both passive_income and retirement (no separate retirement visa). Self-employed and work-permit thresholds not read.",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -22881,15 +23315,6 @@
     "residence_routes": {
      "value": [
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": 3086,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "work_permit",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -22909,7 +23334,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Global Citizen Solutions 'Grenada immigration 2026' (fetched 2026-12) and Rio Times 'Moving to Grenada 2026' (fetched). digital_nomad: Global Citizen Solutions says a one year remote worker visa needs EC$100,000 (about USD 37,000) a year in foreign income = USD 3,086 a month, health insurance, clean record, but the Rio Times Grenada page lists no such route, so one commercial page only, tier C, leads_to_pr false. work_permit: EC$3,000 a year for US, Canadian, UK and EU citizens plus EC$100 fee, 12 months, one employer, extensions until PR is possible, leads_to_pr true. study: presumed (rule), no page read. Citizenship by investment (about USD 235,000 donation, USD 270,000 to 350,000 real estate) grants citizenship, not residence, so no investor route. Absent: retirement (the page lists no retirement visa), passive_income, self_employed, job_seeker, no page read",
+     "source": "Global Citizen Solutions 'Grenada immigration 2026' (fetched 2026-12) and Rio Times 'Moving to Grenada 2026' (fetched). No digital_nomad route: EY Digital Nomad and Remote Work Guide (https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/workforce/documents/ey-gl-digital-nomad-and-remote-work-guide-07-2026.pdf, fetched 2026-12, Grenada page of May 2026) says that the Remote Employment Act of 2021 has not been put into practice and no applications are taken; Global Citizen Solutions still describes the visa. work_permit: EC$3,000 a year for US, Canadian, UK and EU citizens plus EC$100 fee, 12 months, one employer, extensions until PR is possible, leads_to_pr true. study: presumed (rule), no page read. Citizenship by investment (about USD 235,000 donation, USD 270,000 to 350,000 real estate) grants citizenship, not residence, so no investor route. Absent: retirement (the page lists no retirement visa), passive_income, self_employed, job_seeker, no page read",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -26195,15 +26620,6 @@
     "residence_routes": {
      "value": [
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": 2000,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": null,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -26232,7 +26648,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Rio Times 'Guyana digital nomad visa' (2026-07-06), Biz Latin Hub 'Guyana investment visa' (fetched, undated, (c) 2026), CitizenX (2026-11-30), all fetched 2026-12. No official Guyanese immigration page could be found, the Ministry of Foreign Affairs pages list entry rules only. Amounts are in USD, no FX needed. digital_nomad: launched 2025, proof of income of about USD 2,000 a month (Rio Times, single page, duration not stated), no PR path stated, leads_to_pr false. investor: investor visa valid 1 to 5 years, renewable while the investment continues, no minimum amount published (stored null, so tier C), Biz Latin Hub: 'no direct path' from investor status to citizenship, leads_to_pr false. work_permit: employer sponsored permit up to 3 years, renewable (CitizenX; Fragomen excerpt), leads_to_pr false (no PR path found). study: presumed (rule). Absent: retirement and passive_income (no such visa found, a remigrant scheme exists for returning Guyanese only), self_employed (none found), job_seeker (none found)",
+     "source": "Rio Times 'Guyana digital nomad visa' (2026-07-06), Biz Latin Hub 'Guyana investment visa' (fetched, undated, (c) 2026), CitizenX (2026-11-30), all fetched 2026-12. No official Guyanese immigration page could be found, the Ministry of Foreign Affairs pages list entry rules only. Amounts are in USD, no FX needed. No digital_nomad route: EY Digital Nomad and Remote Work Guide (https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/workforce/documents/ey-gl-digital-nomad-and-remote-work-guide-07-2026.pdf, fetched 2026-12, Guyana page of May 2026) says that remote work needs a standard work visa, the Ministry of Home Affairs portal (https://portal.gov.gy/apps/immigration-support-services-e-services-portal, fetched 2026-12) lists no such visa, and the Rio Times page that reports one names no law or office. investor: investor visa valid 1 to 5 years, renewable while the investment continues, no minimum amount published (stored null, so tier C), Biz Latin Hub: 'no direct path' from investor status to citizenship, leads_to_pr false. work_permit: employer sponsored permit up to 3 years, renewable (CitizenX; Fragomen excerpt), leads_to_pr false (no PR path found). study: presumed (rule). Absent: retirement and passive_income (no such visa found, a remigrant scheme exists for returning Guyanese only), self_employed (none found), job_seeker (none found)",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -27330,7 +27746,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 18
       },
       {
        "type": "digital_nomad",
@@ -27339,7 +27756,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 18
       }
      ],
      "date": "2026-12",
@@ -28381,7 +28799,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 24
       },
       {
        "type": "passive_income",
@@ -30701,7 +31120,8 @@
         "ZA",
         "ZM",
         "ZW"
-       ]
+       ],
+       "max_months": 6
       },
       {
        "type": "study",
@@ -32327,7 +32747,8 @@
         "ZA",
         "ZM",
         "ZW"
-       ]
+       ],
+       "max_months": 6
       },
       {
        "type": "self_employed",
@@ -33122,6 +33543,16 @@
     "residence_routes": {
      "value": [
       {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": [],
+       "max_months": 120
+      },
+      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -33150,7 +33581,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Imidaily 'Kyrgyzstan investment visa' and 'Central Asia golden visa guide' (fetched 2026-12). Rate 1 USD=KGS 87.4608 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-kgs-rate, fetched 2026-12-23). Investor: KGS 10 million into industry, farming, banking, education, ICT and similar sectors within 3 years, no passive investment, leads to permanent residency (24.kg says temporary permit, so leads_to_pr False). Ordinary work permit and study permits exist (not read, no thresholds). Absent: digital_nomad, self_employed, retirement, passive_income, job_seeker (Imidaily states no other routes; expatexchange fetch failed with 403). 24.kg (fetched 2026-12) confirms the KGS 10 million investment ground, for a temporary permit. Tier B on secondary sources",
+     "source": "Imidaily 'Kyrgyzstan investment visa' and 'Central Asia golden visa guide' (fetched 2026-12). Rate 1 USD=KGS 87.4608 (Wise mid-market, https://wise.com/us/currency-converter/usd-to-kgs-rate, fetched 2026-12-23). Investor: KGS 10 million into industry, farming, banking, education, ICT and similar sectors within 3 years, no passive investment, leads to permanent residency (24.kg says temporary permit, so leads_to_pr False). Ordinary work permit and study permits exist (not read, no thresholds). digital_nomad: Digital Nomad status under Cabinet Resolution 241 of 30 April 2025, 60 days, then a year at a time up to 10 years, no minimum income set (visaindex.com 2025-05, search excerpt 2026-12), online since 2025-12-16 (https://timesca.com/kyrgyzstan-launches-online-platform-for-digital-nomad-applications/, search excerpt), type DN visa for passports that need a visa (EY Digital Nomad and Remote Work Guide (https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/workforce/documents/ey-gl-digital-nomad-and-remote-work-guide-07-2026.pdf, fetched 2026-12, Kyrgyzstan page of June 2026)), the platform decides which countries may apply and no list was found, no PR path stated, leads_to_pr false. Absent: self_employed, retirement, passive_income, job_seeker (Imidaily states no other routes; expatexchange fetch failed with 403). 24.kg (fetched 2026-12) confirms the KGS 10 million investment ground, for a temporary permit. Tier B on secondary sources",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -35084,7 +35515,8 @@
        "min_investment_usd": null,
        "min_age": 18,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 36
       },
       {
        "type": "digital_nomad",
@@ -35093,7 +35525,8 @@
        "min_investment_usd": null,
        "min_age": 18,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 36
       },
       {
        "type": "investor",
@@ -35835,7 +36268,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 24
       },
       {
        "type": "investor",
@@ -41233,7 +41667,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 48
       },
       {
        "type": "investor",
@@ -41273,7 +41708,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "BDK Advokati 'Montenegro adopts amendments to the Foreigners Act' https://bdkadvokati.com/montenegro-adopts-amendments-to-the-foreigners-act (read 2026-12): in force 17 January 2026, property-based residence needs property worth EUR 150,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)), IT and healthcare workers get integrated permits. Digital nomad permit: Fragomen 2023 alert (read 2026-12) gives 2 years extendable to 4, no income stated; Nomad Watch (search result) about USD 1,460/month, other sites EUR 1,350 to 1,800, conflicting, and the programme was reported to end in 2026, so the tier is C. No retirement, passive income or job seeker visa found. Of the conflicting digital nomad figures the lowest, about EUR 1,350 a month, is stored. BDK https://bdkadvokati.com/montenegro-adopts-amendments-to-the-foreigners-act (fetched 2026-12): a company owner-director or registered entrepreneur can extend the permit only if at least EUR 5,000 in taxes and contributions was paid in the previous year, a renewal condition not stored as a threshold",
+     "source": "BDK Advokati 'Montenegro adopts amendments to the Foreigners Act' https://bdkadvokati.com/montenegro-adopts-amendments-to-the-foreigners-act (read 2026-12): in force 17 January 2026, property-based residence needs property worth EUR 150,000 (Rate: 1 EUR=1.069 USD (ECB euro reference rates of 22 Dec 2026, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html, fetched 2026-12)), IT and healthcare workers get integrated permits. Digital nomad permit: Fragomen 2023 alert (read 2026-12) gives 2 years extendable to 4, no income stated; Nomad Watch (search result) about USD 1,460/month, other sites EUR 1,350 to 1,800, conflicting, and older pages say that the programme ends in 2026, but Article 60a of the Foreigners Act as amended in January 2026 has no end date (https://visaatlas.org/visas/montenegro/digital-nomad-residence, updated 2026-12-13, fetched 2026-12), so the tier is C. No retirement, passive income or job seeker visa found. Of the conflicting digital nomad figures the lowest, about EUR 1,350 a month, is stored. BDK https://bdkadvokati.com/montenegro-adopts-amendments-to-the-foreigners-act (fetched 2026-12): a company owner-director or registered entrepreneur can extend the permit only if at least EUR 5,000 in taxes and contributions was paid in the previous year, a renewal condition not stored as a threshold",
      "tier": "C"
     },
     "sanctions_daily_life": {
@@ -46390,7 +46825,8 @@
        "min_investment_usd": null,
        "min_age": 18,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 48
       },
       {
        "type": "retirement",
@@ -47193,7 +47629,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 6
       },
       {
        "type": "retirement",
@@ -51006,7 +51443,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 18
       },
       {
        "type": "work_permit",
@@ -52131,15 +52569,6 @@
        "excluded_nationalities": []
       },
       {
-       "type": "digital_nomad",
-       "min_income_usd_month": 2000,
-       "min_funds_usd": null,
-       "min_investment_usd": null,
-       "min_age": 18,
-       "leads_to_pr": false,
-       "excluded_nationalities": []
-      },
-      {
        "type": "investor",
        "min_income_usd_month": null,
        "min_funds_usd": null,
@@ -52168,7 +52597,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "retirement: PRA 'SRRV' page https://www.pra.gov.ph/srrvisa (official, fetched 2026-12), SRRV Classic, age 40+, indefinite while the deposit stays, not stored as PR: pensioners (lifetime pension at least USD 800 a month single) deposit USD 15,000 from age 50 or USD 25,000 at 40 to 49, non-pensioners USD 30,000 from 50 or USD 50,000 at 40 to 49, four entries. digital_nomad: EO 86 https://lawphil.net/executive/execord/eo2025/eo_86_2025.html (fetched 2026-12): age 18+, remote work, only nationals of countries that offer a digital nomad visa to Filipinos and where the Philippines has a foreign service post (list not published, so no exclusions are stored), no amount in the order; Gulf News 'Philippines opens Digital Nomad Visa' (fetched 2026-12) reports foreign income of USD 24,000 a year (USD 2,000 a month), stored; 12 months renewable once, no PR. investor: emerhub.com 'Special Investor's Resident Visa' (fetched 2026-12): at least USD 75,000 in shares of an eligible company, age 21+, indefinite while kept, not PR. work_permit: 9(g) work visa and study visa exist (not read), thresholds null, no PR. Absent: self_employed (no freelance visa found), passive_income (the SRRV is a retiree visa, non-pension income is covered by its deposit tier), job_seeker (none found)",
+     "source": "retirement: PRA 'SRRV' page https://www.pra.gov.ph/srrvisa (official, fetched 2026-12), SRRV Classic, age 40+, indefinite while the deposit stays, not stored as PR: pensioners (lifetime pension at least USD 800 a month single) deposit USD 15,000 from age 50 or USD 25,000 at 40 to 49, non-pensioners USD 30,000 from 50 or USD 50,000 at 40 to 49, four entries. No digital_nomad route yet: Executive Order 86 of 2025 (https://lawphil.net/executive/execord/eo2025/eo_86_2025.html, fetched 2026-12) allows one for nationals of countries that offer the same to Filipinos, but no rules, fee or country list are published and the e-Visa portal does not list it (https://genki.world/guide/digital-nomad-visas-residencies/philippines-digital-nomad-visa, updated 2026-12-08, fetched 2026-12), and EY Digital Nomad and Remote Work Guide (https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/workforce/documents/ey-gl-digital-nomad-and-remote-work-guide-07-2026.pdf, fetched 2026-12, Philippines page of May 2026) lists none. Gulf News and a Daily Tribune column of 2026-07-19 say that applications are open. investor: emerhub.com 'Special Investor's Resident Visa' (fetched 2026-12): at least USD 75,000 in shares of an eligible company, age 21+, indefinite while kept, not PR. work_permit: 9(g) work visa and study visa exist (not read), thresholds null, no PR. Absent: self_employed (no freelance visa found), passive_income (the SRRV is a retiree visa, non-pension income is covered by its deposit tier), job_seeker (none found)",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -57237,7 +57666,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 12
       },
       {
        "type": "work_permit",
@@ -58677,7 +59107,8 @@
        "min_investment_usd": null,
        "min_age": null,
        "leads_to_pr": false,
-       "excluded_nationalities": []
+       "excluded_nationalities": [],
+       "max_months": 12
       },
       {
        "type": "work_permit",
@@ -67006,7 +67437,8 @@
         "ZA",
         "ZM",
         "ZW"
-       ]
+       ],
+       "max_months": 24
       },
       {
        "type": "digital_nomad",
@@ -67147,7 +67579,8 @@
         "ZA",
         "ZM",
         "ZW"
-       ]
+       ],
+       "max_months": 24
       },
       {
        "type": "self_employed",
@@ -67187,7 +67620,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "digital_nomad: BOCA digital nomad visitor visa https://www.boca.gov.tw/cp-158-7718-c0382-2.html (official, fetched 2026-12): only nationals of visa exempt countries (others excluded, from data/visa-matrix.csv), annual salary in one of the last two years at least USD 40,000 from age 30 (USD 3,333 a month) or USD 20,000 at 20 to 29 (USD 1,667), or a digital nomad visa of another country, and a 6 month average balance of USD 10,000; two entries because the data cannot hold the age ceiling; no residence card, no PR. investor: BOCA resident visa for investment https://www.boca.gov.tw/cp-166-278-9b20e-2.html (official, fetched 2026-12): at least USD 200,000 invested with approval of the competent authority. self_employed: Employment Gold Card (asiavisaguide.com, fetched 2026-12): salary NT$160,000 a month gross (USD 4,843 at 33.037308 TWD per USD, x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22) or other field criteria, open work permit, counts toward APRC. The entrepreneur visa needs about NT$2 million of venture funding or an incubator (search summaries only, not stored). work_permit: employer-sponsored permit via the WDA, salary at least NT$47,971, counts toward the 5 years for APRC. study: student visa exists, not read. Absent: retirement and passive_income (evisa-card.com, fetched 2026-12, says there is no retirement visa), job_seeker (none found). investor leads_to_pr True: Immigration Act art. 25 https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0080132 (official, fetched 2026-12) grants permanent residence after 5 years of legal residence (study and some categories excluded, investment not), and paragraph 4 also lets investment immigrants get it once approved and invested",
+     "source": "digital_nomad: BOCA digital nomad visitor visa https://www.boca.gov.tw/cp-158-7718-c0382-2.html (official, fetched 2026-12): only nationals of visa exempt countries (others excluded, from data/visa-matrix.csv), annual salary in one of the last two years at least USD 40,000 from age 30 (USD 3,333 a month) or USD 20,000 at 20 to 29 (USD 1,667), or a digital nomad visa of another country, and a 6 month average balance of USD 10,000; two entries because the data cannot hold the age ceiling; no residence card, no PR. investor: BOCA resident visa for investment https://www.boca.gov.tw/cp-166-278-9b20e-2.html (official, fetched 2026-12): at least USD 200,000 invested with approval of the competent authority. self_employed: Employment Gold Card (asiavisaguide.com, fetched 2026-12): salary NT$160,000 a month gross (USD 4,843 at 33.037308 TWD per USD, x-rates historical 2026-12-22, https://www.x-rates.com/historical/?from=USD&amount=1&date=2026-12-22) or other field criteria, open work permit, counts toward APRC. The entrepreneur visa needs about NT$2 million of venture funding or an incubator (search summaries only, not stored). work_permit: employer-sponsored permit via the WDA, salary at least NT$47,971, counts toward the 5 years for APRC. study: student visa exists, not read. Absent: retirement and passive_income (evisa-card.com, fetched 2026-12, says there is no retirement visa), job_seeker (none found). investor leads_to_pr True: Immigration Act art. 25 https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0080132 (official, fetched 2026-12) grants permanent residence after 5 years of legal residence (study and some categories excluded, investment not), and paragraph 4 also lets investment immigrants get it once approved and invested. Total stay at most 2 years with extensions (EY Digital Nomad and Remote Work Guide (https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/workforce/documents/ey-gl-digital-nomad-and-remote-work-guide-07-2026.pdf, fetched 2026-12, Taiwan page of June 2026)).",
      "tier": "B"
     },
     "sanctions_daily_life": {
@@ -69312,8 +69745,18 @@
        "min_funds_usd": null,
        "min_investment_usd": null,
        "min_age": null,
-       "leads_to_pr": false,
+       "leads_to_pr": true,
        "excluded_nationalities": []
+      },
+      {
+       "type": "digital_nomad",
+       "min_income_usd_month": null,
+       "min_funds_usd": null,
+       "min_investment_usd": null,
+       "min_age": null,
+       "leads_to_pr": false,
+       "excluded_nationalities": [],
+       "max_months": 12
       },
       {
        "type": "study",
@@ -69326,7 +69769,7 @@
       }
      ],
      "date": "2026-12",
-     "source": "Uruguay gub.uy 'Residencia legal permanente' (updated 2026-02-19), Rio Times 'Uruguay visa residency' (2026-09-15, updated 2026-09-16) and 'Retire in Uruguay 2026' (2026-09-10), Global Citizen Solutions (2026-11-30), all fetched 2026-12. Amounts are in USD, no FX needed. Uruguay publishes no minimum income, 'enough for support' only (gub.uy), but Decree 119/004 sets USD 1,500 a month for pensioners and rentiers (Rio Times). Tier C because the nomad permit amount is unknown. retirement: pensionado, permanent residence at once, USD 1,500 a month, no age requirement, leads_to_pr true (it is permanent residence). passive_income: rentista, foreign passive income, same USD 1,500, leads_to_pr true. self_employed and work_permit: the same permanent residence with self-employed or employee income proof (gub.uy), no figure, leads_to_pr true. study: temporary residence 6 months to 2 years (gub.uy), presumed, leads_to_pr false. Absent: investor (the 'investment' thresholds of 3.5 to 45 million UI in Rio Times are tax residency tests, not immigration categories), job_seeker (none found). Mercosur nationals get temporary residence up to 2 years then permanent with no income proof, and people with a Uruguayan spouse, partner, child or sibling have their own route, both depend on nationality or family and are not stored. digital_nomad: provisional nomad permit under Decree 238/022, 180 days renewable (uruguayxxi.gub.uy and Bloomberg Linea, search excerpts 2026-12), no income figure published, no PR, threshold null",
+     "source": "Uruguay gub.uy 'Residencia legal permanente' (updated 2026-02-19), Rio Times 'Uruguay visa residency' (2026-09-15, updated 2026-09-16) and 'Retire in Uruguay 2026' (2026-09-10), Global Citizen Solutions (2026-11-30), all fetched 2026-12. Amounts are in USD, no FX needed. Uruguay publishes no minimum income, 'enough for support' only (gub.uy), but Decree 119/004 sets USD 1,500 a month for pensioners and rentiers (Rio Times). Tier C because the nomad permit amount is unknown. retirement: pensionado, permanent residence at once, USD 1,500 a month, no age requirement, leads_to_pr true (it is permanent residence). passive_income: rentista, foreign passive income, same USD 1,500, leads_to_pr true. self_employed and work_permit: the same permanent residence with self-employed or employee income proof (gub.uy), no figure, leads_to_pr true. study: temporary residence 6 months to 2 years (gub.uy), presumed, leads_to_pr false. Absent: investor (the 'investment' thresholds of 3.5 to 45 million UI in Rio Times are tax residency tests, not immigration categories), job_seeker (none found). Mercosur nationals get temporary residence up to 2 years then permanent with no income proof, and people with a Uruguayan spouse, partner, child or sibling have their own route, both depend on nationality or family and are not stored. digital_nomad: provisional nomad permit under Decree 238/022, 180 days renewable (uruguayxxi.gub.uy and Bloomberg Linea, search excerpts 2026-12), no income figure published, no PR, threshold null. Second digital_nomad entry: the permanent residence page (https://www.gub.uy/tramites/residencia-legal-permanente, official, updated 2026-02-19, fetched 2026-12) has a category for an employee of a foreign company with no branch in Uruguay, with a notary's certificate of the job, the income and how the work is done from Uruguay, income enough to live on, no figure, so leads_to_pr true. The nomad permit is renewed once for 180 days (Forvis Mazars Uruguay, search excerpt 2026-12).",
      "tier": "C"
     },
     "sanctions_daily_life": {
