@@ -1,4 +1,4 @@
-"""where-to-move command line: check-data, persona, weights, exclusions, rarity, rank, compare."""
+"""where-to-move command line: check-data, person, persona, weights, exclusions, rarity, rank, compare."""
 
 import argparse
 import datetime
@@ -9,7 +9,7 @@ from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from wtm import data, visa  # noqa: E402
+from wtm import data, people, visa  # noqa: E402
 from wtm.compare import comparison_md  # noqa: E402
 from wtm.constants import PERSONAS  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
@@ -199,6 +199,22 @@ def cmd_rank(args):
     return 0
 
 
+def cmd_person(args):
+    if args.name is None:
+        found = people.list_people(args.plan)
+        print(f"People: {', '.join(found)}" if found else f"No person yet in {args.plan}")
+        if people.has_old_plan(args.plan):
+            print(f"A plan of an older version is directly in {args.plan}. It still works from there.")
+        return 0
+    try:
+        folder, new = people.open_person(args.plan, args.name)
+    except ValueError as e:
+        print(e)
+        return 1
+    print(f"New folder {folder}" if new else f"{folder} already exists. Make sure it is the same person.")
+    return 0
+
+
 def _compared_codes(args):
     """The codes to compare: --codes, else the first 10 of the ranking. None when there are none."""
     if args.codes is not None:
@@ -243,6 +259,9 @@ def main(argv=None):
     parser.add_argument("--today", type=datetime.date.fromisoformat, default=datetime.date.today())
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check-data")
+    person = sub.add_parser("person")
+    person.add_argument("plan", type=pathlib.Path)
+    person.add_argument("name", nargs="?", help="leave it out to list the people")
     persona = sub.add_parser("persona")
     persona.add_argument("name", choices=PERSONAS)
     persona.add_argument("workspace", type=pathlib.Path)
@@ -254,6 +273,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     handlers = {
         "check-data": cmd_check_data,
+        "person": cmd_person,
         "persona": cmd_persona,
         "weights": cmd_weights,
         "exclusions": cmd_exclusions,

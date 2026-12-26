@@ -26,7 +26,7 @@ REQUIRED_REFS = (
 
 
 # Kebab-case strings in the engine that are not flags.
-NOT_FLAGS = {"e-visa", "utf-8", "utf-8-sig", "custom", "services"}
+NOT_FLAGS = {"e-visa", "utf-8", "utf-8-sig", "custom", "services", "deep-dives", "what-if"}
 FLAG_SHAPE = re.compile(r"[a-z]+(-[a-z0-9]+)+(:\S*)?|[a-z]+:<x>")
 WAYS = "Options: Quick start with a profile · Full setup · Tell me in your own words"
 

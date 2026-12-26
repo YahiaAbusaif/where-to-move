@@ -1,6 +1,8 @@
 ---
 name: where-to-move
 description: Use when someone asks where to move, relocate, emigrate or live abroad, wants countries compared as a place to live, or wants to continue a relocation-plan/ workspace. Ranks every country against their passports, income, budget and priorities and ends with one recommended country and backups, checked on official sources.
+license: MIT
+compatibility: Needs an assistant that can read and write local files and run Python 3.9 or newer. Checking residence routes also needs web access.
 ---
 
 # where-to-move
@@ -13,7 +15,8 @@ This is research help, not legal or immigration advice. Say so once at the start
 
 - Chat in the person's language. Write workspace files in English unless they ask otherwise.
 - Never ask for or store ID numbers, passport numbers, passwords or bank account numbers. Nationality, budget bands and savings bands are enough.
-- Religion is used only to check freedom to practise. It stays in their local files.
+- Religion is used only to check freedom to practise.
+- Save every fact they tell you about themselves in their `facts.md`, before your next question. Nothing about a person leaves their folder: not in a web search, a form, a commit or an upload. Read `references/privacy.md` before you save the first one.
 - Every fact you add to a workspace file carries its source tier [A], [B] or [C] and its date.
 - The cached data is a rough filter. Anything that decides pass or fail is confirmed live (see Source rules).
 - Wording rule: call no country cheap, expensive, safe, dangerous, strong or weak, in chat or in a file. Give the number and the same number for their home country.
@@ -37,17 +40,18 @@ If they say they have no time, add only this: the quick start has the fewest que
 
 ## Questions
 
-- Use the question tool when there is one (`AskUserQuestion` in Claude Code): at most 4 options per question, the tool adds "other" itself, up to 4 questions per screen. Without one, ask numbered lists in chat, one screen at a time.
+- Use the question tool when there is one (`AskUserQuestion` in Claude Code, `ask_question` in Antigravity, `request_user_input` in Codex): at most 4 options per question, up to 4 questions per screen, or fewer when your tool takes fewer. Add "other" yourself when the tool does not. Without one, ask numbered lists in chat, one screen at a time.
 - Free text only for nationalities, current country, job, languages, the list of 16 categories, extra wishes and their own story.
 - A stated wish settles its question. Write it down with the level they said it in, show it in the table of what you understood, and do not ask it again. Never guess a "must have": it removes countries.
 
 ## Workspace
 
-All state lives in `relocation-plan/` in the person's current folder. Create it on the first run.
+All state lives in `relocation-plan/<person>/` in the current folder, one private folder per person: `me` for the person you talk to, a first name or nickname for anybody else. Make it with `person`, then say once where their answers are kept (words in `references/privacy.md`). Work in one folder, never open another person's. File names below are inside it.
 
 | File | Written by | Holds |
 | :--- | :--- | :--- |
 | `STATUS.md` | you | the way they chose, stage number, last thing done, next step |
+| `facts.md` | you | what they told you, one dated line per fact |
 | `answers.json` | you, `persona` | intake answers, exact shape in `references/intake-questions.md` |
 | `rarity.md` | script | how many countries meet each "must have" |
 | `weights.json` | script, then you if the person changes a number | 100-point split |
@@ -60,7 +64,7 @@ All state lives in `relocation-plan/` in the person's current folder. Create it 
 | `deep-dives/NN-<country>.md` | you | one file per country |
 | `recommendation.md` | you | the pick and backups |
 
-**Resume:** if `relocation-plan/STATUS.md` exists, read it first and continue from its next step. Do not restart the intake.
+**Resume:** run `person relocation-plan`. When the request is about the person of a folder (`me` for themselves), read its `STATUS.md` and `facts.md` and continue from the next step, without restarting the intake. When it is not about the person named, or there are several and they did not say, ask who this is about before you open a folder. `STATUS.md` directly in `relocation-plan/` is a plan of an older version: go on there, with `facts.md` next to it.
 
 **After every stage:** update `STATUS.md` with the stage number, what was done and the next step, so a new chat can pick up.
 
@@ -69,12 +73,13 @@ All state lives in `relocation-plan/` in the person's current folder. Create it 
 The engine is `scripts/wtm.py` in this skill's folder. Run it with `python3`, or `python` on Windows. It needs only the Python standard library (3.9 or newer).
 
 ```bash
-python3 "<skill folder>/scripts/wtm.py" persona family relocation-plan  # quick start: fill answers.json from a profile
-python3 "<skill folder>/scripts/wtm.py" rarity relocation-plan          # write rarity.md, how many countries fit
-python3 "<skill folder>/scripts/wtm.py" weights relocation-plan         # propose the 100-point split
-python3 "<skill folder>/scripts/wtm.py" exclusions relocation-plan      # list the automatic exclusions
-python3 "<skill folder>/scripts/wtm.py" rank relocation-plan            # write ranking.md, ranking.json, removed.md
-python3 "<skill folder>/scripts/wtm.py" compare relocation-plan         # write comparison.md, --codes PT,MY picks countries
+python3 "<skill folder>/scripts/wtm.py" person relocation-plan me       # make a person's folder, without a name: list them
+python3 "<skill folder>/scripts/wtm.py" persona family relocation-plan/me  # quick start: fill answers.json from a profile
+python3 "<skill folder>/scripts/wtm.py" rarity relocation-plan/me          # write rarity.md, how many countries fit
+python3 "<skill folder>/scripts/wtm.py" weights relocation-plan/me         # propose the 100-point split
+python3 "<skill folder>/scripts/wtm.py" exclusions relocation-plan/me      # list the automatic exclusions
+python3 "<skill folder>/scripts/wtm.py" rank relocation-plan/me            # write ranking.md, ranking.json, removed.md
+python3 "<skill folder>/scripts/wtm.py" compare relocation-plan/me         # write comparison.md, --codes PT,MY picks countries
 python3 "<skill folder>/scripts/wtm.py" check-data                      # maintainers: validate the cached data
 ```
 
@@ -88,7 +93,7 @@ python3 "<skill folder>/scripts/wtm.py" check-data                      # mainta
 
 | # | Stage | Read first | Do | Output |
 | :---: | :--- | :--- | :--- | :--- |
-| 0 | Start or resume | this file | Read `STATUS.md` if it exists; else create `relocation-plan/` and ask how to start | `STATUS.md` |
+| 0 | Start or resume | this file | Run `person relocation-plan`, then resume, or make the folder and ask how to start | `STATUS.md`, `facts.md` |
 | 1 | Intake | `references/intake-questions.md` | Follow the chosen way; end with the table of what you understood and let them correct it | `answers.json` |
 | 2 | Reality check | `references/reality-checks.md` | For everyone: estimate extra categories that are "must have" or "very important" (Stage 4 note), run `rarity`, show the counts, name wishes that contradict each other | `rarity.md` |
 | 3 | Weights | `references/categories-and-scoring.md` | Run `weights`. Full setup: show each line, let them change any number, keep the total at 100 | `weights.json` |

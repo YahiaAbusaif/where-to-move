@@ -39,7 +39,7 @@ Then write only what they told you into `answers.json`, with these two additions
 - Picking family citizenship points with the retired or remote worker profile: write `"importance": {"citizenship": "nice"}`.
 - Anything else they said (a faith, a culture, a flight time) goes in `importance` and `preferences` at the level they used.
 
-Run `persona <profile> relocation-plan`. It adds the rest and records it under `assumed`. Then show the table.
+Run `persona <profile> "relocation-plan/<person>"`. It adds the rest and records it under `assumed`. Then show the table.
 
 ## Tell me in your own words
 

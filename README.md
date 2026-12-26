@@ -1,12 +1,12 @@
 # where-to-move
 
-A free skill for Claude that helps anyone, of any nationality, choose a country to move to.
+A free, open source (MIT) skill for AI assistants that helps anyone, of any nationality, choose a country to move to. It works in Claude Code, Codex, Antigravity (Google's Gemini) and others that read Agent Skills.
 
 **This is not legal or immigration advice.** Confirm on official pages, and with a licensed immigration lawyer, before you act.
 
 ## What it does
 
-It asks about your passports, income, budget and what matters to you. It turns that into 100 points, ranks every country against them, and checks residence routes for your passport on official pages. It can then research the countries you choose and end with one pick and one or two backups. Everything is saved in a `relocation-plan/` folder, so you can stop and go on in a later chat.
+It asks about your passports, income, budget and what matters to you. It turns that into 100 points, ranks every country against them, and checks residence routes for your passport on official pages. It can then research the countries you choose and end with one pick and one or two backups. Everything is saved in a private folder on your computer, so you can stop and go on in a later chat.
 
 A real run for a fictional couple: British passports, retired, 2,600 USD a month, 150,000 USD saved, can spend 2,200 a month, moving for lower costs and a warmer climate. Their answers are in `tests/fixtures/personas/retired_quick.json`. Run on 2026-12-24 with version 0.3.0, so newer data gives other numbers. Of the 199 countries 98 were ranked and 101 left out, 62 of those because no residence route on file fits this couple. The first five rows, with the columns of points per topic left out:
 
@@ -33,7 +33,18 @@ Each country is also set next to home. Some rows for the first one:
 
 ## Install
 
-In Claude Code:
+**Codex, Antigravity, Gemini CLI, Cursor and others.** Download it once and copy it to `~/.agents/skills`, the folder they share (`python` on Windows):
+
+```bash
+git clone https://github.com/YahiaAbusaif/where-to-move
+cd where-to-move
+git pull                  # later, to update
+python3 -m tools.install  # again after each update
+```
+
+Start a new chat and ask your question. For an assistant that reads another folder, add `--to`, for example `--to ~/.cursor/skills`.
+
+**Claude Code:**
 
 ```
 /plugin marketplace add YahiaAbusaif/where-to-move
@@ -49,7 +60,7 @@ claude plugin marketplace update where-to-move
 claude plugin update where-to-move@where-to-move
 ```
 
-The scripts need Python 3.9 or newer and nothing else. The skill was tested in Claude Code only, not in the chat on the web or in the desktop app.
+The scripts need Python 3.9 or newer and nothing else. The assistant must be able to run commands and read files on your computer, so a chat on the web is not enough. Whole conversations were tested in Claude Code. In Codex and Antigravity the skill was loaded and its first steps were run. Cursor and Gemini CLI follow their documentation and were not tried.
 
 ## Your first run
 
@@ -62,12 +73,22 @@ Ask something like "help me decide where to move". The first question is how you
 To run the engine by hand, start in the repo root and type `python3` (`python` on Windows). On Windows the commands are for PowerShell or Git Bash. This repeats the run above:
 
 ```bash
-mkdir relocation-plan
-cp tests/fixtures/personas/retired_quick.json relocation-plan/answers.json
-python3 skills/where-to-move/scripts/wtm.py weights relocation-plan
-python3 skills/where-to-move/scripts/wtm.py rank relocation-plan
-python3 skills/where-to-move/scripts/wtm.py compare relocation-plan
+python3 skills/where-to-move/scripts/wtm.py person relocation-plan example
+cp tests/fixtures/personas/retired_quick.json relocation-plan/example/answers.json
+python3 skills/where-to-move/scripts/wtm.py weights relocation-plan/example
+python3 skills/where-to-move/scripts/wtm.py rank relocation-plan/example
+python3 skills/where-to-move/scripts/wtm.py compare relocation-plan/example
 ```
+
+## Your private data
+
+- What you tell the assistant is saved in `relocation-plan/<person>/`, in the folder you work in. `facts.md` holds what you said, `answers.json` what the ranking uses.
+- Each person has a folder of their own, so you can make a plan for yourself, a friend and a parent.
+- The skill tells the assistant never to put it in a web search, a form, a commit or an upload. Git ignores the folder.
+- The files are not encrypted, and your chat goes to the company behind your assistant, under its terms.
+- Ask it to show, change or delete what it saved, or delete the folder yourself.
+
+The rules it follows: [privacy.md](skills/where-to-move/references/privacy.md).
 
 ## How fresh the data is
 
@@ -93,13 +114,13 @@ This renews statistics only. What stays by hand (visa table, laws and other rese
 | :--- | :--- |
 | `.claude-plugin/` | plugin name, version and icon |
 | `.github/` | the tests that run on every push |
-| `skills/` | the skill. `skills/where-to-move/SKILL.md` is what Claude follows |
+| `skills/` | the skill. `skills/where-to-move/SKILL.md` is what the assistant follows |
 | `skills/where-to-move/references/` | questions, scoring rules, research rules, templates |
 | `skills/where-to-move/scripts/` | the command line, `wtm.py` |
 | `skills/where-to-move/scripts/wtm/` | the engine: filters, scores, ranking, comparison |
 | `skills/where-to-move/data/` | facts, visa table, profiles, sources |
 | `skills/where-to-move/data/provenance/` | one file per country: where each value came from |
-| `tools/` | for maintainers: merge, check, report and refresh data |
+| `tools/` | the installer, and for maintainers: merge, check, report and refresh data |
 | `tools/importers/` | one reader for each open data source |
 | `tests/` | the tests and their test people, all fictional |
 
@@ -137,7 +158,7 @@ python3 -m tools.status --check
 
 ## Sources and licences
 
-The code is MIT, see [LICENSE](LICENSE). The data comes from the World Bank, Our World in Data, the OECD, Wikidata, GLOBALCIT, Wikipedia, official pages and others, each under its own licence. The visa table is a copy from February 2026 (commit `842d43c` of [imorte/passport-index-data](https://github.com/imorte/passport-index-data)), published under MIT at the time. Its author has since limited MIT to the code. The data comes from Passport Index (Arton Capital), this project is not affiliated with either, and an owner who objects can open an issue. You get this copy under the same MIT text it came with. The owner of the underlying data has not confirmed it, so if you republish the table or sell something with it and want to be sure, delete the file. The skill runs without it, see [LICENSE-passport-index.txt](skills/where-to-move/data/LICENSE-passport-index.txt). Every source and licence: [SOURCES.md](skills/where-to-move/data/SOURCES.md).
+The code and texts are open source under the MIT licence: use, change, share and sell them, and keep the copyright notice. See [LICENSE](LICENSE). The data comes from the World Bank, Our World in Data, the OECD, Wikidata, GLOBALCIT, Wikipedia, official pages and others, each under its own licence. The visa table is a copy from February 2026 (commit `842d43c` of [imorte/passport-index-data](https://github.com/imorte/passport-index-data)), published under MIT at the time. Its author has since limited MIT to the code. The data comes from Passport Index (Arton Capital), this project is not affiliated with either, and an owner who objects can open an issue. You get this copy under the same MIT text it came with. The owner of the underlying data has not confirmed it, so if you republish the table or sell something with it and want to be sure, delete the file. The skill runs without it, see [LICENSE-passport-index.txt](skills/where-to-move/data/LICENSE-passport-index.txt). Every source and licence: [SOURCES.md](skills/where-to-move/data/SOURCES.md).
 
 ## Limits
 

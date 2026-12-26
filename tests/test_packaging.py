@@ -63,10 +63,10 @@ class PackagingTest(unittest.TestCase):
 
     def test_readme_is_short_and_in_order(self):
         text = README.read_text(encoding="utf-8")
-        self.assertLess(len(text.splitlines()), 150)
+        self.assertLess(len(text.splitlines()), 180)
         headings = re.findall(r"^## (.+)$", text, re.M)
         self.assertEqual(headings, [
-            "What it does", "Install", "Your first run", "How fresh the data is", "How to refresh it",
+            "What it does", "Install", "Your first run", "Your private data", "How fresh the data is", "How to refresh it",
             "Map of the files", "How to add a fact or a category", "Run the tests", "Sources and licences",
             "Limits"])
 

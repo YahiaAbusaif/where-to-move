@@ -23,7 +23,7 @@ Early career or student: for the first ten countries also look up the income tax
 
 ## Output
 
-Write `relocation-plan/route-screen.md`:
+Write `relocation-plan/<person>/route-screen.md`:
 
 ```markdown
 # Route screen (<date>, top <N>)

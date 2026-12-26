@@ -1,6 +1,6 @@
 # Refreshing one country
 
-For anyone who wants newer facts about one country and has an assistant that can read web pages, such as Claude Code. Open the repo in it, paste the block below and put the country in the first line.
+For anyone who wants newer facts about one country and has an assistant that can read web pages, such as Claude Code, Codex, Antigravity or Cursor. Open the repo in it, paste the block below and put the country in the first line.
 
 Statistics come from open data and need no assistant: from the repo root, `python3 -m tools.refresh` (`python` on Windows, see `maintaining-data.md`).
 

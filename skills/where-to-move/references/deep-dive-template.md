@@ -10,7 +10,7 @@ Record the choice in `STATUS.md` with the list of countries still to do.
 
 ## One file per country
 
-File: `relocation-plan/deep-dives/NN-<country>.md`, NN = its rank when the dive started (`03-portugal.md`). Follow `source-rules.md`: tier and date on every key fact. Verified facts are scored with the same definitions as the dataset, in `research-rubric.md`.
+File: `relocation-plan/<person>/deep-dives/NN-<country>.md`, NN = its rank when the dive started (`03-portugal.md`). Follow `source-rules.md`: tier and date on every key fact. Verified facts are scored with the same definitions as the dataset, in `research-rubric.md`.
 
 ```markdown
 # <Country>: deep dive (<date>)
@@ -70,7 +70,7 @@ What could not be confirmed.
 
 ## After each dive
 
-1. Write every changed score to `relocation-plan/verified-scores.json`, for example `{"PT": {"religion": 7.0, "cost": 6.0}}`. Only tier A (or tier B where no official page exists) changes a score.
-2. Re-run `python3 "<skill folder>/scripts/wtm.py" rank relocation-plan` and tell the person if the order changed.
+1. Write every changed score to `relocation-plan/<person>/verified-scores.json`, for example `{"PT": {"religion": 7.0, "cost": 6.0}}`. Only tier A (or tier B where no official page exists) changes a score.
+2. Re-run `python3 "<skill folder>/scripts/wtm.py" rank "relocation-plan/<person>"` and tell the person if the order changed.
 3. If the dive shows the country fails a "must have", add it to `blacklist` and to `removed.md` below the script's block with the reason and date.
 4. Update `STATUS.md`: dives done, dives left, next step.
