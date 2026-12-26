@@ -47,6 +47,8 @@ def install(skills_dir):
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="python3 -m tools.install")
     parser.add_argument("--to", default="~/.agents/skills", help="the folder that holds skills")
     args = parser.parse_args(argv)

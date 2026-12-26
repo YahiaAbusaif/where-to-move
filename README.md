@@ -2,11 +2,69 @@
 
 A free, open source (MIT) skill for AI assistants that helps anyone, of any nationality, choose a country to move to. It works in Claude Code, Codex, Antigravity (Google's Gemini) and others that read Agent Skills.
 
+**What you need:** an AI assistant that works with files on your computer, and Python 3.9 or newer. A chat in the browser is not enough. No account, no server, no cost beyond your assistant.
+
 **This is not legal or immigration advice.** Confirm on official pages, and with a licensed immigration lawyer, before you act.
 
 ## What it does
 
 It asks about your passports, income, budget and what matters to you. It turns that into 100 points, ranks every country against them, and checks residence routes for your passport on official pages. It can then research the countries you choose and end with one pick and one or two backups. Everything is saved in a private folder on your computer, so you can stop and go on in a later chat.
+
+## How it helps you
+
+| Without a method | With this skill |
+| :--- | :--- |
+| "Best countries" lists are the same for everybody | 199 countries ranked against your passports, money, family and wishes |
+| You find out late that a visa does not fit you | Countries with no residence route on file for you go out first, each with its reason |
+| Wishes that cannot be had together stay hidden | It counts how many countries meet each "must have", and says so when none meets all |
+| "Cheap" and "safe" | Numbers, next to the same number for the country you live in now |
+| Hours of research lost when the chat ends | Every answer, source and reason is saved in your own folder |
+
+**The passport changes the list.** One fictional remote worker, living in Turkey with a child, 4,200 USD a month. Every answer stays the same, only the passport changes:
+
+| Passport | Countries left of 199 | First three |
+| :--- | ---: | :--- |
+| German | 72 | Ireland, Germany, Malta |
+| Brazilian | 56 | Chile, Uruguay, Czechia |
+| Turkish | 52 | Uruguay, Lithuania, Armenia |
+| Pakistani | 51 | Uruguay, Lithuania, Portugal |
+
+**It says no when the answer is no.** A retired couple asks for a cold country, low corruption, citizenship within 5 years and a life on 900 USD a month:
+
+![The assistant answers that no country meets all four conditions, shows how many countries meet each one, and which single change brings countries back](docs/images/no-country-fits.png)
+
+## Four profiles for a quick start
+
+No time for 30 questions? Pick the profile closest to you. It fills in what people like you usually care about, shows you what it assumed, and you can change any of it.
+
+| Profile | For you if | It puts the most points on | It asks you about |
+| :--- | :--- | :--- | :--- |
+| **Early career or student** | you look for a first job, study or a better salary | jobs, residence, cost, taxes, language | study first or work first |
+| **Family with children** | schools, safety and a future passport for the children decide | residence, citizenship, safety, healthcare and schools | how you earn, and which rights your wife or husband and children need |
+| **Retired on savings** | you live on a pension or savings | cost, healthcare, safety, a stable economy | what you can spend a month |
+| **Remote worker** | your income comes with you | residence, cost, taxes, power and internet | whether you are employed or freelance |
+
+The same engine gives each of them another list. Four fictional people, run on 2026-12-26 with version 0.4.1:
+
+| Person | Countries left of 199 | First three | What to know |
+| :--- | ---: | :--- | :--- |
+| Single, Indian passport, looks for a job, 700 USD a month | 159 | Australia, Singapore, Ireland | the way in on file is a work permit, and none of the three costs under 1,900 USD a month |
+| Couple with children, Colombian passports, look for jobs, 1,800 USD a month | 153 | Germany, Australia, Canada | a month costs 4,265 to 4,954 USD there, so a local salary decides |
+| Retired couple, British passports, 2,600 USD a month, 150,000 USD saved | 98 | Malaysia, Greece, Cyprus | the way into Malaysia leads to no permanent residence |
+| Remote worker with a child, Turkish passport, 4,200 USD a month | 52 | Uruguay, Lithuania, Armenia | the way in is investing in Lithuania and Armenia |
+
+Their answers are in `tests/fixtures/personas/` (the files ending in `_quick.json`). These are first rankings from stored data. The route check on official pages comes after, and can remove a country.
+
+This is how a quick start begins, and what a first ranking looks like:
+
+![The person writes what they want, the assistant offers three ways to start and asks only three short questions](docs/images/quick-start.png)
+
+![A ranking of five countries with total, monthly cost and way in, a comparison with home, and an answer to why the first country costs more than the budget](docs/images/first-ranking.png)
+
+The pictures show a real test conversation with a fictional couple, shortened and redrawn for reading.
+
+<details>
+<summary>One full example, with its numbers</summary>
 
 A real run for a fictional couple: British passports, retired, 2,600 USD a month, 150,000 USD saved, can spend 2,200 a month, moving for lower costs and a warmer climate. Their answers are in `tests/fixtures/personas/retired_quick.json`. Run on 2026-12-24 with version 0.3.0, so newer data gives other numbers. Of the 199 countries 98 were ranked and 101 left out, 62 of those because no residence route on file fits this couple. The first five rows, with the columns of points per topic left out:
 
@@ -30,6 +88,8 @@ Each country is also set next to home. Some rows for the first one:
 | Healthcare coverage, 0 to 100 | 80 | 88 | -8 |
 | Health costs patients pay (%) | 37.1 | 14.6 | +22.5 |
 | Coldest month (°C) | 25.4 | 4.6 | +20.8 |
+
+</details>
 
 ## Install
 
@@ -64,7 +124,7 @@ The scripts need Python 3.9 or newer and nothing else. The assistant must be abl
 
 ## Your first run
 
-Ask something like "help me decide where to move". The first question is how you want to start, and none of the three is recommended:
+Ask something like "help me decide where to move". The first question is how you want to start:
 
 - **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 7 to 17 short choices.
 - **Full setup:** every question, about 30.
@@ -84,6 +144,7 @@ python3 skills/where-to-move/scripts/wtm.py compare relocation-plan/example
 
 - What you tell the assistant is saved in `relocation-plan/<person>/`, in the folder you work in. `facts.md` holds what you said, `answers.json` what the ranking uses.
 - Each person has a folder of their own, so you can make a plan for yourself, a friend and a parent.
+- Income and savings can be ranges. It never asks for passport, ID or bank numbers.
 - The skill tells the assistant never to put it in a web search, a form, a commit or an upload. Git ignores the folder.
 - The files are not encrypted, and your chat goes to the company behind your assistant, under its terms.
 - Ask it to show, change or delete what it saved, or delete the folder yourself.
@@ -106,13 +167,14 @@ python3 -m tools.refresh                        # World Bank, Our World in Data 
 python3 -m tools.refresh --only worldbank,owid  # some of them
 ```
 
-This renews statistics only. What stays by hand (visa table, laws and other researched facts) is in [maintaining-data.md](skills/where-to-move/references/maintaining-data.md). To redo one country with an assistant that reads web pages, see [refreshing-a-country.md](skills/where-to-move/references/refreshing-a-country.md).
+This renews statistics only. What stays by hand (visa table, laws and other researched facts) is in [maintaining-data.md](skills/where-to-move/references/maintaining-data.md), and so are the steps to add a fact or a category. To redo one country with an assistant that reads web pages, see [refreshing-a-country.md](skills/where-to-move/references/refreshing-a-country.md).
 
 ## Map of the files
 
 | Folder | What is in it |
 | :--- | :--- |
 | `.claude-plugin/` | plugin name, version and icon |
+| `docs/` | the pictures of this page |
 | `.github/` | the tests that run on every push |
 | `skills/` | the skill. `skills/where-to-move/SKILL.md` is what the assistant follows |
 | `skills/where-to-move/references/` | questions, scoring rules, research rules, templates |
@@ -123,27 +185,6 @@ This renews statistics only. What stays by hand (visa table, laws and other rese
 | `tools/` | the installer, and for maintainers: merge, check, report and refresh data |
 | `tools/importers/` | one reader for each open data source |
 | `tests/` | the tests and their test people, all fictional |
-
-## How to add a fact or a category
-
-A fact researched by reading pages:
-
-1. `skills/where-to-move/scripts/wtm/constants.py`: add its shape to `FACT_SPECS`.
-2. `skills/where-to-move/references/research-rubric.md`: add a line saying what it means (`test_docs` fails without it).
-3. Put a value for every country in `research/<name>.json`, then run `python3 -m tools.merge_facts research/<name>.json` (`test_real_data` fails while one is missing).
-4. `skills/where-to-move/data/SOURCES.md`: add its source.
-5. `python3 -m tools.status` (`test_status` fails without it).
-
-A statistic from open data differs in steps 2 and 3: add the key to `IMPORTED_KEYS` in `tools/common.py`, read it in `tools/importers/`, and list the countries it lacks under "Known gaps" in `SOURCES.md` (`test_real_data` checks the list). A new fact changes no ranking until `scoring.py`, `knockouts.py` or `home.py` reads it. `compare.py` only shows it next to home.
-
-A category (for one person, a custom category needs no code):
-
-1. `constants.py`: add it to `CATEGORY_KEYS` and `CATEGORY_FACTS`.
-2. `scoring.py`, `knockouts.py` and `rarity.py`: write its score, its "must have" filter and the words that name its condition (tests stop with `KeyError`).
-3. `data/personas.json`: give every profile a level (`test_persona`).
-4. `references/intake-questions.md` and `categories-and-scoring.md`: add it, and change the number 16 there and in `SKILL.md` (`test_docs`).
-5. `validate.py`: let an `answers.json` without it still pass, or old ones stop working (`test_real_data`).
-6. Tests that hold a copy: the split in `tests/test_weights.py`, the table in `tests/test_persona.py`, and the levels in the four fixtures of `tests/fixtures/personas/` that `test_real_data` names.
 
 ## Run the tests
 
@@ -162,6 +203,7 @@ The code and texts are open source under the MIT licence: use, change, share and
 
 ## Limits
 
+- It needs at least one passport, so it cannot rank for stateless people, and it covers 199 countries: a few territories, such as the Cook Islands, are missing.
 - Stored figures are not live. Each is from its own year, and the visa table is from February 2026.
 - Laws were read by an AI from the pages named in the provenance files. It can misread a page, and a law can change the next day.
 - Tier C facts are estimates or rest on excerpts and single commercial pages. Living cost is a model from price levels, and some facts rest on general knowledge, which their source says.

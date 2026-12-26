@@ -6,6 +6,8 @@ import json
 from .constants import CATEGORY_KEYS
 from .scoring import SERVICE_FACTS
 
+# Somebody who studies or brings an income does not live on a work permit.
+EARLY_JOB = {"student": "maybe", "remote_job": "no", "freelance_business": "no"}
 # Asked of everyone. Each profile names one more answer in "asks".
 QUICK = ("nationalities", "current_country", "languages", "monthly_income_usd", "savings_usd", "family", "why_move")
 # The service a reason for moving asks about.
@@ -70,6 +72,8 @@ def build_answers(name, given, personas):
             lines.append(f"{path}: {_text(value)}{note}")
 
     for key, value in profile["defaults"].items():
+        if key == "need_local_job" and name == "early_career":
+            value = EARLY_JOB.get(answers["income_source"], value)
         assume(answers, key, value, key)
     if not no_budget:
         assume(answers, "budget_usd", answers["monthly_income_usd"], "budget_usd", " (your monthly income)")

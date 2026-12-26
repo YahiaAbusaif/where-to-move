@@ -125,7 +125,9 @@ class VisitLengthTest(unittest.TestCase):
         self.assertIsNone(self.state("HH", "GG"))
         self.assertEqual(self.state("BB", "HH"), "unknown")
         self.assertEqual(self.state("JJ", "BB"), 30)
-        self.assertEqual(self.state("AA", "BB"), 30)
+        # AA alone may apply for a visa that covers the visit, so the pair may too.
+        self.assertIsNone(self.state("AA", "BB"))
+        self.assertEqual(self.state("AA", "BB", entry_max="visa_free"), 30)
 
     def test_nothing_to_check(self):
         self.assertIsNone(self.state("BB", "CC"))

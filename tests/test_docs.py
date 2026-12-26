@@ -236,7 +236,7 @@ class DocsTest(unittest.TestCase):
             "naturalization_years"]
         self.assertEqual(spain["value"], 10)
         self.assertIn("2 years for Latin American", spain["source"])
-        self.assertIn("2 for Latin Americans and Filipinos, the score uses 10", skill)
+        self.assertIn("Spain (2 for Latin Americans and Filipinos)", skill)
 
     def test_the_assumed_age_is_always_named(self):
         result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]

@@ -22,7 +22,7 @@ _WORDS = {
 }
 
 # Best first, used to break ties between passports with the same rank.
-_PREFERENCE = ("own", "visa_free", "on_arrival", "e_visa", "visa_required", "no_admission")
+ENTRY_PREFERENCE = ("own", "visa_free", "on_arrival", "e_visa", "visa_required", "no_admission")
 
 
 NO_TABLE = "No visa table: check entry rules live."
@@ -50,13 +50,6 @@ def load_visa_days(path):
     with open(path, encoding="utf-8", newline="") as f:
         rows = [(row["Passport"], row["Destination"], row["Requirement"].strip()) for row in csv.DictReader(f)]
     return {(passport, dest): int(raw) for passport, dest, raw in rows if raw.isdigit()}
-
-
-def best_entry(matrix, passports, dest):
-    levels = [matrix[(p, dest)] for p in passports if (p, dest) in matrix]
-    if not levels:
-        return None
-    return min(levels, key=_PREFERENCE.index)
 
 
 def passport_strength(matrix, passport):

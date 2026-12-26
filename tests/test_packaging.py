@@ -10,7 +10,7 @@ MARKET = helpers.REPO / ".claude-plugin" / "marketplace.json"
 README = helpers.REPO / "README.md"
 SOURCES = helpers.SKILL_DIR / "data" / "SOURCES.md"
 # The folders the project ships. Others may sit next to them: a plan of their own, an editor's or a virtual environment.
-SHIPPED = (".claude-plugin", ".github", "skills", "tests", "tools")
+SHIPPED = (".claude-plugin", ".github", "docs", "skills", "tests", "tools")
 
 
 def load(path):
@@ -63,11 +63,11 @@ class PackagingTest(unittest.TestCase):
 
     def test_readme_is_short_and_in_order(self):
         text = README.read_text(encoding="utf-8")
-        self.assertLess(len(text.splitlines()), 180)
+        self.assertLess(len(text.splitlines()), 240)
         headings = re.findall(r"^## (.+)$", text, re.M)
         self.assertEqual(headings, [
-            "What it does", "Install", "Your first run", "Your private data", "How fresh the data is", "How to refresh it",
-            "Map of the files", "How to add a fact or a category", "Run the tests", "Sources and licences",
+            "What it does", "How it helps you", "Four profiles for a quick start", "Install", "Your first run", "Your private data", "How fresh the data is", "How to refresh it",
+            "Map of the files", "Run the tests", "Sources and licences",
             "Limits"])
 
     def test_readme_names_what_a_stranger_needs(self):
@@ -92,11 +92,16 @@ class PackagingTest(unittest.TestCase):
 
     def test_readme_example_run_says_when_and_from_whom(self):
         """The rows are a copy of one run. A data refresh changes the numbers, so the date and version are named."""
-        section = README.read_text(encoding="utf-8").split("## What it does", 1)[1].split("\n## ", 1)[0]
+        section = README.read_text(encoding="utf-8").split("## Four profiles", 1)[1].split("\n## ", 1)[0]
         self.assertRegex(section, r"Run on \d{4}-\d{2}-\d{2} with version \d+\.\d+\.\d+")
         fixture = re.search(r"tests/fixtures/personas/\w+\.json", section).group(0)
         self.assertTrue((helpers.REPO / fixture).is_file())
         self.assertIn("fictional", section)
+
+    def test_readme_shows_every_profile(self):
+        section = README.read_text(encoding="utf-8").split("## Four profiles", 1)[1].split("\n## ", 1)[0]
+        for profile in load(helpers.SKILL_DIR / "data" / "personas.json").values():
+            self.assertIn(f"| **{profile['label']}** |", section)
 
     def test_every_relative_link_resolves(self):
         pages = [README, *sorted((helpers.SKILL_DIR / "references").glob("*.md"))]

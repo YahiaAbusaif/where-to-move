@@ -399,7 +399,7 @@ class ShortListTest(unittest.TestCase):
     def test_a_budget_that_is_not_a_must_is_still_counted(self):
         ctx = priced(Abel=3000, Bram=900, Cato=None)
         line = ("Living cost within your budget of 1,000 USD a month: 2 of 3 countries, "
-                "1 of them only because the number is missing.")
+                "1 of them only because the fact is missing.")
         for level in ("very", "nice"):
             a = wanting(budget_usd=1000)
             a["importance"]["cost"] = level

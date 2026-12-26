@@ -202,7 +202,8 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | `unknown-must:<category>` | a "must have" could not be checked, the country stays |
 | `stale:<fact>` | the value is older than 18 months |
 | `old-data:<fact>` | the statistic describes a year more than 5 years back |
-| `shared-90-180:<zone>` | short visits in a Schengen or CA-4 country share one allowance of 90 days in 180 |
+| `shared-90-180:<zone>` | short visits in Schengen countries share one allowance of 90 days in any 180 |
+| `shared-90:<zone>` | short visits in Guatemala, El Salvador, Honduras and Nicaragua (CA-4) share one admission of up to 90 days |
 | `short-visa:<days>` | they may stay that many days, fewer than their visits last |
 | `unknown-visa-length` | they can get in, the days allowed are not in the data |
 | `near-threshold:<route>` | a route fits only at the top of their income or savings band |
@@ -232,7 +233,11 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 - A used fact whose `data_year` is more than 5 years before the run year adds `old-data:<fact>`.
 - `over-budget`: the household cost is above their budget. It shows when `cost` has weight and its score is computed, not verified.
 - `religious-restrictions`: `religion` is a "must have", at least half the people share their faith, and the state limits its ordinary worship (see Own majority faith). Where that was never read, the flag needs high restrictions and "practise freely".
-- `stay` of `short_visits` in a country with a shared short-stay zone adds `shared-90-180:<zone>`.
+- `stay` of `short_visits` in a country with a shared short-stay zone adds `shared-90-180:schengen` or `shared-90:ca4`, not for a person who may live there.
+- A permit to live on with a known end (`max_months`) before the planned stay (3 years for 3 to 5 years, 5 for longer) and no permanent residence behind it does not open the country. The reason names the months. A stay that a profile assumed removes nothing: `ways in` still says when the permit ends.
+- `entry` takes level and allowed days from the same passport, and `short-visa` follows that passport. When a visa is acceptable, a passport that can apply for one counts before one that gives too few days. For short visits as a couple, the harder of the two entries counts.
+- `citizenship` uses 2 years in Spain and 7 in Portugal for the nationalities their laws name.
+- `route_failed` holds countries that failed the live route check. It is separate from `blacklist`, which holds only what the person does not want.
 - `short-visa:<days>` and `unknown-visa-length`: see Short visits.
 - `dual-citizenship:restricted` and `dual-citizenship:no`: `keep_nationality` is true, `citizenship` is not "Doesn't matter" and they do not hold that passport. As a "must have", `no` removes the country.
 - Scores in `verified-scores.json` replace computed ones; extra categories come from `custom-scores.json`.

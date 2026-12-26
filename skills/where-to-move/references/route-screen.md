@@ -4,7 +4,7 @@ A quick live check, before any deep dive, that a residence route exists for this
 
 ## Scope
 
-The top N countries of `ranking.md`, default 20. Ask whether they want a different N. Skip this stage when `stay` is `short_visits` (the visa level is enough, unless there is no visa table: then read the entry rule of each on an official page) and for countries whose passport they hold.
+The top N countries of `ranking.md`, default 20. Ask whether they want a different N. Skip this stage when `stay` is `short_visits` (the visa level is enough, unless there is no visa table, or a spouse travels on another passport: then read the entry rule of each on an official page, for both passports) and for countries whose passport they hold.
 
 ## For each country
 
@@ -48,4 +48,4 @@ For every **fail**, append a row to `removed.md` below the script's block (never
 
 If the person believes a country removed by the cached route gate fits them another way, add it to `kept_countries` in `answers.json`, re-run `rank` and screen it here like the others.
 
-Add the failed codes to `blacklist` in `answers.json` with a note in `STATUS.md`, then re-run `rank` so later stages work from the screened list. Update `STATUS.md`.
+Add the failed codes to `route_failed` in `answers.json` with a note in `STATUS.md`, then re-run `rank` so later stages work from the screened list. Update `STATUS.md`.

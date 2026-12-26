@@ -6,7 +6,8 @@ from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES, PERSON
 
 CODE = re.compile(r"^[A-Z]{2}$")
 CODE_HINTS = {"UK": "GB"}
-CODE_LISTS = ("nationalities", "spouse_nationalities", "blacklist", "auto_exclusions_kept", "kept_countries")
+CODE_LISTS = ("nationalities", "spouse_nationalities", "blacklist", "auto_exclusions_kept", "kept_countries",
+              "route_failed")
 ENUMS = {
     "income_source": ("remote_job", "freelance_business", "job_seeker", "retired_passive", "student"),
     "need_local_job": ("yes", "maybe", "no"),
@@ -166,7 +167,9 @@ def validate_answers(answers, countries=None):
         v = answers.get(name)
         if name == "budget_usd" and v is None and no_budget:
             continue
-        if not _is_number(v) or v < 0:
+        if name == "budget_usd" and _is_number(v) and v == 0:
+            problems.append("budget_usd: must be above 0. Ask what they can spend a month, from whomever it comes")
+        elif not _is_number(v) or v < 0:
             problems.append(f"{name}: must be a number of USD, 0 or more")
     for name in BAND_MAXES:
         v = answers.get(name)

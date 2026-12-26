@@ -72,5 +72,5 @@ What could not be confirmed.
 
 1. Write every changed score to `relocation-plan/<person>/verified-scores.json`, for example `{"PT": {"religion": 7.0, "cost": 6.0}}`. Only tier A (or tier B where no official page exists) changes a score.
 2. Re-run `python3 "<skill folder>/scripts/wtm.py" rank "relocation-plan/<person>"` and tell the person if the order changed.
-3. If the dive shows the country fails a "must have", add it to `blacklist` and to `removed.md` below the script's block with the reason and date.
+3. If the dive shows the country fails a "must have", add it to `route_failed` when no residence route is left, else to `blacklist`, and to `removed.md` below the script's block with the reason and date.
 4. Update `STATUS.md`: dives done, dives left, next step.

@@ -148,11 +148,11 @@ The early career profile adds, under point 2:
 
 After every first result, offer these equally, with none recommended:
 
-- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before. For a new income or savings figure, follow the Stage 1 note. A new budget changes no residence route, because routes read income and savings: say so.
+- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before. For a new income or savings figure, follow the Stage 1 note. When any answer the route check used changes (income, savings, passports, family, age, planned stay, willing to invest or to work there), empty `route_failed`: those countries need a new route check. A new budget changes no residence route, because routes read income and savings: say so.
 - **Continue to the full setup** (only for somebody who has not done it): only what is missing or was assumed (see the intake).
 - **Go on with this list:** stage 6.
 
-If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` and re-run `rank`: it skips the route check, the "must have" filters and the rule on countries no better than home, gets the flag `kept-by-you`, and the route screen checks it like any other.
+If the person wants a removed country back (for example they know a route the cache lacks), add its code to `kept_countries` (and take it out of `route_failed`) and re-run `rank`: it skips the route check, the "must have" filters and the rule on countries no better than home, gets the flag `kept-by-you`, and the route screen checks it like any other.
 
 ## Flags
 
@@ -160,14 +160,14 @@ Explain each in words; `references/categories-and-scoring.md` has one line per f
 
 - Money and routes: `over-budget`, `route-funds:<type>:<usd>`, `near-threshold:<route>`, `unknown-minimum:<route>`, `unknown-route`, `investor-only`, `route-no-pr`
 - Right to live there: `free-movement` (conditions in `data/free-movement.json`), `family-route`, `dual-citizenship:restricted`, `dual-citizenship:no`, `family-citizenship:<point>:<value>`
-- Visits: `shared-90-180:<zone>`, `short-visa:<days>`, `unknown-visa-length`
+- Visits: `shared-90-180:<zone>`, `shared-90:<zone>`, `short-visa:<days>`, `unknown-visa-length`
 - Next to home: `not-above-home`, `no-gain:<reason>`
 - Data gaps and age: `missing:<category>`, `unknown-must:<category>`, `unknown-family-citizenship`, `partial:rule_of_law`, `sources-disagree:rule_of_law`, `stale:<fact>`, `old-data:<fact>`
 - Other: `religious-restrictions`, `kept-by-you`
 
 For `dual-citizenship:restricted`, some nationalities may keep theirs. For each country you show with it, read the `source` of `dual_citizenship` in `data/countries.json` and say whether theirs is named (Spain names Latin Americans, Filipinos and others).
 
-When citizenship counts for them, read the `source` of `naturalization_years` in the same way: it can name fewer or more years for their nationality, and the score uses the general number (Spain says 2 for Latin Americans and Filipinos, the score uses 10).
+When citizenship counts for them, read the `source` of `naturalization_years` in the same way: it can name fewer or more years for their nationality. The score knows two of these cases, Spain (2 for Latin Americans and Filipinos) and Portugal (7 for the EU and Portuguese speaking countries), and uses the general number everywhere else.
 
 ## Source rules
 

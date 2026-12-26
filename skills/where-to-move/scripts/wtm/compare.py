@@ -3,7 +3,7 @@
 from .data import fact, has_fact
 from .home import reference, reference_code
 from .knockouts import route_no_pr, route_text, ways_in
-from .scoring import FAMILY_FACTS, chosen_family, household_multiplier
+from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, household_multiplier
 
 NO_DATA = "no data"
 NO_PATH = "no path"
@@ -156,7 +156,7 @@ def _family_rows(code, answers, country, home):
             yield (label, *_family_row(key, words, spouses, country, home))
 
 
-def _years_to_residence(country):
+def _years_to_residence(_code, country, _answers):
     if not has_fact(country, "pr_path"):
         return NO_DATA
     if not fact(country, "pr_path"):
@@ -167,10 +167,10 @@ def _years_to_residence(country):
     return "from the start, on some routes" if years == 0 else f"{years:g}"
 
 
-def _years_to_citizenship(country):
+def _years_to_citizenship(code, country, answers):
     if not has_fact(country, "naturalization_years"):
         return NO_DATA
-    years = fact(country, "naturalization_years")
+    years = citizenship_years(code, country, answers)
     return NO_PATH if years is None else f"{years:g}"
 
 
@@ -180,7 +180,7 @@ def _years_rows(code, answers, country, ctx):
     no_pr = route_no_pr(code, country, answers, ctx.free_movement)
     for label, years in (("Years to permanent residence", _years_to_residence),
                          ("Years to citizenship", _years_to_citizenship)):
-        shown = "you hold the passport" if held else years(country)
+        shown = "you hold the passport" if held else years(code, country, answers)
         if no_pr and shown not in (NO_DATA, NO_PATH):
             shown += OTHER_WAY
         yield label, shown, "not compared", "not compared"

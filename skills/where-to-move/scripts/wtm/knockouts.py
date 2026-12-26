@@ -6,10 +6,12 @@ from .geo import flight_hours
 from .home import homicide_fail
 from .languages import language_score
 from .scoring import (
+    ENTRY_MAX_RANK,
     JUSTICE_FACTS,
     SERVICE_FACTS,
     _capital,
     chosen_justice,
+    citizenship_years,
     entry_for,
     household_multiplier,
     own_majority,
@@ -18,10 +20,11 @@ from .scoring import (
 )
 from .visa import ENTRY_RANK, may_live_in
 
-ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
 # Stands for a stay with no known end, longer than any number of months.
 NO_END = float("inf")
 MONEY_CHECKED = ("digital_nomad", "self_employed", "retirement", "passive_income", "investor")
+# The months a planned stay needs at least. A permit that ends before and leads nowhere does not carry it.
+STAY_MONTHS = {"3_to_5y": 36, "over_5y": 60}
 MINIMUMS = ("min_income_usd_month", "min_funds_usd", "min_investment_usd")
 # The route that is the person's own way in, by income source. Neither type looks at savings to fit.
 OWN_ROUTE = {"student": "study", "job_seeker": "job_seeker"}
@@ -97,7 +100,7 @@ def _citizenship_within(code, country, answers, ctx):
     within = _prefs(answers).get("citizenship_within")
     if within is None or not _need(country, *CITIZENSHIP_FACTS):
         return None
-    years = fact(country, "naturalization_years")
+    years = citizenship_years(code, country, answers)
     if years is None:
         return "no path to citizenship"
     return f"citizenship takes {years} years, more than your {within}" if years > within else None
@@ -342,7 +345,8 @@ MUST_CHECKS = {
 }
 
 
-OWN_PASSPORT_PASSES = ("entry", "residence", "citizenship")
+# Entry is not here: a spouse on another passport may still need a visa for a visit.
+OWN_PASSPORT_PASSES = ("residence", "citizenship")
 FREE_MOVEMENT_PASSES = ("residence", "jobs")
 
 
@@ -452,11 +456,31 @@ def _combine(*results):
     return "near" if "near" in results else "yes"
 
 
+def _too_short(route, answers):
+    """Only for permits a person lives on: study and a job search go on into another permit. A stay that a
+    profile assumed removes nothing, the way in still says when the permit ends."""
+    if (answers.get("assumed") or {}).get("stay") == answers.get("stay"):
+        return False
+    ends = route.get("max_months")
+    return bool(ends and route["type"] in MONEY_CHECKED and not route.get("leads_to_pr")
+                and ends < STAY_MONTHS.get(answers.get("stay"), 0))
+
+
+def ends_too_soon(country, answers):
+    """The longest months of the routes that would fit a shorter stay, None when there is none."""
+    free = dict(answers, stay="up_to_3y")
+    months = [route["max_months"] for route in fact(country, "residence_routes") or []
+              if _too_short(route, answers) and _route_result(route, free) != "no"]
+    return max(months, default=None)
+
+
 def _route_result(route, answers):
     """How a route fits: yes, near (top of a band only), unknown (no known minimum) or no."""
     passports = answers.get("nationalities", [])
     excluded = route.get("excluded_nationalities") or []
     if passports and all(p in excluded for p in passports):
+        return "no"
+    if _too_short(route, answers):
         return "no"
     src = answers.get("income_source")
     income = _meets(answers.get("monthly_income_usd"), answers.get("income_band_max"), route.get("min_income_usd_month"))

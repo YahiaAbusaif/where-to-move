@@ -234,9 +234,9 @@ class RealDataTest(unittest.TestCase):
                            "savings_usd": floor, "savings_band_max": ceiling}
                 self.assertEqual(knockouts._route_result(kuwait, answers), "near")
 
-    def test_version_is_0_4_0(self):
+    def test_version_is_0_4_1(self):
         with open(MANIFESTS / "plugin.json", encoding="utf-8") as f:
-            self.assertEqual(json.load(f)["version"], "0.4.0")
+            self.assertEqual(json.load(f)["version"], "0.4.1")
 
     def test_no_seed_coverage_text(self):
         for path in (README, SKILL):
@@ -307,7 +307,7 @@ class RealDataTest(unittest.TestCase):
 
     def test_the_stay_shown_goes_with_the_money_shown(self):
         """Croatia: 43,470 EUR in savings buy 12 months, 18 months ask for 65,205 EUR."""
-        person = {"nationalities": ["US"], "income_source": "remote_job", "stay": "over_5y",
+        person = {"nationalities": ["US"], "income_source": "remote_job", "stay": "up_to_3y",
                   "monthly_income_usd": 2000, "savings_usd": 50000}
         self.assertEqual(knockouts.ways_in("HR", self.countries["HR"], person),
                          ["remote worker (46,469 USD in savings, up to 12 months)"])

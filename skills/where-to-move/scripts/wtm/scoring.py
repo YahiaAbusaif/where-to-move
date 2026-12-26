@@ -3,11 +3,11 @@
 from dataclasses import dataclass, field
 import datetime
 
-from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, STABILITY_BANDS, VOICE_BANDS, WGI_RL_BANDS
+from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, NATIONALITY_YEARS, STABILITY_BANDS, VOICE_BANDS, WGI_RL_BANDS
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
-from .visa import best_entry, may_live_in
+from .visa import ENTRY_PREFERENCE, ENTRY_RANK, may_live_in
 
 # 1 for the first adult, 0.5 for a second one, 0.3 for each of two children.
 HOUSEHOLD = {"single": 1.0, "married": 1.5, "married_children": 2.1, "single_children": 1.6}
@@ -103,11 +103,20 @@ def family_points(country, chosen):
     return (sum(met) / len(met) if met else None), unknown
 
 
+def citizenship_years(code, country, answers):
+    """Years to citizenship for this person's passports: the general number, or fewer where the law names them."""
+    years = fact(country, "naturalization_years")
+    special, passports = NATIONALITY_YEARS.get(code, (None, ()))
+    if years is None or special is None or not set(passports) & set(answers.get("nationalities", [])):
+        return years
+    return min(years, special)
+
+
 def _score_citizenship(code, country, answers, ctx):
     got = _facts(country, "naturalization_years", "dual_citizenship")
     if got is None:
         return None
-    years, dual = got
+    years, dual = citizenship_years(code, country, answers), got[1]
     if years is None:
         return 0
     years_part = _band(years, [(lambda y: y <= 5, 5), (lambda y: y <= 8, 4), (lambda y: y <= 10, 3)], 1)
@@ -285,31 +294,66 @@ def _score_ownership(code, country, answers, ctx):
 ENTRY_POINTS = {"own": 10, "visa_free": 10, "on_arrival": 8, "e_visa": 7, "visa_required": 4, "no_admission": 0}
 
 
-def entry_for(code, answers, ctx):
-    if code in answers.get("nationalities", []):
-        return "own"
-    return best_entry(ctx.matrix, answers.get("nationalities", []), code)
-
-
 ENTERS_WITHOUT_VISA = ("visa_free", "on_arrival", "e_visa")
 TOO_SHORT_MAX = 5
+ENTRY_MAX_RANK = {"visa_free": 1, "on_arrival": 2, "easy_visa": 3}
+
+
+def _visit_days(level, passport, code, answers, ctx):
+    """None when this passport gives enough days or there is nothing to check, "unknown", or the days it gives."""
+    visit = answers.get("visit_days")
+    if answers.get("stay") != "short_visits" or not visit or level not in ENTERS_WITHOUT_VISA:
+        return None
+    if may_live_in(ctx.free_movement, [passport], code):
+        return None
+    days = ctx.visa_days.get((passport, code))
+    return "unknown" if days is None else None if days >= visit else days
+
+
+def _traveller(code, passports, answers, ctx):
+    """(sort key, level, days) of the best passport of one person. Level and days always come from the same
+    passport. None when no passport is in the table."""
+    allowed = ENTRY_MAX_RANK.get(_prefs(answers).get("entry_max", "easy_visa"), 3)
+    options = []
+    for passport in passports:
+        level = "own" if passport == code else ctx.matrix.get((passport, code))
+        if level is None:
+            continue
+        days = _visit_days(level, passport, code, answers, ctx)
+        short = isinstance(days, int)
+        refused = ENTRY_RANK[level] > allowed
+        key = (short or refused, refused, -days if short else 0, days == "unknown",
+               ENTRY_PREFERENCE.index(level))
+        options.append((key, level, days))
+    return min(options, key=lambda option: option[0]) if options else None
+
+
+def travellers(answers):
+    """The passports of each person who has to get in: the spouse counts for short visits only."""
+    people = [answers.get("nationalities", [])]
+    if answers.get("stay") == "short_visits" and answers.get("spouse_nationalities"):
+        people.append(answers["spouse_nationalities"])
+    return people
+
+
+def _entry_choice(code, answers, ctx):
+    """(level, days) of the way in. A couple that only visits needs both to get in, so the harder one counts."""
+    options = [_traveller(code, passports, answers, ctx) for passports in travellers(answers)]
+    hardest = max((option for option in options if option), key=lambda option: option[0], default=None)
+    # One person who is not in the table leaves the entry unknown, unless the other is refused anyway.
+    if hardest is None or (None in options and not hardest[0][0]):
+        return None, None
+    return hardest[1:]
+
+
+def entry_for(code, answers, ctx):
+    return _entry_choice(code, answers, ctx)[0]
 
 
 def visit_state(code, answers, ctx):
-    """How the days allowed compare with the length of a short visit. None when there is nothing to check or
-    a passport gives enough days, "unknown" when no passport is known to and one has no day count, else the
-    most days any passport gives, which is too few."""
-    visit = answers.get("visit_days")
-    passports = answers.get("nationalities", [])
-    if answers.get("stay") != "short_visits" or not visit:
-        return None
-    if code in passports or may_live_in(ctx.free_movement, passports, code):
-        return None
-    days = [ctx.visa_days.get((p, code)) for p in passports if ctx.matrix.get((p, code)) in ENTERS_WITHOUT_VISA]
-    known = [d for d in days if d is not None]
-    if not days or any(d >= visit for d in known):
-        return None
-    return "unknown" if len(known) < len(days) else max(known)
+    """How the days allowed compare with the length of a short visit: None when they are enough or there is
+    nothing to check, "unknown" when the table has no count, else the days, which are too few."""
+    return _entry_choice(code, answers, ctx)[1]
 
 
 def _score_entry(code, country, answers, ctx):

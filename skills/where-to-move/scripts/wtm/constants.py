@@ -51,6 +51,16 @@ ROUTE_TYPES = (
     "study",
 )
 
+_LATIN_AMERICA = ("AR", "BO", "BR", "CL", "CO", "CR", "CU", "DO", "EC", "SV", "GT", "HN", "MX", "NI", "PA", "PY",
+                  "PE", "UY", "VE")
+_EU = ("AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU",
+       "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK")
+# Fewer years to citizenship for some passports: (years, passports). The text is in the source of the stored fact.
+NATIONALITY_YEARS = {
+    "ES": (2, _LATIN_AMERICA + ("AD", "GQ", "PH", "PT")),
+    "PT": (7, _EU + ("AO", "BR", "CV", "GQ", "GW", "MZ", "ST", "TL")),
+}
+
 TIERS = ("A", "B", "C")
 
 # Calibrated 2026-12 on World Bank WGI scores (python -m tools.bands): rule of law p80, p60, p40, p20; stability p60, p30.

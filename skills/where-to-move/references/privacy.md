@@ -30,7 +30,7 @@ What a person tells you is theirs. It is kept for them in one folder on their co
 
 ## What to tell them
 
-Once, right after the folder is made, in their language: "What you tell me is saved in <folder> on this computer, and I put it nowhere else. Ask me to show, change or delete it at any time."
+Once, right after the folder is made, in their language: "What you tell me is saved in <folder> on this computer, not encrypted, and I put it nowhere else. A cloud drive that syncs this folder copies it, and the chat goes to the company behind this assistant. Ask me to show, change or delete it at any time." When the folder is inside a synced drive (OneDrive, Dropbox, iCloud), say so and offer another folder.
 
 When they ask how private it is, be exact:
 

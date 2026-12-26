@@ -52,13 +52,13 @@
     ]
   },
   "age_band": "under_30",
-  "need_local_job": "yes",
+  "need_local_job": "maybe",
   "career_change": "maybe",
   "stay": "over_5y",
   "persona": "early_career",
   "assumed": {
     "age_band": "under_30",
-    "need_local_job": "yes",
+    "need_local_job": "maybe",
     "career_change": "maybe",
     "stay": "over_5y",
     "preferences.entry_max": "easy_visa",

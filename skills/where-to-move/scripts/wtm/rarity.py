@@ -31,6 +31,8 @@ FILL_NAMED = 3
 BEFORE_CONDITIONS = (
     ("automatic exclusion", "automatic exclusions"),
     ("no cached residence route", "with no residence route that fits"),
+    ("the permit that could fit you ends", "where the permit that could fit ends too soon for the stay you plan"),
+    ("failed your route check", "that failed your route check"),
     ("no admission", "with no admission for your passport"),
     ("on your blacklist", "on your blacklist"),
     ("your current country", "your current country"),
@@ -332,11 +334,12 @@ def rarity(answers, ctx, verified=None, custom=None):
     verified, custom = verified or {}, custom or {}
     codes = [code for code in sorted(ctx.countries) if ctx.countries[code].get("facts")]
     everyone = (1 << len(codes)) - 1
-    masks, alone, labels = {}, [], {}
+    masks, alone, labels, gaps = {}, [], {}, 0
     for key, label, check in _conditions(answers, ctx, custom):
         results = [check(code, ctx.countries[code]) for code in codes]
         masks[key] = sum(1 << i for i, (met, _unknown) in enumerate(results) if met)
         labels[key] = label
+        gaps |= sum(1 << i for i, (met, missing) in enumerate(results) if met and missing)
         unknown = sum(1 for met, missing in results if met and missing)
         alone.append({"key": key, "label": label, "count": _count(masks[key]), "unknown": unknown})
     survivors = _members(_meeting(masks, masks, everyone), codes)
@@ -359,6 +362,7 @@ def rarity(answers, ctx, verified=None, custom=None):
         "alone": alone,
         "together": _together(masks, everyone),
         "conflict": conflict,
+        "met_unknown": _count(_meeting(masks, masks, everyone) & gaps),
         "restored": restored,
         "before": _before_conditions(ranking),
         "gap": gap,
@@ -400,7 +404,7 @@ def _budget_lines(result):
     if not budget:
         return []
     return [f"Living cost within your budget of {budget['usd']:,.0f} USD a month: {budget['count']} of "
-            f"{result['total']} countries, {budget['unknown']} of them only because the number is missing.", ""]
+            f"{result['total']} countries, {budget['unknown']} of them only because the fact is missing.", ""]
 
 
 def _counted(found):
@@ -439,6 +443,11 @@ def _nearest_lines(result, labels):
     return lines + [""]
 
 
+def _missing(result):
+    n = result["met_unknown"]
+    return f", {n} of them only because a fact is missing" if n else ""
+
+
 def rarity_md(result):
     total = result["total"]
     labels = {row["key"]: row["label"] for row in result["alone"]}
@@ -448,7 +457,7 @@ def rarity_md(result):
     else:
         lines += [f'Counted over {total} countries with data, using your "must have" answers.', "",
                   "## Each condition alone", ""]
-        lines += _table(("Condition", "Countries that meet it", "Of those, only because a number is missing"),
+        lines += _table(("Condition", "Countries that meet it", "Of those, only because a fact is missing"),
                         [(r["label"], f"{r['count']} of {total}", r["unknown"]) for r in result["alone"]])
         lines += ["## All together", "", "Added one at a time, the one that leaves the fewest countries first.", ""]
         lines += _table(("Condition added", "Countries left"),
@@ -471,7 +480,7 @@ def rarity_md(result):
         lines += _livable_lines(result)
         return "\n".join(lines + _short_list_lines(result, labels))
     if labels:
-        lines += [f"**{met} of {total}** countries meet every condition.", ""]
+        lines += [f"**{met} of {total}** countries meet every condition{_missing(result)}.", ""]
     lines += _livable_lines(result)
     lines += _short_list_lines(result, labels)
     very = result["very"]

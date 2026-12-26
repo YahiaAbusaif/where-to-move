@@ -7,6 +7,7 @@ from .constants import CATEGORY_FACTS, CATEGORY_KEYS, CUSTOM_PASS
 from .data import fact, fact_date, months_between, old_facts, write_text
 from .home import REASON_FACTS, home_flags, home_numbers, no_better_than_home, short_list_reason
 from .knockouts import (
+    ends_too_soon,
     exclusion_facts,
     investor_only,
     must_fail,
@@ -30,9 +31,10 @@ from .scoring import (
     household_multiplier,
     score_category,
     score_flags,
+    travellers,
     visit_state,
 )
-from .visa import NO_TABLE
+from .visa import NO_TABLE, may_live_in
 
 START = "<!-- rank.py start -->"
 END = "<!-- rank.py end -->"
@@ -238,8 +240,9 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
         else:
             scores[key] = round(float(value), 2)
     zone = fact(country, "short_stay_zone")
-    if answers.get("stay") == "short_visits" and zone:
-        flags.append(f"shared-90-180:{zone}")
+    free = all(code in p or may_live_in(ctx.free_movement, p, code) for p in travellers(answers))
+    if answers.get("stay") == "short_visits" and zone and not free:
+        flags.append(f"shared-90-180:{zone}" if zone == "schengen" else f"shared-90:{zone}")
     flags.extend(_nationality_flags(code, country, answers))
     flags.extend(_family_point_flags(code, country, answers))
     days = visit_state(code, answers, ctx)
@@ -263,6 +266,7 @@ def rank(answers, weights, ctx, verified=None, custom=None):
     must_keys = [k for k in CATEGORY_KEYS if importance.get(k) == "must"]
     customs = answers.get("custom_categories", [])
     blacklist = set(answers.get("blacklist", []))
+    route_failed = set(answers.get("route_failed", []))
     kept = set(answers.get("auto_exclusions_kept", []))
     kept_by_you = set(answers.get("kept_countries", []))
     auto = dict(proposed_exclusions(ctx.countries))
@@ -277,6 +281,9 @@ def rank(answers, weights, ctx, verified=None, custom=None):
         country = ctx.countries[code]
         if code in blacklist:
             remove(code, country, "on your blacklist", run_date)
+            continue
+        if code in route_failed:
+            remove(code, country, "failed your route check, see route-screen.md", run_date)
             continue
         if code == answers.get("current_country"):
             remove(code, country, "your current country", run_date)
@@ -301,9 +308,11 @@ def rank(answers, weights, ctx, verified=None, custom=None):
         passes, gate_flags = residence_gate(code, country, answers, ctx.free_movement)
         if not passes:
             counts["route_gate"] = counts.get("route_gate", 0) + 1
+            ends = ends_too_soon(country, answers)
             remove(
                 code,
                 country,
+                f"the permit that could fit you ends after {ends} months, before the stay you plan" if ends else
                 "no cached residence route fits your passport, income source and funds (unverified until the route screen)",
                 fact_date(country, "residence_routes") or run_date,
             )

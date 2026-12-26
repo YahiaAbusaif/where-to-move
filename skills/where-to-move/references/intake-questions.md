@@ -318,7 +318,7 @@ Keep every answer. Ask a question only when its key is listed in `assumed` in `a
     "climate": ["mild", "warm_hot"], "nature": ["coast"]
   },
   "custom_categories": [],
-  "blacklist": [],
+  "blacklist": [], "route_failed": [],
   "auto_exclusions_kept": [],
   "kept_countries": []
 }

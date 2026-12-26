@@ -596,7 +596,7 @@ class WayInTest(unittest.TestCase):
     def test_a_way_in_that_ends_says_after_how_many_months(self):
         def way(*routes):
             return knockouts.ways_in("BB", {"facts": {"residence_routes": {"value": list(routes)}}},
-                                     answers(savings_usd=20000))
+                                     answers(savings_usd=20000, stay="up_to_3y"))
         nomad = {"type": "digital_nomad", "min_income_usd_month": 2000}
         self.assertEqual(way(dict(nomad, max_months=6)), ["remote worker (2,000 USD a month, up to 6 months)"])
         self.assertEqual(way({"type": "digital_nomad", "max_months": 12}),

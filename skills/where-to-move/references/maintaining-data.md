@@ -126,3 +126,24 @@ python3 -m unittest discover -s tests -t .
 ```
 
 `check-data` must print `0 problems` and exit 0; it also lists stale facts to refresh next (it does not list old-data facts). The tests also check that `data/STATUS.md` and `data/provenance/` match the data (see Status and provenance). Then update `data/SOURCES.md`, bump `version` in `.claude-plugin/plugin.json` (people who installed the skill get an update only when it changes), and commit.
+
+## How to add a fact or a category
+
+A fact researched by reading pages:
+
+1. `skills/where-to-move/scripts/wtm/constants.py`: add its shape to `FACT_SPECS`.
+2. `skills/where-to-move/references/research-rubric.md`: add a line saying what it means (`test_docs` fails without it).
+3. Put a value for every country in `research/<name>.json`, then run `python3 -m tools.merge_facts research/<name>.json` (`test_real_data` fails while one is missing).
+4. `skills/where-to-move/data/SOURCES.md`: add its source.
+5. `python3 -m tools.status` (`test_status` fails without it).
+
+A statistic from open data differs in steps 2 and 3: add the key to `IMPORTED_KEYS` in `tools/common.py`, read it in `tools/importers/`, and list the countries it lacks under "Known gaps" in `SOURCES.md` (`test_real_data` checks the list). A new fact changes no ranking until `scoring.py`, `knockouts.py` or `home.py` reads it. `compare.py` only shows it next to home.
+
+A category (for one person, a custom category needs no code):
+
+1. `constants.py`: add it to `CATEGORY_KEYS` and `CATEGORY_FACTS`.
+2. `scoring.py`, `knockouts.py` and `rarity.py`: write its score, its "must have" filter and the words that name its condition (tests stop with `KeyError`).
+3. `data/personas.json`: give every profile a level (`test_persona`).
+4. `references/intake-questions.md` and `categories-and-scoring.md`: add it, and change the number 16 there and in `SKILL.md` (`test_docs`).
+5. `validate.py`: let an `answers.json` without it still pass, or old ones stop working (`test_real_data`).
+6. Tests that hold a copy: the split in `tests/test_weights.py`, the table in `tests/test_persona.py`, and the levels in the four fixtures of `tests/fixtures/personas/` that `test_real_data` names.

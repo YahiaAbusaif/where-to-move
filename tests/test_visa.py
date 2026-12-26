@@ -25,12 +25,6 @@ class VisaTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             visa.entry_level("covid ban")
 
-    def test_best_entry_uses_best_passport(self):
-        self.assertEqual(visa.best_entry(self.m, ["AA", "BB"], "CC"), "visa_free")
-
-    def test_missing_pair_is_none(self):
-        self.assertIsNone(visa.best_entry(self.m, ["AA"], "ZZ"))
-
     def test_visa_days_holds_day_counts_only(self):
         days = visa.load_visa_days(helpers.FIXTURES / "visa.csv")
         self.assertEqual(days, {("BB", "CC"): 30, ("GG", "CC"): 90, ("JJ", "CC"): 14})
