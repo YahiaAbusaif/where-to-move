@@ -13,7 +13,7 @@ from .scoring import (
     chosen_justice,
     citizenship_years,
     entry_for,
-    household_multiplier,
+    household_cost,
     own_majority,
     score_category,
     visit_state,
@@ -122,7 +122,7 @@ def _cost(code, country, answers, ctx):
     budget = answers.get("budget_usd")
     if not _need(country, "cost_single_usd") or not budget:
         return None
-    household = fact(country, "cost_single_usd") * household_multiplier(answers.get("family"))
+    household = household_cost(fact(country, "cost_single_usd"), answers)
     if household > budget:
         return f"cost {household:,.0f} USD/month for the household is above the {budget:,.0f} budget"
     return None
@@ -508,6 +508,49 @@ def _route_result(route, answers):
     if kind == "study":
         return "yes" if src == "student" else "no"
     return "no"
+
+
+MADE_FOR = {
+    "digital_nomad": (("remote_job", "freelance_business"), "for income from remote work"),
+    "self_employed": (("freelance_business",), "for freelancers and business owners"),
+    "retirement": (("retired_passive",), "for people who live on a pension or savings"),
+    "passive_income": (("retired_passive",), "for people who live on a pension or savings"),
+    "study": (("student",), "for students"),
+}
+HAVE = {"min_income_usd_month": ("monthly_income_usd", "income_band_max", "a month"),
+        "min_funds_usd": ("savings_usd", "savings_band_max", "in savings"),
+        "min_investment_usd": ("savings_usd", "savings_band_max", "in savings")}
+
+
+def _miss(route, answers):
+    kind, passports = route["type"], answers.get("nationalities", [])
+    excluded = route.get("excluded_nationalities") or []
+    if passports and all(p in excluded for p in passports):
+        return "not open to your passport"
+    if _too_short(route, answers):
+        return f"ends after {route['max_months']} months, before the stay you plan"
+    sources, words = MADE_FOR.get(kind, (None, ""))
+    if sources and answers.get("income_source") not in sources:
+        return words
+    if kind in ("job_seeker", "work_permit"):
+        return "for somebody who looks for a job there"
+    if kind == "investor" and answers.get("invest") == "no":
+        return "you said that you would not invest"
+    if kind == "retirement" and route.get("min_age") and AGE_TOP.get(answers.get("age_band"), 0) < route["min_age"]:
+        return f"from the age of {route['min_age']}"
+    asked = []
+    for key, (value, band, unit) in HAVE.items():
+        if _meets(answers.get(value), answers.get(band), route.get(key)) == "no":
+            amount = AMOUNTS[key].format(route[key])
+            asked.append(f"asks for {amount}, you have {answers.get(value) or 0:,.0f}{'' if unit in amount else ' ' + unit}")
+    return " and ".join(asked)
+
+
+def route_misses(route, answers):
+    """Why a route does not fit, None when it fits or may fit. _route_result alone decides which."""
+    if _route_result(route, answers) != "no":
+        return None
+    return f"{WAY_NAMES.get(route['type'], route['type'])}: {_miss(route, answers)}"
 
 
 def _pass_without_route(code, answers, agreements):

@@ -39,7 +39,7 @@ Political stability is the World Bank WGI score on its 0 to 100 scale (the WGI p
 
 ## Household
 
-One adult counts 1.0, a second adult adds 0.5 and each of two children adds 0.3: single 1.0, married 1.5, married with children 2.1, single with children (`single_children`) 1.6, other 1.0.
+The first person counts 1.0, each other person aged 14 or more adds 0.5 and each younger child 0.3 (the OECD-modified scale). `adults` holds everybody aged 14 or more, `children` the younger ones. Without them: single 1.0, married 1.5, married with children 2.1, single with children (`single_children`) 1.6, other 1.0, so two children are counted when the number is not known. The scale is about shared costs: a third bedroom or school fees can cost more, and the deep dive looks at real prices.
 
 ## Home country
 

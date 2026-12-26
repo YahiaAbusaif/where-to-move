@@ -42,7 +42,7 @@ Say it in this order. The numbers below are only an example.
 3. **The closest countries**, with the number each one misses by, as `rarity.md` lists them with their total:
    "7 countries miss only the budget. Country A: 250 USD a month above it."
    For years to citizenship or other numbers, run `compare --codes` with those countries.
-4. Ask which one thing to change. To show what a looser number brings (a budget of 1,500 instead of 1,200), copy `answers.json` to `relocation-plan/<person>/what-if/`, change it there and run `rarity` on that folder.
+4. Ask which one thing to change. To show what a looser number brings (a budget of 1,500 instead of 1,200), run `what-if` with `--set budget_usd=1500`. It changes no file.
 
 Do not run `compare` without `--codes` when no country passed.
 

@@ -21,9 +21,9 @@ All three write the same `answers.json` and end with the table in "What you unde
    - The profile's own question, from the table below.
    - Monthly net income (screen 3 of the full setup). Ask for the exact number when they can type it. → `monthly_income_usd`, `income_band_max`
    - Savings. → `savings_usd`, `savings_band_max`
-   - Family (the four options of screen 2). → `family`
+   - Family (the four options of screen 2). → `family`. How many move with them, when they already said it → `adults`, `children`
 4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
-5. Only when they apply, on one screen: which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, whether they would invest (`invest`, screen 3, not for a student or somebody who will look for a job there), and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
+5. Only when they apply, on one screen: how many children move with them (screen 2), which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, whether they would invest (`invest`, screen 3, not for a student or somebody who will look for a job there), and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
 
 | Profile | Its own question | Values |
 | :--- | :--- | :--- |
@@ -112,6 +112,9 @@ In the same case, ask in every way of starting: Is moving back to <passport coun
   Options: Single · Married, no children · Married with children · Single with children
   Values: `single`, `married`, `married_children`, `single_children`; anything typed as "other" is `other`.
   "A parent" or "my children" with no spouse named does not mean married: ask this question.
+- With children, or when somebody else moves with them (a parent, an adult child): how many move with you, and how many of them are under 14? → `children` (under 14), `adults` (everybody aged 14 or more, the person included)
+  Options: 1 child under 14 · 2 children under 14 · 3 children under 14 · Another mix (type it)
+  Leave `adults` out when only the person, their spouse and children under 14 move. Without numbers, two children under 14 are counted.
 - If married (never for a single parent), and not already said: does your spouse hold a different passport? → `spouse_nationalities` (empty list when no)
   Options: No · Yes (type it)
 - Your religion (used only to check freedom to practise; stays in your local files) → `religion`
@@ -298,7 +301,7 @@ Keep every answer. Ask a question only when its key is listed in `assumed` in `a
   "budget_usd": 2000, "rent_now_usd": 550,
   "need_local_job": "no", "career_change": "maybe",
   "age_band": "30_44",
-  "family": "single",
+  "family": "married_children", "children": 3,
   "spouse_nationalities": [],
   "religion": "prefer_not",
   "why_move": ["cost", "rule_of_law"],

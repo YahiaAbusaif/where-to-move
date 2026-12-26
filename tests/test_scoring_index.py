@@ -93,9 +93,9 @@ class IndexScoringTest(unittest.TestCase):
         self.assertEqual(sc("citizenship", c, code="BB", nationalities=["BB"], family_citizenship=["birth"]), 10)
 
     def test_household_multiplier(self):
-        self.assertEqual(household_multiplier("married_children"), 2.1)
-        self.assertEqual(household_multiplier("single_children"), 1.6)
-        self.assertEqual(household_multiplier("other"), 1.0)
+        self.assertEqual(household_multiplier({"family": "married_children"}), 2.1)
+        self.assertEqual(household_multiplier({"family": "single_children"}), 1.6)
+        self.assertEqual(household_multiplier({"family": "other"}), 1.0)
 
     def test_cost_ratio_bands(self):
         c = country(cost_single_usd=1200)

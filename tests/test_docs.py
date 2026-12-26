@@ -420,7 +420,7 @@ class DocsTest(unittest.TestCase):
 
     def test_the_result_is_short_and_says_what_is_not_known(self):
         skill = SKILL.read_text(encoding="utf-8")
-        for part in ("The rest is in ranking.md, ask for it.", "At most two notes", "at most 5 rows",
+        for part in ("The rest is in ranking.md. Ask me why any country is in or out", "At most two notes", "at most 5 rows",
                      "what the data does not know", "whether their licence or diploma is accepted",
                      "also when it is met", "a single person's average with rent", "what they can spend today",
                      "has not done it", "say whether theirs is named"):

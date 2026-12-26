@@ -221,7 +221,7 @@ def _without_musts(answers):
 
 
 def _above_budget(country, answers):
-    return round(fact(country, "cost_single_usd") * household_multiplier(answers.get("family"))
+    return round(fact(country, "cost_single_usd") * household_multiplier(answers)
                  - answers["budget_usd"])
 
 

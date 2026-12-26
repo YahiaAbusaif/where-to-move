@@ -1,4 +1,5 @@
-"""where-to-move command line: check-data, person, persona, weights, exclusions, rarity, rank, compare."""
+"""where-to-move command line: check-data, person, persona, weights, exclusions, rarity, rank, compare, explain,
+what-if."""
 
 import argparse
 import datetime
@@ -12,6 +13,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from wtm import data, people, visa  # noqa: E402
 from wtm.compare import comparison_md  # noqa: E402
 from wtm.constants import PERSONAS  # noqa: E402
+from wtm.explain import explain_md  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
 from wtm.persona import build_answers  # noqa: E402
 from wtm.rank import NO_COUNTRY, rank, write_outputs  # noqa: E402
@@ -19,6 +21,7 @@ from wtm.rarity import rarity, rarity_md  # noqa: E402
 from wtm.scoring import make_context  # noqa: E402
 from wtm.validate import CODE_HINTS, validate_answers, validate_weights  # noqa: E402
 from wtm.weights import propose_weights  # noqa: E402
+from wtm.whatif import parse_changes, what_if_md  # noqa: E402
 
 DEFAULT_DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -169,18 +172,23 @@ def cmd_rarity(args):
     return 0
 
 
-def cmd_rank(args):
-    ws = args.workspace
-    answers = _answers(args)
-    if answers is None:
-        return 1
+def _weights(ws, answers):
     weights = _optional_json(ws / "weights.json")
     if weights is None:
         print("No weights.json yet. Run the weights command first.")
-        return 1
+        return None
     problems = validate_weights(weights, answers)
     if problems:
         _report("weights.json has problems. Fix them and run the command again:", problems)
+        return None
+    return weights
+
+
+def cmd_rank(args):
+    ws = args.workspace
+    answers = _answers(args)
+    weights = None if answers is None else _weights(ws, answers)
+    if weights is None:
         return 1
     ctx = _load_to_rank(args)
     result = rank(
@@ -232,6 +240,45 @@ def _compared_codes(args):
     return codes
 
 
+def _all_known(codes, ctx):
+    unknown = [c for c in codes if c not in ctx.countries]
+    for code in unknown:
+        hint = f", use {CODE_HINTS[code]}" if code in CODE_HINTS else ""
+        print(f"{code!r} is not a country in the data{hint}")
+    return not unknown
+
+
+def cmd_explain(args):
+    answers = _answers(args)
+    weights = None if answers is None else _weights(args.workspace, answers)
+    codes = None if weights is None else _compared_codes(args)
+    if codes is None:
+        return 1
+    ctx = _load_to_rank(args)
+    if not _all_known(codes, ctx):
+        return 1
+    print(explain_md(codes, answers, weights, ctx, _optional_json(args.workspace / "verified-scores.json"),
+                     _optional_json(args.workspace / "custom-scores.json")))
+    return 0
+
+
+def cmd_what_if(args):
+    answers = _answers(args)
+    weights = None if answers is None else _weights(args.workspace, answers)
+    if weights is None:
+        return 1
+    try:
+        text = what_if_md(answers, weights, parse_changes(args.set), _load_to_rank(args),
+                          data.load_json(args.data_dir / "personas.json") if "persona" in answers else {},
+                          _optional_json(args.workspace / "verified-scores.json"),
+                          _optional_json(args.workspace / "custom-scores.json"))
+    except ValueError as e:
+        print(f"The change cannot be used: {e}")
+        return 1
+    print(text)
+    return 0
+
+
 def cmd_compare(args):
     answers = _answers(args)
     if answers is None:
@@ -240,11 +287,7 @@ def cmd_compare(args):
     if codes is None:
         return 1
     ctx = _load(args.data_dir, args.today)
-    unknown = [c for c in codes if c not in ctx.countries]
-    for code in unknown:
-        hint = f", use {CODE_HINTS[code]}" if code in CODE_HINTS else ""
-        print(f"{code!r} is not a country in the data{hint}")
-    if unknown:
+    if not _all_known(codes, ctx):
         return 1
     data.write_text(args.workspace / "comparison.md", comparison_md(codes, answers, ctx))
     print(f"Wrote comparison.md for {', '.join(codes)}")
@@ -270,6 +313,13 @@ def main(argv=None):
     compare = sub.add_parser("compare")
     compare.add_argument("workspace", type=pathlib.Path)
     compare.add_argument("--codes", help="country codes such as PT,MY, default the first 10 of the ranking")
+    explain = sub.add_parser("explain")
+    explain.add_argument("workspace", type=pathlib.Path)
+    explain.add_argument("--codes", required=True, help="country codes such as PT,EG")
+    what_if = sub.add_parser("what-if")
+    what_if.add_argument("workspace", type=pathlib.Path)
+    what_if.add_argument("--set", action="append", required=True, metavar="ANSWER=VALUE",
+                         help="budget_usd=1500 or importance.cost=must, once per change")
     args = parser.parse_args(argv)
     handlers = {
         "check-data": cmd_check_data,
@@ -280,6 +330,8 @@ def main(argv=None):
         "rarity": cmd_rarity,
         "rank": cmd_rank,
         "compare": cmd_compare,
+        "explain": cmd_explain,
+        "what-if": cmd_what_if,
     }
     return handlers[args.command](args)
 

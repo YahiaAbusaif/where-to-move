@@ -80,7 +80,7 @@ def _times(there, home):
 
 
 def _living_cost(country, home, answers):
-    multiplier = household_multiplier(answers.get("family"))
+    multiplier = household_multiplier(answers)
     values = [fact(c, "cost_single_usd") for c in (country, home)]
     there, here = [None if v is None else v * multiplier for v in values]
     return _money(there), _money(here), _times(there, here)

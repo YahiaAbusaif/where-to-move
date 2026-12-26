@@ -80,6 +80,8 @@ python3 "<skill folder>/scripts/wtm.py" weights relocation-plan/me         # pro
 python3 "<skill folder>/scripts/wtm.py" exclusions relocation-plan/me      # list the automatic exclusions
 python3 "<skill folder>/scripts/wtm.py" rank relocation-plan/me            # write ranking.md, ranking.json, removed.md
 python3 "<skill folder>/scripts/wtm.py" compare relocation-plan/me         # write comparison.md, --codes PT,MY picks countries
+python3 "<skill folder>/scripts/wtm.py" explain relocation-plan/me --codes PT  # why a country stands there, or every reason it is out
+python3 "<skill folder>/scripts/wtm.py" what-if relocation-plan/me --set budget_usd=1500  # what one change moves, saves nothing
 python3 "<skill folder>/scripts/wtm.py" check-data                      # maintainers: validate the cached data
 ```
 
@@ -87,6 +89,7 @@ python3 "<skill folder>/scripts/wtm.py" check-data                      # mainta
 - `rarity` exits 0 also when no country fits.
 - `weights` overwrites `weights.json`, and exits 1 when every category is "Doesn't matter". `rank` exits 1 without `weights.json`.
 - `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and overwrites `comparison.md`. It exits 1 when there is no country or a code is not in the data.
+- `explain` and `what-if` only print, no file changes. `what-if` takes `--set` once per change, with the keys of `answers.json` (`importance.cost=must`, `preferences.taxes=low`, `preferences.language.mode=speak`, `monthly_income_usd=4000`). A list is written as JSON: `'why_move=["cost"]'`.
 - Every command exits 1 and lists the problems when `answers.json` does not match its shape, `rank` also for `weights.json`: fix the file and run again.
 
 ## Stages
@@ -120,6 +123,7 @@ Keep it short, the files hold the rest: a quick start message under 250 words, t
 
 1. Quick start only: `First look, based on the <profile> profile.`
 2. One line each, skipped when empty:
+   - Who the living cost counts, from the `Household` line of `ranking.md`, when more than one person moves. The amounts a permit asks for are for one person: say that many ask more for each family member, and that the route check looks it up.
    - `Assumed:` what the profile put in, said by what it does ("work permit routes are checked only if you look for a job there"). Always name the age: "60 or older, routes with a minimum age count".
    - `Not counted:` the categories with no points.
    - The budget used. When it was taken from their income, say so: an income band counts as one number, "Under 1,500" as 1,000 and the higher bands at their lower end. When none is used, say why.
@@ -129,7 +133,7 @@ Keep it short, the files hold the rest: a quick start message under 250 words, t
 3. The rows: rank, country, total, living cost for their household (from `ranking.md`) next to the home number, and `Way in` with what it asks and, when it says so, after how many months it ends. At most two notes per row, in this order: one `no-gain` note, with both numbers ("corruption index 39, home 41"), then `investor-only`, then `route-no-pr`, then the rest, first what they called "must have" or "very important". Say a note that is on most rows once, under the table. Before you send the rows, read `What the way in asks for` at the end of `comparison.md`. When a permit asks for something they have not said they have (staff to hire, years of pension contributions, a diploma, past turnover), say it in that row in a few words, in place of a note: an amount alone reads like a price. Which rows depends on the budget. When one of the first ten is over it, `ranking.md` says which list comes first, under `Within your budget`. Follow that line:
    - "This list comes first": show `Within your budget` as the list, then "Higher totals, above your budget": only countries whose total is higher than the first one within the budget, and no such part when there is none. At most 3 and 3 in a quick start, 5 and 5 otherwise.
    - "The ranking comes first", also when no budget is used: 5 rows in a quick start, 10 in the other ways, all of them when there are at most 10. When the line gives numbers, the first country within the budget is far behind: say that line with its numbers before the rows, it also tells what money would change it, and show the countries within the budget only on request. When nothing is within it, say so first, with the three lowest living costs from `ranking.md`. When their money will come from a job there, say that pay there decides it. In that case, and when the first country is within the budget, `Within your budget` goes right after the rows when 5 or more of the top 10 are over it.
-   Then: "The rest is in ranking.md, ask for it."
+   Then: "The rest is in ranking.md. Ask me why any country is in or out, or what changes if one answer changes."
 4. Under the table, one line for each family citizenship point they chose, also when it is met: "Your children get the citizenship with you in Italy and Albania, later in Malaysia. From stored law data, the deep dive confirms it." Take it from the family rows of `comparison.md` ("with you", "later", "only if a parent lives there legally", "no data"), never from the absence of a flag. A country whose passport they hold has no family rows: say that they are a citizen there already, and that the deep dive looks up what their children and their wife or husband get through them. When another country you show is not in it, run `compare --codes` with every country you show, because it replaces the file. In the same place, say what the data does not know for them, only what applies, and which stage looks it up: whether a partner may work and children may come, and for a couple on one permit (retired, remote) whether the wife or husband may live there on the same permit (route check), whether their licence or diploma is accepted and what their job pays there (deep dive).
 5. From `comparison.md`, the first three countries you show, at most 5 rows: their reasons for moving and their "must have" and "very important" wishes first. Housing only with its label, "average of long-standing tenants". Where newcomers likely rent on another market (Singapore), say that the deep dive looks at real listings.
 6. One line, in every message with a ranking: these are stored figures, each from its own year, not checked today. The route check reads the residence rules on official pages, the deep dive checks costs and the rest.
@@ -143,6 +147,12 @@ The early career profile adds, under point 2:
 - When a budget is used: it is what they can spend today, from whomever it comes, not a local salary.
 - The tax number is total tax as a share of the whole economy, not their own tax bill.
 - The study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
+
+## Why this country, and what if
+
+- **"Why is Spain not there?", "why is Uruguay first?":** run `explain --codes`, never answer from memory. When it is out, say every reason it lists in plain words, then where it would stand if they keep it. When it is in, say the two or three categories where it loses most points, each with the number behind it and the home number. A route line that says "for somebody who looks for a job there" is a question back: would they?
+- **"What if I earn more, spend less, drop a condition?":** run `what-if`, say the two list lengths, the new first three, and at most five countries that come in or go out, with the reason. Say that nothing is saved. When they want to keep the change, follow "Change some answers" below.
+- Both use the stored data. An excluded country can still have a route that the data lacks: offer `kept_countries` and the route check.
 
 ## After the ranking
 

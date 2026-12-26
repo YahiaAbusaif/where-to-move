@@ -29,6 +29,7 @@ from .scoring import (
     counts_health_costs,
     entry_for,
     household_multiplier,
+    household_size,
     score_category,
     score_flags,
     travellers,
@@ -94,6 +95,8 @@ class RankResult:
     kept_out: list = field(default_factory=list)
     # When the rule on countries no better than home leaves a short list: see short_list_reason.
     home_rule: dict = None
+    # Who the living cost is counted for.
+    household: str = None
 
 
 def facts_used(key, answers):
@@ -147,9 +150,16 @@ def _family_point_flags(code, country, answers):
     return flags
 
 
+def household_words(answers):
+    adults, children = household_size(answers)
+    younger = f" and {children} younger" if children else ""
+    return (f"{adults} aged 14 or more{younger}, living cost counted as {household_multiplier(answers):g} times "
+            "one person")
+
+
 def _household_cost(country, answers):
     cost = fact(country, "cost_single_usd")
-    return None if cost is None else round(cost * household_multiplier(answers.get("family")))
+    return None if cost is None else round(cost * household_multiplier(answers))
 
 
 def _without_permanence(key, value, no_pr):
@@ -258,100 +268,120 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     return Row(code, country["name"], total, scores, flags, ways, _household_cost(country, answers))
 
 
+def setup(answers, ctx, verified=None):
+    """What every country is checked against, worked out once."""
+    return {
+        "blacklist": set(answers.get("blacklist", [])),
+        "route_failed": set(answers.get("route_failed", [])),
+        "kept": set(answers.get("auto_exclusions_kept", [])),
+        "kept_by_you": set(answers.get("kept_countries", [])),
+        "auto": dict(proposed_exclusions(ctx.countries)),
+        "base": home_numbers(answers, ctx, verified or {}),
+        "run_date": ctx.today.isoformat(),
+    }
+
+
+def always_out(code, answers, known):
+    """(reason, date) of each check that also holds for a country they kept."""
+    if code in known["blacklist"]:
+        yield "on your blacklist", known["run_date"]
+    if code in known["route_failed"]:
+        yield "failed your route check, see route-screen.md", known["run_date"]
+    if code == answers.get("current_country"):
+        yield "your current country", known["run_date"]
+
+
+def before_musts(code, country, answers, ctx, known):
+    """(count key, reason, date) of each check that comes before the "must have" filters."""
+    run_date = known["run_date"]
+    if code in known["auto"] and code not in known["kept"]:
+        yield (None, f"automatic exclusion: {known['auto'][code]}",
+               _first_date(country, exclusion_facts(country), run_date))
+    if entry_for(code, answers, ctx) == "no_admission":
+        yield "entry_no_admission", "no admission for your passport", ctx.matrix_date or run_date
+    if not residence_gate(code, country, answers, ctx.free_movement)[0]:
+        ends = ends_too_soon(country, answers)
+        reason = (f"the permit that could fit you ends after {ends} months, before the stay you plan" if ends else
+                  "no cached residence route fits your passport, income source and funds "
+                  "(unverified until the route screen)")
+        yield "route_gate", reason, fact_date(country, "residence_routes") or run_date
+
+
+def check_musts(code, country, answers, custom, ctx, no_pr):
+    """(reasons, categories that failed, flags, count keys) of the "must have" filters."""
+    importance = answers.get("importance", {})
+    reasons, failed, flags, counted = [], [], [], []
+    for key in CATEGORY_KEYS:
+        if importance.get(key) != "must":
+            continue
+        reason = must_fail(key, code, country, answers, ctx)
+        if not reason and key == "residence" and no_pr:
+            reason = NO_PR_REASON
+        if reason:
+            reasons.append(f"{key}: {reason}")
+            failed.append(key)
+            counted.append(key)
+        elif must_unknown(key, code, country, answers, ctx):
+            flags.append(f"unknown-must:{key}")
+        if not reason and key == "religion" and restricted_majority(country, answers):
+            flags.append("religious-restrictions")
+    for c in answers.get("custom_categories", []):
+        if c.get("importance") == "must":
+            est = custom.get(c["key"], {}).get(code)
+            if est is not None and est < CUSTOM_PASS:
+                reasons.append(f"{c.get('label', c['key'])} below {CUSTOM_PASS} (estimate, unverified)")
+                counted.append(f"custom:{c['key']}")
+    return reasons, failed, flags, counted
+
+
 def rank(answers, weights, ctx, verified=None, custom=None):
     verified = verified or {}
     custom = custom or {}
-    run_date = ctx.today.isoformat()
-    importance = answers.get("importance", {})
-    must_keys = [k for k in CATEGORY_KEYS if importance.get(k) == "must"]
+    known = setup(answers, ctx, verified)
+    run_date, kept, base = known["run_date"], known["kept"], known["base"]
     customs = answers.get("custom_categories", [])
-    blacklist = set(answers.get("blacklist", []))
-    route_failed = set(answers.get("route_failed", []))
-    kept = set(answers.get("auto_exclusions_kept", []))
-    kept_by_you = set(answers.get("kept_countries", []))
-    auto = dict(proposed_exclusions(ctx.countries))
-    base = home_numbers(answers, ctx, verified)
     counts = {}
     ranked, removed, no_data, no_better = [], [], [], []
 
-    def remove(code, country, reason, info_date):
+    def remove(code, country, reason, info_date, *keys):
         removed.append(Removal(code, country["name"], reason, info_date))
+        for key in keys:
+            counts[key] = counts.get(key, 0) + 1
 
     for code in sorted(ctx.countries):
         country = ctx.countries[code]
-        if code in blacklist:
-            remove(code, country, "on your blacklist", run_date)
-            continue
-        if code in route_failed:
-            remove(code, country, "failed your route check, see route-screen.md", run_date)
-            continue
-        if code == answers.get("current_country"):
-            remove(code, country, "your current country", run_date)
+        out = next(always_out(code, answers, known), None)
+        if out:
+            remove(code, country, *out)
             continue
         if not country.get("facts"):
             no_data.append(code)
             continue
         no_pr = route_no_pr(code, country, answers, ctx.free_movement)
-        if code in kept_by_you:
+        if code in known["kept_by_you"]:
             ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base,
                                      ["kept-by-you"], no_pr))
             continue
-        if code in auto and code not in kept:
-            date = _first_date(country, exclusion_facts(country), run_date)
-            remove(code, country, f"automatic exclusion: {auto[code]}", date)
+        out = next(before_musts(code, country, answers, ctx, known), None)
+        if out:
+            key, reason, date = out
+            remove(code, country, reason, date, *([key] if key else []))
             continue
-        if entry_for(code, answers, ctx) == "no_admission":
-            counts["entry_no_admission"] = counts.get("entry_no_admission", 0) + 1
-            remove(code, country, "no admission for your passport", ctx.matrix_date or run_date)
-            continue
-        flags = []
-        passes, gate_flags = residence_gate(code, country, answers, ctx.free_movement)
-        if not passes:
-            counts["route_gate"] = counts.get("route_gate", 0) + 1
-            ends = ends_too_soon(country, answers)
-            remove(
-                code,
-                country,
-                f"the permit that could fit you ends after {ends} months, before the stay you plan" if ends else
-                "no cached residence route fits your passport, income source and funds (unverified until the route screen)",
-                fact_date(country, "residence_routes") or run_date,
-            )
-            continue
-        flags.extend(gate_flags)
-
-        reasons, failed = [], []
-        for key in must_keys:
-            reason = must_fail(key, code, country, answers, ctx)
-            if not reason and key == "residence" and no_pr:
-                reason = NO_PR_REASON
-            if reason:
-                reasons.append(f"{key}: {reason}")
-                failed.append(key)
-                counts[key] = counts.get(key, 0) + 1
-            elif must_unknown(key, code, country, answers, ctx):
-                flags.append(f"unknown-must:{key}")
-            if not reason and key == "religion" and restricted_majority(country, answers):
-                flags.append("religious-restrictions")
-        for c in customs:
-            if c.get("importance") == "must":
-                est = custom.get(c["key"], {}).get(code)
-                if est is not None and est < CUSTOM_PASS:
-                    ckey = f"custom:{c['key']}"
-                    reasons.append(f"{c.get('label', c['key'])} below {CUSTOM_PASS} (estimate, unverified)")
-                    counts[ckey] = counts.get(ckey, 0) + 1
+        reasons, failed, flags, counted = check_musts(code, country, answers, custom, ctx, no_pr)
+        flags = list(residence_gate(code, country, answers, ctx.free_movement)[1]) + flags
         worse = None if reasons or code in kept else no_better_than_home(
             code, country, verified.get(code, {}), answers, ctx, base)
         if worse:
-            counts["not_better_than_home"] = counts.get("not_better_than_home", 0) + 1
             no_better.append(code)
             text, named = worse
-            remove(code, country, text, _first_date(country, _compared_facts(named, answers), run_date))
+            remove(code, country, text, _first_date(country, _compared_facts(named, answers), run_date),
+                   "not_better_than_home")
             continue
         if reasons:
             facts = [f for key in failed for f in reason_facts(key, country, answers, ctx)]
             if f"residence: {NO_PR_REASON}" in reasons:
                 facts.insert(0, "residence_routes")
-            remove(code, country, "; ".join(reasons), _first_date(country, facts, run_date))
+            remove(code, country, "; ".join(reasons), _first_date(country, facts, run_date), *counted)
             continue
         ranked.append(_score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags, no_pr))
 
@@ -359,10 +389,10 @@ def rank(answers, weights, ctx, verified=None, custom=None):
     within = _within_budget(ranked, answers)
     lowest = _lowest_cost(ranked) if within == [] else []
     budget_first, budget_line = (None, None) if within is None else which_list_first(ranked, answers)
-    kept_out = [r for r in removed if r.code in kept - blacklist - {answers.get("current_country")}]
-    home_rule = short_list_reason([r.code for r in ranked], no_better, kept | kept_by_you, answers, ctx, base, verified)
+    kept_out = [r for r in removed if r.code in kept - known["blacklist"] - {answers.get("current_country")}]
+    home_rule = short_list_reason([r.code for r in ranked], no_better, kept | known["kept_by_you"], answers, ctx, base, verified)
     return RankResult(run_date, ranked, removed, counts, no_data, within, answers.get("budget_usd"), lowest,
-                      budget_first, budget_line, kept_out, home_rule)
+                      budget_first, budget_line, kept_out, home_rule, household_words(answers))
 
 
 def _fmt(score):
@@ -417,6 +447,7 @@ def _ranking_md(result, ctx):
         f"Stale facts used (older than 18 months): {len(stale)} kinds, flagged per country as stale:<fact>",
         f"Old data used (data year more than 5 years back): {len(old)} kinds, flagged per country as old-data:<fact>",
         f"Ranked: {len(result.ranked)} · Removed: {len(result.removed)} · Not enough data yet: {len(result.no_data)}",
+        f"Household: {result.household}",
         "",
         "## Filters that removed countries",
         "",

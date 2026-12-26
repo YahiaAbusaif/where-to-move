@@ -3,6 +3,7 @@
 import re
 
 from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES, PERSONAS
+from .scoring import household_size
 
 CODE = re.compile(r"^[A-Z]{2}$")
 CODE_HINTS = {"UK": "GB"}
@@ -98,7 +99,7 @@ def _importance(answers):
     for k, v in importance.items():
         if k not in CATEGORY_KEYS:
             problems.append(f"importance: unknown category {k!r}")
-        elif v not in IMPORTANCE_SHARES:
+        elif not isinstance(v, str) or v not in IMPORTANCE_SHARES:
             problems.append(f"importance.{k}: {v!r} is not one of must, very, nice, none")
     return problems
 
@@ -143,6 +144,28 @@ def _custom(answers):
     return problems
 
 
+def _household(answers):
+    """The numbers of people must be possible and agree with the family answer."""
+    problems = []
+    for name, low in (("adults", 1), ("children", 0)):
+        v = answers.get(name)
+        if v is not None and (isinstance(v, bool) or not isinstance(v, int) or not low <= v <= 20):
+            problems.append(f"{name}: must be a whole number from {low} to 20, or left out")
+    family = answers.get("family")
+    if problems or family not in ("single", "married", "married_children", "single_children"):
+        return problems
+    adults, children = household_size(answers)
+    parents = 2 if family.startswith("married") else 1
+    if adults < parents:
+        return [f"adults: {adults} is too few for family {family}"]
+    if family.endswith("_children"):
+        if adults == parents and not children:
+            return [f"children: 0 does not go with family {family}. Children aged 14 or more count in adults"]
+    elif children:
+        return [f"children: {children} does not go with family {family}"]
+    return []
+
+
 def validate_answers(answers, countries=None):
     """Plain-language problems with answers.json; empty when it is usable.
     Country codes are looked up when the known countries are given."""
@@ -181,7 +204,9 @@ def validate_answers(answers, countries=None):
     visit = answers.get("visit_days")
     if visit is not None and not (_is_number(visit) and visit in VISIT_DAYS):
         problems.append(f"visit_days: must be one of {', '.join(map(str, VISIT_DAYS))}, or null")
-    return problems + _importance(answers) + _preferences(answers) + _custom(answers)
+    if not isinstance(answers.get("religion"), (str, type(None))):
+        problems.append("religion: must be a word such as muslim, none or prefer_not")
+    return problems + _household(answers) + _importance(answers) + _preferences(answers) + _custom(answers)
 
 
 def validate_weights(weights, answers):

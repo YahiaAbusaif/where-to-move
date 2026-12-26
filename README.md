@@ -18,6 +18,8 @@ It asks about your passports, income, budget and what matters to you. It turns t
 | You find out late that a visa does not fit you | Countries with no residence route on file for you go out first, each with its reason |
 | Wishes that cannot be had together stay hidden | It counts how many countries meet each "must have", and says so when none meets all |
 | "Cheap" and "safe" | Numbers, next to the same number for the country you live in now |
+| "Why not Spain?" has no clear answer | Ask why any country is in or out: every reason, and where it would stand anyway |
+| One guess about the future | Ask "what if I earn 1,000 more?" and see which countries come in and go out |
 | Hours of research lost when the chat ends | Every answer, source and reason is saved in your own folder |
 
 **The passport changes the list.** One fictional remote worker, living in Turkey with a child, 4,200 USD a month. Every answer stays the same, only the passport changes:
@@ -44,7 +46,7 @@ No time for 30 questions? Pick the profile closest to you. It fills in what peop
 | **Retired on savings** | you live on a pension or savings | cost, healthcare, safety, a stable economy | what you can spend a month |
 | **Remote worker** | your income comes with you | residence, cost, taxes, power and internet | whether you are employed or freelance |
 
-The same engine gives each of them another list. Four fictional people, run on 2026-12-26 with version 0.4.1:
+The same engine gives each of them another list. Four fictional people, run on 2026-12-26 with version 0.5.0. Each family is counted with two children under 14:
 
 | Person | Countries left of 199 | First three | What to know |
 | :--- | ---: | :--- | :--- |

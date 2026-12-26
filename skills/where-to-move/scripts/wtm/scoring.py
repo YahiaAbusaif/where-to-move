@@ -9,8 +9,10 @@ from .geo import flight_hours
 from .languages import language_score, target_score
 from .visa import ENTRY_PREFERENCE, ENTRY_RANK, may_live_in
 
-# 1 for the first adult, 0.5 for a second one, 0.3 for each of two children.
-HOUSEHOLD = {"single": 1.0, "married": 1.5, "married_children": 2.1, "single_children": 1.6}
+# The people a family answer stands for when no numbers are given: aged 14 or more, and younger.
+HOUSEHOLD = {"married": (2, 0), "married_children": (2, 2), "single_children": (1, 2)}
+# The OECD-modified scale: 1 for the first person, then this much for each other one.
+NEXT_ADULT, CHILD = 0.5, 0.3
 
 
 @dataclass
@@ -33,8 +35,24 @@ def make_context(countries, languages, matrix, today, matrix_date="", agreements
     return Context(countries, languages, matrix, today, strength, matrix_date, list(agreements), dict(visa_days or {}))
 
 
-def household_multiplier(family):
-    return HOUSEHOLD.get(family, 1.0)
+def household_size(answers):
+    """(people aged 14 or more, younger children) who move together."""
+    adults, children = HOUSEHOLD.get(answers.get("family"), (1, 0))
+    if answers.get("children") is not None:
+        children = answers["children"]
+    elif answers.get("adults") is not None:
+        children = 0
+    return (adults if answers.get("adults") is None else answers["adults"]), children
+
+
+def household_multiplier(answers):
+    adults, children = household_size(answers)
+    return round(1 + NEXT_ADULT * (adults - 1) + CHILD * children, 1)
+
+
+def household_cost(single, answers):
+    """Rounded to cents, so that a cost equal to the budget is not above it."""
+    return round(single * household_multiplier(answers), 2)
 
 
 def _clamp(x):
@@ -137,7 +155,7 @@ def _score_cost(code, country, answers, ctx):
     budget = answers.get("budget_usd")
     if got is None or not budget:
         return None
-    r = got[0] * household_multiplier(answers.get("family")) / budget
+    r = household_cost(got[0], answers) / budget
     return _band(
         r,
         [

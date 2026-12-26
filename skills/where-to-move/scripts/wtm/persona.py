@@ -75,6 +75,8 @@ def build_answers(name, given, personas):
         if key == "need_local_job" and name == "early_career":
             value = EARLY_JOB.get(answers["income_source"], value)
         assume(answers, key, value, key)
+    if str(answers["family"]).endswith("_children") and answers.get("adults") is None:
+        assume(answers, "children", 2, "children", " (under 14, how many was not said)")
     if not no_budget:
         assume(answers, "budget_usd", answers["monthly_income_usd"], "budget_usd", " (your monthly income)")
 
