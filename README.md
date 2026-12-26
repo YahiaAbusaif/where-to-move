@@ -19,6 +19,7 @@ It asks about your passports, income, budget and what matters to you. It turns t
 | Wishes that cannot be had together stay hidden | It counts how many countries meet each "must have", and says so when none meets all |
 | "Cheap" and "safe" | Numbers, next to the same number for the country you live in now |
 | "Why not Spain?" has no clear answer | Ask why any country is in or out: every reason, and where it would stand anyway |
+| Tax rates on paper | How much of every 100 USD you earn goes to income tax, sales tax and customs, for income from abroad or a salary there |
 | One guess about the future | Ask "what if I earn 1,000 more?" and see which countries come in and go out |
 | Hours of research lost when the chat ends | Every answer, source and reason is saved in your own folder |
 
@@ -26,10 +27,12 @@ It asks about your passports, income, budget and what matters to you. It turns t
 
 | Passport | Countries left of 199 | First three |
 | :--- | ---: | :--- |
-| German | 72 | Ireland, Germany, Malta |
-| Brazilian | 56 | Chile, Uruguay, Czechia |
-| Turkish | 52 | Uruguay, Lithuania, Armenia |
-| Pakistani | 51 | Uruguay, Lithuania, Portugal |
+| German | 72 | Germany, France, Norway |
+| Brazilian | 56 | Chile, Czechia, Uruguay |
+| Turkish | 52 | Uruguay, Lithuania, Moldova |
+| Pakistani | 51 | Uruguay, Lithuania, Argentina |
+
+**Tax in one number.** For the same person with the Turkish passport, income tax, sales tax and customs take about 21 of every 100 USD in Uruguay, 27 in Lithuania and 20 in Moldova, against 33 at home. It is an estimate, without social contributions.
 
 **It says no when the answer is no.** A retired couple asks for a cold country, low corruption, citizenship within 5 years and a life on 900 USD a month:
 
@@ -46,14 +49,14 @@ No time for 30 questions? Pick the profile closest to you. It fills in what peop
 | **Retired on savings** | you live on a pension or savings | cost, healthcare, safety, a stable economy | what you can spend a month |
 | **Remote worker** | your income comes with you | residence, cost, taxes, power and internet | whether you are employed or freelance |
 
-The same engine gives each of them another list. Four fictional people, run on 2026-12-26 with version 0.5.0. Each family is counted with two children under 14:
+The same engine gives each of them another list. Four fictional people, run on 2026-12-26 with version 0.6.0. Each family is counted with two children under 14:
 
 | Person | Countries left of 199 | First three | What to know |
 | :--- | ---: | :--- | :--- |
-| Single, Indian passport, looks for a job, 700 USD a month | 159 | Australia, Singapore, Ireland | the way in on file is a work permit, and none of the three costs under 1,900 USD a month |
+| Single, Indian passport, looks for a job, 700 USD a month | 159 | Australia, Singapore, Canada | the way in on file is a work permit, and none of the three costs under 1,900 USD a month |
 | Couple with children, Colombian passports, look for jobs, 1,800 USD a month | 153 | Germany, Australia, Canada | a month costs 4,265 to 4,954 USD there, so a local salary decides |
 | Retired couple, British passports, 2,600 USD a month, 150,000 USD saved | 98 | Malaysia, Greece, Cyprus | the way into Malaysia leads to no permanent residence |
-| Remote worker with a child, Turkish passport, 4,200 USD a month | 52 | Uruguay, Lithuania, Armenia | the way in is investing in Lithuania and Armenia |
+| Remote worker with a child, Turkish passport, 4,200 USD a month | 52 | Uruguay, Lithuania, Moldova | the way into Lithuania is investing, and Moldova asks for 2,781 USD a month |
 
 Their answers are in `tests/fixtures/personas/` (the files ending in `_quick.json`). These are first rankings from stored data. The route check on official pages comes after, and can remove a country.
 
@@ -208,6 +211,6 @@ The code and texts are open source under the MIT licence: use, change, share and
 - It needs at least one passport, so it cannot rank for stateless people, and it covers 199 countries: a few territories, such as the Cook Islands, are missing.
 - Stored figures are not live. Each is from its own year, and the visa table is from February 2026.
 - Laws were read by an AI from the pages named in the provenance files. It can misread a page, and a law can change the next day.
-- Tier C facts are estimates or rest on excerpts and single commercial pages. Living cost is a model from price levels, and some facts rest on general knowledge, which their source says.
+- Tier C facts are estimates or rest on excerpts and single commercial pages. Living cost is a model from price levels, the tax number leaves out social contributions and special regimes, and some facts rest on general knowledge, which their source says.
 - A ranking is a filter, not a decision. Check the route and the costs for your own case.
 - It is not legal or immigration advice.

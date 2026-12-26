@@ -18,6 +18,7 @@ from .scoring import (
     score_category,
     visit_state,
 )
+from .taxes import tax_take, tax_text
 from .visa import ENTRY_RANK, may_live_in
 
 # Stands for a stay with no known end, longer than any number of months.
@@ -129,13 +130,11 @@ def _cost(code, country, answers, ctx):
 
 
 def _taxes(code, country, answers, ctx):
-    if not _need(country, "tax_revenue_pct_gdp"):
+    take = tax_take(country, answers)
+    limit = TAX_LIMITS.get(_prefs(answers).get("taxes", "balanced"))
+    if take is None or limit is None or round(take.total) <= limit:
         return None
-    t = fact(country, "tax_revenue_pct_gdp")
-    pref = _prefs(answers).get("taxes", "balanced")
-    if pref in TAX_LIMITS and t > TAX_LIMITS[pref]:
-        return f"tax revenue is {t}% of GDP, higher than you want"
-    return None
+    return f"taxes take {tax_text(country, answers)}, more than you want ({limit})"
 
 
 def _economy(code, country, answers, ctx):

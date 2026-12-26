@@ -81,6 +81,11 @@ class WorldBankTests(unittest.TestCase):
                      "tax_revenue_pct_gdp")
         self.assertEqual((f["value"], f["data_year"]), (8.5, 2019))
 
+    def test_import_tariff(self):
+        f = self.one({wb.TARIFF: {"AAA": {2021: 4.0, 2022: 3.456}}}, "import_tariff_pct")
+        self.assertEqual((f["value"], f["data_year"], f["tier"]), (3.5, 2022, "A"))
+        self.assertIn("average duty on imported goods", f["source"])
+
     def test_currency_change(self):
         f = self.one({"PA.NUS.FCRF": {"AAA": {2020: 3.0939, 2025: 2.5857}}},
                      "currency_change_5y_pct")

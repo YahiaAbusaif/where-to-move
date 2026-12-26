@@ -301,7 +301,7 @@ class OwnershipTest(unittest.TestCase):
         self.assertIn(worldbank.GDP_USD, cost["BB"])
         self.assert_owned("worldbank", batch, (
             "inflation_pct", "unemployment_pct", "healthcare_index", "schools_index", "forests",
-            "tax_revenue_pct_gdp", "political_stability_pct", "wgi_rule_of_law", "voice_score",
+            "tax_revenue_pct_gdp", "import_tariff_pct", "political_stability_pct", "wgi_rule_of_law", "voice_score",
             "out_of_pocket_pct", "currency_change_5y_pct", "cost_single_usd", "housing_level",
             "utilities_index"))
 

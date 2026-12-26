@@ -1,12 +1,12 @@
 # Research rubric
 
-For the maintainer. Every research batch and every deep dive uses these definitions. One entry per researched key. Imported keys (`cpi`, `homicide_rate`, `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `political_stability_pct`, `wgi_rule_of_law`, `tax_revenue_pct_gdp`, `cost_single_usd`, `healthcare_index`, `schools_index`, `utilities_index`, `forests`, `religion_shares`, `voice_score`, `out_of_pocket_pct`, `housing_level`, `equal_law_index`, `coldest_month_c`, `hottest_month_c`) come from importers. A batch never carries them.
+For the maintainer. Every research batch and every deep dive uses these definitions. One entry per researched key. Imported keys (`cpi`, `homicide_rate`, `inflation_pct`, `unemployment_pct`, `currency_change_5y_pct`, `political_stability_pct`, `wgi_rule_of_law`, `tax_revenue_pct_gdp`, `import_tariff_pct`, `cost_single_usd`, `healthcare_index`, `schools_index`, `utilities_index`, `forests`, `religion_shares`, `voice_score`, `out_of_pocket_pct`, `housing_level`, `equal_law_index`, `coldest_month_c`, `hottest_month_c`) come from importers. A batch never carries them.
 
 ## Rules for every fact
 
 - A fact is `{"value", "date", "source", "tier"}`. `date` is the current month (`YYYY-MM`). Add `"data_year"` when a census or index describes an earlier year.
 - Tiers: A official, B law firms and reputable research or news, C guides, blogs and agents. See `source-rules.md`.
-- Legal facts (`pr_path`, `pr_years`, `naturalization_years`, `dual_citizenship`, `citizenship_by_birth`, `children_follow`, `spouse_follows`, `residence_routes`, `foreign_property`, `business_without_partner`) need at least one page read in that session, named in `source`. Check the opposite of every "easy" claim.
+- Legal facts (`pr_path`, `pr_years`, `naturalization_years`, `dual_citizenship`, `citizenship_by_birth`, `children_follow`, `spouse_follows`, `residence_routes`, `foreign_property`, `business_without_partner`, `sales_tax_pct`, `income_tax_pct`, `foreign_income_taxed`) need at least one page read in that session, named in `source`. Check the opposite of every "easy" claim.
 - Other facts may come from general knowledge. Then the tier is C and `source` is `General knowledge, to verify`, unless the entry below names a source.
 - Use the allowed values exactly. The merge tool rejects anything else and lists every problem.
 
@@ -70,6 +70,12 @@ For the maintainer. Every research batch and every deep dive uses these definiti
   - `share` is rounded to 0.05. English and French are always listed when their share is 0.10 or more.
   - Codes are ISO 639-1, or ISO 639-3 when there is no 639-1 code.
   - Every new code is added to `languages.json` (batch key `languages`) with family, branch and script from Glottolog.
+
+## Taxes
+
+- `sales_tax_pct`: the standard VAT, GST or general sales tax rate on ordinary goods, 0 when there is none. Where it differs by region, a typical combined rate, and `source` says how it was found.
+- `income_tax_pct`: an object with `12000`, `36000` and `72000`: the share of that yearly income in USD that income tax takes from a single tax resident without children, from the tax bands in force. Include allowances everybody gets, general surcharges and ordinary local income tax. A tax credit every resident gets counts, credits for special groups and social contributions do not. Null, like `sales_tax_pct`, when no page settles it: `source` starts with `Not settled:` and says why. `source` names the page, the tax year and the bands.
+- `foreign_income_taxed`: an object with `work` (a resident who works from home there for a foreign employer or foreign clients) and `pension` (their private pension, dividends and interest from abroad). Ordinary rules, no treaty. `yes`, `remitted` (only what is brought in), `no`, or `unclear` when no page settles it. Most territorial systems count work done inside the country as local income: that is `yes`. `no` needs a law, the tax authority, or no income tax at all. Special visas and newcomer regimes do not change the value: name them in `source` with their length.
 
 ## Geography and zones
 

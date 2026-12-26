@@ -124,6 +124,8 @@ def _check_value(where, value, spec, languages, problems):
     elif kind == "dict_number":
         if not isinstance(value, dict):
             problems.append(f"{where}: expected an object")
+        elif "keys" in spec and set(value) != set(spec["keys"]):
+            problems.append(f"{where}: expected exactly {', '.join(spec['keys'])}")
         else:
             for k, v in value.items():
                 if not _is_number(v):

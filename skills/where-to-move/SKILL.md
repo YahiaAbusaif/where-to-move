@@ -145,7 +145,7 @@ When the stored living cost of their home is far from what they live on, say bot
 The early career profile adds, under point 2:
 
 - When a budget is used: it is what they can spend today, from whomever it comes, not a local salary.
-- The tax number is total tax as a share of the whole economy, not their own tax bill.
+- The tax number is an estimate for a salary of 36,000 USD a year there, because their future pay is not known. It leaves out social contributions and special regimes, so it is not their tax bill.
 - The study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
 
 ## Why this country, and what if

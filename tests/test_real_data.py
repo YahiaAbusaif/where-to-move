@@ -236,7 +236,7 @@ class RealDataTest(unittest.TestCase):
 
     def test_version_is_0_5_0(self):
         with open(MANIFESTS / "plugin.json", encoding="utf-8") as f:
-            self.assertEqual(json.load(f)["version"], "0.5.0")
+            self.assertEqual(json.load(f)["version"], "0.6.0")
 
     def test_no_seed_coverage_text(self):
         for path in (README, SKILL):
@@ -339,10 +339,11 @@ class RealDataTest(unittest.TestCase):
 
     def test_a_far_away_first_country_within_the_budget_does_not_lead(self):
         ctx = self.context()
-        student = data.load_json(PERSONA_DIR / "student.json")
+        # 600 and not the 700 of the file, where the gap sits right at the limit of 20 points.
+        student = {**data.load_json(PERSONA_DIR / "student.json"), "budget_usd": 600}
         result = rank(student, propose_weights(student)[0], ctx)
         self.assertFalse(result.budget_first)
-        self.assertRegex(result.budget_line, r"The first country within 700 USD is number \d+ of \d+, with [\d.]+ "
+        self.assertRegex(result.budget_line, r"The first country within 600 USD is number \d+ of \d+, with [\d.]+ "
                                              r"points against [\d.]+\. The lowest living cost among the first ten is")
 
     def leaving(self, home, profile, reason):

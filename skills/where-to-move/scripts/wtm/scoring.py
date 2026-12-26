@@ -7,6 +7,7 @@ from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, NATIONALITY_YEARS, ST
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
+from .taxes import tax_take
 from .visa import ENTRY_PREFERENCE, ENTRY_RANK, may_live_in
 
 # The people a family answer stands for when no numbers are given: aged 14 or more, and younger.
@@ -173,19 +174,15 @@ def _score_cost(code, country, answers, ctx):
 
 
 def _score_taxes(code, country, answers, ctx):
-    got = _facts(country, "tax_revenue_pct_gdp")
-    if got is None:
+    take = tax_take(country, answers)
+    if take is None:
         return None
-    t = got[0]
     pref = _prefs(answers).get("taxes", "balanced")
-    if pref == "low":
-        return _clamp(10 - (t - 10) / 3)
     if pref == "high_ok":
         return 10
-    if 15 <= t <= 30:
-        return 10
-    distance = 15 - t if t < 15 else t - 30
-    return _clamp(10 - distance / 2)
+    if pref == "low":
+        return _clamp(10 - take.total / 4)
+    return _clamp(10 - (take.total - 20) / 2)
 
 
 def _score_economy(code, country, answers, ctx):

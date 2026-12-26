@@ -4,6 +4,7 @@ from .data import fact, has_fact
 from .home import reference, reference_code
 from .knockouts import route_no_pr, route_text, ways_in
 from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, household_multiplier
+from .taxes import tax_take
 
 NO_DATA = "no data"
 NO_PATH = "no path"
@@ -15,6 +16,7 @@ ONE_RATIO_SPREAD = 0.3
 NOTES = (
     "Housing figures are national averages with long-standing tenants, so a newcomer usually pays more.",
     "Temperatures hide differences inside large countries.",
+    "Taxes are an estimate without social contributions and special regimes, not a tax bill.",
 )
 # (label, fact, what the fact is multiplied by before it is shown), after the two money rows.
 ROWS = (
@@ -129,6 +131,14 @@ def _number_row(key, factor, country, home):
     return there, here, f"{round(there_value - here_value, 2):+g}"
 
 
+def _tax_row(country, home, answers):
+    """What income tax, sales tax and customs take there, and from their income at home."""
+    there, here = (take and round(take.total) for take in (tax_take(country, answers), tax_take(home, answers, True)))
+    if there is None or here is None:
+        return *(NO_DATA if v is None else f"{v}" for v in (there, here)), NO_DATA
+    return f"{there}", f"{here}", "same" if there == here else f"{there - here:+d}"
+
+
 def _family_value(value, words, spouses):
     if value is None:
         return NO_DATA
@@ -210,6 +220,7 @@ def _rows(code, answers, ctx):
     home = reference(answers, ctx) or {}
     yield ("Living cost for the household a month (USD)", *_living_cost(country, home, answers))
     yield ("Housing like yours a month (USD), average of long-standing tenants", *_housing(code, country, answers, ctx))
+    yield ("Taxes out of every 100 USD", *_tax_row(country, home, answers))
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
     yield from _years_rows(code, answers, country, ctx)

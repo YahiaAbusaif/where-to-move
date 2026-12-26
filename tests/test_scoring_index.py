@@ -104,15 +104,6 @@ class IndexScoringTest(unittest.TestCase):
     def test_cost_over_budget(self):
         self.assertEqual(sc("cost", country(cost_single_usd=2700), budget_usd=2000), 0)
 
-    def test_taxes_low_pref(self):
-        self.assertEqual(sc("taxes", country(tax_revenue_pct_gdp=19), taxes="low"), 7)
-
-    def test_taxes_balanced_outside_range(self):
-        self.assertEqual(sc("taxes", country(tax_revenue_pct_gdp=36), taxes="balanced"), 7)
-
-    def test_taxes_high_ok(self):
-        self.assertEqual(sc("taxes", country(tax_revenue_pct_gdp=45), taxes="high_ok"), 10)
-
     def test_economy_takes_worse_part(self):
         c = country(currency_change_5y_pct=-20, inflation_pct=4)
         self.assertEqual(sc("economy", c), 6)

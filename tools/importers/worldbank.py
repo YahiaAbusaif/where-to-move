@@ -13,6 +13,7 @@ US_REFERENCE_USD = 2500
 WGI_PV = "GOV_WGI_PV.SC"
 WGI_RL = "GOV_WGI_RL.SC"
 WGI_VA = "GOV_WGI_VA.SC"
+TARIFF = "TM.TAX.MRCH.WM.AR.ZS"
 OUT_OF_POCKET = "SH.XPD.OOPC.CH.ZS"
 # ICP 2021 price level index (World = 100) for actual housing, water,
 # electricity, gas and other fuels. It exists for 2021 only.
@@ -39,7 +40,7 @@ SOURCES = {"SH_UHC_SCI": 2}
 INDICATORS = [
     "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS", "PA.NUS.FCRF", "PA.NUS.PRVT.PP",
     "SH_UHC_SCI", "HD.HCI.HLOS", "EG.ELC.ACCS.ZS", "SH.H2O.SMDW.ZS",
-    "IT.NET.USER.ZS", "AG.LND.FRST.ZS", "GC.TAX.TOTL.GD.ZS", WGI_PV, WGI_RL,
+    "IT.NET.USER.ZS", "AG.LND.FRST.ZS", "GC.TAX.TOTL.GD.ZS", TARIFF, WGI_PV, WGI_RL,
     GDP_USD, GDP_PPP, WGI_VA, OUT_OF_POCKET,
 ]
 
@@ -235,6 +236,8 @@ def _country_facts(get, run_month, redenomination=None, breaks=None, rent_level=
     simple("tax_revenue_pct_gdp", "GC.TAX.TOTL.GD.ZS", lambda v: round(v, 1),
            "central government taxes only, excludes social contributions",
            valid=lambda v: 0 <= v <= 100)
+    simple("import_tariff_pct", TARIFF, lambda v: round(v, 1),
+           "average duty on imported goods, weighted by trade", valid=lambda v: 0 <= v <= 100)
     simple("political_stability_pct", WGI_PV, lambda v: round(v, 1))
     simple("wgi_rule_of_law", WGI_RL, lambda v: round(v, 1))
     simple("voice_score", WGI_VA, lambda v: round(v, 1))

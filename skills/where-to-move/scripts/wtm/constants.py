@@ -87,8 +87,10 @@ FLOOR_COUNT = 3
 # here up is never "no better than home".
 TOP_FIFTH = {"healthcare_index": 8.2, "schools_index": 6.4, "utilities_index": 9.6}
 
-# The tax revenue, as % of GDP, above which a taxes "must have" fails. "high_ok" has no limit.
-TAX_LIMITS = {"low": 25, "balanced": 35}
+# How much of every 100 USD may go to taxes before a taxes "must have" fails. "high_ok" has no limit.
+TAX_LIMITS = {"low": 20, "balanced": 30}
+# The yearly incomes in USD the share of income tax is stored for.
+INCOME_LEVELS = ("12000", "36000", "72000")
 # The estimate from 0 to 10 an extra category needs to meet a "must have".
 CUSTOM_PASS = 4
 # The score from 0 to 10 a chosen service needs to meet a "must have".
@@ -108,6 +110,11 @@ FACT_SPECS = {
     "housing_level": {"kind": "number", "min": 0},
     "out_of_pocket_pct": {"kind": "number", "min": 0, "max": 100},
     "tax_revenue_pct_gdp": {"kind": "number", "min": 0, "max": 100},
+    "sales_tax_pct": {"kind": "number", "nullable": True, "min": 0, "max": 60},
+    "income_tax_pct": {"kind": "dict_number", "nullable": True, "min": 0, "max": 80, "keys": INCOME_LEVELS},
+    "foreign_income_taxed": {"kind": "dict_enum", "values": ("yes", "remitted", "no", "unclear"),
+                             "keys": ("work", "pension")},
+    "import_tariff_pct": {"kind": "number", "min": 0, "max": 100},
     "currency_change_5y_pct": {"kind": "number"},
     "inflation_pct": {"kind": "number"},
     "unemployment_pct": {"kind": "number", "min": 0, "max": 100},
@@ -149,7 +156,7 @@ CATEGORY_FACTS = {
     "residence": ("pr_path", "pr_years"),
     "citizenship": ("naturalization_years", "dual_citizenship"),
     "cost": ("cost_single_usd",),
-    "taxes": ("tax_revenue_pct_gdp",),
+    "taxes": ("sales_tax_pct", "income_tax_pct", "foreign_income_taxed", "import_tariff_pct"),
     "economy": ("currency_change_5y_pct", "inflation_pct"),
     "jobs": ("foreign_job_openness", "unemployment_pct"),
     "rule_of_law": ("cpi", "wgi_rule_of_law", "equal_law_index", "voice_score"),

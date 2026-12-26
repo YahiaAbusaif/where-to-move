@@ -4,6 +4,7 @@ from .data import fact, fact_date, has_fact
 from .home import no_better_than_home
 from .knockouts import residence_gate, route_misses, route_no_pr
 from .rank import always_out, before_musts, check_musts, facts_used, rank, setup
+from .taxes import tax_text
 
 
 def _reasons_out(code, country, answers, ctx, known, verified, custom):
@@ -32,6 +33,8 @@ def _figures(key, country, answers):
     """The stored single values behind a category, with the month they were read and their tier."""
     if key.startswith("custom:"):
         return "your estimate"
+    if key == "taxes":
+        return tax_text(country, answers) or "no data"
     shown = []
     for name in facts_used(key, answers):
         value = fact(country, name)

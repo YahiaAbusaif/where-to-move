@@ -120,7 +120,7 @@ def _parts(category, answers, ctx):
         return one(budget and f"living cost of your household within {budget:,.0f} USD a month")
     if category == "taxes":
         limit = TAX_LIMITS.get(prefs.get("taxes", "balanced"))
-        return one(limit and f"tax revenue of {limit}% of GDP or less")
+        return one(limit and f"taxes of {limit} USD or less out of every 100")
     if category == "economy":
         return one("no currency collapse or very high inflation")
     if category == "jobs":

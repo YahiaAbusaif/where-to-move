@@ -14,6 +14,9 @@ Tier: A official, B law firms and reputable research or news, C guides, blogs, a
 | children_follow | yes | B | 2026-12 | 2024 | GLOBALCIT Citizenship Law Dataset v3.1 (Vink et al. 2026), CC BY 4.0, A14 TUR 18, 19, law on 1 January 2024, https://hdl.handle.net/1814/73190 |
 | spouse_follows | {"husband":"no","wife":"no"} | A | 2026-12 | 2013 | Law on Citizenship of 2013 arts. 7 and 12: a foreigner married to a citizen may be admitted only on the general conditions, 5 years residence. mfa.gov.tm, read 2026-12 |
 | out_of_pocket_pct | 77.4 | A | 2026-12 | 2023 | World Bank SH.XPD.OOPC.CH.ZS, data year 2023, https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS |
+| sales_tax_pct | 15 | B | 2026-12 | not given | Ministry of Finance and Economy of Turkmenistan, Tax Code (https://fineconomic.gov.tm) and GSL Law, 2025-2026. Standard VAT rate is 15%. |
+| income_tax_pct | {"12000":9.9,"36000":10.0,"72000":10.0} | C | 2026-12 | not given | Tax Code of Turkmenistan arts. 188, 192 via Ministry of Finance and Economy (https://fineconomic.gov.tm), 2025-2026. Flat 10% PIT after monthly standard deduction of 1x tax base unit (TMT 50/month = TMT 600/year). Bands per year in TMT: 0% from 0, 10% from 600. 1 USD = 3.5. |
+| foreign_income_taxed | {"pension":"yes","work":"yes"} | C | 2026-12 | not given | Tax Code of Turkmenistan via Ministry of Finance (https://fineconomic.gov.tm) and GSL Law, 2025-2026. Tax residents (183+ days) pay 10% on worldwide employment, foreign dividends, and foreign interest; state/foreign pensions are generally exempt under art. 187. |
 | unemployment_pct | 4.3 | A | 2026-12 | 2025 | World Bank SL.UEM.TOTL.ZS, data year 2025, https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS |
 | foreign_job_openness | 0 | C | 2026-12 | not given | General knowledge, to verify |
 | cpi | 17 | A | 2026-12 | 2024 | Transparency International CPI 2024 (CC BY-ND 4.0) via Our World in Data |

@@ -17,6 +17,8 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `coldest_month_c`, `hottest_month_c` | [Copernicus Climate Change Service](https://cds.climate.copernicus.eu) ERA5, via [Our World in Data](https://ourworldindata.org/grapher/average-monthly-surface-temperature). Contains modified Copernicus Climate Change Service information | CC BY 4.0 | mean of 2016 to 2025 |
 | `tax_revenue_pct_gdp`, 139 countries | [OECD Global Revenue Statistics](https://www.oecd.org/en/data/datasets/global-revenue-statistics-database.html) | CC BY 4.0 | data 2016 to 2025 |
 | `tax_revenue_pct_gdp`, other countries | [World Bank](https://data.worldbank.org/indicator/GC.TAX.TOTL.GD.ZS); [IMF](https://www.imf.org) country reports (KW OM ME XK); Taiwan finance ministry, reported by Taipei Times (TW) | World Bank CC BY 4.0, others cited as facts | data 2016 to 2025 |
+| `import_tariff_pct` | [World Bank](https://data.worldbank.org/indicator/TM.TAX.MRCH.WM.AR.ZS): average tariff applied, weighted by what the country imports | CC BY 4.0 | data 2014 to 2025 |
+| `sales_tax_pct`, `income_tax_pct`, `foreign_income_taxed` | Tax authorities, tax laws, finance ministries and tax firms' pages about one country, named per fact with the tax year and the bands. We computed the shares from the bands. Read by two AI engines, 38 countries by both | cited as facts | read 2026-12 |
 | `cost_single_usd`, tier C | Model of this repo: a 2,500 USD US budget times the [World Bank](https://data.worldbank.org/indicator/PA.NUS.PRVT.PP) consumer price level. GDP price level for BG BI IR LR SY ZW. TW uses GDP figures from [Wikipedia](https://en.wikipedia.org/wiki/Economy_of_Taiwan) | CC BY 4.0 (World Bank), CC BY-SA 4.0 (Wikipedia) | data 2021 to 2025 |
 | Single gaps in the statistics above (AD KG LI MO TW XK) | National offices, central banks and others, named per fact | cited as facts | read 2026-12 |
 | `religion_shares`, 187 countries | [Pew Research Center](https://www.pewresearch.org) (2025), via [Our World in Data](https://ourworldindata.org/grapher/share-of-population-by-religious-affiliation) | CC BY 4.0 (Our World in Data), Pew figures cited as facts | data 2020 |
@@ -47,6 +49,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `political_stability_pct`: TW VA
 - `wgi_rule_of_law`: TW VA
 - `tax_revenue_pct_gdp`: BJ BN DJ DM DZ ER HT IR KM KP LY MC PS QA SS ST SY TM TV VA VE YE
+- `import_tariff_pct`: AD ER FM IQ KI KP LI LU MC MH SM SO SS TM TW VA XK
 - `cost_single_usd`: AF CU GN KP LI MC MM PS SO TM VA VE YE
 - `healthcare_index`: HK LI MO TW VA XK
 - `schools_index`: AD BB BO BS BZ CU CV DJ ER GQ GW KP LI LY MC MV NR SM SO SR ST SY TM TW VA VE
@@ -68,7 +71,9 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 
 ## Limits
 
-- Tax mixes measures. OECD figures are total tax with social contributions. World Bank figures (33 countries) are central government tax without them, so those countries look lower taxed. OM also leaves out oil and gas taxes.
+- `income_tax_pct` is worked out from the tax bands for a single employee without children, at one exchange rate in December 2026. It leaves out social contributions and special regimes, and it is not a tax bill.
+- `import_tariff_pct` is an average over all goods. Duty on a car or one parcel can be many times higher.
+- `tax_revenue_pct_gdp` mixes measures and is no longer in the score. OECD figures are total tax with social contributions. World Bank figures (33 countries) are central government tax without them, so those countries look lower taxed. OM also leaves out oil and gas taxes.
 - `healthcare_index` measures how much of the population essential services cover, not whether care is free.
 - `cost_single_usd` is a model from price levels, not a survey. Seven countries (BG BI IR LR SY TW ZW) use the GDP price level instead. SY and ZW describe 2021.
 - HK, SG and MO look cheaper than they are, because the price level behind `cost_single_usd` does not weigh rent the way a newcomer pays it.

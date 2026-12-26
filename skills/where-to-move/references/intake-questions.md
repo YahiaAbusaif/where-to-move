@@ -235,8 +235,8 @@ Ask only for categories not set to `none`. Values go in `preferences`; leave the
   Options: A child born there is a citizen · My children get it with me · My wife gets it · My husband gets it
   Offer only the points that can apply: a child born there only when a child may still be born to them (not to a couple in their sixties), "My children get it with me" only when they have children or may, and only the spouse point that fits their spouse. A single parent gets the first two at most. "The two of us get citizenship" already answers the point about the wife or husband.
   Values: `birth`, `children`, `wife`, `husband`. When an answer is "later", say what it means: a separate step after the person is a citizen.
-- `taxes`: Which fits you? → `taxes`
-  Options: Low tax even with fewer public services · Balanced · High tax is fine with strong services
+- `taxes`: How much of what you earn may go to income tax, sales tax and customs? → `taxes`
+  Options: 20 or less of every 100, even with fewer public services · Up to about 30 · More is fine with strong services
   Values: `low`, `balanced`, `high_ok`.
 - `rule_of_law`: What matters most here? (multiple) → `justice`
   Options: Low corruption · The same law for everyone, rich or poor · Freedom to speak

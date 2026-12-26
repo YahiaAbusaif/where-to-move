@@ -22,7 +22,7 @@ The person may change any number; keep the total at 100. One category may get mo
 | `residence` | permanent residence path, years to it | no path 0; 3 years or less 10, up to 5 8, up to 8 5, more 3; path with unknown years 5. At most 2 when their way in leads to none (see Residence route gate) | no path to permanent residence, or none through their way in |
 | `citizenship` | years to naturalize, dual nationality, passport strength | years part of 5 (up to 5 years 5, up to 8 4, up to 10 3, more 1) + dual part of 3 (allowed 3, restricted 1, not allowed 0) + strength part of 2 (150 or more visa-free or on-arrival destinations 2, 100 or more 1); without the visa table the other two parts are scaled to 10. No path at all scores 0. Family points they pick take part of the score (see Family citizenship). It counts half when their way in leads to no permanent residence | no path, or slower than their limit, or dual nationality not allowed when they must keep theirs |
 | `cost` | solo monthly cost in a mid-sized city x household (see Household), divided by budget = r | r up to 0.5 10, 0.6 9, 0.7 8, 0.8 7, 0.9 6, 1.0 5, 1.15 3, 1.3 1, more 0 | r above 1.0 |
-| `taxes` | tax revenue as % of GDP, t (OECD figures include social contributions; the World Bank fallback and OM do not, so those countries look lower taxed) | low: 10 - (t - 10) / 3; balanced: 10 when t is 15 to 30, else 10 - distance to that range / 2; high is fine: 10. Clamped to 0 to 10 | low: t above 25; balanced: t above 35; high is fine: never |
+| `taxes` | T: how much of every 100 USD they earn goes to income tax, sales tax and customs (see Taxes below) | low: 10 - T / 4; balanced: 10 when T is 20 or less, else 10 - (T - 20) / 2; high is fine: 10. Clamped to 0 to 10 | low: T above 20; balanced: T above 30; high is fine: never |
 | `economy` | currency change against the US dollar over 5 years c, inflation i | 2 x the worse of: currency (c from -5 up 5, from -15 4, from -30 3, from -50 1, else 0) and inflation (under 5 5, under 10 4, under 20 3, else 0) | score 0 (currency collapse or inflation of 20% or more) |
 | `jobs` | openness of the local market to foreigners o (0 to 2), unemployment u | 3o + (u under 5 4, under 8 3, under 12 2, under 20 1, else 0) | o = 0 (market closed to foreigners) |
 | `rule_of_law` | corruption index (CPI), World Bank rule of law score, equality before the law index, freedom to speak score; their `justice` choice | mean of the chosen parts, all three when none is chosen (see Justice) | a checked part is in the lowest third (see Justice) |
@@ -36,6 +36,16 @@ The person may change any number; keep the total at 100. One category may get mo
 | `ownership` | foreigners may buy property; business without a local partner | property free 10, restricted 5, no 0; business yes 10, no 0; mean of the chosen rights | a chosen right scores 0 |
 
 Political stability is the World Bank WGI score on its 0 to 100 scale (the WGI percentile ranks were retired in 2025).
+
+## Taxes
+
+T is an estimate for this person, not a tax bill. It adds three parts, each as a share of what they earn:
+
+- Income tax: `income_tax_pct` at their yearly income. It is stored for 12,000, 36,000 and 72,000 USD, for a single person without children, and read in between. Money from abroad follows `foreign_income_taxed`: `work` for remote and freelance income, `pension` for retired people. `no` counts nothing, `remitted` counts only what they need to live on (the budget), `unclear` counts as taxed. Someone who will work there (`job_seeker`, or `need_local_job` is `yes`) counts as earning 36,000 USD there and taxed on all of it.
+- Sales tax: `sales_tax_pct` on half of what they spend, because rent, basic food and health mostly carry none.
+- Customs: `import_tariff_pct` on a fifth of what they spend. An unknown tariff counts as nothing, and the text says so.
+
+They spend their budget, or what is left after income tax when that is less. Someone who will work there spends all that is left. At home the comparison takes the income they have now, taxed as local income. Without an income only the last two parts count. Social contributions, property tax, tax credits for special groups, treaties and special regimes for newcomers are not in T. The sources of the stored facts name some of those regimes, and the deep dive checks them.
 
 ## Household
 

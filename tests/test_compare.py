@@ -180,6 +180,7 @@ class ComparisonTest(unittest.TestCase):
         self.assertEqual(list(table_rows(self.block()))[2:], [
             "Living cost for the household a month (USD)",
             "Housing like yours a month (USD), average of long-standing tenants",
+            "Taxes out of every 100 USD",
             "Homicides per 100,000",
             "Conflict",
             "Political stability, 0 to 100",
