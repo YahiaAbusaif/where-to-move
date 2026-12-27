@@ -106,7 +106,7 @@ class TextTest(unittest.TestCase):
         self.assertIn(self.ASSUMES, text)
         self.assertIn("""## Your lifestyle and your budget
 
-The way you want to live costs about 1,000 USD a month in the middle one of the first 6 (5 of them have a cost on file). Your budget is 700 USD. It fits in 2 of them: Georgia, Albania.
+The way you want to live costs about 1,000 USD a month in the middle one, by cost, of the first 6 (5 of them have a cost on file). Your budget is 700 USD. It fits in 2 of them: Georgia, Albania.
 That is 300 USD a month over the budget.
 One step down in Malaysia saves about: transport (taxis and ride apps) 271, housing (a room of your own in a shared flat) 98.
 """, text)
@@ -168,6 +168,16 @@ One step down in Malaysia saves about: transport (taxis and ride apps) 271, hous
                 write_outputs(rank(a, {"cost": 100}, self.ctx), pathlib.Path(tmp), self.ctx, a)
                 got = json.loads((pathlib.Path(tmp) / "ranking.json").read_text(encoding="utf-8"))
                 self.assertEqual("lifestyle" in got, there)
+
+    def test_explain_says_what_each_step_down_saves_there(self):
+        for flex in ("keep", "save"):
+            a = dict(self.answers, lifestyle=dict(CAR, flex=flex))
+            self.assertIn("One step down there saves about: transport (taxis and ride apps) 271, "
+                          "area (an area with the lowest rents) ",
+                          explain_md(["MY"], a, {"cost": 100}, self.ctx), flex)
+        for style in (None, {"housing": "shared_room", "area": "cheapest", "food": "cook", "transport": "public"}):
+            self.assertNotIn("One step down", explain_md(["MY"], dict(self.answers, lifestyle=style), {"cost": 100},
+                                                         self.ctx))
 
     def test_explain_gives_the_three_amounts(self):
         a = dict(self.answers, lifestyle={"housing": "own_room"})

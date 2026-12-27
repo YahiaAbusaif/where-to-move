@@ -190,7 +190,7 @@ A living cost says nothing without a way of living behind it, so ask everybody. 
   Values: `shared_room`, `own_room`, `own_flat`. Somebody who moves alone gets all three, a couple the last two. A family with children is not asked: `own_flat`.
 - Which kind of area? → `lifestyle.area`
   Options: The lowest rent, also when it is basic · An ordinary area · A modern area
-  Values: `cheapest`, `ordinary`, `modern`.
+  Values: `cheapest`, `ordinary`, `modern`. "A modern flat" is `modern`, also when they name no area: the higher rent comes with the building.
 - How do you eat? → `lifestyle.food`
   Options: I cook most days · About half and half · Mostly out or delivered
   Values: `cook`, `mixed`, `eat_out`.

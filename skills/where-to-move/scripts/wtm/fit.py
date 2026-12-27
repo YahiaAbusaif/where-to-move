@@ -50,12 +50,16 @@ def three(country, answers):
     return None if None in costs else tuple(round(cost) for cost in costs)
 
 
-def _savings(country, answers):
-    """[(part, the next lower value, USD a month it saves)], largest first, for the parts they would give up."""
-    style, given = complete(answers["lifestyle"]), answers["lifestyle"]
-    if given.get("flex") not in ("some", "save"):
-        return []
-    parts = (given.get("flex_on") if given["flex"] == "some" else None) or REFERENCE
+def _given_up(style):
+    """The parts they would give up."""
+    if style.get("flex") not in ("some", "save"):
+        return ()
+    return (style.get("flex_on") if style["flex"] == "some" else None) or tuple(REFERENCE)
+
+
+def _savings(country, answers, parts):
+    """[(part, the next lower value, USD a month it saves)], largest first."""
+    style = complete(answers["lifestyle"])
     now, found = _living(country, answers, style), []
     for part in parts:
         place = STEPS[part].index(style[part])
@@ -67,6 +71,16 @@ def _savings(country, answers):
         if saved >= LEAST_SAVING:
             found.append((part, lower, saved))
     return sorted(found, key=lambda s: -s[2])
+
+
+def _steps(savings):
+    return ", ".join(f"{part} ({WORDS[value]}) {usd:,}" for part, value, usd in savings)
+
+
+def savings_line(country, answers):
+    """What each step down saves in this country, also for parts they want to keep, because they asked about it."""
+    found = _savings(country, answers, REFERENCE) if answers.get("lifestyle") else []
+    return f"One step down there saves about: {_steps(found)}." if found else None
 
 
 def fit(ranked, answers, ctx):
@@ -82,7 +96,8 @@ def fit(ranked, answers, ctx):
         state = "over" if middle > budget else "tight" if middle > round(TIGHT * budget, 2) else "fits"
     return {"middle": middle, "country": row.name, "first": min(FIRST, len(ranked)), "shown": len(priced),
             "budget": budget, "within": [r.name for r in priced if budget and r.cost <= budget], "state": state,
-            "savings": _savings(ctx.countries[row.code], answers)}
+            "savings": _savings(ctx.countries[row.code], answers,
+                                                                       _given_up(answers["lifestyle"]))}
 
 
 def fit_lines(found):
@@ -90,8 +105,8 @@ def fit_lines(found):
     if found is None:
         return []
     known = "" if found["shown"] == found["first"] else f" ({found['shown']} of them have a cost on file)"
-    text = (f"The way you want to live costs about {found['middle']:,} USD a month in the middle one of the first "
-            f"{found['first']}{known}.")
+    text = (f"The way you want to live costs about {found['middle']:,} USD a month in the middle one, by cost, of "
+            f"the first {found['first']}{known}.")
     lines = ["## Your lifestyle and your budget", ""]
     if found["state"] is None:
         return [*lines, text, ""]
@@ -108,6 +123,5 @@ def fit_lines(found):
         lines.append(f"That leaves {left:,} USD a month"
                      + (", less than a tenth of the budget." if found["state"] == "tight" else "."))
     if found["savings"] and found["state"] != "fits":
-        steps = ", ".join(f"{part} ({WORDS[value]}) {usd:,}" for part, value, usd in found["savings"])
-        lines.append(f"One step down in {found['country']} saves about: {steps}.")
+        lines.append(f"One step down in {found['country']} saves about: {_steps(found['savings'])}.")
     return [*lines, ""]

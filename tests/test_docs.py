@@ -496,6 +496,14 @@ class DocsTest(unittest.TestCase):
         for part in ("## Living cost for their way of living", "own flat, ordinary area", "`too-late`"):
             self.assertIn(part, scoring)
 
+    def test_what_the_test_conversations_of_0_7_showed(self):
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        for part in ("they asked about a country", "`explain --codes`", "Always say their date", "more than 10 years"):
+            self.assertIn(part, result)
+        skill = SKILL.read_text(encoding="utf-8")
+        self.assertIn("With a fixed date, say that this step is the one that tells what they can reach in time", skill)
+        self.assertIn('"A modern flat" is `modern`', (REFS / "intake-questions.md").read_text(encoding="utf-8"))
+
     def test_the_first_message_has_fixed_words(self):
         start = SKILL.read_text(encoding="utf-8").split("## Start", 1)[1].split("## Questions", 1)[0]
         for part in ("> 1. Quick start with a profile", "> 2. Full setup", "> 3. Tell me in your own words",
