@@ -21,6 +21,8 @@ from .timing import MONTHS
 
 NO_DATA = "no data"
 NO_LIMIT = "no limit"
+# Zero hours are stored also where a job at the university or in the breaks is allowed.
+NO_WORK = "none off campus"
 ALWAYS = 168
 SCHEMES_SHOWN = 10
 UNIVERSITIES_SHOWN = 20
@@ -33,6 +35,8 @@ HEAD = ("Rank", "Country", "Total", "Living a month (USD)", "Fees a year (USD)",
         "Universities (share in the top 10%)")
 MONEY_NOTE = ("A scholarship can replace the money to show. Until graduation counts living and the lowest fees over the "
               "usual length of the degree, without flights, insurance and the permit.")
+MEDICINE_NOTE = ("Medicine is not in these figures: its fees, its language of teaching and its admission are its own. "
+                 "They are looked up live.")
 LEVEL_NOTE = ("This measures research in broad fields, not teaching. A university that is not here is not in the data, "
               "which says nothing about it.")
 
@@ -53,7 +57,7 @@ def work_text(code, answers, ctx):
     hours = study_fact(code, "work_hours", ctx)
     if has_no_limits(code, answers, ctx) or hours == ALWAYS:
         return NO_LIMIT
-    return NO_DATA if hours is None else f"{hours} hours a week" if hours else "not allowed"
+    return NO_DATA if hours is None else f"{hours} hours a week" if hours else NO_WORK
 
 
 def stay_text(code, answers, ctx):
@@ -180,6 +184,8 @@ def section(found, answers):
     if found["next_round"]:
         names = ", ".join(f"{s['name']} ({', '.join(s['countries'])})" for s in found["next_round"])
         lines.append(f"Next round, closed for {month_words(study['start'])}: {names}.")
+    if study.get("field_group") == "medicine":
+        lines.append(MEDICINE_NOTE)
     lines.append("")
     if found["rows"]:
         lines += _table(HEAD, [(i, r["name"], f"{r['total']:g}", NO_DATA if r["living"] is None else f"{r['living']:,}",

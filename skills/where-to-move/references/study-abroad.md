@@ -110,9 +110,9 @@ University level comes from open data on research in five broad fields. It says 
 
 Use "Showing a result" in `SKILL.md`, with these changes. The numbers are in the part `Study` of `ranking.md`.
 
-1. Medicine only, before everything: "Medicine has its own fees, often several times those of other fields, and its own admission. The list counts living only, I look the fees up for the first countries."
+1. Medicine only, before everything: "Medicine has its own fees, often several times those of other fields, its own admission and often another language than the one in the list. The list counts living only. I look the rest up for the first countries."
 2. One line for what the list starts from, one for how many countries have no study facts, and, with a scholarship in play, one for the schemes across many countries, because they belong to no single row.
-3. The rows, 5 in a quick start and 10 otherwise: rank, country, total, living a month next to the home number, fees a year apart from it, taught in their language, schemes they may apply for, work in term, stay after. With `value`, also the cost until graduation. With `university`, the table of universities first and the countries after it.
+3. The rows, 5 in a quick start and 10 otherwise: rank, country, total, living a month next to the home number, fees a year apart from it, taught in their language, schemes they may apply for, work in term ("none off campus" can still allow a job at the university or in the breaks), stay after. With `value`, also the cost until graduation. With `university`, the table of universities first and the countries after it.
 4. "Next round" when a scheme for their date has already closed: name it, and say that a later start would reach it.
 5. The last line: "These are stored figures, not checked today. Before you apply I read each scheme and each programme on its official page."
 

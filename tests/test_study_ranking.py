@@ -191,6 +191,16 @@ class FilesTest(unittest.TestCase):
         text, _stored = files(person(nationalities=["CC"], funding="full"))
         self.assertIn("| 1,500 | 500 | 36,000 | English (some) | Beta Full (full) | not asked | no limit | no limit |", text)
 
+    def test_work_only_on_campus_or_in_breaks_does_not_read_as_no_work(self):
+        ctx = world()
+        ctx.study["BB"]["facts"]["work_hours"]["value"] = 0
+        self.assertIn("| none off campus | 12 months |", files(person(), ctx)[0])
+
+    def test_medicine_says_what_the_table_does_not_know(self):
+        note = "Medicine is not in these figures: its fees, its language of teaching and its admission are its own."
+        self.assertIn(note, files(person(field_group="medicine"))[0])
+        self.assertNotIn(note, files(person())[0])
+
     def test_a_section_without_any_ranked_country(self):
         text, stored = files(person(languages=["fa"]))
         self.assertIn("## Study", text)
