@@ -5,6 +5,7 @@ import json
 
 from .constants import CATEGORY_FACTS, CATEGORY_KEYS, CUSTOM_PASS
 from .data import fact, fact_date, months_between, old_facts, write_text
+from .fit import assumes, fit, fit_lines
 from .home import REASON_FACTS, home_flags, home_numbers, no_better_than_home, short_list_reason
 from .knockouts import (
     ends_too_soon,
@@ -438,7 +439,13 @@ def _within_lines(result):
     return lines + [""]
 
 
-def _ranking_md(result, ctx):
+def _assumption_line(result, ctx, answers):
+    live = [r.name for r in result.ranked if live_cost(r.code, answers, ctx) is not None]
+    return assumes(answers) + (f" Read live instead: {', '.join(live)}." if live else "")
+
+
+def _ranking_md(result, ctx, answers=None):
+    answers = answers or {}
     lines = ["# Ranking", ""]
     if not result.ranked:
         lines += [NO_COUNTRY, ""]
@@ -451,7 +458,9 @@ def _ranking_md(result, ctx):
         f"Old data used (data year more than 5 years back): {len(old)} kinds, flagged per country as old-data:<fact>",
         f"Ranked: {len(result.ranked)} · Removed: {len(result.removed)} · Not enough data yet: {len(result.no_data)}",
         f"Household: {result.household}",
+        _assumption_line(result, ctx, answers),
         "",
+        *fit_lines(fit(result.ranked, answers, ctx)),
         "## Filters that removed countries",
         "",
         "| Filter | Countries removed |",
@@ -497,9 +506,11 @@ def _removed_block(result):
     return "\n".join(lines)
 
 
-def write_outputs(result, workspace, ctx):
-    write_text(workspace / "ranking.md", _ranking_md(result, ctx))
-    write_text(workspace / "ranking.json", json.dumps(asdict(result), ensure_ascii=False, indent=2))
+def write_outputs(result, workspace, ctx, answers=None):
+    found = fit(result.ranked, answers or {}, ctx)
+    stored = asdict(result) | ({"lifestyle": found} if found else {})
+    write_text(workspace / "ranking.md", _ranking_md(result, ctx, answers))
+    write_text(workspace / "ranking.json", json.dumps(stored, ensure_ascii=False, indent=2))
     path = workspace / "removed.md"
     block = _removed_block(result)
     if path.exists():

@@ -1,6 +1,7 @@
 """Each country's numbers next to the numbers of the home country."""
 
 from .data import fact, has_fact
+from .fit import assumes
 from .home import reference, reference_code
 from .knockouts import route_no_pr, route_text, ways_in
 from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, household_cost
@@ -228,7 +229,7 @@ def _rows(code, answers, ctx):
 
 
 def _notes(codes, answers, ctx):
-    notes = list(NOTES)
+    notes = [assumes(answers), *NOTES]
     if chosen_family(answers) and set(codes) - set(answers.get("nationalities", [])):
         notes.append(FAMILY_NOTE)
     current = answers.get("current_country")

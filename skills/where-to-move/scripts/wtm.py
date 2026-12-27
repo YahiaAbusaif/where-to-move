@@ -211,7 +211,7 @@ def cmd_rank(args):
         verified=verified,
         custom=_optional_json(ws / "custom-scores.json"),
     )
-    write_outputs(result, ws, ctx)
+    write_outputs(result, ws, ctx, answers)
     print(f"Ranked {len(result.ranked)}, removed {len(result.removed)}, not enough data {len(result.no_data)}")
     for i, r in enumerate(result.ranked[:5], 1):
         print(f"{i}. {r.name} {r.total:g}")

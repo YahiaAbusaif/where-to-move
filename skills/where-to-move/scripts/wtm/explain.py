@@ -1,6 +1,7 @@
 """Why a country stands where it stands, or everything that keeps it out."""
 
 from .data import fact, fact_date, has_fact
+from .fit import three
 from .home import no_better_than_home
 from .knockouts import residence_gate, route_misses, route_no_pr
 from .rank import always_out, before_musts, check_musts, facts_used, rank, setup
@@ -87,6 +88,11 @@ def _row_lines(place, ranked, country, answers, weights, verified, ctx):
         budget = answers.get("budget_usd")
         lines += [f"Living cost for the household: {row.cost:,} USD a month"
                   + (f", your budget is {budget:,.0f}." if budget else "."), ""]
+    amounts = three(country, answers)
+    if amounts:
+        way = "your way" if answers.get("lifestyle") else "an ordinary way"
+        lines += [f"Living there a month: saver {amounts[0]:,}, {way} {amounts[1]:,}, comfortable {amounts[2]:,} "
+                  "(model).", ""]
     if row.flags:
         lines += [f"Flags: {', '.join(row.flags)}", ""]
     return lines + _points_table(row, first, country, answers, weights, verified, ctx)
