@@ -121,9 +121,9 @@ def _citizenship(code, country, answers, ctx):
 
 def _cost(code, country, answers, ctx):
     budget = answers.get("budget_usd")
-    if not _need(country, "cost_single_usd") or not budget:
+    household = household_cost(code, country, answers, ctx)
+    if household is None or not budget:
         return None
-    household = household_cost(fact(country, "cost_single_usd"), answers)
     if household > budget:
         return f"cost {household:,.0f} USD/month for the household is above the {budget:,.0f} budget"
     return None

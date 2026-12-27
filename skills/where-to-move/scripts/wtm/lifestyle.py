@@ -2,6 +2,8 @@
 
 import math
 
+from .data import fact, has_fact
+
 # USD a month in the United States for one person. The values of each part stand from the lowest to the highest.
 # Where each amount comes from: "Lifestyle basket" in data/SOURCES.md.
 HOUSING = {"shared_room": 400, "own_room": 650, "own_flat": 1100}
@@ -35,3 +37,28 @@ def basket(style, levels):
             + out * max(levels["eating_out"], EATING_OUT_FLOOR * levels["food"])
             + TRANSPORT[style["transport"]] * levels["transport"]
             + REST * levels["general"])
+
+
+def levels(country):
+    """The prices basket() needs, None without a cost on file. A part with no level of its own takes the general one."""
+    cost = fact(country, "cost_single_usd")
+    if cost is None:
+        return None
+    general = cost / US_REFERENCE_USD
+    parts = {"housing": fact(country, "housing_level"), **(fact(country, "price_levels") or {})}
+    known = {part: level / 100 for part, level in parts.items() if level is not None}
+    return {**dict.fromkeys(("general", "housing", "food", "eating_out", "transport"), general), **known}
+
+
+def general_prices(country):
+    """True when a part of the basket has no price level of its own."""
+    return not has_fact(country, "housing_level") or len(fact(country, "price_levels") or {}) < 3
+
+
+def single_cost(country, answers):
+    """USD a month for one person who lives the way they said, None without a cost on file."""
+    cost, style = fact(country, "cost_single_usd"), answers.get("lifestyle")
+    if not cost or not style:
+        return cost
+    prices = levels(country)
+    return cost * basket(complete(style), prices) / basket(REFERENCE, prices)

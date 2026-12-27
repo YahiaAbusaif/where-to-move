@@ -3,7 +3,7 @@
 from .data import fact, has_fact
 from .home import reference, reference_code
 from .knockouts import route_no_pr, route_text, ways_in
-from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, household_multiplier
+from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, household_cost
 from .taxes import tax_take
 
 NO_DATA = "no data"
@@ -81,10 +81,9 @@ def _times(there, home):
     return "same" if there == home else f"{there / home:.1f} times"
 
 
-def _living_cost(country, home, answers):
-    multiplier = household_multiplier(answers)
-    values = [fact(c, "cost_single_usd") for c in (country, home)]
-    there, here = [None if v is None else v * multiplier for v in values]
+def _living_cost(code, country, home, answers, ctx):
+    there = household_cost(code, country, answers, ctx)
+    here = household_cost(reference_code(answers), home, answers, ctx)
     return _money(there), _money(here), _times(there, here)
 
 
@@ -218,7 +217,7 @@ def _ways_section(codes, answers, ctx):
 def _rows(code, answers, ctx):
     country = ctx.countries[code]
     home = reference(answers, ctx) or {}
-    yield ("Living cost for the household a month (USD)", *_living_cost(country, home, answers))
+    yield ("Living cost for the household a month (USD)", *_living_cost(code, country, home, answers, ctx))
     yield ("Housing like yours a month (USD), average of long-standing tenants", *_housing(code, country, answers, ctx))
     yield ("Taxes out of every 100 USD", *_tax_row(country, home, answers))
     for label, key, factor in ROWS:

@@ -4,6 +4,7 @@ from .data import fact, fact_date, has_fact
 from .home import no_better_than_home
 from .knockouts import residence_gate, route_misses, route_no_pr
 from .rank import always_out, before_musts, check_musts, facts_used, rank, setup
+from .scoring import counted_scores, live_cost
 from .taxes import tax_text
 
 
@@ -29,6 +30,14 @@ def _route_lines(code, country, answers, ctx):
     return ["The routes on file and why each does not fit:", "", *(f"- {m}" for m in misses if m), ""]
 
 
+def _cost_figure(row, answers, ctx):
+    """What the score rests on when it is not the stored number: their way of living, or a cost read live."""
+    live = live_cost(row.code, answers, ctx) is not None
+    if row.cost is None or not (live or answers.get("lifestyle")):
+        return ""
+    return f"{row.cost:,} a month for your household ({'read live' if live else 'model, your way of living'}), "
+
+
 def _figures(key, country, answers):
     """The stored single values behind a category, with the month they were read and their tier."""
     if key.startswith("custom:"):
@@ -46,7 +55,7 @@ def _figures(key, country, answers):
     return ", ".join(shown) or "see comparison.md"
 
 
-def _points_table(row, first, country, answers, weights, verified):
+def _points_table(row, first, country, answers, weights, verified, ctx):
     """Largest loss first. `first` is the leading row, None when this is the leading row."""
     head = ["Category", "Your points", "Score of 10", "Gets", "Loses"] + ([first.name] if first else [])
     lines = ["| " + " | ".join([*head, "Stored figures"]) + " |",
@@ -54,6 +63,8 @@ def _points_table(row, first, country, answers, weights, verified):
     lost = {k: weights[k] * (10 - s) / 10 for k, s in row.scores.items()}
     for key in sorted(lost, key=lambda k: -lost[k]):
         figures = "from your deep dive" if key in verified else _figures(key, country, answers)
+        if key == "cost" and key not in verified:
+            figures = _cost_figure(row, answers, ctx) + figures
         cells = [key, f"{weights[key]:g}", f"{row.scores[key]:g}", f"{weights[key] - lost[key]:.1f}", f"{lost[key]:.1f}"]
         if first:
             cells.append(f"{weights[key] * first.scores[key] / 10:.1f}")
@@ -65,7 +76,7 @@ def _place(code, ranked):
     return next((i for i, row in enumerate(ranked, 1) if row.code == code), None)
 
 
-def _row_lines(place, ranked, country, answers, weights, verified):
+def _row_lines(place, ranked, country, answers, weights, verified, ctx):
     row = ranked[place - 1]
     first = None if place == 1 else ranked[0]
     lines = []
@@ -78,7 +89,7 @@ def _row_lines(place, ranked, country, answers, weights, verified):
                   + (f", your budget is {budget:,.0f}." if budget else "."), ""]
     if row.flags:
         lines += [f"Flags: {', '.join(row.flags)}", ""]
-    return lines + _points_table(row, first, country, answers, weights, verified)
+    return lines + _points_table(row, first, country, answers, weights, verified, ctx)
 
 
 def _explain_one(code, answers, weights, ctx, known, ranked, verified, custom):
@@ -93,7 +104,7 @@ def _explain_one(code, answers, weights, ctx, known, ranked, verified, custom):
         lines += [f"Number {place} of {len(ranked)}, {ranked[place - 1].total:g} points.", ""]
         if reasons:
             lines += ["You kept it. Without that it would be out:", "", *(f"- {r}" for r in reasons), "", *routes]
-        return lines + _row_lines(place, ranked, country, answers, weights, verified.get(code, {}))
+        return lines + _row_lines(place, ranked, country, answers, weights, verified.get(code, {}), ctx)
     lines += ["Not in the ranking. Every reason:", "", *(f"- {r}" for r in reasons), "", *routes]
     if code == answers.get("current_country"):
         return lines
@@ -106,11 +117,11 @@ def _explain_one(code, answers, weights, ctx, known, ranked, verified, custom):
     condition = f"take it off {' and '.join(first)} and keep it" if first else "keep it anyway"
     lines += [f"If you {condition}, it would be number {place} of {len(others)} with "
               f"{others[place - 1].total:g} points.", ""]
-    return lines + _row_lines(place, others, country, answers, weights, verified.get(code, {}))
+    return lines + _row_lines(place, others, country, answers, weights, verified.get(code, {}), ctx)
 
 
 def explain_md(codes, answers, weights, ctx, verified=None, custom=None):
-    verified, custom = verified or {}, custom or {}
+    verified, custom = counted_scores(verified, answers), custom or {}
     known = setup(answers, ctx, verified)
     ranked = rank(answers, weights, ctx, verified, custom).ranked
     return "\n".join(line for code in codes

@@ -18,8 +18,12 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(got, [("budget_usd", 1500), ("importance.cost", "must"), ("why_move", ["cost"]),
                                ("invest", None), ("stay", "over_5y")])
 
+    def test_the_lifestyle_can_be_changed(self):
+        got = parse_changes(["lifestyle.housing=own_room", "lifestyle.flex=some", 'lifestyle.flex_on=["food"]'])
+        self.assertEqual(got[0], ("lifestyle.housing", "own_room"))
+
     def test_mistakes_are_named(self):
-        for bad in ("budget_usd", "=5", "budgt=5", "importance.cots=must", "budget_usd.x=1", "preferences.climat=1",
+        for bad in ("lifestyle.rooms=2", "lifestyle=cook", "budget_usd", "=5", "budgt=5", "importance.cots=must", "budget_usd.x=1", "preferences.climat=1",
                     "persona=family", "assumed=1"):
             with self.assertRaises(ValueError, msg=bad):
                 parse_changes([bad])
@@ -54,6 +58,16 @@ class WhatIfTest(unittest.TestCase):
         a = answers(**dict({"nationalities": ["AA"], "current_country": "DD", "monthly_income_usd": 2600,
                             "importance": dict({k: "none" for k in CATEGORY_KEYS}, cost="very", safety="very")}, **kw))
         return what_if_md(a, weights or propose_weights(a)[0], parse_changes(sets), context(), PERSONAS)
+
+    def test_a_live_cost_does_not_follow_a_new_lifestyle(self):
+        ctx = context()
+        ctx.live_costs = {"BB": {"usd_month": 2100, "for": {
+            "housing": "own_flat", "area": "ordinary", "food": "mixed", "transport": "public", "adults": 1, "children": 0}}}
+        a = answers(nationalities=["AA", "BB"], current_country="DD", budget_usd=2000, lifestyle={"housing": "own_flat"},
+                    importance=dict({k: "none" for k in CATEGORY_KEYS}, cost="must"))
+        text = what_if_md(a, {"cost": 100}, parse_changes(["lifestyle.housing=own_room"]), ctx, PERSONAS)
+        self.assertIn("Comes in: 1", text)
+        self.assertIn("live cost of BB was read for your old answers", text)
 
     def test_a_country_that_comes_in(self):
         text = self.run_it(["monthly_income_usd=3500"])

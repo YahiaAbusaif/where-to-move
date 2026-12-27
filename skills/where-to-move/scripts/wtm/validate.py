@@ -3,6 +3,7 @@
 import re
 
 from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES, PERSONAS
+from .lifestyle import AREA, FOOD, HOUSING, REFERENCE, TRANSPORT
 from .scoring import household_size
 
 CODE = re.compile(r"^[A-Z]{2}$")
@@ -39,6 +40,11 @@ PREF_LISTS = {
 }
 WHY_MOVE = ("climate", "cost", "services", "rule_of_law", "safety", "jobs", "health", "schools")
 LANGUAGE_MODES = ("speak", "close", "learn_any", "target")
+
+
+LIFESTYLE = {"housing": tuple(HOUSING), "area": tuple(AREA), "food": tuple(FOOD), "transport": tuple(TRANSPORT)}
+# Whether they would live another way: no, in the parts of flex_on, or in every part.
+FLEX = ("keep", "some", "save")
 
 
 def _is_number(v):
@@ -166,6 +172,47 @@ def _household(answers):
     return []
 
 
+def _lifestyle(answers):
+    style = answers.get("lifestyle")
+    if style is None:
+        return []
+    if not isinstance(style, dict):
+        return ["lifestyle: must be an object with housing, area, food, transport and flex"]
+    problems = [f"lifestyle: unknown key {k!r}" for k in style if k not in (*LIFESTYLE, "flex", "flex_on")]
+    for part, values in (*LIFESTYLE.items(), ("flex", FLEX)):
+        if style.get(part) is not None:
+            problems += _one_of(f"lifestyle.{part}", style[part], values)
+    if style.get("flex_on") is not None:
+        problems += (_list_of("lifestyle.flex_on", style["flex_on"], tuple(REFERENCE)) if style.get("flex") == "some"
+                     else ["lifestyle.flex_on: only goes with flex some"])
+    if problems or _household(answers):
+        return problems
+    people = sum(household_size(answers))
+    if style.get("housing") == "shared_room" and people > 1:
+        return [f"lifestyle.housing: shared_room is for one person, {people} move"]
+    if style.get("housing") == "own_room" and (people > 2 or household_size(answers)[1]):
+        return ["lifestyle.housing: own_room is for one person or a couple, a family needs own_flat"]
+    return []
+
+
+def validate_live_costs(live, countries):
+    """Plain-language problems with live-costs.json; empty when it is usable."""
+    if not isinstance(live, dict):
+        return ["live-costs.json must hold one object with a country code for each cost"]
+    problems = []
+    for code, record in live.items():
+        usd, made_for = (record.get(k) for k in ("usd_month", "for")) if isinstance(record, dict) else (None, None)
+        if code not in countries:
+            problems += _unknown_code("live-costs.json", code, countries)
+        elif not _is_number(usd) or usd <= 0:
+            problems.append(f"{code}.usd_month: must be the USD a month for the whole household, above 0")
+        elif not isinstance(made_for, dict) or set(made_for) != {*LIFESTYLE, "adults", "children"} or any(
+                made_for[part] not in values for part, values in LIFESTYLE.items()):
+            problems.append(f"{code}.for: must hold housing, area, food, transport, adults and children, "
+                            "with the values of answers.json")
+    return problems
+
+
 def validate_answers(answers, countries=None):
     """Plain-language problems with answers.json; empty when it is usable.
     Country codes are looked up when the known countries are given."""
@@ -206,7 +253,7 @@ def validate_answers(answers, countries=None):
         problems.append(f"visit_days: must be one of {', '.join(map(str, VISIT_DAYS))}, or null")
     if not isinstance(answers.get("religion"), (str, type(None))):
         problems.append("religion: must be a word such as muslim, none or prefer_not")
-    return problems + _household(answers) + _importance(answers) + _preferences(answers) + _custom(answers)
+    return problems + _household(answers) + _lifestyle(answers) + _importance(answers) + _preferences(answers) + _custom(answers)
 
 
 def validate_weights(weights, answers):

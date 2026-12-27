@@ -2,7 +2,7 @@ import unittest
 
 from tests.scoring_helpers import answers
 from wtm.constants import CATEGORY_KEYS
-from wtm.validate import validate_answers, validate_weights
+from wtm.validate import validate_answers, validate_live_costs, validate_weights
 
 
 def full(**kw):
@@ -114,6 +114,45 @@ class ValidateAnswersTest(unittest.TestCase):
 
     def test_target_language_needs_a_target(self):
         self.assertTrue(validate_answers(full(language={"mode": "target"})))
+
+
+class LifestyleTest(unittest.TestCase):
+    def problems(self, lifestyle, **kw):
+        return validate_answers(full(lifestyle=lifestyle, **kw))
+
+    def test_good_ones(self):
+        for good in ({}, {"housing": "shared_room"}, {"food": "cook", "flex": "keep"},
+                     {"housing": "own_flat", "area": "modern", "food": "eat_out", "transport": "car", "flex": "some",
+                      "flex_on": ["area", "transport"]}, {"flex": "some"}, None):
+            self.assertEqual(self.problems(good), [], good)
+        self.assertEqual(self.problems({"housing": "own_room"}, family="married"), [])
+
+    def test_one_line_for_each_mistake(self):
+        for bad in ({"housing": "villa"}, {"area": "posh"}, {"rooms": 2}, {"flex": "maybe"}, ["cook"],
+                    {"flex": "some", "flex_on": ["rent"]}, {"flex": "some", "flex_on": "area"},
+                    {"flex": "keep", "flex_on": ["area"]}, {"flex_on": ["area"]}):
+            self.assertEqual(len(self.problems(bad)), 1, bad)
+
+    def test_a_room_must_hold_the_household(self):
+        for housing, kw in (("shared_room", dict(family="married")), ("shared_room", dict(family="single", adults=2)),
+                            ("own_room", dict(family="single_children", children=1)),
+                            ("own_room", dict(family="single", adults=3))):
+            found = self.problems({"housing": housing}, **kw)
+            self.assertEqual(len(found), 1, (housing, kw))
+            self.assertIn("lifestyle.housing", found[0])
+
+
+class LiveCostsTest(unittest.TestCase):
+    GOOD = {"usd_month": 1400, "city": "Kuala Lumpur", "read": "2026-12",
+            "for": {"housing": "own_flat", "area": "modern", "food": "mixed", "transport": "taxi", "adults": 1,
+                    "children": 0}}
+
+    def test_good_and_bad(self):
+        self.assertEqual(validate_live_costs({"BB": self.GOOD}, {"BB": {}}), [])
+        for bad in ([], {"QQ": self.GOOD}, {"BB": 5}, {"BB": dict(self.GOOD, usd_month=0)},
+                    {"BB": dict(self.GOOD, usd_month="1400")}, {"BB": dict(self.GOOD, **{"for": {}})},
+                    {"BB": dict(self.GOOD, **{"for": dict(self.GOOD["for"], area="posh")})}):
+            self.assertEqual(len(validate_live_costs(bad, {"BB": {}})), 1, bad)
 
 
 class ValidateWeightsTest(unittest.TestCase):

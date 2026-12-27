@@ -19,6 +19,7 @@ from .knockouts import (
     route_no_pr,
     ways_in,
 )
+from .lifestyle import general_prices
 from .scoring import (
     FAMILY_FACTS,
     JUSTICE_FACTS,
@@ -28,8 +29,11 @@ from .scoring import (
     chosen_justice,
     counts_health_costs,
     entry_for,
+    counted_scores,
+    household_cost,
     household_multiplier,
     household_size,
+    live_cost,
     score_category,
     score_flags,
     travellers,
@@ -157,11 +161,6 @@ def household_words(answers):
             "one person")
 
 
-def _household_cost(country, answers):
-    cost = fact(country, "cost_single_usd")
-    return None if cost is None else round(cost * household_multiplier(answers))
-
-
 def _without_permanence(key, value, no_pr):
     if not no_pr or value is None:
         return value
@@ -243,6 +242,9 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
                 flags.extend(score_flags(key, country, answers))
             if key == "cost" and must_fail("cost", code, country, answers, ctx):
                 flags.append("over-budget")
+            if (key == "cost" and answers.get("lifestyle") and value is not None and general_prices(country)
+                    and live_cost(code, answers, ctx) is None):
+                flags.append("general-prices")
         if value is None:
             scores[key] = 5.0
             if not _nothing_picked(key, answers):
@@ -265,7 +267,8 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
         flags.append("route-no-pr")
     total = round(sum(weights[k] * s / 10 for k, s in scores.items()), 1)
     ways = ways_in(code, country, answers, ctx.free_movement)
-    return Row(code, country["name"], total, scores, flags, ways, _household_cost(country, answers))
+    cost = household_cost(code, country, answers, ctx)
+    return Row(code, country["name"], total, scores, flags, ways, None if cost is None else round(cost))
 
 
 def setup(answers, ctx, verified=None):
@@ -335,7 +338,7 @@ def check_musts(code, country, answers, custom, ctx, no_pr):
 
 
 def rank(answers, weights, ctx, verified=None, custom=None):
-    verified = verified or {}
+    verified = counted_scores(verified, answers)
     custom = custom or {}
     known = setup(answers, ctx, verified)
     run_date, kept, base = known["run_date"], known["kept"], known["base"]

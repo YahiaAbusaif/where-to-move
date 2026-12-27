@@ -172,7 +172,7 @@ Explain each in words; `references/categories-and-scoring.md` has one line per f
 - Right to live there: `free-movement` (conditions in `data/free-movement.json`), `family-route`, `dual-citizenship:restricted`, `dual-citizenship:no`, `family-citizenship:<point>:<value>`
 - Visits: `shared-90-180:<zone>`, `shared-90:<zone>`, `short-visa:<days>`, `unknown-visa-length`
 - Next to home: `not-above-home`, `no-gain:<reason>`
-- Data gaps and age: `missing:<category>`, `unknown-must:<category>`, `unknown-family-citizenship`, `partial:rule_of_law`, `sources-disagree:rule_of_law`, `stale:<fact>`, `old-data:<fact>`
+- Data gaps and age: `missing:<category>`, `unknown-must:<category>`, `unknown-family-citizenship`, `partial:rule_of_law`, `sources-disagree:rule_of_law`, `stale:<fact>`, `old-data:<fact>`, `general-prices`
 - Other: `religious-restrictions`, `kept-by-you`
 
 For `dual-citizenship:restricted`, some nationalities may keep theirs. For each country you show with it, read the `source` of `dual_citizenship` in `data/countries.json` and say whether theirs is named (Spain names Latin Americans, Filipinos and others).

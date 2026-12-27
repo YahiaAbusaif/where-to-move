@@ -6,7 +6,8 @@ import json
 from .constants import CATEGORY_KEYS
 from .persona import build_answers
 from .rank import rank
-from .validate import BAND_MAXES, CODE_LISTS, ENUMS, NUMBERS, PREF_ENUMS, PREF_LISTS, validate_answers
+from .scoring import live_cost
+from .validate import BAND_MAXES, CODE_LISTS, ENUMS, LIFESTYLE, NUMBERS, PREF_ENUMS, PREF_LISTS, validate_answers
 from .weights import propose_weights
 
 TOP = 5
@@ -28,6 +29,8 @@ def _known_path(path):
         return key in CATEGORY_KEYS
     if group == "preferences":
         return key in PREFERENCES
+    if group == "lifestyle":
+        return key in (*LIFESTYLE, "flex", "flex_on")
     return path in TOP_LEVEL
 
 
@@ -147,6 +150,11 @@ def what_if_md(answers, weights, changes, ctx, personas, verified=None, custom=N
     _check(new, ctx.countries)
     if verified and any(not path.startswith("importance.") for path, _value in changes):
         notes.append("Scores from your deep dives are used as they were, given for your old answers")
+    lost = [code for code in ctx.live_costs
+            if live_cost(code, answers, ctx) is not None and live_cost(code, new, ctx) is None]
+    if lost:
+        notes.append(f"The live cost of {', '.join(lost)} was read for your old answers, so the change is counted "
+                     "with the model")
     new_weights, points = _new_weights(answers, new, weights)
     then, now = (rank(a, w, ctx, verified, custom) for a, w in ((answers, weights), (new, new_weights)))
     lines = ["# What if", ""]

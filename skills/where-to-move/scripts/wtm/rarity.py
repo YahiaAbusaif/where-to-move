@@ -6,7 +6,7 @@ from itertools import combinations
 
 from .compare import reference_code
 from .constants import CATEGORY_KEYS, CUSTOM_PASS, FAITHS, LOWEST_THIRD, SERVICE_PASS, TAX_LIMITS
-from .data import fact, has_fact
+from .data import fact
 from .home import FIXED_LIMIT, LIMITS, reference
 from .knockouts import (
     JUSTICE_LABELS,
@@ -18,7 +18,7 @@ from .knockouts import (
     route_no_pr,
 )
 from .rank import NO_PR_REASON, rank
-from .scoring import JUSTICE_FACTS, household_multiplier, score_category
+from .scoring import JUSTICE_FACTS, counted_scores, household_cost, score_category
 from .weights import propose_weights
 
 NEAREST = 5
@@ -220,9 +220,8 @@ def _without_musts(answers):
     return dict(answers, importance=importance, custom_categories=customs)
 
 
-def _above_budget(country, answers):
-    return round(fact(country, "cost_single_usd") * household_multiplier(answers)
-                 - answers["budget_usd"])
+def _above_budget(code, answers, ctx):
+    return round(household_cost(code, ctx.countries[code], answers, ctx) - answers["budget_usd"])
 
 
 def _nearest(masks, codes, listable, answers, ctx):
@@ -231,7 +230,7 @@ def _nearest(masks, codes, listable, answers, ctx):
     missed = {code: [k for k in masks if not masks[k] >> i & 1] for i, code in enumerate(codes) if code in listable}
     fewest = min((len(keys) for keys in missed.values()), default=0)
     found = [{"code": c, "name": ctx.countries[c]["name"], "keys": k,
-              "above": _above_budget(ctx.countries[c], answers) if "cost" in k else None}
+              "above": _above_budget(c, answers, ctx) if "cost" in k else None}
              for c, k in missed.items() if len(k) == fewest]
     found.sort(key=lambda n: (n["above"] or 0, n["name"], n["code"]))
     return len(found), found[:NEAREST]
@@ -326,12 +325,12 @@ def _within_budget(codes, answers, ctx):
     if not budget or answers.get("importance", {}).get("cost") not in ("very", "nice"):
         return None
     within = [c for c in codes if not must_fail("cost", c, ctx.countries[c], answers, ctx)]
-    unknown = sum(1 for c in within if not has_fact(ctx.countries[c], "cost_single_usd"))
+    unknown = sum(1 for c in within if household_cost(c, ctx.countries[c], answers, ctx) is None)
     return {"usd": budget, "count": len(within), "unknown": unknown}
 
 
 def rarity(answers, ctx, verified=None, custom=None):
-    verified, custom = verified or {}, custom or {}
+    verified, custom = counted_scores(verified, answers), custom or {}
     codes = [code for code in sorted(ctx.countries) if ctx.countries[code].get("facts")]
     everyone = (1 << len(codes)) - 1
     masks, alone, labels, gaps = {}, [], {}, 0

@@ -7,6 +7,7 @@ from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, NATIONALITY_YEARS, ST
 from .data import fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
+from .lifestyle import complete, single_cost
 from .taxes import tax_take
 from .visa import ENTRY_PREFERENCE, ENTRY_RANK, may_live_in
 
@@ -26,6 +27,8 @@ class Context:
     matrix_date: str = ""
     free_movement: list = field(default_factory=list)
     visa_days: dict = field(default_factory=dict)
+    # What was read live for this person, by country: live-costs.json.
+    live_costs: dict = field(default_factory=dict)
 
 
 def make_context(countries, languages, matrix, today, matrix_date="", agreements=(), visa_days=None):
@@ -51,9 +54,32 @@ def household_multiplier(answers):
     return round(1 + NEXT_ADULT * (adults - 1) + CHILD * children, 1)
 
 
-def household_cost(single, answers):
-    """Rounded to cents, so that a cost equal to the budget is not above it."""
-    return round(single * household_multiplier(answers), 2)
+def live_cost(code, answers, ctx):
+    """The monthly cost read live for this household and this lifestyle, None when it was for other answers."""
+    record = ctx.live_costs.get(code)
+    adults, children = household_size(answers)
+    same = dict(complete(answers.get("lifestyle")), adults=adults, children=children)
+    return record["usd_month"] if record and record["for"] == same else None
+
+
+def model_cost(country, answers):
+    """Rounded to cents, so that a cost equal to the budget is not above it. None without a cost on file."""
+    single = single_cost(country, answers)
+    return None if single is None else round(single * household_multiplier(answers), 2)
+
+
+def household_cost(code, country, answers, ctx):
+    """The one number every part of the engine reads: the live cost when there is one, else the model."""
+    live = live_cost(code, answers, ctx)
+    return model_cost(country, answers) if live is None else live
+
+
+def counted_scores(verified, answers):
+    """The verified scores that count. With a lifestyle the cost comes from the monthly amount and not from a score,
+    because a score given for another way of living would hide this one."""
+    if not answers.get("lifestyle"):
+        return verified or {}
+    return {code: {k: v for k, v in scores.items() if k != "cost"} for code, scores in (verified or {}).items()}
 
 
 def _clamp(x):
@@ -152,11 +178,11 @@ def _score_citizenship(code, country, answers, ctx):
 
 
 def _score_cost(code, country, answers, ctx):
-    got = _facts(country, "cost_single_usd")
+    cost = household_cost(code, country, answers, ctx)
     budget = answers.get("budget_usd")
-    if got is None or not budget:
+    if cost is None or not budget:
         return None
-    r = household_cost(got[0], answers) / budget
+    r = cost / budget
     return _band(
         r,
         [

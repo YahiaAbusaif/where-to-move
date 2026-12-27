@@ -18,8 +18,8 @@ from wtm.knockouts import proposed_exclusions  # noqa: E402
 from wtm.persona import build_answers  # noqa: E402
 from wtm.rank import NO_COUNTRY, rank, write_outputs  # noqa: E402
 from wtm.rarity import rarity, rarity_md  # noqa: E402
-from wtm.scoring import make_context  # noqa: E402
-from wtm.validate import CODE_HINTS, validate_answers, validate_weights  # noqa: E402
+from wtm.scoring import live_cost, make_context  # noqa: E402
+from wtm.validate import CODE_HINTS, validate_answers, validate_live_costs, validate_weights  # noqa: E402
 from wtm.weights import propose_weights  # noqa: E402
 from wtm.whatif import parse_changes, what_if_md  # noqa: E402
 
@@ -38,10 +38,21 @@ def _load(data_dir, today):
     return make_context(countries, languages, matrix, today, matrix_date, agreements, visa_days)
 
 
-def _load_to_rank(args):
+def _load_for_person(args, say_no_table=True):
+    """The data and the costs read live for this person. None when live-costs.json has problems."""
     ctx = _load(args.data_dir, args.today)
-    if not ctx.matrix:
+    if say_no_table and not ctx.matrix:
         print(visa.NO_TABLE)
+    try:
+        live = _optional_json(args.workspace / "live-costs.json")
+    except ValueError as e:
+        print(f"live-costs.json is not valid JSON: {e}")
+        return None
+    problems = [] if live is None else validate_live_costs(live, ctx.countries)
+    if problems:
+        _report("live-costs.json has problems. Fix them and run the command again:", problems)
+        return None
+    ctx.live_costs = live or {}
     return ctx
 
 
@@ -158,11 +169,12 @@ def cmd_exclusions(args):
 
 def cmd_rarity(args):
     answers = _answers(args)
-    if answers is None:
+    ctx = None if answers is None else _load_for_person(args)
+    if ctx is None:
         return 1
     result = rarity(
         answers,
-        _load_to_rank(args),
+        ctx,
         verified=_optional_json(args.workspace / "verified-scores.json"),
         custom=_optional_json(args.workspace / "custom-scores.json"),
     )
@@ -188,14 +200,15 @@ def cmd_rank(args):
     ws = args.workspace
     answers = _answers(args)
     weights = None if answers is None else _weights(ws, answers)
-    if weights is None:
+    ctx = None if weights is None else _load_for_person(args)
+    if ctx is None:
         return 1
-    ctx = _load_to_rank(args)
+    verified = _optional_json(ws / "verified-scores.json")
     result = rank(
         answers,
         weights,
         ctx,
-        verified=_optional_json(ws / "verified-scores.json"),
+        verified=verified,
         custom=_optional_json(ws / "custom-scores.json"),
     )
     write_outputs(result, ws, ctx)
@@ -204,6 +217,13 @@ def cmd_rank(args):
         print(f"{i}. {r.name} {r.total:g}")
     if not result.ranked:
         print(f"{NO_COUNTRY} See ranking.md for what removed them.")
+    other = [code for code in ctx.live_costs if live_cost(code, answers, ctx) is None]
+    if other:
+        print(f"The live cost of {', '.join(other)} was for other answers and is not used")
+    scored = [code for code, scores in (verified or {}).items() if "cost" in scores] if answers.get("lifestyle") else []
+    if scored:
+        print(f"The verified cost score of {', '.join(scored)} is not used: with a lifestyle the cost comes from the "
+              "model or from live-costs.json")
     return 0
 
 
@@ -254,8 +274,8 @@ def cmd_explain(args):
     codes = None if weights is None else _compared_codes(args)
     if codes is None:
         return 1
-    ctx = _load_to_rank(args)
-    if not _all_known(codes, ctx):
+    ctx = _load_for_person(args)
+    if ctx is None or not _all_known(codes, ctx):
         return 1
     print(explain_md(codes, answers, weights, ctx, _optional_json(args.workspace / "verified-scores.json"),
                      _optional_json(args.workspace / "custom-scores.json")))
@@ -265,10 +285,11 @@ def cmd_explain(args):
 def cmd_what_if(args):
     answers = _answers(args)
     weights = None if answers is None else _weights(args.workspace, answers)
-    if weights is None:
+    ctx = None if weights is None else _load_for_person(args)
+    if ctx is None:
         return 1
     try:
-        text = what_if_md(answers, weights, parse_changes(args.set), _load_to_rank(args),
+        text = what_if_md(answers, weights, parse_changes(args.set), ctx,
                           data.load_json(args.data_dir / "personas.json") if "persona" in answers else {},
                           _optional_json(args.workspace / "verified-scores.json"),
                           _optional_json(args.workspace / "custom-scores.json"))
@@ -286,8 +307,8 @@ def cmd_compare(args):
     codes = _compared_codes(args)
     if codes is None:
         return 1
-    ctx = _load(args.data_dir, args.today)
-    if not _all_known(codes, ctx):
+    ctx = _load_for_person(args, say_no_table=False)
+    if ctx is None or not _all_known(codes, ctx):
         return 1
     data.write_text(args.workspace / "comparison.md", comparison_md(codes, answers, ctx))
     print(f"Wrote comparison.md for {', '.join(codes)}")

@@ -227,6 +227,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | `dual-citizenship:restricted`, `dual-citizenship:no` | they want to keep their nationality, and the country limits or does not allow a second one |
 | `family-citizenship:<point>:<value>` | a family citizenship point they picked comes `later` or is `no` there, whatever the weight of citizenship, and not for a passport they hold |
 | `over-budget` | the cost for their household is above their budget |
+| `general-prices` | rent, food, eating out or transport has no price level of its own there, so their way of living is counted with the general price level |
 | `religious-restrictions` | most people share their faith, and the state limits its ordinary worship or has high restrictions on religion |
 | `kept-by-you` | the person brought the country back |
 | `partial:rule_of_law` | a chosen part of justice has no data, the score uses the others |

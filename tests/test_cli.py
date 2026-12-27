@@ -46,6 +46,44 @@ class CliTest(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("0 problems", p.stdout)
 
+    LIVE = {"BB": {"usd_month": 1900, "city": "Bee", "read": "2026-12", "for": {
+        "housing": "own_room", "area": "ordinary", "food": "mixed", "transport": "public", "adults": 1, "children": 0}}}
+
+    def rank_with_live(self, live, **kw):
+        kw = dict({"lifestyle": {"housing": "own_room"}}, **kw)
+        self.write_answers(known(importance=dict({k: "none" for k in CATEGORY_KEYS}, cost="very"), **kw))
+        (self.ws / "live-costs.json").write_text(json.dumps(live), encoding="utf-8")
+        self.run_cli("weights", str(self.ws))
+        return self.run_cli("rank", str(self.ws))
+
+    def test_live_costs_are_read_by_rank_and_compare(self):
+        p = self.rank_with_live(self.LIVE)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertNotIn("live cost", p.stdout)
+        self.assertIn("| 1,900 |", (self.ws / "ranking.md").read_text(encoding="utf-8"))
+        self.assertEqual(self.run_cli("compare", str(self.ws), "--codes", "BB").returncode, 0)
+        self.assertIn("| 1,900 |", (self.ws / "comparison.md").read_text(encoding="utf-8"))
+        self.assertIn("1,900 USD a month", self.run_cli("explain", str(self.ws), "--codes", "BB").stdout)
+
+    def test_a_live_cost_for_other_answers_is_named(self):
+        p = self.rank_with_live(self.LIVE, lifestyle={"housing": "own_flat"})
+        self.assertIn("The live cost of BB was for other answers and is not used", p.stdout)
+        self.assertNotIn("1,900", (self.ws / "ranking.md").read_text(encoding="utf-8"))
+
+    def test_bad_live_costs_stop_every_command_that_reads_them(self):
+        self.rank_with_live(self.LIVE)
+        (self.ws / "live-costs.json").write_text(json.dumps({"BB": dict(self.LIVE["BB"], usd_month=0)}), encoding="utf-8")
+        for args in (["rank"], ["rarity"], ["compare", "--codes", "BB"], ["explain", "--codes", "BB"],
+                     ["what-if", "--set", "budget_usd=900"]):
+            p = self.run_cli(args[0], str(self.ws), *args[1:])
+            self.assertEqual(p.returncode, 1, args)
+            self.assertIn("BB.usd_month", p.stdout, args)
+            self.assertNotIn("Traceback", p.stderr, args)
+
+    def test_a_verified_cost_with_a_lifestyle_is_named(self):
+        (self.ws / "verified-scores.json").write_text(json.dumps({"BB": {"cost": 9}}), encoding="utf-8")
+        self.assertIn("verified cost score of BB", self.rank_with_live({}).stdout)
+
     def test_cli_check_data_reports_missing_free_movement(self):
         (self.data_dir / "free-movement.json").unlink()
         p = self.run_cli("check-data")
