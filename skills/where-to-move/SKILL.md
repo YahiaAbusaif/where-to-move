@@ -147,7 +147,7 @@ The early career profile adds, under point 2:
 
 - When a budget is used: it is what they can spend today, from whomever it comes, not a local salary.
 - The tax number is an estimate for a salary of 36,000 USD a year there, because their future pay is not known. It leaves out social contributions and special regimes, so it is not their tax bill.
-- With "Work first", the study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
+- Only when `income_source` is `student` and there is no key `study`: the study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
 
 ## Why this country, and what if
 

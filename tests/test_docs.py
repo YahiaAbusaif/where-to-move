@@ -512,6 +512,15 @@ class DocsTest(unittest.TestCase):
         for word in ("scholarship", "degree", "tuition", "university"):
             self.assertNotIn(word, intake.lower())
 
+    def test_somebody_who_looks_for_work_hears_nothing_about_study(self):
+        """A test conversation told a job seeker about the right to work while studying."""
+        for path in (SKILL, REFS / "route-screen.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn('With "Work first", the study', text)
+            for line in text.splitlines():
+                if "during study" in line or "while studying" in line:
+                    self.assertIn("`income_source` is `student`", line, path.name)
+
     def test_nothing_promises_a_result_to_a_student(self):
         for path in (SKILL, *REFS.glob("*.md")):
             self.assertNotIn("you will get", path.read_text(encoding="utf-8").lower(), path.name)
