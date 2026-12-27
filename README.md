@@ -19,6 +19,8 @@ It asks about your passports, income, budget and what matters to you. It turns t
 | Wishes that cannot be had together stay hidden | It counts how many countries meet each "must have", and says so when none meets all |
 | "Cheap" and "safe" | Numbers, next to the same number for the country you live in now |
 | "Why not Spain?" has no clear answer | Ask why any country is in or out: every reason, and where it would stand anyway |
+| "You can live there on 800 a month", in somebody's shared room | It asks how you want to live (housing, area, food, transport), counts every country for that, and says when it is over your budget |
+| The best option needs 9 months and you have 5 | It asks when you want to have moved, checks how long each route takes, and says which come too late |
 | Tax rates on paper | How much of every 100 USD you earn goes to income tax, sales tax and customs, for income from abroad or a salary there |
 | One guess about the future | Ask "what if I earn 1,000 more?" and see which countries come in and go out |
 | Hours of research lost when the chat ends | Every answer, source and reason is saved in your own folder |
@@ -32,6 +34,19 @@ It asks about your passports, income, budget and what matters to you. It turns t
 | Turkish | 52 | Uruguay, Lithuania, Moldova |
 | Pakistani | 51 | Uruguay, Lithuania, Argentina |
 
+**The way you live changes the list.** One fictional remote worker with a Brazilian passport, who can spend 1,300 USD a month. Only the way of living changes. Living cost a month in USD and place in the ranking, run on 2026-12-27 with version 0.7.0:
+
+| Country | Shared room, cooks, bus | Own flat, ordinary area, eats out half the time, bus | Modern flat, eats out, taxis |
+| :--- | ---: | ---: | ---: |
+| Chile | 921 (1st) | 1,279 (1st) | 1,781 (3rd) |
+| Uruguay | 1,323 (3rd) | 1,812 (2nd) | 2,483 (1st) |
+| Italy | 1,251 (2nd) | 1,822 (3rd) | 2,615 (2nd) |
+| Argentina | 751 (4th) | 1,131 (4th) | 1,516 (6th) |
+| Paraguay | 695 (6th) | 952 (5th) | 1,357 (5th) |
+| **Within the budget, of 27** | **20** | **14** | **3** |
+
+This is a model from price levels, not a survey. Against real rents in ten countries it was 10 to 24% too low in the median and far off in some ([the table](skills/where-to-move/data/SOURCES.md)), so the skill reads real rents for the first five.
+
 **Tax in one number.** For the same person with the Turkish passport, income tax, sales tax and customs take about 21 of every 100 USD in Uruguay, 27 in Lithuania and 20 in Moldova, against 33 at home. It is an estimate, without social contributions.
 
 **It says no when the answer is no.** A retired couple asks for a cold country, low corruption, citizenship within 5 years and a life on 900 USD a month:
@@ -40,7 +55,7 @@ It asks about your passports, income, budget and what matters to you. It turns t
 
 ## Four profiles for a quick start
 
-No time for 30 questions? Pick the profile closest to you. It fills in what people like you usually care about, shows you what it assumed, and you can change any of it.
+No time for 35 questions? Pick the profile closest to you. It fills in what people like you usually care about, shows you what it assumed, and you can change any of it.
 
 | Profile | For you if | It puts the most points on | It asks you about |
 | :--- | :--- | :--- | :--- |
