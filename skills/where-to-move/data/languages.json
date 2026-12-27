@@ -137,6 +137,12 @@
   "branch": "slavic",
   "script": "latin"
  },
+ "cy": {
+  "name": "Welsh",
+  "family": "indo_european",
+  "branch": "celtic",
+  "script": "latin"
+ },
  "da": {
   "name": "Danish",
   "family": "indo_european",

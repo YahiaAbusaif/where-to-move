@@ -1,5 +1,6 @@
 """Checks on the shipped data and the texts that describe it."""
 
+import collections
 import datetime
 import json
 import re
@@ -15,6 +16,7 @@ from wtm.home import FEW, LEAVING, compared, home_numbers, homicide_fail, refere
 from wtm.persona import build_answers
 from wtm.rank import rank
 from wtm.scoring import SERVICE_FACTS, make_context, score_category
+from wtm.study_data import validate_study
 from wtm.validate import validate_answers
 from wtm.weights import propose_weights
 
@@ -50,6 +52,19 @@ class RealDataTest(unittest.TestCase):
 
     def test_real_data_validates(self):
         self.assertEqual(data.validate(self.countries, self.languages), [])
+
+    def test_university_level(self):
+        path = common.DATA_DIR / "universities.json"
+        doc = data.load_json(path)
+        self.assertEqual(validate_study({}, [], doc, {}, self.countries, self.languages), [])
+        rows = doc["universities"]
+        self.assertGreaterEqual(len(rows), 2800)
+        self.assertLess(path.stat().st_size, 400_000)
+        counts = collections.Counter(row[1] for row in rows)
+        self.assertEqual(sum(1 for n in counts.values() if n >= 3), 80)
+        self.assertEqual({code: counts[code] for code in ("HK", "MO", "TR", "EG")}, {"HK": 7, "MO": 4, "TR": 119, "EG": 31})
+        for i, area in enumerate(doc["areas"], 2):
+            self.assertGreater(sum(1 for row in rows if row[i] is not None), 1500, area)
 
     def test_free_movement_validates(self):
         self.assertEqual(data.validate_free_movement(self.agreements, self.countries), [])

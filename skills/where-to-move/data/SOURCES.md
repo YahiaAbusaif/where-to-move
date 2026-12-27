@@ -36,6 +36,7 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `climate`, `coast`, tier C | General knowledge of geography and the Koeppen climate classes, no page read (one climate fact cites Wikipedia and is tier B) | this repo (MIT) | written 2026-12 |
 | `mountains`, tier C | Highest point over 1,500 m, from [Wikipedia](https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country) | CC BY-SA 4.0 | read 2026-12 |
 | `culture_regions`, `languages`, `worship_access`, `transport_index`, `foreign_job_openness`, and most of `collapsed_services` and `sanctions_daily_life` | General knowledge, no page read (parts of `languages` for IL SS US cite pages). The rest of the last two name news and other pages | this repo (MIT) | written 2026-12 |
+| University level (`universities.json`): 2,964 universities in 122 countries, by share of publications in the top 10 percent of their field | [CWTS Leiden Ranking Open Edition 2026](https://zenodo.org/records/23598718), Centre for Science and Technology Studies, Leiden University. We took five fields and all sciences, core publications, fractional counting, and left out numbers under 100 publications. CWTS does not endorse this skill | CC0 1.0 | data 2021 to 2024 |
 | Language families, branches and scripts (`languages.json`) | Compiled from general knowledge, following [Glottolog](https://glottolog.org) families, not checked entry by entry | Glottolog CC BY 4.0 | written 2026-12 |
 
 ## Known gaps
