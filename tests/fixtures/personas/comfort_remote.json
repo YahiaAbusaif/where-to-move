@@ -1,0 +1,71 @@
+{
+  "nationalities": [
+    "BR"
+  ],
+  "current_country": "BR",
+  "job": "translator",
+  "languages": [
+    "pt",
+    "en",
+    "es"
+  ],
+  "income_source": "remote_job",
+  "monthly_income_usd": 2600,
+  "income_band_max": null,
+  "savings_usd": 15000,
+  "savings_band_max": null,
+  "budget_usd": 1300,
+  "need_local_job": "no",
+  "career_change": "no",
+  "age_band": "30_44",
+  "family": "single",
+  "spouse_nationalities": [],
+  "religion": "prefer_not",
+  "why_move": [
+    "safety",
+    "services"
+  ],
+  "stay": "over_5y",
+  "importance": {
+    "entry": "nice",
+    "residence": "very",
+    "citizenship": "nice",
+    "cost": "very",
+    "taxes": "nice",
+    "economy": "nice",
+    "jobs": "none",
+    "rule_of_law": "very",
+    "safety": "very",
+    "culture": "none",
+    "religion": "none",
+    "language": "nice",
+    "services": "nice",
+    "climate": "none",
+    "distance": "none",
+    "ownership": "none"
+  },
+  "preferences": {
+    "entry_max": "easy_visa",
+    "citizenship_within": null,
+    "keep_nationality": true,
+    "taxes": "balanced",
+    "language": {
+      "mode": "speak"
+    },
+    "services": [
+      "healthcare",
+      "utilities"
+    ]
+  },
+  "custom_categories": [],
+  "blacklist": [],
+  "auto_exclusions_kept": [],
+  "kept_countries": [],
+  "lifestyle": {
+    "housing": "own_flat",
+    "area": "modern",
+    "food": "eat_out",
+    "transport": "taxi",
+    "flex": "keep"
+  }
+}

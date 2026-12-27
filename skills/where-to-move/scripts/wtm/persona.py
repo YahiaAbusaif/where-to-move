@@ -4,6 +4,7 @@ import copy
 import json
 
 from .constants import CATEGORY_KEYS
+from .lifestyle import REFERENCE
 from .scoring import SERVICE_FACTS
 
 # Somebody who studies or brings an income does not live on a work permit.
@@ -16,7 +17,7 @@ REASON_SERVICES = {"health": "healthcare", "schools": "schools", "services": "ut
 REASON_CATEGORIES = {"safety": "safety", "cost": "cost", "climate": "climate", "rule_of_law": "rule_of_law",
                      "jobs": "jobs", "health": "services", "schools": "services", "services": "services"}
 # Groups whose keys are given or assumed one by one.
-NESTED = ("importance", "preferences")
+NESTED = ("importance", "preferences", "lifestyle")
 
 
 def _given_only(answers):
@@ -79,6 +80,11 @@ def build_answers(name, given, personas):
         assume(answers, "children", 2, "children", " (under 14, how many was not said)")
     if not no_budget:
         assume(answers, "budget_usd", answers["monthly_income_usd"], "budget_usd", " (your monthly income)")
+
+    # The quick start asks for the housing and the flexibility alone, and a family for the flexibility.
+    if isinstance(answers.get("lifestyle"), dict):
+        for part, value in REFERENCE.items():
+            assume(answers["lifestyle"], part, value, f"lifestyle.{part}")
 
     for group in ("preferences", "importance"):
         own = answers.setdefault(group, {})

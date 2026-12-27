@@ -67,6 +67,35 @@ class PersonaTest(unittest.TestCase):
         second, _, _ = self.build("family", dict(first, why_move=[]))
         self.assertEqual(second["preferences"]["services"], ["healthcare", "schools"])
 
+    def test_a_lifestyle_is_filled_with_the_ordinary_way(self):
+        got, lines, _none = self.build("remote_worker", quick("remote_worker", lifestyle={"housing": "own_room", "flex": "keep"}))
+        self.assertEqual(got["lifestyle"], {"housing": "own_room", "flex": "keep", "area": "ordinary", "food": "mixed",
+                                            "transport": "public"})
+        self.assertEqual({k: v for k, v in got["assumed"].items() if k.startswith("lifestyle")},
+                         {"lifestyle.area": "ordinary", "lifestyle.food": "mixed", "lifestyle.transport": "public"})
+        self.assertIn("lifestyle.food: mixed", lines)
+        self.assertEqual(validate_answers(got), [])
+
+    def test_a_family_is_not_asked_for_its_housing(self):
+        got = self.build("family", quick("family", family="married_children", lifestyle={"flex": "save"}))[0]
+        self.assertEqual((got["lifestyle"]["housing"], got["assumed"]["lifestyle.housing"]), ("own_flat", "own_flat"))
+
+    def test_without_a_lifestyle_nothing_is_said_about_it(self):
+        got = self.build("remote_worker", quick("remote_worker"))[0]
+        self.assertNotIn("lifestyle", got)
+        self.assertFalse([k for k in got["assumed"] if "lifestyle" in k])
+
+    def test_a_second_run_keeps_the_lifestyle_they_gave(self):
+        first = self.build("remote_worker", quick("remote_worker", lifestyle={"housing": "own_room", "food": "cook"}))[0]
+        first["lifestyle"]["area"] = "modern"
+        second = build_answers("early_career", first, self.personas)[0]
+        self.assertEqual({k: second["lifestyle"][k] for k in ("housing", "food", "area", "transport")},
+                         {"housing": "own_room", "food": "cook", "area": "modern", "transport": "public"})
+        self.assertEqual([k for k in second["assumed"] if "lifestyle" in k], ["lifestyle.transport"])
+
+    def test_a_lifestyle_of_the_wrong_type_is_named_by_validate(self):
+        self.assertTrue(validate_answers(self.build("remote_worker", quick("remote_worker", lifestyle=["cook"]))[0]))
+
     def test_no_profile_sets_a_must(self):
         for name in NAMES:
             with self.subTest(name):

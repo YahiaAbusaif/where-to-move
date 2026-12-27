@@ -10,6 +10,7 @@ from tools import common
 from wtm import data, knockouts, visa
 from wtm.compare import comparison_md
 from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS, FAITHS
+from wtm.explain import explain_md
 from wtm.home import FEW, LEAVING, compared, home_numbers, homicide_fail, reference
 from wtm.persona import build_answers
 from wtm.rank import rank
@@ -23,6 +24,8 @@ README = helpers.REPO / "README.md"
 MANIFESTS = helpers.REPO / ".claude-plugin"
 PERSONA_DIR = helpers.FIXTURES / "personas"
 # Written by hand as a full setup, and without any key newer than the first release.
+# One invented person with two ways of living.
+LIFESTYLES = ("comfort_remote", "saver_remote")
 FULL_PERSONAS = ("remote_dev", "family_job_seeker", "retiree_short_visits")
 # What a quick start stores after `persona` ran, one per profile.
 QUICK_PERSONAS = {"student": "early_career", "family_quick": "family", "retired_quick": "retired",
@@ -268,7 +271,7 @@ class RealDataTest(unittest.TestCase):
         auto = {c for c, _ in knockouts.proposed_exclusions(self.countries)}
         researched_cats = [k for k in CATEGORY_KEYS
                            if CATEGORY_FACTS[k] and set(CATEGORY_FACTS[k]) <= common.RESEARCHED_KEYS]
-        for name in PERSONA_NAMES:
+        for name in PERSONA_NAMES + LIFESTYLES:
             with self.subTest(name):
                 answers = data.load_json(PERSONA_DIR / f"{name}.json")
                 self.assertEqual(validate_answers(answers, self.countries), [])
@@ -392,6 +395,22 @@ class RealDataTest(unittest.TestCase):
                 stored = data.load_json(PERSONA_DIR / f"{name}.json")
                 self.assertEqual(stored["persona"], profile)
                 self.assertEqual(build_answers(profile, stored, personas)[0], stored)
+
+    def test_the_lifestyle_changes_the_list_and_explain_says_why(self):
+        ctx, texts, results = self.context(), {}, {}
+        for name in LIFESTYLES:
+            answers = data.load_json(PERSONA_DIR / f"{name}.json")
+            weights = propose_weights(answers)[0]
+            results[name] = rank(answers, weights, ctx)
+            texts[name] = explain_md([results[name].ranked[0].code], answers, weights, ctx)
+        comfort, saver = (results[name].ranked for name in LIFESTYLES)
+        self.assertEqual({r.code for r in comfort}, {r.code for r in saver})
+        self.assertNotEqual([r.code for r in comfort[:10]], [r.code for r in saver[:10]])
+        within = [sum(r.cost is not None and r.cost <= 1300 for r in rows) for rows in (comfort, saver)]
+        self.assertLess(within[0], within[1])
+        for text in texts.values():
+            self.assertRegex(text, r"saver [\d,]+, your way [\d,]+, comfortable [\d,]+ \(model\)")
+            self.assertRegex(text, r"\| cost \|.*a month for your household \(model, your way of living\)")
 
     def test_the_test_people_differ(self):
         people = [data.load_json(PERSONA_DIR / f"{name}.json") for name in PERSONA_NAMES]
