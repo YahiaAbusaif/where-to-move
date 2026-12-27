@@ -126,6 +126,8 @@ def _check_value(where, value, spec, languages, problems):
             problems.append(f"{where}: expected an object")
         elif "keys" in spec and set(value) != set(spec["keys"]):
             problems.append(f"{where}: expected exactly {', '.join(spec['keys'])}")
+        elif "some_of" in spec and not (value and set(value) <= set(spec["some_of"])):
+            problems.append(f"{where}: expected one or more of {', '.join(spec['some_of'])}")
         else:
             for k, v in value.items():
                 if not _is_number(v):

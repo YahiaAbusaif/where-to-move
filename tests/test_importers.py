@@ -9,7 +9,7 @@ import zipfile
 from unittest import mock
 
 from tests import helpers
-from tools import common
+from tools import common, refresh
 from tools.importers import globalcit, oecd, owid, wikidata, worldbank as wb
 
 FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
@@ -279,7 +279,7 @@ class WorldBankTests(unittest.TestCase):
             common.write_data(tmp, doc, langs)
             out = io.StringIO()
             with mock.patch.object(wb, "_get", fake), \
-                    mock.patch.object(wb, "fetch_icp", icp_payload), \
+                    mock.patch.object(wb, "fetch_icp", lambda *_series: wb.parse_icp(icp_payload())), \
                     mock.patch.object(common, "DATA_DIR", pathlib.Path(tmp)), \
                     contextlib.redirect_stdout(out):
                 status = wb.main()
@@ -390,6 +390,49 @@ class NewWorldBankFactTests(unittest.TestCase):
                "NY.GDP.PCAP.PP.CD": {"EGY": {2021: 40000.0, 2024: 40000.0}}}
         self.assertIsNone(self.housing({2021: 0.08, 2024: 0.55}, gdp))
         self.assertIsNotNone(self.housing({2021: 0.55, 2024: 0.55}, gdp))
+
+    LEVELS = {"food": {"EGY": 52.0, "USA": 130.0}, "eating_out": {"EGY": 30.0, "USA": 120.0},
+              "transport": {"EGY": 66.0, "USA": 110.0}}
+
+    def price_levels(self, prices, parts, extra=None):
+        series = {"PA.NUS.PRVT.PP": {"EGY": {y: p * 10 for y, p in prices.items()}},
+                  "PA.NUS.FCRF": {"EGY": {y: 10.0 for y in prices}}, **(extra or {})}
+        batch = wb.build_wb_facts(series, {"EGY": "EG"}, "2026-12", parts=parts)
+        return batch["countries"].get("EG", {}).get("facts", {}).get("price_levels")
+
+    def test_price_levels_against_the_united_states_moved_to_today(self):
+        fact = self.price_levels({2021: 0.30, 2024: 0.15}, self.LEVELS)
+        self.assertEqual(fact["value"], {"food": 20.0, "eating_out": 12.5, "transport": 30.0})
+        self.assertEqual((fact["tier"], fact["data_year"]), ("C", 2021))
+        for words in ("1101000", "1111000", "1107000", "PA.NUS.PRVT.PP", "2024"):
+            self.assertIn(words, fact["source"])
+        self.assertTrue(refresh.owns("worldbank", "price_levels", fact))
+
+    def test_a_missing_part_is_left_out(self):
+        parts = dict(self.LEVELS, eating_out={"USA": 120.0})
+        fact = self.price_levels({2021: 0.30, 2024: 0.30}, parts)
+        self.assertEqual(fact["value"], {"food": 40.0, "transport": 60.0})
+        nothing = {name: {"USA": 100.0} for name in self.LEVELS}
+        self.assertIsNone(self.price_levels({2021: 0.30, 2024: 0.30}, nothing))
+
+    def test_price_levels_not_written_when_the_price_level_is_rejected(self):
+        gdp = {"NY.GDP.PCAP.CD": {"EGY": {2024: 20000.0}},
+               "NY.GDP.PCAP.PP.CD": {"EGY": {2024: 40000.0}}}
+        self.assertIsNone(self.price_levels({2021: 0.30, 2024: 0.15}, self.LEVELS, gdp))
+        self.assertIsNone(self.price_levels({2024: 0.30}, self.LEVELS))
+
+    def test_fetch_icp_asks_for_one_series(self):
+        urls = []
+
+        def read(url):
+            urls.append(url)
+            return (FIXTURES / ("icp.json" if "9060000" in url else "icp_parts.json")).read_bytes()
+
+        with mock.patch.object(wb, "_read", read):
+            self.assertEqual(wb.fetch_icp("1101000"), {"EGY": 52.0, "USA": 130.0})
+            self.assertEqual(wb.fetch_icp()["EGY"], 21.6)
+        self.assertIn("/series/1101000/", urls[0])
+        self.assertEqual(urls[1], wb.ICP_URL)
 
     def test_voice_and_out_of_pocket(self):
         batch = wb.build_wb_facts(

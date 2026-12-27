@@ -4,6 +4,7 @@ import unittest
 
 from tests import helpers
 from wtm import data
+from wtm.constants import FACT_SPECS
 
 
 class DictEnumKeysTest(unittest.TestCase):
@@ -156,6 +157,18 @@ class DataTest(unittest.TestCase):
             p = pathlib.Path(d) / "countries.json"
             p.write_text(json.dumps({"countries": self.countries}), encoding="utf-8-sig")
             self.assertIn("AA", data.load_countries(p))
+
+
+class TestPriceLevels(unittest.TestCase):
+    def problems(self, value):
+        found = []
+        data._check_value("BR.price_levels", value, FACT_SPECS["price_levels"], {}, found)
+        return found
+
+    def test_some_of_the_three_parts_and_no_other(self):
+        self.assertEqual(self.problems({"food": 80.0, "transport": 50.0}), [])
+        for bad in ({}, {"rent": 10.0}, {"food": -1}, {"food": "80"}, [80]):
+            self.assertTrue(self.problems(bad), bad)
 
 
 if __name__ == "__main__":

@@ -6,202 +6,202 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 
 | Code | Country | Newest fact | A | B | C | Missing facts |
 | --- | --- | --- | --- | --- | --- | --- |
-| AD | Andorra | 2026-12 | 21 | 3 | 19 | housing_level, import_tariff_pct, cpi, equal_law_index, schools_index |
-| AE | United Arab Emirates | 2026-12 | 22 | 12 | 14 | none |
-| AF | Afghanistan | 2026-12 | 20 | 13 | 13 | cost_single_usd, housing_level |
-| AG | Antigua and Barbuda | 2026-12 | 19 | 6 | 20 | unemployment_pct, cpi, equal_law_index |
-| AL | Albania | 2026-12 | 21 | 11 | 16 | none |
-| AM | Armenia | 2026-12 | 21 | 15 | 12 | none |
-| AO | Angola | 2026-12 | 20 | 13 | 15 | none |
-| AR | Argentina | 2026-12 | 20 | 14 | 13 | housing_level |
-| AT | Austria | 2026-12 | 26 | 6 | 16 | none |
-| AU | Australia | 2026-12 | 23 | 12 | 13 | none |
-| AZ | Azerbaijan | 2026-12 | 25 | 11 | 12 | none |
-| BA | Bosnia and Herzegovina | 2026-12 | 23 | 9 | 16 | none |
-| BB | Barbados | 2026-12 | 19 | 9 | 16 | housing_level, schools_index, coldest_month_c, hottest_month_c |
-| BD | Bangladesh | 2026-12 | 19 | 15 | 14 | none |
-| BE | Belgium | 2026-12 | 18 | 14 | 16 | none |
-| BF | Burkina Faso | 2026-12 | 19 | 13 | 15 | homicide_rate |
-| BG | Bulgaria | 2026-12 | 19 | 14 | 14 | housing_level |
-| BH | Bahrain | 2026-12 | 19 | 16 | 13 | none |
-| BI | Burundi | 2026-12 | 21 | 9 | 17 | housing_level |
-| BJ | Benin | 2026-12 | 20 | 7 | 19 | tax_revenue_pct_gdp, homicide_rate |
-| BN | Brunei | 2026-12 | 22 | 6 | 18 | tax_revenue_pct_gdp, equal_law_index |
-| BO | Bolivia | 2026-12 | 20 | 13 | 14 | schools_index |
-| BR | Brazil | 2026-12 | 21 | 13 | 14 | none |
-| BS | Bahamas | 2026-12 | 21 | 8 | 16 | housing_level, equal_law_index, schools_index |
-| BT | Bhutan | 2026-12 | 22 | 11 | 15 | none |
-| BW | Botswana | 2026-12 | 22 | 12 | 14 | none |
-| BY | Belarus | 2026-12 | 21 | 14 | 13 | none |
-| BZ | Belize | 2026-12 | 19 | 11 | 15 | cpi, equal_law_index, schools_index |
-| CA | Canada | 2026-12 | 27 | 7 | 14 | none |
-| CD | DR Congo | 2026-12 | 20 | 10 | 16 | housing_level, homicide_rate |
-| CF | Central African Republic | 2026-12 | 17 | 11 | 19 | homicide_rate |
-| CG | Congo | 2026-12 | 19 | 10 | 18 | homicide_rate |
-| CH | Switzerland | 2026-12 | 25 | 7 | 16 | none |
-| CI | Côte d'Ivoire | 2026-12 | 21 | 9 | 17 | homicide_rate |
-| CL | Chile | 2026-12 | 23 | 11 | 14 | none |
-| CM | Cameroon | 2026-12 | 21 | 10 | 17 | none |
-| CN | China | 2026-12 | 23 | 9 | 16 | none |
-| CO | Colombia | 2026-12 | 22 | 12 | 14 | none |
-| CR | Costa Rica | 2026-12 | 22 | 11 | 15 | none |
-| CU | Cuba | 2026-12 | 18 | 10 | 15 | cost_single_usd, housing_level, currency_change_5y_pct, inflation_pct, schools_index |
-| CV | Cape Verde | 2026-12 | 18 | 13 | 16 | schools_index |
-| CY | Cyprus | 2026-12 | 20 | 13 | 15 | none |
-| CZ | Czechia | 2026-12 | 25 | 7 | 16 | none |
-| DE | Germany | 2026-12 | 27 | 5 | 16 | none |
-| DJ | Djibouti | 2026-12 | 18 | 10 | 17 | tax_revenue_pct_gdp, homicide_rate, schools_index |
-| DK | Denmark | 2026-12 | 23 | 9 | 16 | none |
-| DM | Dominica | 2026-12 | 17 | 8 | 18 | tax_revenue_pct_gdp, unemployment_pct, equal_law_index, coldest_month_c, hottest_month_c |
-| DO | Dominican Republic | 2026-12 | 21 | 8 | 19 | none |
-| DZ | Algeria | 2026-12 | 19 | 10 | 18 | tax_revenue_pct_gdp |
-| EC | Ecuador | 2026-12 | 21 | 14 | 13 | none |
-| EE | Estonia | 2026-12 | 24 | 7 | 17 | none |
-| EG | Egypt | 2026-12 | 20 | 12 | 16 | none |
-| ER | Eritrea | 2026-12 | 16 | 11 | 16 | housing_level, tax_revenue_pct_gdp, import_tariff_pct, inflation_pct, schools_index |
-| ES | Spain | 2026-12 | 24 | 9 | 15 | none |
-| ET | Ethiopia | 2026-12 | 18 | 14 | 16 | none |
-| FI | Finland | 2026-12 | 24 | 8 | 16 | none |
-| FJ | Fiji | 2026-12 | 20 | 10 | 18 | none |
-| FM | Micronesia | 2026-12 | 17 | 8 | 16 | housing_level, import_tariff_pct, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
-| FR | France | 2026-12 | 23 | 9 | 16 | none |
-| GA | Gabon | 2026-12 | 22 | 8 | 17 | homicide_rate |
-| GB | United Kingdom | 2026-12 | 26 | 6 | 16 | none |
-| GD | Grenada | 2026-12 | 17 | 8 | 19 | unemployment_pct, equal_law_index, coldest_month_c, hottest_month_c |
-| GE | Georgia | 2026-12 | 24 | 9 | 15 | none |
-| GH | Ghana | 2026-12 | 22 | 12 | 14 | none |
-| GM | Gambia | 2026-12 | 19 | 9 | 19 | homicide_rate |
-| GN | Guinea | 2026-12 | 20 | 9 | 16 | cost_single_usd, housing_level, homicide_rate |
-| GQ | Equatorial Guinea | 2026-12 | 21 | 7 | 18 | homicide_rate, schools_index |
-| GR | Greece | 2026-12 | 21 | 12 | 15 | none |
-| GT | Guatemala | 2026-12 | 21 | 9 | 18 | none |
-| GW | Guinea-Bissau | 2026-12 | 17 | 10 | 20 | schools_index |
-| GY | Guyana | 2026-12 | 22 | 10 | 16 | none |
-| HK | Hong Kong | 2026-12 | 24 | 6 | 15 | out_of_pocket_pct, healthcare_index, forests |
-| HN | Honduras | 2026-12 | 22 | 8 | 18 | none |
-| HR | Croatia | 2026-12 | 24 | 9 | 14 | housing_level |
-| HT | Haiti | 2026-12 | 18 | 11 | 17 | housing_level, tax_revenue_pct_gdp |
-| HU | Hungary | 2026-12 | 22 | 11 | 15 | none |
-| ID | Indonesia | 2026-12 | 21 | 14 | 13 | none |
-| IE | Ireland | 2026-12 | 21 | 12 | 15 | none |
-| IL | Israel | 2026-12 | 21 | 12 | 15 | none |
-| IN | India | 2026-12 | 22 | 12 | 14 | none |
-| IQ | Iraq | 2026-12 | 17 | 13 | 17 | import_tariff_pct |
-| IR | Iran | 2026-12 | 19 | 10 | 17 | housing_level, tax_revenue_pct_gdp |
-| IS | Iceland | 2026-12 | 21 | 12 | 15 | none |
-| IT | Italy | 2026-12 | 22 | 11 | 15 | none |
-| JM | Jamaica | 2026-12 | 19 | 12 | 17 | none |
-| JO | Jordan | 2026-12 | 18 | 15 | 15 | none |
-| JP | Japan | 2026-12 | 23 | 11 | 14 | none |
-| KE | Kenya | 2026-12 | 23 | 12 | 13 | none |
-| KG | Kyrgyzstan | 2026-12 | 22 | 9 | 17 | none |
-| KH | Cambodia | 2026-12 | 20 | 11 | 17 | none |
-| KI | Kiribati | 2026-12 | 18 | 8 | 17 | housing_level, import_tariff_pct, unemployment_pct, cpi, equal_law_index |
-| KM | Comoros | 2026-12 | 18 | 10 | 18 | tax_revenue_pct_gdp, homicide_rate |
-| KN | Saint Kitts and Nevis | 2026-12 | 17 | 7 | 19 | unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
-| KP | North Korea | 2026-12 | 11 | 8 | 20 | cost_single_usd, housing_level, out_of_pocket_pct, tax_revenue_pct_gdp, import_tariff_pct, currency_change_5y_pct, inflation_pct, homicide_rate, schools_index |
-| KR | South Korea | 2026-12 | 21 | 14 | 13 | none |
-| KW | Kuwait | 2026-12 | 18 | 16 | 14 | none |
-| KZ | Kazakhstan | 2026-12 | 22 | 9 | 17 | none |
-| LA | Laos | 2026-12 | 18 | 12 | 17 | homicide_rate |
-| LB | Lebanon | 2026-12 | 19 | 11 | 17 | housing_level |
-| LC | Saint Lucia | 2026-12 | 19 | 9 | 17 | equal_law_index, coldest_month_c, hottest_month_c |
-| LI | Liechtenstein | 2026-12 | 11 | 10 | 17 | cost_single_usd, housing_level, import_tariff_pct, unemployment_pct, cpi, equal_law_index, healthcare_index, schools_index, coldest_month_c, hottest_month_c |
-| LK | Sri Lanka | 2026-12 | 21 | 13 | 14 | none |
-| LR | Liberia | 2026-12 | 22 | 7 | 18 | housing_level |
-| LS | Lesotho | 2026-12 | 23 | 10 | 15 | none |
-| LT | Lithuania | 2026-12 | 23 | 9 | 16 | none |
-| LU | Luxembourg | 2026-12 | 22 | 9 | 16 | import_tariff_pct |
-| LV | Latvia | 2026-12 | 23 | 10 | 15 | none |
-| LY | Libya | 2026-12 | 15 | 12 | 17 | housing_level, tax_revenue_pct_gdp, homicide_rate, schools_index |
-| MA | Morocco | 2026-12 | 21 | 11 | 16 | none |
-| MC | Monaco | 2026-12 | 18 | 4 | 15 | cost_single_usd, housing_level, tax_revenue_pct_gdp, import_tariff_pct, inflation_pct, unemployment_pct, cpi, equal_law_index, schools_index, coldest_month_c, hottest_month_c |
-| MD | Moldova | 2026-12 | 21 | 12 | 15 | none |
-| ME | Montenegro | 2026-12 | 18 | 14 | 16 | none |
-| MG | Madagascar | 2026-12 | 19 | 11 | 17 | homicide_rate |
-| MH | Marshall Islands | 2026-12 | 16 | 6 | 18 | housing_level, import_tariff_pct, inflation_pct, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
-| MK | North Macedonia | 2026-12 | 21 | 12 | 15 | none |
-| ML | Mali | 2026-12 | 20 | 11 | 16 | homicide_rate |
-| MM | Myanmar | 2026-12 | 20 | 11 | 15 | cost_single_usd, housing_level |
-| MN | Mongolia | 2026-12 | 20 | 10 | 18 | none |
-| MO | Macau | 2026-12 | 17 | 9 | 15 | housing_level, out_of_pocket_pct, cpi, equal_law_index, healthcare_index, coldest_month_c, hottest_month_c |
-| MR | Mauritania | 2026-12 | 20 | 11 | 17 | none |
-| MT | Malta | 2026-12 | 20 | 10 | 16 | coldest_month_c, hottest_month_c |
-| MU | Mauritius | 2026-12 | 23 | 12 | 13 | none |
-| MV | Maldives | 2026-12 | 19 | 8 | 18 | schools_index, coldest_month_c, hottest_month_c |
-| MW | Malawi | 2026-12 | 22 | 11 | 15 | none |
-| MX | Mexico | 2026-12 | 22 | 13 | 13 | none |
-| MY | Malaysia | 2026-12 | 21 | 11 | 16 | none |
-| MZ | Mozambique | 2026-12 | 21 | 10 | 17 | none |
-| NA | Namibia | 2026-12 | 20 | 14 | 14 | none |
-| NE | Niger | 2026-12 | 20 | 10 | 18 | none |
-| NG | Nigeria | 2026-12 | 21 | 13 | 14 | none |
-| NI | Nicaragua | 2026-12 | 17 | 14 | 17 | none |
-| NL | Netherlands | 2026-12 | 24 | 8 | 16 | none |
-| NO | Norway | 2026-12 | 24 | 8 | 16 | none |
-| NP | Nepal | 2026-12 | 20 | 13 | 14 | housing_level |
-| NR | Nauru | 2026-12 | 15 | 7 | 18 | housing_level, unemployment_pct, cpi, equal_law_index, homicide_rate, schools_index, coldest_month_c, hottest_month_c |
-| NZ | New Zealand | 2026-12 | 25 | 10 | 13 | none |
-| OM | Oman | 2026-12 | 24 | 10 | 14 | none |
-| PA | Panama | 2026-12 | 21 | 13 | 14 | none |
-| PE | Peru | 2026-12 | 24 | 10 | 14 | none |
-| PG | Papua New Guinea | 2026-12 | 20 | 14 | 13 | housing_level |
-| PH | Philippines | 2026-12 | 21 | 12 | 15 | none |
-| PK | Pakistan | 2026-12 | 21 | 13 | 14 | none |
-| PL | Poland | 2026-12 | 25 | 8 | 15 | none |
-| PS | Palestine | 2026-12 | 18 | 6 | 18 | cost_single_usd, housing_level, tax_revenue_pct_gdp, currency_change_5y_pct, cpi, equal_law_index |
-| PT | Portugal | 2026-12 | 24 | 9 | 15 | none |
-| PW | Palau | 2026-12 | 19 | 7 | 16 | housing_level, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
-| PY | Paraguay | 2026-12 | 23 | 11 | 14 | none |
-| QA | Qatar | 2026-12 | 20 | 11 | 16 | tax_revenue_pct_gdp |
-| RO | Romania | 2026-12 | 21 | 12 | 15 | none |
-| RS | Serbia | 2026-12 | 20 | 10 | 18 | none |
-| RU | Russia | 2026-12 | 21 | 14 | 12 | housing_level |
-| RW | Rwanda | 2026-12 | 23 | 10 | 15 | none |
-| SA | Saudi Arabia | 2026-12 | 21 | 12 | 15 | none |
-| SB | Solomon Islands | 2026-12 | 21 | 9 | 17 | housing_level |
-| SC | Seychelles | 2026-12 | 19 | 10 | 18 | unemployment_pct |
-| SD | Sudan | 2026-12 | 19 | 11 | 17 | homicide_rate |
-| SE | Sweden | 2026-12 | 28 | 5 | 15 | none |
-| SG | Singapore | 2026-12 | 21 | 8 | 17 | coldest_month_c, hottest_month_c |
-| SI | Slovenia | 2026-12 | 24 | 9 | 15 | none |
-| SK | Slovakia | 2026-12 | 20 | 12 | 16 | none |
-| SL | Sierra Leone | 2026-12 | 21 | 8 | 19 | none |
-| SM | San Marino | 2026-12 | 19 | 5 | 16 | housing_level, import_tariff_pct, unemployment_pct, cpi, equal_law_index, schools_index, coldest_month_c, hottest_month_c |
-| SN | Senegal | 2026-12 | 20 | 10 | 17 | homicide_rate |
-| SO | Somalia | 2026-12 | 16 | 9 | 17 | cost_single_usd, housing_level, import_tariff_pct, inflation_pct, homicide_rate, schools_index |
-| SR | Suriname | 2026-12 | 21 | 9 | 17 | schools_index |
-| SS | South Sudan | 2026-12 | 16 | 9 | 20 | housing_level, tax_revenue_pct_gdp, import_tariff_pct |
-| ST | São Tomé and Príncipe | 2026-12 | 19 | 7 | 20 | tax_revenue_pct_gdp, schools_index |
-| SV | El Salvador | 2026-12 | 22 | 9 | 17 | none |
-| SY | Syria | 2026-12 | 18 | 11 | 16 | housing_level, tax_revenue_pct_gdp, schools_index |
-| SZ | Eswatini | 2026-12 | 21 | 9 | 17 | housing_level |
-| TD | Chad | 2026-12 | 20 | 11 | 16 | homicide_rate |
-| TG | Togo | 2026-12 | 20 | 9 | 18 | homicide_rate |
-| TH | Thailand | 2026-12 | 19 | 16 | 13 | none |
-| TJ | Tajikistan | 2026-12 | 23 | 10 | 15 | none |
-| TL | Timor-Leste | 2026-12 | 21 | 8 | 18 | housing_level |
-| TM | Turkmenistan | 2026-12 | 16 | 8 | 17 | cost_single_usd, housing_level, tax_revenue_pct_gdp, import_tariff_pct, currency_change_5y_pct, inflation_pct, schools_index |
-| TN | Tunisia | 2026-12 | 19 | 11 | 18 | none |
-| TO | Tonga | 2026-12 | 18 | 8 | 17 | housing_level, cpi, equal_law_index, coldest_month_c, hottest_month_c |
-| TR | Türkiye | 2026-12 | 23 | 10 | 15 | none |
-| TT | Trinidad and Tobago | 2026-12 | 24 | 5 | 19 | none |
-| TV | Tuvalu | 2026-12 | 16 | 9 | 16 | housing_level, tax_revenue_pct_gdp, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
-| TW | Taiwan | 2026-12 | 8 | 16 | 12 | housing_level, out_of_pocket_pct, import_tariff_pct, wgi_rule_of_law, voice_score, homicide_rate, political_stability_pct, healthcare_index, schools_index, utilities_index, coldest_month_c, hottest_month_c |
-| TZ | Tanzania | 2026-12 | 21 | 14 | 13 | none |
-| UA | Ukraine | 2026-12 | 21 | 11 | 16 | none |
-| UG | Uganda | 2026-12 | 24 | 11 | 13 | none |
-| US | United States | 2026-12 | 25 | 7 | 16 | none |
-| UY | Uruguay | 2026-12 | 25 | 9 | 14 | none |
-| UZ | Uzbekistan | 2026-12 | 22 | 13 | 13 | none |
-| VA | Vatican City | 2026-12 | 2 | 12 | 15 | cost_single_usd, housing_level, out_of_pocket_pct, tax_revenue_pct_gdp, import_tariff_pct, currency_change_5y_pct, inflation_pct, unemployment_pct, cpi, wgi_rule_of_law, equal_law_index, voice_score, political_stability_pct, healthcare_index, schools_index, utilities_index, coldest_month_c, hottest_month_c, forests |
-| VC | Saint Vincent and the Grenadines | 2026-12 | 20 | 9 | 18 | equal_law_index |
-| VE | Venezuela | 2026-12 | 18 | 13 | 13 | cost_single_usd, housing_level, tax_revenue_pct_gdp, schools_index |
-| VN | Vietnam | 2026-12 | 24 | 10 | 14 | none |
-| VU | Vanuatu | 2026-12 | 23 | 11 | 13 | housing_level |
-| WS | Samoa | 2026-12 | 21 | 6 | 18 | housing_level, cpi, equal_law_index |
-| XK | Kosovo | 2026-12 | 16 | 12 | 14 | housing_level, out_of_pocket_pct, import_tariff_pct, healthcare_index, utilities_index, forests |
-| YE | Yemen | 2026-12 | 17 | 10 | 18 | cost_single_usd, housing_level, tax_revenue_pct_gdp |
-| ZA | South Africa | 2026-12 | 23 | 11 | 14 | none |
-| ZM | Zambia | 2026-12 | 21 | 13 | 14 | none |
-| ZW | Zimbabwe | 2026-12 | 21 | 11 | 15 | housing_level |
+| AD | Andorra | 2026-12 | 21 | 3 | 19 | housing_level, price_levels, import_tariff_pct, cpi, equal_law_index, schools_index |
+| AE | United Arab Emirates | 2026-12 | 22 | 12 | 15 | none |
+| AF | Afghanistan | 2026-12 | 20 | 13 | 13 | cost_single_usd, housing_level, price_levels |
+| AG | Antigua and Barbuda | 2026-12 | 19 | 6 | 21 | unemployment_pct, cpi, equal_law_index |
+| AL | Albania | 2026-12 | 21 | 11 | 17 | none |
+| AM | Armenia | 2026-12 | 21 | 15 | 13 | none |
+| AO | Angola | 2026-12 | 20 | 13 | 16 | none |
+| AR | Argentina | 2026-12 | 20 | 14 | 13 | housing_level, price_levels |
+| AT | Austria | 2026-12 | 26 | 6 | 17 | none |
+| AU | Australia | 2026-12 | 23 | 12 | 14 | none |
+| AZ | Azerbaijan | 2026-12 | 25 | 11 | 13 | none |
+| BA | Bosnia and Herzegovina | 2026-12 | 23 | 9 | 17 | none |
+| BB | Barbados | 2026-12 | 19 | 9 | 16 | housing_level, price_levels, schools_index, coldest_month_c, hottest_month_c |
+| BD | Bangladesh | 2026-12 | 19 | 15 | 15 | none |
+| BE | Belgium | 2026-12 | 18 | 14 | 17 | none |
+| BF | Burkina Faso | 2026-12 | 19 | 13 | 16 | homicide_rate |
+| BG | Bulgaria | 2026-12 | 19 | 14 | 14 | housing_level, price_levels |
+| BH | Bahrain | 2026-12 | 19 | 16 | 14 | none |
+| BI | Burundi | 2026-12 | 21 | 9 | 17 | housing_level, price_levels |
+| BJ | Benin | 2026-12 | 20 | 7 | 20 | tax_revenue_pct_gdp, homicide_rate |
+| BN | Brunei | 2026-12 | 22 | 6 | 19 | tax_revenue_pct_gdp, equal_law_index |
+| BO | Bolivia | 2026-12 | 20 | 13 | 15 | schools_index |
+| BR | Brazil | 2026-12 | 21 | 13 | 15 | none |
+| BS | Bahamas | 2026-12 | 21 | 8 | 16 | housing_level, price_levels, equal_law_index, schools_index |
+| BT | Bhutan | 2026-12 | 22 | 11 | 16 | none |
+| BW | Botswana | 2026-12 | 22 | 12 | 15 | none |
+| BY | Belarus | 2026-12 | 21 | 14 | 14 | none |
+| BZ | Belize | 2026-12 | 19 | 11 | 16 | cpi, equal_law_index, schools_index |
+| CA | Canada | 2026-12 | 27 | 7 | 15 | none |
+| CD | DR Congo | 2026-12 | 20 | 10 | 16 | housing_level, price_levels, homicide_rate |
+| CF | Central African Republic | 2026-12 | 17 | 11 | 20 | homicide_rate |
+| CG | Congo | 2026-12 | 19 | 10 | 19 | homicide_rate |
+| CH | Switzerland | 2026-12 | 25 | 7 | 17 | none |
+| CI | Côte d'Ivoire | 2026-12 | 21 | 9 | 18 | homicide_rate |
+| CL | Chile | 2026-12 | 23 | 11 | 15 | none |
+| CM | Cameroon | 2026-12 | 21 | 10 | 18 | none |
+| CN | China | 2026-12 | 23 | 9 | 17 | none |
+| CO | Colombia | 2026-12 | 22 | 12 | 15 | none |
+| CR | Costa Rica | 2026-12 | 22 | 11 | 16 | none |
+| CU | Cuba | 2026-12 | 18 | 10 | 15 | cost_single_usd, housing_level, price_levels, currency_change_5y_pct, inflation_pct, schools_index |
+| CV | Cape Verde | 2026-12 | 18 | 13 | 17 | schools_index |
+| CY | Cyprus | 2026-12 | 20 | 13 | 16 | none |
+| CZ | Czechia | 2026-12 | 25 | 7 | 17 | none |
+| DE | Germany | 2026-12 | 27 | 5 | 17 | none |
+| DJ | Djibouti | 2026-12 | 18 | 10 | 18 | tax_revenue_pct_gdp, homicide_rate, schools_index |
+| DK | Denmark | 2026-12 | 23 | 9 | 17 | none |
+| DM | Dominica | 2026-12 | 17 | 8 | 19 | tax_revenue_pct_gdp, unemployment_pct, equal_law_index, coldest_month_c, hottest_month_c |
+| DO | Dominican Republic | 2026-12 | 21 | 8 | 20 | none |
+| DZ | Algeria | 2026-12 | 19 | 10 | 19 | tax_revenue_pct_gdp |
+| EC | Ecuador | 2026-12 | 21 | 14 | 14 | none |
+| EE | Estonia | 2026-12 | 24 | 7 | 18 | none |
+| EG | Egypt | 2026-12 | 20 | 12 | 17 | none |
+| ER | Eritrea | 2026-12 | 16 | 11 | 16 | housing_level, price_levels, tax_revenue_pct_gdp, import_tariff_pct, inflation_pct, schools_index |
+| ES | Spain | 2026-12 | 24 | 9 | 16 | none |
+| ET | Ethiopia | 2026-12 | 18 | 14 | 17 | none |
+| FI | Finland | 2026-12 | 24 | 8 | 17 | none |
+| FJ | Fiji | 2026-12 | 20 | 10 | 19 | none |
+| FM | Micronesia | 2026-12 | 17 | 8 | 16 | housing_level, price_levels, import_tariff_pct, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
+| FR | France | 2026-12 | 23 | 9 | 17 | none |
+| GA | Gabon | 2026-12 | 22 | 8 | 18 | homicide_rate |
+| GB | United Kingdom | 2026-12 | 26 | 6 | 17 | none |
+| GD | Grenada | 2026-12 | 17 | 8 | 20 | unemployment_pct, equal_law_index, coldest_month_c, hottest_month_c |
+| GE | Georgia | 2026-12 | 24 | 9 | 16 | none |
+| GH | Ghana | 2026-12 | 22 | 12 | 15 | none |
+| GM | Gambia | 2026-12 | 19 | 9 | 20 | homicide_rate |
+| GN | Guinea | 2026-12 | 20 | 9 | 16 | cost_single_usd, housing_level, price_levels, homicide_rate |
+| GQ | Equatorial Guinea | 2026-12 | 21 | 7 | 19 | homicide_rate, schools_index |
+| GR | Greece | 2026-12 | 21 | 12 | 16 | none |
+| GT | Guatemala | 2026-12 | 21 | 9 | 19 | none |
+| GW | Guinea-Bissau | 2026-12 | 17 | 10 | 21 | schools_index |
+| GY | Guyana | 2026-12 | 22 | 10 | 17 | none |
+| HK | Hong Kong | 2026-12 | 24 | 6 | 16 | out_of_pocket_pct, healthcare_index, forests |
+| HN | Honduras | 2026-12 | 22 | 8 | 19 | none |
+| HR | Croatia | 2026-12 | 24 | 9 | 14 | housing_level, price_levels |
+| HT | Haiti | 2026-12 | 18 | 11 | 17 | housing_level, price_levels, tax_revenue_pct_gdp |
+| HU | Hungary | 2026-12 | 22 | 11 | 16 | none |
+| ID | Indonesia | 2026-12 | 21 | 14 | 14 | none |
+| IE | Ireland | 2026-12 | 21 | 12 | 16 | none |
+| IL | Israel | 2026-12 | 21 | 12 | 16 | none |
+| IN | India | 2026-12 | 22 | 12 | 15 | none |
+| IQ | Iraq | 2026-12 | 17 | 13 | 18 | import_tariff_pct |
+| IR | Iran | 2026-12 | 19 | 10 | 17 | housing_level, price_levels, tax_revenue_pct_gdp |
+| IS | Iceland | 2026-12 | 21 | 12 | 16 | none |
+| IT | Italy | 2026-12 | 22 | 11 | 16 | none |
+| JM | Jamaica | 2026-12 | 19 | 12 | 18 | none |
+| JO | Jordan | 2026-12 | 18 | 15 | 16 | none |
+| JP | Japan | 2026-12 | 23 | 11 | 15 | none |
+| KE | Kenya | 2026-12 | 23 | 12 | 14 | none |
+| KG | Kyrgyzstan | 2026-12 | 22 | 9 | 18 | none |
+| KH | Cambodia | 2026-12 | 20 | 11 | 18 | none |
+| KI | Kiribati | 2026-12 | 18 | 8 | 17 | housing_level, price_levels, import_tariff_pct, unemployment_pct, cpi, equal_law_index |
+| KM | Comoros | 2026-12 | 18 | 10 | 19 | tax_revenue_pct_gdp, homicide_rate |
+| KN | Saint Kitts and Nevis | 2026-12 | 17 | 7 | 20 | unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
+| KP | North Korea | 2026-12 | 11 | 8 | 20 | cost_single_usd, housing_level, price_levels, out_of_pocket_pct, tax_revenue_pct_gdp, import_tariff_pct, currency_change_5y_pct, inflation_pct, homicide_rate, schools_index |
+| KR | South Korea | 2026-12 | 21 | 14 | 14 | none |
+| KW | Kuwait | 2026-12 | 18 | 16 | 15 | none |
+| KZ | Kazakhstan | 2026-12 | 22 | 9 | 18 | none |
+| LA | Laos | 2026-12 | 18 | 12 | 18 | homicide_rate |
+| LB | Lebanon | 2026-12 | 19 | 11 | 17 | housing_level, price_levels |
+| LC | Saint Lucia | 2026-12 | 19 | 9 | 18 | equal_law_index, coldest_month_c, hottest_month_c |
+| LI | Liechtenstein | 2026-12 | 11 | 10 | 17 | cost_single_usd, housing_level, price_levels, import_tariff_pct, unemployment_pct, cpi, equal_law_index, healthcare_index, schools_index, coldest_month_c, hottest_month_c |
+| LK | Sri Lanka | 2026-12 | 21 | 13 | 15 | none |
+| LR | Liberia | 2026-12 | 22 | 7 | 18 | housing_level, price_levels |
+| LS | Lesotho | 2026-12 | 23 | 10 | 16 | none |
+| LT | Lithuania | 2026-12 | 23 | 9 | 17 | none |
+| LU | Luxembourg | 2026-12 | 22 | 9 | 17 | import_tariff_pct |
+| LV | Latvia | 2026-12 | 23 | 10 | 16 | none |
+| LY | Libya | 2026-12 | 15 | 12 | 17 | housing_level, price_levels, tax_revenue_pct_gdp, homicide_rate, schools_index |
+| MA | Morocco | 2026-12 | 21 | 11 | 17 | none |
+| MC | Monaco | 2026-12 | 18 | 4 | 15 | cost_single_usd, housing_level, price_levels, tax_revenue_pct_gdp, import_tariff_pct, inflation_pct, unemployment_pct, cpi, equal_law_index, schools_index, coldest_month_c, hottest_month_c |
+| MD | Moldova | 2026-12 | 21 | 12 | 16 | none |
+| ME | Montenegro | 2026-12 | 18 | 14 | 17 | none |
+| MG | Madagascar | 2026-12 | 19 | 11 | 18 | homicide_rate |
+| MH | Marshall Islands | 2026-12 | 16 | 6 | 18 | housing_level, price_levels, import_tariff_pct, inflation_pct, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
+| MK | North Macedonia | 2026-12 | 21 | 12 | 16 | none |
+| ML | Mali | 2026-12 | 20 | 11 | 17 | homicide_rate |
+| MM | Myanmar | 2026-12 | 20 | 11 | 15 | cost_single_usd, housing_level, price_levels |
+| MN | Mongolia | 2026-12 | 20 | 10 | 19 | none |
+| MO | Macau | 2026-12 | 17 | 9 | 15 | housing_level, price_levels, out_of_pocket_pct, cpi, equal_law_index, healthcare_index, coldest_month_c, hottest_month_c |
+| MR | Mauritania | 2026-12 | 20 | 11 | 18 | none |
+| MT | Malta | 2026-12 | 20 | 10 | 17 | coldest_month_c, hottest_month_c |
+| MU | Mauritius | 2026-12 | 23 | 12 | 14 | none |
+| MV | Maldives | 2026-12 | 19 | 8 | 19 | schools_index, coldest_month_c, hottest_month_c |
+| MW | Malawi | 2026-12 | 22 | 11 | 16 | none |
+| MX | Mexico | 2026-12 | 22 | 13 | 14 | none |
+| MY | Malaysia | 2026-12 | 21 | 11 | 17 | none |
+| MZ | Mozambique | 2026-12 | 21 | 10 | 18 | none |
+| NA | Namibia | 2026-12 | 20 | 14 | 15 | none |
+| NE | Niger | 2026-12 | 20 | 10 | 19 | none |
+| NG | Nigeria | 2026-12 | 21 | 13 | 15 | none |
+| NI | Nicaragua | 2026-12 | 17 | 14 | 18 | none |
+| NL | Netherlands | 2026-12 | 24 | 8 | 17 | none |
+| NO | Norway | 2026-12 | 24 | 8 | 17 | none |
+| NP | Nepal | 2026-12 | 20 | 13 | 14 | housing_level, price_levels |
+| NR | Nauru | 2026-12 | 15 | 7 | 18 | housing_level, price_levels, unemployment_pct, cpi, equal_law_index, homicide_rate, schools_index, coldest_month_c, hottest_month_c |
+| NZ | New Zealand | 2026-12 | 25 | 10 | 14 | none |
+| OM | Oman | 2026-12 | 24 | 10 | 15 | none |
+| PA | Panama | 2026-12 | 21 | 13 | 15 | none |
+| PE | Peru | 2026-12 | 24 | 10 | 15 | none |
+| PG | Papua New Guinea | 2026-12 | 20 | 14 | 13 | housing_level, price_levels |
+| PH | Philippines | 2026-12 | 21 | 12 | 16 | none |
+| PK | Pakistan | 2026-12 | 21 | 13 | 15 | none |
+| PL | Poland | 2026-12 | 25 | 8 | 16 | none |
+| PS | Palestine | 2026-12 | 18 | 6 | 18 | cost_single_usd, housing_level, price_levels, tax_revenue_pct_gdp, currency_change_5y_pct, cpi, equal_law_index |
+| PT | Portugal | 2026-12 | 24 | 9 | 16 | none |
+| PW | Palau | 2026-12 | 19 | 7 | 16 | housing_level, price_levels, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
+| PY | Paraguay | 2026-12 | 23 | 11 | 15 | none |
+| QA | Qatar | 2026-12 | 20 | 11 | 17 | tax_revenue_pct_gdp |
+| RO | Romania | 2026-12 | 21 | 12 | 16 | none |
+| RS | Serbia | 2026-12 | 20 | 10 | 19 | none |
+| RU | Russia | 2026-12 | 21 | 14 | 12 | housing_level, price_levels |
+| RW | Rwanda | 2026-12 | 23 | 10 | 16 | none |
+| SA | Saudi Arabia | 2026-12 | 21 | 12 | 16 | none |
+| SB | Solomon Islands | 2026-12 | 21 | 9 | 17 | housing_level, price_levels |
+| SC | Seychelles | 2026-12 | 19 | 10 | 19 | unemployment_pct |
+| SD | Sudan | 2026-12 | 19 | 11 | 18 | homicide_rate |
+| SE | Sweden | 2026-12 | 28 | 5 | 16 | none |
+| SG | Singapore | 2026-12 | 21 | 8 | 18 | coldest_month_c, hottest_month_c |
+| SI | Slovenia | 2026-12 | 24 | 9 | 16 | none |
+| SK | Slovakia | 2026-12 | 20 | 12 | 17 | none |
+| SL | Sierra Leone | 2026-12 | 21 | 8 | 20 | none |
+| SM | San Marino | 2026-12 | 19 | 5 | 16 | housing_level, price_levels, import_tariff_pct, unemployment_pct, cpi, equal_law_index, schools_index, coldest_month_c, hottest_month_c |
+| SN | Senegal | 2026-12 | 20 | 10 | 18 | homicide_rate |
+| SO | Somalia | 2026-12 | 16 | 9 | 17 | cost_single_usd, housing_level, price_levels, import_tariff_pct, inflation_pct, homicide_rate, schools_index |
+| SR | Suriname | 2026-12 | 21 | 9 | 18 | schools_index |
+| SS | South Sudan | 2026-12 | 16 | 9 | 20 | housing_level, price_levels, tax_revenue_pct_gdp, import_tariff_pct |
+| ST | São Tomé and Príncipe | 2026-12 | 19 | 7 | 21 | tax_revenue_pct_gdp, schools_index |
+| SV | El Salvador | 2026-12 | 22 | 9 | 18 | none |
+| SY | Syria | 2026-12 | 18 | 11 | 16 | housing_level, price_levels, tax_revenue_pct_gdp, schools_index |
+| SZ | Eswatini | 2026-12 | 21 | 9 | 17 | housing_level, price_levels |
+| TD | Chad | 2026-12 | 20 | 11 | 17 | homicide_rate |
+| TG | Togo | 2026-12 | 20 | 9 | 19 | homicide_rate |
+| TH | Thailand | 2026-12 | 19 | 16 | 14 | none |
+| TJ | Tajikistan | 2026-12 | 23 | 10 | 16 | none |
+| TL | Timor-Leste | 2026-12 | 21 | 8 | 18 | housing_level, price_levels |
+| TM | Turkmenistan | 2026-12 | 16 | 8 | 17 | cost_single_usd, housing_level, price_levels, tax_revenue_pct_gdp, import_tariff_pct, currency_change_5y_pct, inflation_pct, schools_index |
+| TN | Tunisia | 2026-12 | 19 | 11 | 19 | none |
+| TO | Tonga | 2026-12 | 18 | 8 | 17 | housing_level, price_levels, cpi, equal_law_index, coldest_month_c, hottest_month_c |
+| TR | Türkiye | 2026-12 | 23 | 10 | 16 | none |
+| TT | Trinidad and Tobago | 2026-12 | 24 | 5 | 20 | none |
+| TV | Tuvalu | 2026-12 | 16 | 9 | 16 | housing_level, price_levels, tax_revenue_pct_gdp, unemployment_pct, cpi, equal_law_index, coldest_month_c, hottest_month_c |
+| TW | Taiwan | 2026-12 | 8 | 16 | 12 | housing_level, price_levels, out_of_pocket_pct, import_tariff_pct, wgi_rule_of_law, voice_score, homicide_rate, political_stability_pct, healthcare_index, schools_index, utilities_index, coldest_month_c, hottest_month_c |
+| TZ | Tanzania | 2026-12 | 21 | 14 | 14 | none |
+| UA | Ukraine | 2026-12 | 21 | 11 | 17 | none |
+| UG | Uganda | 2026-12 | 24 | 11 | 14 | none |
+| US | United States | 2026-12 | 25 | 7 | 17 | none |
+| UY | Uruguay | 2026-12 | 25 | 9 | 15 | none |
+| UZ | Uzbekistan | 2026-12 | 22 | 13 | 14 | none |
+| VA | Vatican City | 2026-12 | 2 | 12 | 15 | cost_single_usd, housing_level, price_levels, out_of_pocket_pct, tax_revenue_pct_gdp, import_tariff_pct, currency_change_5y_pct, inflation_pct, unemployment_pct, cpi, wgi_rule_of_law, equal_law_index, voice_score, political_stability_pct, healthcare_index, schools_index, utilities_index, coldest_month_c, hottest_month_c, forests |
+| VC | Saint Vincent and the Grenadines | 2026-12 | 20 | 9 | 19 | equal_law_index |
+| VE | Venezuela | 2026-12 | 18 | 13 | 13 | cost_single_usd, housing_level, price_levels, tax_revenue_pct_gdp, schools_index |
+| VN | Vietnam | 2026-12 | 24 | 10 | 15 | none |
+| VU | Vanuatu | 2026-12 | 23 | 11 | 13 | housing_level, price_levels |
+| WS | Samoa | 2026-12 | 21 | 6 | 18 | housing_level, price_levels, cpi, equal_law_index |
+| XK | Kosovo | 2026-12 | 16 | 12 | 14 | housing_level, price_levels, out_of_pocket_pct, import_tariff_pct, healthcare_index, utilities_index, forests |
+| YE | Yemen | 2026-12 | 17 | 10 | 18 | cost_single_usd, housing_level, price_levels, tax_revenue_pct_gdp |
+| ZA | South Africa | 2026-12 | 23 | 11 | 15 | none |
+| ZM | Zambia | 2026-12 | 21 | 13 | 15 | none |
+| ZW | Zimbabwe | 2026-12 | 21 | 11 | 15 | housing_level, price_levels |

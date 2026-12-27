@@ -111,6 +111,12 @@ class RealDataTest(unittest.TestCase):
                 self.assertGreaterEqual(
                     sum(key in c.get("facts", {}) for c in self.countries.values()), count)
 
+    def test_price_levels_count_the_united_states_as_100(self):
+        known = {code: c["facts"]["price_levels"]["value"] for code, c in self.countries.items()
+                 if "price_levels" in c["facts"]}
+        self.assertGreaterEqual(len(known), 150)
+        self.assertEqual(known["US"], {"food": 100, "eating_out": 100, "transport": 100})
+
     def test_every_country_has_religion_shares(self):
         self.assertEqual([c for c, v in self.countries.items()
                           if "religion_shares" not in v.get("facts", {})], [])

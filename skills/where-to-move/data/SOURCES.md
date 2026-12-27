@@ -13,6 +13,7 @@ Where the cached data comes from. Each fact in `countries.json` names its own so
 | `political_stability_pct`, `wgi_rule_of_law`, `voice_score` | [World Bank Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | CC BY 4.0 | data 2025 |
 | `out_of_pocket_pct`, share of health spending paid out of pocket | [World Bank](https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS), from the WHO Global Health Expenditure Database | CC BY 4.0 | data 2021 to 2024 |
 | `housing_level` (United States = 100), tier C | Model of this repo: the [World Bank ICP 2021](https://www.worldbank.org/en/programs/icp) price level of actual housing, water, electricity, gas and other fuels, moved to the latest year with the change in the consumer price level | CC BY 4.0 | data 2021 |
+| `price_levels` for food, eating out and transport (United States = 100), tier C | Model of this repo: the [World Bank ICP 2021](https://www.worldbank.org/en/programs/icp) price levels of food and non-alcoholic drinks, of restaurants and hotels, and of transport, moved to the latest year like `housing_level` | CC BY 4.0 | data 2021 |
 | `equal_law_index`, tier B | [V-Dem](https://v-dem.net) (2026) individual liberties and equality before the law index, via [Our World in Data](https://ourworldindata.org/grapher/individual-liberties-and-equality-before-the-law-index) | CC BY 4.0 | data 2025 |
 | `coldest_month_c`, `hottest_month_c` | [Copernicus Climate Change Service](https://cds.climate.copernicus.eu) ERA5, via [Our World in Data](https://ourworldindata.org/grapher/average-monthly-surface-temperature). Contains modified Copernicus Climate Change Service information | CC BY 4.0 | mean of 2016 to 2025 |
 | `tax_revenue_pct_gdp`, 139 countries | [OECD Global Revenue Statistics](https://www.oecd.org/en/data/datasets/global-revenue-statistics-database.html) | CC BY 4.0 | data 2016 to 2025 |
@@ -59,6 +60,7 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `voice_score`: TW VA
 - `out_of_pocket_pct`: HK KP MO TW VA XK
 - `housing_level`: AD AF AR BB BG BI BS CD CU ER FM GN HR HT IR KI KP LB LI LR LY MC MH MM MO NP NR PG PS PW RU SB SM SO SS SY SZ TL TM TO TV TW VA VE VU WS XK YE ZW
+- `price_levels`: AD AF AR BB BG BI BS CD CU ER FM GN HR HT IR KI KP LB LI LR LY MC MH MM MO NP NR PG PS PW RU SB SM SO SS SY SZ TL TM TO TV TW VA VE VU WS XK YE ZW
 - `equal_law_index`: AD AG BN BS BZ DM FM GD KI KN LC LI MC MH MO NR PS PW SM TO TV VA VC WS
 - `coldest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA
 - `hottest_month_c`: BB DM FM GD KN LC LI MC MH MO MT MV NR PW SG SM TO TV TW VA

@@ -96,7 +96,7 @@ CUSTOM_PASS = 4
 # The score from 0 to 10 a chosen service needs to meet a "must have".
 SERVICE_PASS = 4
 
-# Each spec: kind, plus optional "nullable", "min", "max", "values", "keys" (all required).
+# Each spec: kind, plus optional "nullable", "min", "max", "values", "keys" (all required), "some_of" (one or more).
 FACT_SPECS = {
     "pr_path": {"kind": "bool"},
     "pr_years": {"kind": "int", "nullable": True, "min": 0},
@@ -108,6 +108,7 @@ FACT_SPECS = {
                        "keys": ("wife", "husband")},
     "cost_single_usd": {"kind": "number", "min": 0},
     "housing_level": {"kind": "number", "min": 0},
+    "price_levels": {"kind": "dict_number", "min": 0, "some_of": ("food", "eating_out", "transport")},
     "out_of_pocket_pct": {"kind": "number", "min": 0, "max": 100},
     "tax_revenue_pct_gdp": {"kind": "number", "min": 0, "max": 100},
     "sales_tax_pct": {"kind": "number", "nullable": True, "min": 0, "max": 60},

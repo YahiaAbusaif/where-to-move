@@ -650,6 +650,17 @@
      "source": "u.ae Golden visa page (updated 2026-07-28, read 2026-12): investor 10 years (5 for real estate), entrepreneur 5, talent 10, student 5 or 10, all 'long-term renewable residence visas'; no permanent residence status exists. Gulf News 'Dubai property visa guide 2026' (2026-04-29, read 2026-12) agrees",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 109.5,
+      "eating_out": 72.5,
+      "transport": 61.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.14,
@@ -1434,6 +1445,17 @@
      "source": "Immigration Department 'Residency Permit FAQs' (official, https://immigration.gov.ag/frequently-asked-questions/residency-permit-faqs/, fetched 2026-12): the table headed 'Permanent residence' is of Resident Permits, open to work permit holders after 4 years, but a permit lasts 1 to 3 years and the Chief Immigration Officer decides whether to renew it, so it is not renewed as of right. The flat tax certificate is kept by paying. A statutory permanent residence permit for people with substantial income or a qualifying contribution (globalcitizensolutions.com/antigua-immigration/, fetched 2026-12) has no page showing renewal as of right. Tier C: judged on the as-of-right rule",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 139.9,
+      "eating_out": 65.6,
+      "transport": 111.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.8,
@@ -1818,6 +1840,17 @@
      "date": "2026-12",
      "source": "imidaily.com 'Albania pensioners residency' https://www.imidaily.com/albania-pensioners-residency/ (read 2026-12): 5 continuous years of legal residence for permanent residence; Fragomen January 2022 alert (read 2026-12): digital nomad permit can change to permanent residency",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 89.9,
+      "eating_out": 46.9,
+      "transport": 103.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -2249,6 +2282,17 @@
      "source": "Armenian-lawyer.com 'Armenia immigration law overhaul November 2026' and MFA Armenia residency page https://www.mfa.am/en/residency/ (both fetched 2026-12): permanent permit is 5 years and extendable by 5 more (MFA, no renewal conditions listed, counted as renewed as of right); from the 2026-11-01 reform most applicants need at least 3 of the preceding 5 years on a temporary permit; investors and ethnic Armenians apply directly. The MFA page is official but gives 3 years only for the family route, so tier B",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 79.9,
+      "eating_out": 47.0,
+      "transport": 67.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.97,
@@ -2650,6 +2694,17 @@
      "date": "2026-12",
      "source": "Visa Atlas 'Angola' (fetched 2026-12): Permanent Residence Card for foreign nationals with 10 consecutive years of temporary residence, card renewed every 5 years. IBN Africa 'Angola Privileged Visa and Permanent Residence' (fetched 2026-12): permanent residence is allowed but discretionary, no structured system. The card is renewed as of right. Rivermate and the SME site (sme.gov.ao) give no contrary rule. Two commercial pages agree on 10 years",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 91.1,
+      "eating_out": 36.4,
+      "transport": 41.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -3569,6 +3624,17 @@
      "source": "migration.gv.at Other forms of settlement https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-forms-of-settlement/ (fetched 2026-12): 5 years, general requirements and Integration Agreement Module 2.",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 102.8,
+      "eating_out": 92.9,
+      "transport": 125.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.68,
@@ -3988,6 +4054,17 @@
      "source": "Work Visa Lawyers '189 Visa Comprehensive Guide' (published 2023-03, fetched 2026-12): subclass 189 Skilled Independent 'gives a direct PR grant', no employer or state sponsor, under 45, 65 points minimum, invitation based. Australian Visa Online 'Australian immigration changes 2025 2026' (fetched 2026-12): all three streams of the Skills in Demand 482 include a pathway to PR. Home Affairs pages (immi.homeaffairs.gov.au 189, 482) returned 403. Grant is permanent residence directly, so 0 years",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 106.3,
+      "eating_out": 110.3,
+      "transport": 97.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.47,
@@ -4376,6 +4453,17 @@
      "date": "2026-12",
      "source": "State Migration Service of Azerbaijan, 'Temporary residence' page https://migration.gov.az/en/page/73 (fetched 2026-12): permanent residence needs at least 2 years of temporary residence on the listed grounds; the permit is issued for 5 years and can be extended for another 5 years with no limit on extensions and no re-test of the original ground listed, counted as renewed as of right. Language and law test applies (exempt aged 65 and over)",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 58.8,
+      "eating_out": 38.7,
+      "transport": 50.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -4784,6 +4872,17 @@
      "date": "2026-12",
      "source": "Service for Foreigners' Affairs sps.gov.ba 'Stay of aliens in BiH' https://sps.gov.ba/en/information-for-foreigners/stay-of-aliens-in-bih/ (read 2026-12): permanent residence after 5 uninterrupted years on temporary residence, funds, accommodation, language",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 76.0,
+      "eating_out": 52.9,
+      "transport": 83.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -5549,6 +5648,17 @@
      "source": "Legalseba 'Bangladesh investment visa, PR and citizenship' and Imidaily 'Bangladesh investor residence' (both fetched 2026-12): PR needs USD 200,000 or more, 'no expiry as long as the capital stays invested', the former USD 75,000 tier discontinued. Status that needs the investment kept, so not PR under the rubric. No other route to PR found",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 61.2,
+      "eating_out": 23.2,
+      "transport": 53.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "muslim": 0.91,
@@ -5945,6 +6055,17 @@
      "date": "2026-12",
      "source": "Brussels Times https://www.brusselstimes.com/2235048/how-to-apply-for-permanent-residency-in-belgium (fetched 2026-12): 5 years uninterrupted, income, health insurance, current permit conditions met.",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 97.8,
+      "eating_out": 108.1,
+      "transport": 119.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -6363,6 +6484,17 @@
      "date": "2026-12",
      "source": "No verified rule. openshores.co (search excerpts, page fetches 403) gives a path after 10 years in one place and after 5 years in another, unconfirmed; visaburkina.bf 'Conditions of stay' (fetched 2026-12) lists no permit types; the refworld PDF of the entry and stay decree (403) and openshores.co residence pages (403) did not load. Taken as a PR path after 10 years of residence as the commercial guess, no legal text read, no legal minimum confirmed",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 62.2,
+      "eating_out": 35.5,
+      "transport": 61.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -7165,6 +7297,17 @@
      "source": "Null because pr_path is false. commoner-law.com 'Golden Residency Visa in Bahrain (2026 Legal Guide)' (fetched 2026-12): 10-year renewable visa under Resolution 3/2022, 'residency, not citizenship'; Gulf News 2025-11 (fetched) calls it 'lifetime residency' without renewal terms. The visa is tied to property, salary or pension categories. Search summaries of NPRA golden residency coverage and Global Citizen Solutions agree there is no indefinite permit for ordinary residents",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 90.3,
+      "eating_out": 44.4,
+      "transport": 53.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.14,
@@ -7963,6 +8106,17 @@
      "source": "No permanent residence title found. wheretoemigrate.io 'Benin naturalisation' (fetched 2026-12) lists only the ordinary resident card (work, self-employment, independent means), the SEZ resident card and ECOWAS rights, with no durations; Globalization Partners 'Benin visa permits' (fetched 2026-12) covers the 12 month renewable work permit only. The official evisa.gouv.bj and Wikipedia pages did not state a PR title. Taken as no PR path, unverified",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 72.2,
+      "eating_out": 35.4,
+      "transport": 65.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.53,
@@ -8352,6 +8506,17 @@
      "date": "2026-12",
      "source": "Null because pr_path is false. visaatlas.org 'Brunei permanent residence' https://visaatlas.org/visas/brunei/permanent-residence (fetched 2026-12): permanent residence is listed only for children, adopted children and stepchildren, spouses and people of Brunei descent (10 to 15 years), discretionary; no category for foreign workers or long residents without family ties. So no path for ordinary foreigners. Tier C, commercial page, expatfocus.com (403) and visafalcon.com (404) failed",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 78.0,
+      "eating_out": 41.6,
+      "transport": 49.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -8743,6 +8908,17 @@
      "source": "Bolivia Ley 370 de Migración, Art 31, text on Lexivox lexivox.org/norms/BO-L-N370.xhtml (fetched 2026-12): permanent residence needs at least 3 years of prior residence and an express request; Rio Times 'Investing in Bolivia 2026' (2026-09-18, fetched) agrees, 3 years of temporary residence. Permanent residence has no income or job condition, so it is renewed as of right. Lexivox shows the original 2013 text (later amended by Laws 997 and 1067), no DIGEMIG page fetched",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 65.2,
+      "eating_out": 38.1,
+      "transport": 58.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.89,
@@ -9128,6 +9304,17 @@
      "date": "2026-12",
      "source": "No legal minimum, discretionary: Decreto 9.199/2017 Art 142 paras 2 and 3 (planalto.gov.br, fetched 2026-12) lets the authority change a first residence of up to 2 years to indefinite term; Migalhas (2026-06-16, fetched) says the law fixes no period. 2 years is the typical wait, not a legal minimum",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 70.5,
+      "eating_out": 35.0,
+      "transport": 77.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -9936,6 +10123,17 @@
      "source": "Visa Atlas 'Bhutan' (fetched 2026-12): six routes (tourist, business, work permit, student, dependent, residence permit), none leads to settlement, no permanent residence. Wikipedia 'Bhutanese nationality law' (fetched 2026-12) has no PR either",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 55.0,
+      "eating_out": 16.6,
+      "transport": 44.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.01,
@@ -10317,6 +10515,17 @@
      "date": "2026-12",
      "source": "expatsi.com 'Moving to Botswana' (as of September 2026, reviewed 2026-10-22, fetched 2026-12): permanent residence after five years of continuous lawful residence, investors may apply earlier. Permanent residence, no job condition stated for keeping it",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 66.6,
+      "eating_out": 58.1,
+      "transport": 52.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -10724,6 +10933,17 @@
      "source": "vlolawfirm.com 'How to obtain residency in Belarus' dated 2026-06-16 (read 2026-12): permanent residence after 7 consecutive years on a temporary permit (earlier for spouses and ethnic Belarusians); permanent permits last 5 years, renewable",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 48.9,
+      "eating_out": 32.9,
+      "transport": 47.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.85,
@@ -11106,6 +11326,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Retire in Belize 2026' (2026-09, fetched 2026-12): permanent residence needs one continuous year of physical presence before applying, and permanent residents may work. The QRP card does not lead to PR on that page (it says call BTB). Wikipedia 'Belizean nationality law' does not cover PR. immigration.gov.bz 'Do you qualify' (official, fetched 2026-12): anyone legally residing for 1 year may apply, no more than 14 days abroad in it. A PR permit has no income conditions, so renewed as of right",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 92.2,
+      "eating_out": 56.3,
+      "transport": 85.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -11667,6 +11898,17 @@
      "date": "2026-12",
      "source": "Canada.ca 'Express Entry' page (fetched 2026-12): Canadian Experience Class, Federal Skilled Worker and Federal Skilled Trades programs; approved applicants 'confirm your permanent resident status', so the programs grant PR directly with no prior residence needed (pr_years 0). Provincial nominee and family routes also exist (not read)",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 113.7,
+      "eating_out": 96.5,
+      "transport": 100.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -12453,6 +12695,17 @@
      "source": "No PR title found. Wikipedia 'Central African nationality law' (fetched 2026-12) only mentions a residency permit among naturalization documents; Rivermate/SME style official pages for CAR were not found, and the search results returned no CAR immigration guide with a permanent residence status. Taken as no PR path, unverified",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 92.1,
+      "eating_out": 58.5,
+      "transport": 68.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.91,
@@ -12829,6 +13082,17 @@
      "date": "2026-12",
      "source": "No PR title found on pages read. Wikipedia 'Republic of the Congo nationality law' (fetched 2026-12) describes residence only for naturalization; no immigration guide for Congo-Brazzaville with a permanent residence status was found. Taken as no PR path, unverified",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 87.0,
+      "eating_out": 36.0,
+      "transport": 60.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -13223,6 +13487,17 @@
      "date": "2026-12",
      "source": "SEM C EU/EFTA permit page https://www.sem.admin.ch/en/c-eu-efta-permit-settled-foreign-nationals (fetched 2026-12): five or ten years; five for nationals of AT BE DK FI FR DE GR IE IT LU NL PT ES SE IS LI NO under treaties or reciprocity, so ten is the general rule (the ten for third-country nationals is also in SEM search excerpts).",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 156.3,
+      "eating_out": 151.4,
+      "transport": 137.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -13620,6 +13895,17 @@
      "source": "africarrieres.com and openshores.co (search excerpts, page fetches did not give text: the africarrieres PDF was unreadable and openshores returned 403): residence cards are temporary (1 year renewable), resident card (10 years) and a privileged card for ECOWAS nationals after 5 years of residence. IBN Africa 'Ivory Coast residence permit' (fetched 2026-12) covers only the 1 year renewable permit from ONI. No law text read, no legal minimum found; typical wait 5 years, discretionary",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 71.3,
+      "eating_out": 47.7,
+      "transport": 73.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.45,
@@ -14004,6 +14290,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Residency in Chile for foreigners 2026' (as of 2026-09-20, fetched 2026-12): residencia definitiva needs at least 24 months of temporary residence for applications filed after 2022-05-14, 12 months in some cases (pension, investment, family), more with absences or low income. Definitive residence has no income or job condition, so it is renewed as of right. No SERMIG definitive residence page fetched, so B",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 86.5,
+      "eating_out": 58.0,
+      "transport": 63.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -14412,6 +14709,17 @@
      "source": "Kinsmen Advocates 'Residence permit in Cameroon' (law firm, fetched 2026-12): a stay card (2 years, renewable) for foreigners admitted two to six years, and a resident card (generally 10 years, renewable) for regular, uninterrupted residence of at least six years. The firm calls it renewable but does not say renewal is as of right, and no official DGSN page was reached, so tier B with that caveat",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 74.9,
+      "eating_out": 41.9,
+      "transport": 63.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.7,
@@ -14792,6 +15100,17 @@
      "date": "2026-12",
      "source": "National Immigration Administration 'Guidelines for Approval of Foreign Nationals' Eligibility for Permanent Residence' https://en.nia.gov.cn (official, fetched 2026-12): categories are investors (3 years of tax record), employees at deputy GM or associate senior title or equivalent pay for 4 consecutive years (3 years of residence), special contribution, spouses of Chinese or PR holders (5 years married and resident), over-60 relatives. Card renewal costs CNY 300; PR can be cancelled if resident under 3 months a year. Only about 12,000 foreigners hold it (search excerpt, not fetched), so extremely selective but the route exists",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 86.3,
+      "eating_out": 46.1,
+      "transport": 54.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -15187,6 +15506,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Residency in Colombia for foreigners 2026' (updated 2026-11-08, fetched 2026-12) and Colombia Move 'Colombia visas' (verified 2026-11-23, fetched): only M visa time counts toward the R (resident) visa, 5 years for most categories (pensioners, investors, workers, business owners), 3 years for spouses of Colombians, 2 years for parents of Colombian children and Mercosur/Andean nationals. Nomad and rentista V visas do not count. Both pages are commercial or press, the Cancillería pages returned 403, so B. The pages do not state renewal conditions of the R visa, it is taken as indefinite residence (Ley 2332 Art 9 requires a resident visa for citizenship)",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 67.0,
+      "eating_out": 46.7,
+      "transport": 60.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -15711,6 +16041,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Costa Rica permanent residency and citizenship 2026' (2026-09, fetched 2026-12) and Expatden 'Costa Rica permanent residency' (fetched 2026-12): permanent residence after 3 consecutive years as a temporary resident (Article 78, Ley 8764), pensionado, rentista and inversionista time counts, the digital nomad stay does not. Permanent residence carries no income test, so it is renewed as of right. No official DGME page fetched",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 114.0,
+      "eating_out": 67.0,
+      "transport": 76.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -16468,6 +16809,17 @@
      "source": "wheretoemigrate.io 'Cape Verde retirement' (fetched 2026-12) lists 'Permanent Residence, retired foreign national' under living on own income, no thresholds or years; desinri.com 'Cabo Verde residence visa' (fetched 2026-12) says long-term lawful residence may support permanent residence but gives no years. Official e-portaldef.gov.cv and the Official Bulletin acts (boe.incv.cv) were not read. Search excerpts of two commercial guides (veles-club.com, another blog) say permanent residence follows 5 years of continuous legal stay with a clean record and financial stability; the veles-club page timed out twice on fetch, and visitworld.today and capeverde.com (fetched 2026-12) state no number of years (permanent permits are rarely issued, renewed every 5 years). 5 rests on those excerpts; retirement time counts toward it; no legal text read",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 79.1,
+      "eating_out": 47.9,
+      "transport": 89.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.78,
@@ -17099,6 +17451,17 @@
      "source": "Cyprus Mail 2026-01-28 https://cyprus-mail.com/2026/01/28/cyprus-residency-requirements-visas-permits-and-permanent-residence-explained (fetched 2026-12): ordinary non-EU long-term residence after 5 years; direct permanent residence exists through investment (EUR 300,000 plus VAT) and Category F",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 96.9,
+      "eating_out": 73.7,
+      "transport": 92.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.68,
@@ -17524,6 +17887,17 @@
      "date": "2026-12",
      "source": "portal.gov.cz permanent residence application https://portal.gov.cz/en/sluzby-vs/application-for-permanent-residence-permit-for-thirdcountry-nationals-S7266 (fetched 2026-12): third country nationals after 5 years of continuous residence on a permit, with Czech language exam and proof of funds",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 88.2,
+      "eating_out": 53.1,
+      "transport": 95.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -18117,6 +18491,17 @@
      "source": "Residence Act official English text https://www.gesetze-im-internet.de/englisch_aufenthg/englisch_aufenthg.html (fetched 2026-12): s.18c(1), skilled workers (s.18a/18b/18d/18g permits, the ordinary work route) after 3 years with 36 months of pension contributions and B1 German (2 years if trained in Germany, Blue Card 27 or 21 months). Others (general permit holders, for example retirees) 5 years under s.9(2); self-employed 3 years under s.21(4).",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 96.8,
+      "eating_out": 97.2,
+      "transport": 121.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.56,
@@ -18535,6 +18920,17 @@
      "source": "wheretoemigrate.io Djibouti (updated 2026-12-21, fetched 2026-12): lists a carte de résident for approved investors (ANPI) but no permanent residence route and no renewal terms; cyriljarnias.com (2026-03-08, fetched 2026-12) says large strategic investment may support long term resident status. Renewal as of right is not shown, so false, tier C",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 100.2,
+      "eating_out": 35.0,
+      "transport": 71.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.01,
@@ -18926,6 +19322,17 @@
      "source": "excerpt, fetch failed: https://www.nyidanmark.dk/de-DE/You-want-to-apply/Permanent-residence-permit/Permanent-residence and https://nyidanmark.dk/en-GB/You-want-to-apply/Permanent-residence-permit/Permanent-residence (connection timeouts). Danish Immigration Service: at least 8 years of uninterrupted legal residence, 4 if all supplementary requirements are met.",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 109.2,
+      "eating_out": 131.6,
+      "transport": 138.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.77,
@@ -19298,6 +19705,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Moving to Dominica 2026' (2026-10-07, fetched 2026-12): 'Permanent residence requires five years of residence or employment on the island', for workers at least five work permits, approval at the minister's discretion (no fixed legal minimum), fee EC$800. No official page fetched",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 131.7,
+      "eating_out": 50.7,
+      "transport": 88.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -19676,6 +20094,17 @@
      "date": "2026-12",
      "source": "Conflict. Rio Times 'Dominican Republic residency' (2026-09, fetched 2026-12): temporary residence 1 year renewable, one section says permanent residence is for 4 years, years of temporary status needed not stated. Search summaries disagree (immediate PR for pensionado, rentista and investor vs conversion after temporary); Wikipedia 'Dominican Republic nationality law' (fetched) implies temporary residence first. The official DGM RP-1 page (migracion.gob.do/servicio/pe) fetch failed with 403; its search excerpt says permanent residence is granted to those who renewed ordinary temporary residence (RT-9) annually for 5 years, and that excerpt is the basis for 5 years. Tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 74.6,
+      "eating_out": 53.0,
+      "transport": 66.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -20089,6 +20518,17 @@
      "source": "wheretoemigrate.io Algeria general residence page (read 2026-12) lists resident cards for work, study, non-salaried activity and 'no paid activity' with no permanent status and no durations; Fragomen Algeria page (search summary) shows stays over 90 days need a permit. No PR page found on interieur.gov.dz, so tier C",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 66.8,
+      "eating_out": 25.8,
+      "transport": 34.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "muslim": 0.98,
@@ -20482,6 +20922,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Residency in Ecuador for foreigners 2026' (published 2026-09-21, updated 2026-11-08, fetched 2026-12): apply for permanent residence after more than 21 months of temporary residence (stored as 2 whole years); the permanent cédula is valid 10 years with no expiry of the status, no income test. Permanent residence has no renewal condition, renewed as of right. Official gob.ec rentista page (updated 2024-12-31, fetched) does not mention PR, so the 21 months rests on one press page and a search summary, tier B",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 77.6,
+      "eating_out": 51.1,
+      "transport": 47.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -20903,6 +21354,17 @@
      "source": "EU Immigration Portal 'Self-employed worker Estonia' (read 2026-12): long-term residence after 5 years of continuous residence on a temporary permit",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 99.9,
+      "eating_out": 89.2,
+      "transport": 108.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.53,
@@ -21323,6 +21785,17 @@
      "date": "2026-12",
      "source": "IMI Daily 'Egypt's new residence by investment programme' (published 2023-07-14, updated 2026-11-06, read 2026-12): investor permits last 1 to 5 years and 'do not offer a path to PR, nor to citizenship'; government reported to be working on amendments for long-time residents but none laid. asylumineurope.org Egypt residence page (read 2026-12) names only Law 89/1960 art. 16 permits",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 32.7,
+      "eating_out": 12.1,
+      "transport": 25.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -22082,6 +22555,17 @@
      "source": "Pellicer Heredia non-lucrative visa page https://www.pellicerheredia.com/en/non-lucrative-residence-visa and Global Citizen Solutions Spain DNV page (read 2026-12): long-term residence after 5 years of legal continuous residence",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 87.2,
+      "eating_out": 69.4,
+      "transport": 100.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.69,
@@ -22517,6 +23001,17 @@
      "source": "taxresidency.guide 'Ethiopia investor residence permit' (as of 2026-10, fetched 2026-12): investors can get permanent residence without the usual 3 year wait under Regulation 114/2004, while its summary table says PR after 3 years. Single commercial page, inconsistent, not confirmed by an official page (investinethiopia.gov.et timed out), so tier C and the 3 years are stored. Whether the permit needs the investment kept is not stated",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 61.4,
+      "eating_out": 20.0,
+      "transport": 30.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2024 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.62,
@@ -22908,6 +23403,17 @@
      "date": "2026-12",
      "source": "Vialto Partners https://vialtopartners.com/regional-alerts/finland-immigration-changes-to-the-aliens-act-and-the-citizenship-act (fetched 2026-12): 6 years continuous residence with tested Finnish or Swedish and 2 years of work since 8 Jan 2026 (was 4); 4 years with EUR 40,000 income, a masters degree or strong language plus 3 years of work.",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 100.3,
+      "eating_out": 109.2,
+      "transport": 124.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -23302,6 +23808,17 @@
      "date": "2026-12",
      "source": "visaatlas.org 'Fiji permanent residence' (reviewed 2026-07, updated 2026-12-08, fetched 2026-12) says regulation 51 allows PR after 5 years but the Ministry has no current filing checklist; nomad.watch 'Fiji assured income residence' (updated 2026-10, fetched 2026-12) says no permanent residence permit is currently in force; Munro Leys (search excerpt, page returned 403) calls PR 'unavailable in practice'. Conflicting commercial pages, official immigration.gov.fj did not resolve (DNS error), so stored as no PR, tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 68.7,
+      "eating_out": 52.2,
+      "transport": 55.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -24052,6 +24569,17 @@
      "source": "justice.fr EU long-term resident card https://www.justice.fr/fiche/carte-resident-longue-duree-ue-etranger-france-5-ans (fetched 2026-12): 5 years of regular uninterrupted residence (Blue Card holders 2 years in France after 3 elsewhere).",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 97.6,
+      "eating_out": 98.1,
+      "transport": 116.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.46,
@@ -24464,6 +24992,17 @@
      "source": "Cyril Jarnias 'S'installer au Gabon en tant qu'expatrié' (fetched 2026-12): no simple route to permanent residence open to all; the page lists only entry authorization plus a DGDI residence permit (paid regime or free regime) for stays over three months and no 10 year card. Single expat guide, official DGDI page not reached",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 94.4,
+      "eating_out": 42.4,
+      "transport": 71.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.84,
@@ -24838,6 +25377,17 @@
      "source": "davidsonmorris https://www.davidsonmorris.com/uk-earned-settlement-update-new-rules-from-january-2027/ (fetched 2026-12): 10-year default for Skilled Workers from 27 Jan 2027 (HC 791, laid 10 Dec 2026), was 5; 5 years stays for pay of at least GBP 50,271 and some public service and transitional groups. Other routes unchanged until later rules (Innovator Founder 3).",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 86.7,
+      "eating_out": 84.5,
+      "transport": 126.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.49,
@@ -25202,6 +25752,17 @@
      "date": "2026-12",
      "source": "No legal minimum, discretionary. Rio Times 'Moving to Grenada 2026' (2026-10, fetched 2026-12): the minister may grant permanent residence to a person of good character under Section 24 of the Immigration Act, no minimum years, fee EC$5,000. The 5 is inferred: Wikipedia 'Grenadian nationality law' (fetched) requires 7 years for citizenship with the last 2 as a permanent resident. Tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 128.7,
+      "eating_out": 58.7,
+      "transport": 116.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -25581,6 +26142,17 @@
      "date": "2026-12",
      "source": "Libertymundo 'Residency in Georgia' (fetched 2026-12): after 6 years of continuous temporary residence apply for permanent residence, valid 11 years and renewable; counted as renewed as of right (page gives no renewal conditions, so tier B not A). sda.gov.ge residence pages fetch failed (DNS), so no official page",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 82.7,
+      "eating_out": 42.8,
+      "transport": 62.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -26000,6 +26572,17 @@
      "source": "Rio Times 'Ghana visa residency' (2026, fetched 2026-12): indefinite residence under section 15 of the Immigration Act requires 12 months of continuous residence before applying and at least five years in total during the previous seven, lapses after more than 12 consecutive months abroad. A search excerpt of a law firm (Chambers) says investors may become eligible for permanent residence after certain conditions; the Chambers Ghana page (404) and the GIS pages did not load. Residence permits renewed as of right once PR is granted; the permit itself is not a golden visa",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 94.6,
+      "eating_out": 33.6,
+      "transport": 93.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.71,
@@ -26409,6 +26992,17 @@
      "date": "2026-12",
      "source": "Gambia Immigration Department 'Residential Permits' (gid.gov.gm, fetched 2026-12) lists only Permit A and Permit B with fees and no permanent residence status; visaatlas.org 'Gambia business establishment investor' (fetched 2026-12) says the investor route does not lead to permanent residency. Taken as no PR path; permit validity page absent",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 66.5,
+      "eating_out": 30.8,
+      "transport": 44.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2024 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -27188,6 +27782,17 @@
      "source": "Search results (Rivermate, Globalization Partners, Fragomen pages, none fetched): permits run work permit BI (1 year), BR (2 years) and C (3 years) plus a self employment permit up to 3 years; none is permanent. Fetch failed: rivermate.com Equatorial Guinea guide and globalization-partners.com page were not opened. Taken as no PR path, unverified",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 100.7,
+      "eating_out": 44.4,
+      "transport": 61.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.89,
@@ -27568,6 +28173,17 @@
      "date": "2026-12",
      "source": "Global Citizen Solutions FIP visa Greece page https://www.globalcitizensolutions.com/fip-visa-greece/ and remoteworkeurope.eu Greece DNV page (read 2026-12): 5 years legal residence for long-term residence",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 98.0,
+      "eating_out": 75.3,
+      "transport": 99.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -28008,6 +28624,17 @@
      "source": "RSM Guatemala migration guide (rsm.global/guatemala/es/node/141, fetched 2026-12): permanent residence after 5 years or more of temporary residence (1 year for other Central Americans). The direct route: pensionados and rentistas are permanent from the start (Rio Times 'Retire in Guatemala 2026', Art. 33 of Acuerdo IGM-016-2025), carried by their routes",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 79.2,
+      "eating_out": 29.2,
+      "transport": 60.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.92,
@@ -28419,6 +29046,17 @@
      "source": "Search result summary (Rivermate, Playroll, Chambers, not fetched): one guide says permanent residence exists for foreigners meeting stable employment, family or investment criteria with no details; Rivermate guide page returned 404 and the visaatlas.org 'Guinea-Bissau' page (fetched 2026-12) covers no permanent residence. No rule found, stored as no PR path",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 85.3,
+      "eating_out": 40.1,
+      "transport": 60.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.22,
@@ -28794,6 +29432,17 @@
      "source": "No defined permanent residence route found for foreigners: Wikipedia 'Guyanese nationality law' (fetched 2026-12) says the law does not define a permanent residence programme, Biz Latin Hub 'Guyana investment visa' (fetched) says PR follows unspecified 'standard immigration processes' and the investor visa gives no direct path, CitizenX 'Guyana citizenship investment' (published 2026-11-30, fetched) gives no PR requirements. A UNHCR archive snippet (1993, not fetched) said Guyana has no uniform PR system. No Ministry of Home Affairs page was found or fetched, so tier C",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 107.6,
+      "eating_out": 42.5,
+      "transport": 69.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.66,
@@ -29167,6 +29816,17 @@
      "date": "2026-12",
      "source": "ImmD 'General Employment Policy' https://www.immd.gov.hk/eng/services/visas/GEP.html, 'Top Talent Pass Scheme' and 'New CIES FAQ' (official, fetched 2026-12): right of abode (permanent resident status) may be applied for after 7 years of continuous ordinary residence, which applies to GEP and TTPS entrants; CIES investors must separately meet the 7 years, financial requirements do not count as residence. Permanent resident status has no time limit",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 130.2,
+      "eating_out": 58.7,
+      "transport": 98.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -29584,6 +30244,17 @@
      "date": "2026-12",
      "source": "Search summaries only (Consortium Legal Jan 2026 and others): permanent residence ('inmigrado') after about 5 years, pensionado and rentista cards renewed yearly. Rio Times 'Retire in Honduras 2026' (2026-09, fetched 2026-12) does not state the years and says only settled (inmigrado) and family-tie residents may pay for several years at once. Wikipedia 'Honduran nationality law' (fetched) does not set a PR period. Tier C, no official INM page fetched",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 80.0,
+      "eating_out": 54.6,
+      "transport": 59.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -30770,6 +31441,17 @@
      "source": "immigrantinvest.com 'Permanent residence in Hungary' dated 2026-10-29 (read 2026-12): permanent residence after 3 years of continuous residence on a temporary permit; the card is renewed every 5 years",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 88.9,
+      "eating_out": 59.9,
+      "transport": 99.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.72,
@@ -31169,6 +31851,17 @@
      "date": "2026-12",
      "source": "hukumonline.com 'What is KITAS/KITAP' https://hukumonline.com/klinik/a/what-is-kitaskitap-and-how-to-apply-for-it-lt648c7414bda71/ (fetched 2026-12): holders of a limited stay permit (ITAS) as workers, investors, clergy or second home holders may convert to a permanent stay permit (ITAP) after 3 consecutive years and an integration statement. visafoto.com agrees on 3 years for second home. imidaily.com 'retirement KITAS' says retirees convert after 5 years. 3 is the ordinary wait. No official page fetched (imigrasi.go.id 404)",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 62.8,
+      "eating_out": 25.9,
+      "transport": 44.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -31585,6 +32278,17 @@
      "date": "2026-12",
      "source": "asylumineurope Ireland long-term residence https://asylumineurope.org/reports/country/republic-ireland/content-international-protection/status-and-residence/long-term-residence/ (fetched 2026-12): after at least 5 years on a work-based permission.",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 108.2,
+      "eating_out": 109.2,
+      "transport": 121.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -32014,6 +32718,17 @@
      "source": "Wikipedia 'Israeli nationality law' (read 2026-12): permanent residence is reached by Law of Return (Jews and relatives), marriage over about 4.5 to 7.5 years, or humanitarian grounds. Ordinary foreign workers, students and experts hold only temporary B/1, A/2 and similar visas with no residence clock, so no PR path for an ordinary foreigner",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 137.6,
+      "eating_out": 128.1,
+      "transport": 124.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.02,
@@ -32399,6 +33114,17 @@
      "date": "2026-12",
      "source": "Wikipedia 'Indian nationality law' (fetched 2026-12) does not discuss permanent residence; Mackrell 'India golden visa' (fetched 2026-12): India offers no golden visa, only an investor Permanent Residency Status valid 10 years, renewable for 10 more subject to no adverse notice, tied to INR 100,000,000 invested and 20 jobs created, so a renewable permit and not as of right. Ordinary foreigners have no permanent residence; OCI is only for people of Indian origin",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 43.3,
+      "eating_out": 23.8,
+      "transport": 45.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -32798,6 +33524,17 @@
      "date": "2026-12",
      "source": "Search summaries of Fragomen 2025 Iraq compliance note and EUAA COI report (read 2026-12): federal work and residence permits must be renewed annually under Foreigner Residence Law 76/2017, KRG investor and property residence permits last 1 to 5 years. No indefinite residence found. Official page moj.gov.iq Law 76/2017 (Arabic PDF) did not open as text, so tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 85.2,
+      "eating_out": 41.0,
+      "transport": 59.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -33561,6 +34298,17 @@
      "source": "Commoner Law https://commoner-law.com/en/iceland/immigration-pathways/permanent-residency (fetched 2026-12): at least 4 years on a qualifying permit. A government bill of 27 Oct 2026 would raise it to 6, not passed, no start date, eiglaw https://eiglaw.com/iceland-government-approves-major-residence-permit-bill/ (fetched 2026-12).",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 147.8,
+      "eating_out": 163.0,
+      "transport": 165.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.75,
@@ -34057,6 +34805,17 @@
      "source": "Fragomen 'Italy investor visa, EU residence pathway' https://www.fragomen.com/insights/italy-investor-visa-eu-residence-pathway.html and Legal500 elective residence permit article (read 2026-12): EU long-term residence after 5 years of legal continuous residence (language A2, income, housing)",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 93.5,
+      "eating_out": 90.8,
+      "transport": 107.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.8,
@@ -34479,6 +35238,17 @@
      "source": "Rio Times 'Jamaica residency visa requirements' (2026-09, updated 2026-11-08, fetched 2026-12): the employment category requires working on the island for more than 3 years, fee about USD 640, 3 to 6 months processing, no income threshold; retirement is listed as a permanent residence category. Discretionary. No official PICA page fetched",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 108.2,
+      "eating_out": 52.5,
+      "transport": 62.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.69,
@@ -34877,6 +35647,17 @@
      "date": "2026-12",
      "source": "visaatlas.org 'Jordan five-year residence' (fetched 2026-12): the Cabinet 2025-02-26 residence decision gives renewable 5-year permits, including a discretionary grant after 10 years of lawful residence, and the page says it does not lead to permanent residency. Middle East Briefing 'Jordan's residency rules' (fetched 2026-12) says the model 'stops short of granting permanent status' (property permits renewed only while the property is held). Refworld Law 24 of 1973 (403) and the ecoi.net copy (no text) failed; a search excerpt of art. 22 gives 1-year renewable permits and 5-year discretionary permits after 10 lawful years. A permit that needs the investment, job or income kept does not count, so pr_path false and pr_years null",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 79.0,
+      "eating_out": 40.0,
+      "transport": 73.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -35282,6 +36063,17 @@
      "date": "2026-12",
      "source": "english.visajapan.jp 'Japan Permanent Residency Guide 2026' and japan-visa.com 'Policy changes' (both fetched 2026-12): general rule 10 consecutive years including 5 on a work or status visa; Highly Skilled Professional 70 points 3 years, 80 points 1 year; Long-Term Resident 5 years; spouses 3 years of marriage plus 1 year (rising to 5 and 3 from 2027-04-01). PR status is indefinite and not tied to keeping the job (renewed as of right, only the card is renewed). Fee rose to JPY 200,000 on 2026-10-01. Law firm and consultancy pages, ISA page not fetched",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 113.6,
+      "eating_out": 72.1,
+      "transport": 89.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -35866,6 +36658,17 @@
      "source": "immigration.go.ke 'Permanent residence' (fetched 2026-12), Citizenship and Immigration Act 2011 ss.37 to 39: Category B lawful residents need work permit time of 7 years and continuous residence for the 3 years before applying; spouses of citizens after 3 years of marriage. Granted permanent residence is not tied to keeping a job",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 71.6,
+      "eating_out": 27.3,
+      "transport": 58.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.86,
@@ -36297,6 +37100,17 @@
      "source": "24.kg 'Cabinet simplifies issuance of residence permits to foreign citizens' (fetched 2026-12) says an investment of more than KGS 10 million is only a ground for a TEMPORARY residence permit, no permanent residence mentioned, which contradicts Imidaily 'Kyrgyzstan investment visa' (fetched 2026-12, investor gets permanent residency after a one-month check). No law or government page on permanent residence could be fetched (expatexchange.com 403; a 2026-04 draft amending the External Migration law is only reported by 24.kg in search results). Unconfirmed, so stored as about 5 years on temporary permits then a 5-year renewable permanent permit (expatexchange excerpt), tier C, treated as renewed as of right",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 67.6,
+      "eating_out": 41.4,
+      "transport": 56.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.06,
@@ -36695,6 +37509,17 @@
      "date": "2026-12",
      "source": "No page found on a permanent residence route for ordinary foreigners. airasia.com visa guide and Wikipedia 'Cambodian nationality law' (fetched 2026-12) list only E-class visa extensions (one month up to twelve, renewable) and naturalisation after 7 years of residence permit; cambodiaexpatsonline.com visa guide returned 403. Tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 73.2,
+      "eating_out": 31.3,
+      "transport": 72.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -37426,6 +38251,17 @@
      "source": "wheretoemigrate.io Comoros (fetched 2026-12): only annual residence cards for work, study and self employment are listed, no permanent residence route. Official pages (dgpsn.km, justice.gouv.km) not reached, so tier C",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 150.3,
+      "eating_out": 56.3,
+      "transport": 57.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.01,
@@ -37774,6 +38610,17 @@
      "date": "2026-12",
      "source": "Nevis Style Realty 'Residency' (fetched 2026-12): permanent residence for retirees with enough means (no years given), and for people who lived there at least 7 years and own substantial assets; Abrova (2026-09-04, fetched 2026-12): foreign workers may apply after 5 years of continuous residence. No official page read. The pages conflict on years, the higher 7 is stored",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 124.2,
+      "eating_out": 79.8,
+      "transport": 100.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2023 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -38438,6 +39285,17 @@
      "source": "visaskorea.com 'F-5 Permanent Residency in Korea' and migaku.com 'F-5 Permanent Residency in Korea' (both fetched 2026-12): F-5-1 general route needs 5 years of legal stay (mostly D-2, D-8, D-9, E-1 to E-7, F-2), income at least 2x GNI per capita (or 1.5x average net assets), basic Korean (KIIP level 5); points route 3 years on F-2-7; D-8 investors 3 years. The F-5 card is valid 10 years and is reissued as of right (fee KRW 35,000). Commercial guides, HiKorea not fetched",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 129.0,
+      "eating_out": 73.5,
+      "transport": 72.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.32,
@@ -38862,6 +39720,17 @@
      "source": "Fragomen 'Kuwait investor residency permit eligibility rules' (2026-07-07, read 2026-12): the longest permit is the 15-year investor residency, a fixed term. No indefinite residence for ordinary residents (residence is tied to a sponsor under the 1959 Residence Law, not read directly)",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 104.3,
+      "eating_out": 71.7,
+      "transport": 62.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.11,
@@ -39255,6 +40124,17 @@
      "date": "2026-12",
      "source": "Tier C. uppersetup.com 'Kazakhstan residence permits in 2026' (fetched 2026-12, citing Law 477-IV art. 7): a permanent residence permit can be filed directly on a permanent residence visa, investor or in-demand profession visa, or visa-free arrival, with KZT 5,709,000 in bank funds and (pilot to 2026-12-31) a language and points test; no years of temporary residence are stated. The direct filing rests on this one commercial page and on a pilot that ends 2026-12-31, so no wait is stored. imidaily.com (fetched 2026-12) speaks of about 2 years on the A6 investor visa, not confirmed. egov.kz (no text) and gov.kz (timeout) failed",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 60.4,
+      "eating_out": 36.3,
+      "transport": 48.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -39650,6 +40530,17 @@
      "date": "2026-12",
      "source": "asialongstay.com 'Laos long-stay visa options (2026)' (fetched 2026-12): a P-B3 permanent visa exists on paper but 'no public application route was identified'; laosinsider.com (excerpt, not fetched) says PR is exceptionally difficult. Single commercial page, tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 64.5,
+      "eating_out": 28.9,
+      "transport": 61.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -40410,6 +41301,17 @@
      "source": "talent.stlucia.studio 'Moving to Saint Lucia: work permits and visas' (fetched 2026-12): after 5 years of continuous legal residence on a work permit one may apply for permanent residence. visaatlas.org 'Saint Lucia permanent residence' (fetched 2026-12) also gives 5 years, at Cabinet discretion. No official page read",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 142.4,
+      "eating_out": 70.5,
+      "transport": 114.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.92,
@@ -41101,6 +42003,17 @@
      "date": "2026-12",
      "source": "Internationalinvestment.biz 'Sri Lanka residence by investment' (fetched 2026-12): the Individual Investor Residence Visa is a 5 or 10 year permit that needs the investment kept and reviewed every 2 years; the page body does not discuss permanent residence. Visa Atlas and the immigration.gov.lk digital nomad PDF show no PR route either. Wikipedia 'Sri Lankan nationality law' offers no residence-based route",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 60.1,
+      "eating_out": 22.4,
+      "transport": 51.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -41883,6 +42796,17 @@
      "source": "SADC Investment Portal 'How to invest, Lesotho' (invest.sadc.int/how-invest/lesotho, fetched 2026-12): an indefinite residence permit is issued to applicants who have been residents for at least two years. Lesotho Ministry of Home Affairs immigration page (homeaffairs.gov.ls/immigration, fetched 2026-12) lists the indefinite permit without rules (its 5 years is for citizenship). Whether it needs the job or business kept is not stated",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 63.5,
+      "eating_out": 41.5,
+      "transport": 57.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.97,
@@ -42281,6 +43205,17 @@
      "source": "EU Immigration Portal 'Employed worker Lithuania' and 'Self-employed worker Lithuania' (read 2026-12): permanent resident status after 5 years of continuous legal residence, basic Lithuanian and Constitution test",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 94.2,
+      "eating_out": 72.3,
+      "transport": 103.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.92,
@@ -42675,6 +43610,17 @@
      "source": "European Commission EU immigration portal, employed worker Luxembourg https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-luxembourg_en (fetched 2026-12): five years.",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 109.1,
+      "eating_out": 108.9,
+      "transport": 104.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.66,
@@ -43067,6 +44013,17 @@
      "date": "2026-12",
      "source": "immigrantinvest.com 'Latvia residence permit types' dated 2026-10-02 (read 2026-12): permanent residence after 5 years on temporary permits including at least 4 years actual residence, A2 Latvian",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 99.2,
+      "eating_out": 77.3,
+      "transport": 98.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -43958,6 +44915,17 @@
      "source": "visaatlas.org 'Morocco permanent residence card' (header 2026-07-11, read 2026-12): Law 02-03 art. 16 carte de résident after at least 4 years of lawful uninterrupted residence, 10 years and renewable, lapses after 2 years abroad, discretionary. It is Morocco's long-term resident title, so counted as PR (not a golden visa), tier B with the discretion and the 4 years as the lowest route (art. 17 grounds can be shorter for some)",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 74.1,
+      "eating_out": 37.6,
+      "transport": 69.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "muslim": 1.0
@@ -44696,6 +45664,17 @@
      "source": "Legal500 on Law 200/2010 https://www.legal500.com/intelligence/moldova/immigration/new-legislation-on-foreigners-stay-in-moldova (fetched 2026-12): permanent residence after holding temporary residence continuously for five years. The migration inspectorate page https://old.igm.gov.md/en/?p=127460 (fetched 2026-12) says at least 3 years, with a spouse of a citizen as its example, and lists exclusions (students, IT specialists, posted workers and others); the longer general figure is kept",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 87.6,
+      "eating_out": 58.2,
+      "transport": 86.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 1.0
@@ -45105,6 +46084,17 @@
      "source": "iworld.com 'Montenegro citizenship' https://iworld.com/en/blog/montenegro-citizenship (read 2026-12): permanent residence after 5 years of legal residence; property-based temporary residence does not count (search result summary of official guidance)",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 84.0,
+      "eating_out": 55.9,
+      "transport": 96.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.76,
@@ -45506,6 +46496,17 @@
      "date": "2026-12",
      "source": "lachasseinfo.com 'Visas et séjour à Madagascar' (2026-10-21, fetched 2026-12): residence cards of 1 to 10 years, investor renewals of 5 or 10 years only if the company keeps its tax and social obligations; no permanent card described. openshores.co 'Carte de résident, résidence permanente' returned 403 (its search excerpt speaks of permanent residence after 3 years). Renewal needs the activity kept, so false, tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 57.9,
+      "eating_out": 22.0,
+      "transport": 49.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -46246,6 +47247,17 @@
      "source": "imidaily.com 'North Macedonia investor residence permit' https://www.imidaily.com/north-macedonia-investor-residence-permit/ (read 2026-12): permanent residence after 5 consecutive years of temporary residence (Law on Foreigners); EY 2025-09-30 alert (read) notes a Sept 2025 amendment simplified employment permits only",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 66.1,
+      "eating_out": 40.6,
+      "transport": 79.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.65,
@@ -46796,6 +47808,17 @@
      "date": "2026-12",
      "source": "Search excerpts (openshores.co, africarrieres.com, not fetched successfully: openshores pages returned 403): work permit and residence card are both renewed annually and no permanent residence status is described. Fetch failed: openshores.co Mali pages and the EUAA COI Focus Mali PDF were not usable. No PR path, unverified",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 69.1,
+      "eating_out": 43.2,
+      "transport": 79.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -47524,6 +48547,17 @@
      "date": "2026-12",
      "source": "visaatlas.org 'Mongolia permanent residence' (fetched 2026-12, commercial): G immigrant residence permit after generally 3 consecutive years of lawful residence, needs qualifying education or specialism, income at least 5x the minimum wage (MNT 3,960,000), country quota 0.17% of citizens; the page does not explain conversion to permanent status; another search excerpt says about 5 years. investmongolia.gov.mn pages (fetched 2026-12) give no PR years. Unconfirmed, tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 64.5,
+      "eating_out": 30.4,
+      "transport": 49.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -48265,6 +49299,17 @@
      "source": "Search excerpts (africarrieres.com, Rivermate, an expat.com forum, not fetched): foreigners can reside only as workers or investors, with a work permit and a residence card from the national security directorate, no permanent status described. Fetch failed: globalization-partners.com Mauritania page and africarrieres.com PDF not opened. Taken as no PR path, unverified",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 69.7,
+      "eating_out": 40.5,
+      "transport": 49.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2023 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "muslim": 0.99
@@ -48640,6 +49685,17 @@
      "date": "2026-12",
      "source": "Legal500 'Malta residency and citizenship, three key reforms 2026-2027' https://www.legal500.com/intelligence/malta/immigration/malta-residency-and-citizenship-three-key-reforms-for-2026-2027 (read 2026-12): Malta Permanent Residence Programme grants permanent residence directly for a contribution and property; ordinary long-term residence is 5 years (identita.gov.mt long-term residence page, search snippet). Direct permanent residence through the Malta Permanent Residence Programme is a separate route",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 108.0,
+      "eating_out": 80.7,
+      "transport": 97.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -49077,6 +50133,17 @@
      "source": "Expat.com 'Working, investing or retiring in Mauritius? New permit details' (2026-09-07, from the EDB newsletter of August 2026, fetched 2026-12) and mauritiusbiz.com 'Mauritius permanent residence permit, Finance Act 2025' (checked against EDB guidance on 2026-09-05, fetched 2026-12): the Permanent Residence Permit is a 20 year permit after 5 years on an occupation or retiree permit plus an income test (professional basic salary Rs 400,000 a month, investor turnover Rs 15 million a year, self-employed Rs 3 million a year, retiree USD 200,000 transferred in total), and renewal needs the criteria again. Renewal needs the income or investment kept, so it is not as of right: pr_path false. mauritius-life.com (fetched 2026-12, undated) still states a 3 year route to a 10 year PRP, which the two dated pages contradict",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 86.1,
+      "eating_out": 56.1,
+      "transport": 59.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.33,
@@ -49479,6 +50546,17 @@
      "source": "Visa Atlas 'Maldives' (fetched 2026-12): seven routes (work, business, meeting, marriage, resident, dependent, sponsorship declaration), none leads to settlement, no permanent residence. IMI Daily 'Maldives to launch investor visa' (fetched 2026-12): investor visa is a renewable 5-year permit, not PR. IMI Daily 'Maldives corporate resident visa' (fetched 2026-12) calls that visa permanent residency on approval, but it depends on the investment being kept, so it does not count",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 82.5,
+      "eating_out": 45.2,
+      "transport": 81.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.02,
@@ -49868,6 +50946,17 @@
      "date": "2026-12",
      "source": "SADC Investment Portal 'How to invest, Malawi' (invest.sadc.int/how-invest/malawi, fetched 2026-12): Permanent Residence Permit without expiry for people who have lived in Malawi at least 7 years (5 for Commonwealth countries), retirees with assured income and foreign spouses; cancelled if the holder stays away 12 months. No job or investment condition to keep, so as of right",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 71.8,
+      "eating_out": 36.1,
+      "transport": 73.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2023 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -50271,6 +51360,17 @@
      "date": "2026-12",
      "source": "Mexperience 'Residency' pages (mexperience.com/?p=64932 and financial criteria page, fetched 2026-12): temporary residence can optionally lead to permanent residence after 4 consecutive years (2 with a Mexican spouse); retirees who meet the higher pension or savings test can get permanent residence directly at the consulate (stored in routes). Permanent residence has no renewal conditions. SRE temporary resident sheet (consulmex Washington 2026) confirms 'more than 180 days and less than 4 years'",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 91.4,
+      "eating_out": 63.1,
+      "transport": 86.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -50700,6 +51800,17 @@
      "date": "2026-12",
      "source": "Fetches of iproperty.com.my, propertyguru.com.my, visaguide.world and the German-Malaysian chamber (malaysia.ahk.de, 404) PR pages all failed. Search excerpts (not page reads) say expatriates, spouses and investors may apply for an Entry Permit after about 5 years of lawful residence, case by case and very selective, and the MyPR card is permanent. Unconfirmed, so tier C. MM2H and DE Rantau time does not count (imidaily.com DE Rantau page, fetched 2026-12)",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 62.9,
+      "eating_out": 19.1,
+      "transport": 48.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -51139,6 +52250,17 @@
      "source": "mozambiqueexpert.com 'DIRE residency permit' (copyright 2025, fetched 2026-12) and rewireabroad.com Mozambique (data dated 2026-12-18, fetched 2026-12): Permanent Residence Permit after over ten consecutive years of temporary residence; valid 5 years, renewable. No job or investment condition for renewal stated",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 76.5,
+      "eating_out": 36.8,
+      "transport": 56.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2024 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.61,
@@ -51562,6 +52684,17 @@
      "date": "2026-12",
      "source": "ibn.co.za 'Namibia permanent residence' (updated 2025-08-05, fetched 2026-12): permanent residence on the employment route after 10 years of continuous lawful residence on a work permit; business investors after more than 5 years running a registered business; retirees aged 60 or older with substantial means, no residence period stated. Permanent residence, no job condition for renewal stated",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 67.2,
+      "eating_out": 38.7,
+      "transport": 52.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -51989,6 +53122,17 @@
      "source": "Search excerpt (Loi 84-06 of 7 March 1984 on entry and stay of foreigners, cited by openshores.co and africarrieres.com, none fetched successfully): a residence card is required for stays over 90 days and no permanent status is described. Fetch failed: openshores.co Niger pages and the faolex.fao.org PDF were not opened. Taken as no PR path, unverified",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 76.4,
+      "eating_out": 42.4,
+      "transport": 55.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.01,
@@ -52388,6 +53532,17 @@
      "source": "Rio Times 'Nigeria visa residency' (fetched 2026-12): permanent residence categories are spouses of citizens, investors, highly skilled immigrants and retirees, with no years of residence stated. Fragomen 'Nigeria new indefinite CERPAC card' (2023-06-05, fetched 2026-12): a non-renewable 'Brown' CERPAC with no end date for foreign investors, experts and people of African descent. Official NIS pages (immigration.gov.ng) were empty. The Brown card needs no renewal, so it counts. A further search (2026-12) found no residence period that leads an ordinary worker to permanent residence, only the investment and narrow category routes, so no wait is stored",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 46.5,
+      "eating_out": 19.1,
+      "transport": 29.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.43,
@@ -52778,6 +53933,17 @@
      "date": "2026-12",
      "source": "No page settles it. Rio Times 'Retire in Nicaragua 2026' (2026-09, fetched 2026-12): gives no current number of years to permanent residence and says a 2024 reform removed the route from 3 years of temporary residence to permanent residence for pensioners and rentistas; the old 3 years is stored for other categories, tier C. Wikipedia 'Nicaraguan nationality law' (fetched) does not cover PR",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 71.5,
+      "eating_out": 35.1,
+      "transport": 53.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -53185,6 +54351,17 @@
      "source": "IND permanent residence permit https://ind.nl/en/replace-extend-renew-and-change/permanent-residency/permanent-residence-permit (fetched 2026-12): 5 consecutive years on a residence permit.",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 90.2,
+      "eating_out": 104.6,
+      "transport": 130.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.35,
@@ -53591,6 +54768,17 @@
      "date": "2026-12",
      "source": "UDI https://www.udi.no/en/word-definitions/calculating-the-residence-period-for-permanent-residence-permits/ (fetched 2026-12): three years (five for protection and humanitarian groups).",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 124.6,
+      "eating_out": 128.3,
+      "transport": 132.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -54701,6 +55889,17 @@
      "source": "Immigration New Zealand 'Skilled Migrant Category Resident Visa' (immigration.govt.nz, fetched 2026-12, official) and its '2026 changes' page (fetched 2026-12): the SMC Resident Visa lets holders 'live, work and study in New Zealand indefinitely', applied by expression of interest and invitation, so residence is granted directly (0 years). Residence class visa holders can later hold a Permanent Resident Visa. Residence is indefinite, not tied to keeping the job or investment",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 97.0,
+      "eating_out": 98.5,
+      "transport": 91.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.4,
@@ -55116,6 +56315,17 @@
      "source": "Deloitte Middle East 'Introduction of a golden visa program for investors' (read 2026-12): long-term residency is 5 or 10 years, effective 2025-08-31, renewable fixed terms, not permanent. Search summaries of The National and Khaleej Times agree; no indefinite residence for ordinary residents",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 83.0,
+      "eating_out": 43.3,
+      "transport": 47.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.08,
@@ -55512,6 +56722,17 @@
      "date": "2026-12",
      "source": "ParaleLaw 'Friendly Nations visa 2026 guide' and 'Panama residency visa options compared' (paralelaw.com, fetched 2026-12): a worker or investor under Friendly Nations holds 2 years of temporary residence, then applies for permanent residence; the same for Self-Economic Solvency. Pensionado and Qualified Investor get permanent residence directly (their routes carry it)",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 82.2,
+      "eating_out": 48.6,
+      "transport": 49.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -56091,6 +57312,17 @@
      "date": "2026-12",
      "source": "Expat.com 'Cambio de calidad migratoria en Perú' (updated 2026-07-27, fetched 2026-12): permanent residence is requested after 3 consecutive years as a resident worker, investor, researcher or member of a religious community, not automatic, no absence over 183 consecutive days in 365; Biz Latin Hub 'Residencia permanente en Perú' (2019, fetched) also says 3 years on a temporary visa. Two secondary pages agree on 3 years, no official Migraciones page could be fetched (gob.pe returned 418). The permanent carné lasts 5 years against 4 for residents and carries no income or job test, so it is renewed as of right",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 83.9,
+      "eating_out": 53.5,
+      "transport": 70.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -56889,6 +58121,17 @@
      "source": "Tier C. No ordinary wait applies: the 13(a) one year is a marriage probation, and the only other permanent route found is the quota immigrant visa, capped at 50 a year per nationality with at least USD 40,000 remitted, for highly qualified professionals or substantial investors (respicio.ph https://www.respicio.ph/commentaries/philippine-permanent-residency-requirements-for-foreigners, fetched 2026-12). pr_years null so a near closed door is not scored as a fast one. immigration.gov.ph (404) and two Wikipedia pages gave no conditions",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 67.1,
+      "eating_out": 28.6,
+      "transport": 55.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.91,
@@ -57328,6 +58571,17 @@
      "source": "Imidaily 'Pakistan long term business investor visa' (fetched 2026-12): the 5-year investor visa is 'Temporary Residency', renewals 2 years, no PR route stated. invest.gov.pk LTR FAQ fetch returned 403; a search excerpt of it says the Long Term Residency Order 2025 gives a renewable residence of 5, 7 or 10 years and not citizenship. A fixed-term permit that needs the investment kept, so not PR under the rubric",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 45.3,
+      "eating_out": 22.2,
+      "transport": 41.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.01,
@@ -57716,6 +58970,17 @@
      "date": "2026-12",
      "source": "EU Immigration Portal 'Self-employed worker Poland' (read 2026-12, home-affairs.ec.europa.eu): EU long-term residence needs 5 years of legal continuous residence, income, insurance, Polish language",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 80.6,
+      "eating_out": 76.5,
+      "transport": 98.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -58423,6 +59688,17 @@
      "date": "2026-12",
      "source": "Global Citizen Solutions Portugal D8 page https://www.globalcitizensolutions.com/portugal-d8-visa/ (read 2026-12): permanent residence after 5 years of legal residence; Fragomen 2026-01-26 article did not cover it",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 91.2,
+      "eating_out": 59.3,
+      "transport": 103.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -59200,6 +60476,17 @@
      "source": "Rio Times 'Paraguay visa residency' (2026, fetched 2026-12), VisaAtlas 'Paraguay permanent residence' (fetched) and IMI Daily 'Paraguay ties long-term residency to active income' (published 2026-07-12, updated 2026-11-18, fetched): Law 6984/2022 gives a temporary permit of up to 2 years, and permanent residence is a change of category filed in the 3 months before the temporary card expires, so 2 years (none for the Investor Pass, which grants permanent residence directly). DNM Resolution 407/2026 asks for proof of income at that stage. Permanent residence is cancelled only after over 3 years of unjustified absence, so it is renewed as of right. No official DNM page fetched, B. The direct route is the Investor Pass (stored as investor, permanent residence at once)",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 63.7,
+      "eating_out": 31.1,
+      "transport": 55.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.94,
@@ -59617,6 +60904,17 @@
      "source": "Tier C. Null because pr_path is false (rubric). Law No. 10 of 2018 gives 20 years (10 if born in Qatar), capped at 100 grants a year, but retention needs the income kept (art. 1, art. 11 revocation)",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 102.8,
+      "eating_out": 70.6,
+      "transport": 65.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2024 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.13,
@@ -60002,6 +61300,17 @@
      "date": "2026-12",
      "source": "Expat Focus Romania residency via search summary and imidaily.com 'Romania self-employed visa' (read 2026-12): long-term residence after 5 years of legal continuous stay, absences up to 6 months a year and 10 in total, Romanian language",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 74.3,
+      "eating_out": 60.3,
+      "transport": 94.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -60411,6 +61720,17 @@
      "date": "2026-12",
      "source": "Zunic Law 'Law on Foreigners Serbia key changes' https://zuniclaw.com/en/law-on-foreigners-serbia/ (read 2026-12): permanent residence after 3 years of continuous temporary residence since the 2024 law; welcometoserbia.gov.rs permanent residence page returned 503",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 89.4,
+      "eating_out": 57.9,
+      "transport": 98.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -61201,6 +62521,17 @@
      "source": "Ministerial Order N 06/01 of 29/05/2019 relating to immigration, art. 20 (migration.gov.rw PDF, fetched 2026-12): permanent residence class L-1 may be issued to a foreigner legally residing in Rwanda for an aggregate of ten years",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 47.0,
+      "eating_out": 32.1,
+      "transport": 52.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.97,
@@ -61614,6 +62945,17 @@
      "date": "2026-12",
      "source": "Centuro Global 'Saudi Premium Residency' (updated 2026, fetched 2026-12): the Unlimited Duration product (SAR 800,000 once, USD 213,000 at 3.75) and the Investor and Entrepreneur category 2 are permanent, so a foreigner can buy indefinite residence directly, with no continuing condition. The limited duration (SAR 100,000 a year) and 5-year talent permits are renewable and do not count. globalcitizensolutions.com 'Saudi Arabia premium residency' (fetched 2026-12) says Unlimited Duration gives 'permanent residence' with no renewal, only the general cancellation rules, financial solvency shown at application; it warns terms were awaiting Saudi confirmation. Saudi Gazette (search summary) agrees on 'permanent'. The official premium residency centre page was not found. No residence-time route for ordinary workers, only this narrow purchase, so no wait is stored",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 101.2,
+      "eating_out": 49.1,
+      "transport": 55.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -62416,6 +63758,17 @@
      "source": "globalinvestments.net Seychelles residency page (updated 2026-06-13, fetched 2026-12): permanent residence may be applied for after five years of continuous lawful residence. libertymundo.com 'Residency in Seychelles, full 2026 guide' (fetched 2026-12): investor permanent residence with USD 1,000,000 after one year of legal residence or five years of business association. Commercial pages that differ, official page not reached, so tier C",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 111.6,
+      "eating_out": 86.4,
+      "transport": 79.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.94,
@@ -62822,6 +64175,17 @@
      "source": "No page names a Sudanese permanent residence route. Search excerpts of Rivermate and Playroll (not fetched) say PR on a standard work permit is rare and special schemes may exist; wheretoemigrate.io Sudan (fetched 2026-12, routes list; its official links embassyofsudan.be, wnie.gov.sd, passports.gov.sd were not reached) lists work, study and licensed investor residence only. Official pages not reached, so tier C",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 79.1,
+      "eating_out": 30.3,
+      "transport": 72.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2022 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "muslim": 0.99,
@@ -63208,6 +64572,17 @@
      "date": "2026-12",
      "source": "Migrationsverket work permit extension https://www.migrationsverket.se/en/you-want-to-extend/work/employee-or-self-employed/employees.html (fetched 2026-12): four years with a work permit, worked four of the last seven.",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 101.6,
+      "eating_out": 106.5,
+      "transport": 137.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -63602,6 +64977,17 @@
      "date": "2026-12",
      "source": "No legal minimum, discretionary: ICA PR page (fetched 2026-12) states no minimum years (about 6 months of continuous EP or S Pass employment is the practical floor per ASEAN Briefing, fetched 2026-12, which says 12 months is recommended). Typical wait from LeapScholar 'How long does it take to get PR in Singapore' (fetched 2026-12, author estimate, not official): apply after 2 to 3 years, ICA processing 4 to 18 months, total 3 to 5 years from starting work, so 3 stored (low end). Tier C",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 110.0,
+      "eating_out": 48.7,
+      "transport": 148.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -64006,6 +65392,17 @@
      "source": "EU Immigration Portal employed worker Slovenia https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-slovenia_en (fetched 2026-12): permanent residence permit after 5 continuous years on temporary residence permits",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 94.0,
+      "eating_out": 76.6,
+      "transport": 98.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.65,
@@ -64406,6 +65803,17 @@
      "source": "AKMV law firm long-term residence https://www.akmv.sk/en/long-term-residence-permit-in-slovakia/ (fetched 2026-12): five years of lawful continuous temporary residence immediately before the application",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 90.7,
+      "eating_out": 71.2,
+      "transport": 97.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.74,
@@ -64802,6 +66210,17 @@
      "date": "2026-12",
      "source": "visaatlas.org 'Sierra Leone residence permit' (fetched 2026-12): the residence permit (categories A to E, valid up to one year, no sponsor) 'does not lead to permanent residency'; a search excerpt of an aggregator says the investor permit does not lead to PR either. No PR title described on the pages read; the slid.gov.sl pages were not fetched. Taken as no PR path",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 62.2,
+      "eating_out": 27.3,
+      "transport": 47.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2023 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -65535,6 +66954,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Senegal visa residency' (2026, page current to 2026-12-14, fetched 2026-12): Senegal has no separate permanent residence status with published criteria, long term residents keep renewing their card. Expat guides (search excerpts) say longer term cards may follow about five years, unconfirmed. Single reference page, contradicted nowhere, so no PR path",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 79.9,
+      "eating_out": 44.1,
+      "transport": 60.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -66299,6 +67729,17 @@
      "source": "VisaAtlas 'Suriname residence permit other foreigners' (fetched 2026-12): Article 15 allows settlement after at least 5 years of lawful principal residence, if conditions are met, through a separate Foreigners Affairs procedure, an initial grant gives no automatic PR; Rio Times 'Moving to Suriname 2026' (2026-10-04, fetched) confirms a separate indefinite residence document list but gives no years. The 5 years rest on one commercial aggregator page and the Minister's discretion applies, so tier C and the years are the typical wait. Indefinite residence carries no renewal test of the earning conditions, so it is renewed as of right (not confirmed on a page)",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 83.4,
+      "eating_out": 49.1,
+      "transport": 77.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.53,
@@ -67055,6 +68496,17 @@
      "source": "Immigrant Invest 'Living in São Tomé' (a residence and citizenship service seller, fetched 2026-12): permanent residence needs at least 5 consecutive years of temporary residence, no sentence over 1 year, Portuguese knowledge, the permit document renewed every 5 years but the status has no limit; the residence certificate is 1 year renewable. Single commercial page, official SMF pages not reached, so tier C",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 155.9,
+      "eating_out": 63.5,
+      "transport": 98.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.84,
@@ -67433,6 +68885,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Retire in El Salvador 2026', https://www.riotimesonline.com/retire-in-el-salvador-foreigners-2026/: most temporary residents wait 3 years before permanent residence, the ordinary wait; pensioners and rentistas may apply after 1 year of that status (Article 152). No official DGME page fetched",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 71.9,
+      "eating_out": 50.1,
+      "transport": 53.9
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -68608,6 +70071,17 @@
      "source": "PwC Worldwide Tax Summaries 'Chad other issues' (search excerpt) and tchadinfos.com (2026-05-20, search result): foreigners working need a work permit, a one year employment authorisation and a residence card; no permanent status described. Fetch failed: PwC page and tchadinfos.com pages were not opened. Taken as no PR path, unverified",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 72.9,
+      "eating_out": 47.1,
+      "transport": 65.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.39,
@@ -68985,6 +70459,17 @@
      "date": "2026-12",
      "source": "KOACI 'Togo: précisions sur la carte de séjour pour expatriés' (2024-02-22, fetched 2026-12, citing the DGDN): three cards, temporary (1 year), ordinary (3 years) and privileged (10 years, renewable and extendable depending on the stay conditions), with no years of residence stated; search excerpts of other guides say the resident card can be asked after 5 to 10 years of regular presence, at the Interior Ministry's discretion. No legal text read; no legal minimum, discretionary, typical wait 5 to 10 years, 5 stored",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 79.6,
+      "eating_out": 49.3,
+      "transport": 68.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -69375,6 +70860,17 @@
      "date": "2026-12",
      "source": "The Thaiger 'Permanent Residence' and Expatica 'Thailand permanent residency' (both fetched 2026-12): 3 consecutive years on a non-immigrant visa extension, employment, family, investment (THB 10 million) and other categories, annual quota of 100 per nationality, discretionary Thai language interview; PR is valid for life but needs a yearly red book renewal and re-entry permits, so it is renewed as of right. No official page fetched",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 64.2,
+      "eating_out": 25.8,
+      "transport": 52.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -69796,6 +71292,17 @@
      "date": "2026-12",
      "source": "armenian-lawyer.com (Russian) https://armenian-lawyer.com/ru/immigration/residency-by-investment-or-entrepreneurship-in-tajikistan/ (fetched 2026-12) says permanent residence is available through employment or family ties, no years stated. ECOI and UNHCR search excerpts mention a permanent status under Decree 218 of 1999; rimap.unhcr.org/node/63643 (fetched 2026-12) gives no conditions. Tier C, commercial page and no official text. Years unknown, so null",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 68.5,
+      "eating_out": 39.6,
+      "transport": 59.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -70896,6 +72403,17 @@
      "source": "visaatlas.org 'Tunisia residence card retiree' (reviewed 2026-12-06, read 2026-12): the retiree route does not lead to permanent residency and cards last up to 1 year. One guide in a search summary (jarniascyril and IMI Daily) says a 10-year card may be issued after 3 years of legal residence, conflicting, Wikipedia 'Tunisian nationality law' (read 2026-12) describes no permanent residence category, so false. Tier C, pages that failed: no official Interior Ministry page on long-term cards found (idaraty.tn retiree page covers the retiree checklist only)",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 58.3,
+      "eating_out": 24.5,
+      "transport": 54.4
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "muslim": 0.99
@@ -71678,6 +73196,17 @@
      "source": "invest.gov.tr 'Obtaining a residence permit' (fetched 2026-12, official): long-term residence permit after 8 years of continuous residence, 'issued indefinitely, no extension application required', no social aid in last 3 years. Search summaries of IMI Daily and legit.ng place it under Law 6458 arts 42 to 45 and add that student years count half. The goc.gov.tr page returned HTTP 500",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 82.3,
+      "eating_out": 62.8,
+      "transport": 101.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "muslim": 0.97,
@@ -72241,6 +73770,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Trinidad and Tobago residency' (2026-09, updated 2026-12-12, fetched 2026-12): the Immigration Division lists continuous residence, 5 consecutive years on work permits or a CSME certificate, sponsorship and marriage. The page flags that the continuous residence link says 5 years but the checklist says 1 year; the minister decides each case. 5 years is taken; tier C because of the conflict, no official page fetched",
      "tier": "C"
+    },
+    "price_levels": {
+     "value": {
+      "food": 109.1,
+      "eating_out": 97.4,
+      "transport": 72.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -73564,6 +75104,17 @@
      "source": "Rio Times 'Tanzania visa residency' (2026-09-18, updated 2026-11-08, fetched 2026-12): the Immigration Act has no permanent residence permit, citizenship is the only settled status; Class A permits may be extended for long standing investors after ten years, discretionary and tied to the investment. Search excerpt of imidaily.com says Class C retiree permits can be renewed until the naturalization timeline. Renewals need the activity kept, so pr_path false",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 47.3,
+      "eating_out": 20.2,
+      "transport": 45.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2024 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.65,
@@ -73976,6 +75527,17 @@
      "source": "Pravda Dop and Peterka Partners summaries via search (read 2026-12): permanent residence by immigration permit and for employment routes; the 5 year figure was not confirmed on any page read, so tier C. Also fetched 2026-12: visaatlas.org/visas/ukraine/permanent-residence-permit (gives no years); sud.ua returned 403",
      "tier": "C"
     },
+    "price_levels": {
+     "value": {
+      "food": 54.9,
+      "eating_out": 28.1,
+      "transport": 60.7
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.83,
@@ -74381,6 +75943,17 @@
      "date": "2026-12",
      "source": "immigration.go.ug 'Due to long stay' certificate (fetched 2026-12): for a person who has lived continuously and legally in Uganda for ten years and contributed to socio-economic development, issued for 5 years, 10 years or life",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 66.2,
+      "eating_out": 42.8,
+      "transport": 60.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -74789,6 +76362,17 @@
      "date": "2026-12",
      "source": "USCIS 'Permanent Workers' page (uscis.gov/working-in-the-united-states/permanent-workers, fetched 2026-12): employment based immigrant categories EB-1 to EB-5, about 140,000 a year, some need no job offer (EB-1, EB-5, EB-2 national interest waiver), none states a minimum prior residence. EB-5 (USCIS EB-5 page fetched 2026-12) lets the investor and family apply for lawful permanent residence. pr_years 0 because EB-5 and employer petitions grant the green card directly with no prior residence; quotas make waits long for some categories. The green card does not need the investment or job kept as of right after conditions are removed",
      "tier": "A"
+    },
+    "price_levels": {
+     "value": {
+      "food": 100.0,
+      "eating_out": 100.0,
+      "transport": 100.0
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -75470,6 +77054,17 @@
      "source": "Uruguay gub.uy 'Residencia legal permanente' (last updated 2026-02-19, fetched 2026-12, official): permanent residence is open to any foreigner who intends to settle permanently and shows income sufficient for support (employee, self-employed, business owner, pensioner or retiree proofs), applied for directly with no temporary stage (temporary residence of 6 months to 2 years is the separate route for work, study or Mercosur). Global Citizen Solutions 'Uruguay independent means visa' (updated 2026-11-30, fetched) agrees, permanent residency from day one. The permanent card carries no income re-test, renewed as of right",
      "tier": "A"
     },
+    "price_levels": {
+     "value": {
+      "food": 134.9,
+      "eating_out": 69.6,
+      "transport": 100.6
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.44,
@@ -75900,6 +77495,17 @@
      "date": "2026-12",
      "source": "Armenian-lawyer.com 'Residency by investment or entrepreneurship in Uzbekistan' and Imidaily Central Asia guide (fetched 2026-12): buying new residential property worth USD 100,000 to 300,000 (by region) gives a permanent residence permit directly, limited to citizens of designated countries (decree UP-5611, 111 countries). Renewal conditions not stated, so tier B and treated as granted directly. No ordinary path by years of residence: gendermadad.adliya.uz (Justice Ministry help site, fetched 2026-12) lists only categories (home owners, relatives, spouses, invited specialists, former residents, real estate buyers of listed countries), so the only direct route is a narrow one and no wait is stored",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 65.1,
+      "eating_out": 38.5,
+      "transport": 47.8
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -76502,6 +78108,17 @@
      "date": "2026-12",
      "source": "Rio Times 'Moving to Saint Vincent and the Grenadines 2026' (2026-10-07, fetched 2026-12): permanent residence after seven or more consecutive years of temporary residence, or for holders of an Alien's Land-Holding Licence, fee EC$3,200. Discretionary by the Office of the Prime Minister. No official page fetched",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 125.9,
+      "eating_out": 86.8,
+      "transport": 88.2
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -77251,6 +78868,17 @@
      "date": "2026-12",
      "source": "Apolat Legal 'Permanent residence card for foreigners in Vietnam' and asialongstay.com 'Vietnam long-stay visa and TRC options' (both fetched 2026-12): the permanent residence card (10 years) is limited to meritorious persons, scientists and experts nominated by a minister, family members sponsored by a Vietnamese spouse, parent or child, and stateless people resident since 2000, after 3 of the last 4 years in Vietnam. Workers and investors get only a temporary residence card (TRC, 2 to 10 years) which does not lead to PR. So no route for an ordinary worker, investor or retiree; family sponsorship exists. Investor-to-PR claims (VND 100 billion) on migrationprotect.com excerpt contradicted by these pages",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 61.8,
+      "eating_out": 23.1,
+      "transport": 55.1
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2024 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
@@ -79162,6 +80790,17 @@
      "source": "Rio Times 'Retire in South Africa' (fetched 2026-12): permanent residence for retirement or financial independence under section 27(e), guaranteed lifelong income with the R37,000 a month benchmark, no prior years of residence stated, so the route grants it directly. Rio Times 'South Africa visa residency' (2026-09-16, updated 2026-11-08, fetched 2026-12): the work route needs five continuous years. No income or job condition to keep stated. Stored: the worker wait of 5 years; retirees and the financially independent get it directly (their routes carry it)",
      "tier": "B"
     },
+    "price_levels": {
+     "value": {
+      "food": 64.3,
+      "eating_out": 35.9,
+      "transport": 72.5
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
+    },
     "religion_shares": {
      "value": {
       "christian": 0.85,
@@ -79589,6 +81228,17 @@
      "date": "2026-12",
      "source": "expatsi.com 'Moving to Zambia' (rules as of September 2026, reviewed 2026-10-22, fetched 2026-12): residence permit, permanent but ceasing after 12 months of absence, after 10 continuous years on an employment permit, 3 years on an investor permit or 5 on a spouse permit; retirees may get a residence permit directly. No job or investment condition to keep it stated. A new Immigration Control Act (No. 3 of 2026, signed 2026-03-31) was not yet in force",
      "tier": "B"
+    },
+    "price_levels": {
+     "value": {
+      "food": 61.8,
+      "eating_out": 29.4,
+      "transport": 79.3
+     },
+     "date": "2026-12",
+     "source": "Model: World Bank ICP 2021 price levels (series food 1101000, eating out 1111000, transport 1107000), United States = 100, moved to 2025 with the change in the private consumption price level (PA.NUS.PRVT.PP / PA.NUS.FCRF), data year 2021, https://api.worldbank.org/v2/sources/90/country/all/series/1101000;1111000;1107000/classification/PX.WL/time/YR2021/data?format=json&per_page=5000",
+     "tier": "C",
+     "data_year": 2021
     },
     "religion_shares": {
      "value": {
