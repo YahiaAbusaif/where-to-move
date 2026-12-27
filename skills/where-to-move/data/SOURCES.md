@@ -89,6 +89,25 @@ What one person spends a month in the United States, in USD, by way of living (`
 | Own car | 800 | [AAA](https://newsroom.aaa.com/wp-content/uploads/2026/09/8-YDC-Brochure_2026-1.pdf) 2026, a small sedan: 772 with depreciation, insurance, fuel and repairs |
 | Everything else | 830 | What is left of the 2,500 USD reference. The BLS survey gives 620 for health, leisure and clothes alone |
 
+## Model against real rents
+
+Read on 2026-12-27 for ten countries, one mid-sized or large city each, USD a month. "Model" is the rent that the number in the ranking holds. Utilities are taken out of it (12%, our assumption) where the source leaves them out. Most found prices are small samples of advertised rents, tier C, so this shows the size of the error and is not a survey.
+
+| City | Room in a shared flat, model and found | Ordinary flat, model and found | Modern flat, model and found |
+| :--- | :--- | :--- | :--- |
+| George Town area, Malaysia | 145, [174](https://www.ibilik.com/locations/malaysia/penang/bayan-lepas/room-rentals) | 217, [198](https://www.mudah.my/penang-teluk-kumbar/for-rent) | 463, [427](https://www.propertyguru.com.my/condo-for-rent/at-tropicana-bay-residences-6386/with-1-bedroom) |
+| Alexandria, Egypt | 63, [65](https://www.findmyflatmates.app/rent-in/alexandria) | 94, [33](https://marsadomran.info/en/2026/11/4473/) | 213, not found |
+| Leipzig, Germany | 486, [476](https://mlp-se.de/presse/pressemitteilungen/2026/mlp-studentenwohnreport-2026/index.html) | 723, [529](https://www.l-iz.de/wirtschaft/verbraucher/2026/07/pisa-bericht-leipziger-mietmarkt-steigende-mieten-665289) | 1,070, [747](https://www.l-iz.de/wirtschaft/verbraucher/2026/07/pisa-bericht-leipziger-mietmarkt-steigende-mieten-665289) |
+| Braga, Portugal | 322, [386](https://www.idealista.pt/news/imobiliario/habitacao/2026/11/16/78939-viver-em-casas-partilhadas-renda-dos-quartos-esta-8-mais-cara) | 545, [857](https://www.idealista.pt/arrendar-casas/braga/gualtar/com-tamanho-max_140,apartamentos,t1/) | 881, [843](https://www.idealista.pt/arrendar-casas/braga/gualtar/com-tamanho-max_140,apartamentos,t1/) |
+| Ankara, Turkey | 186, [262](https://odanet.com.tr/ankara-oda-arkadasi) | 277, [221](https://www.hepsiemlak.com/ankara-kiralik-sahibinden/daire-1-1) | 604, [707](https://www.hepsiemlak.com/ankara-kiralik-sahibinden/daire-1-1) |
+| Batumi, Georgia | 172, [116](https://batumimarket.com/ru/c/arenda-komnat) | 256, [450](https://korter.ge/en/apartments-for-rent-batumi-aghmashenebeli) | 522, [700](https://korter.ge/en/apartments-for-rent-bagrationi-residence-batumi) |
+| Sharjah, United Arab Emirates | 364, [531](https://sharjah.dubizzle.com/en/property-for-rent/rooms-for-rent-flatmates/n/private-rooms-for-rent-in-sharjah/?page=3) | 542, [840](https://www.bayut.com/mybayut/sharjah-market-report-2025/) | 947, [1,475](https://www.bayut.com/property-market-analysis/index/rent/1-bedroom-apartments/sharjah/aljada/) |
+| Chiang Mai, Thailand | 125, [383](https://www.chiangmaidirect.com/places/hub53-coworking-and-coliving-space/) (coliving) | 186, [428](https://www.fazwaz.com/1-bedroom-apartment-for-rent/thailand/chiang-mai) | 453, [501](https://www.fazwaz.com/1-bedroom-apartment-for-rent/thailand/chiang-mai) |
+| Lodz, Poland | 260, [218](https://lodz.studentnews.pl/s/2517/63137-Mieszkanie-w-Lodzi.htm) | 388, [513](https://www.otodom.pl/pl/wyniki/wynajem/mieszkanie,2-pokoje/lodzkie/lodz/lodz/lodz/widzew/widzew-wschod) | 754, [581](https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q2/emea/poland-residential-marketbeat-q2-2026_en.pdf#page=6) |
+| Tuen Mun, Hong Kong | 353, [498](https://www.28hse.com/en/rent/apartment/property-4143642) (one ad) | 598, [1,722](https://www.28hse.com/en/rent/apartment/a3/dg48/c6036) (one ad) | 953, [1,658](https://www.28hse.com/en/rent/apartment/a3/dg48/di48-110/c24253?roomRange=1) |
+
+Against the found rent, the model is in the median 16% lower for a room, 24% lower for an ordinary flat and 10% lower for a modern flat. Single countries are off by much more: an ordinary flat is 57% too low in Chiang Mai, 65% too low in Hong Kong, and nearly three times the found price in Alexandria. No kind was off by more than 30% in the same direction in 7 of the 10, which was our limit for changing the model, so it stays as it is. This is why the skill reads real rents for the first five countries (`references/live-costs.md`).
+
 ## Limits
 
 - `income_tax_pct` is worked out from the tax bands for a single employee without children, at one exchange rate in December 2026. It leaves out social contributions and special regimes, and it is not a tax bill.
