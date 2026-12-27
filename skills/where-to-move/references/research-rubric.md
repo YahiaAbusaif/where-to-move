@@ -108,7 +108,7 @@ A batch is `{"countries": {"<CODE>": {"facts": {...}}}}`. Merge it with `python3
 
 ## Scholarship schemes
 
-Only schemes run by a government or a body that it funds, for a full bachelor's or master's degree abroad, open to foreigners from more than one country, and still running (a round in 2026 or 2027, or a page that says when the next one opens). No single university's own scholarship, no exchange semester, no PhD only scheme, no loan. Every value is read on the official page of the scheme. A scheme whose eligible countries cannot be read on an official page is left out.
+Only schemes run by a government or a body that it funds, for a full bachelor's or master's degree abroad, open to foreigners from more than one country, and still running (a round in 2026 or 2027, or a page that says when the next one opens). No single university's own scholarship, no exchange semester, no PhD only scheme, no loan. No scheme that asks for something the answers cannot show: ancestry or membership of a national minority, refugee status, personal danger, a church's recommendation, a school network. A scheme for women only says "(women only)" in its `name`. Every value is read on the official page of the scheme. A scheme whose eligible countries cannot be read on an official page is left out.
 
 - `key`: short kebab-case name, unique. `name`: the official name in English.
 - `hosts`: ISO2 codes of the countries where people study, or "many" when it pays for study in several countries chosen by the programme.
@@ -118,7 +118,7 @@ Only schemes run by a government or a body that it funds, for a full bachelor's 
   - `by`: "passport", "residence" (where somebody lives decides) or "either".
 - `needs`: only hard rules stated on the page: `min_work_years` (number), `max_age` (number, for a master's when it differs by level), `field_areas` (some of "health", "life_earth", "maths_computing", "physical_engineering", "social_humanities", only when other fields are refused). Leave out what is not stated.
 - `funding`: "full" when it pays tuition and a living allowance, else "partial".
-- `work`: whether its holder may earn money next to the degree: "allowed", "limited" (with permission or up to some hours), "not_allowed", or null when the page says nothing. Look for it in the rules or the contract of the scheme, not in the rules of the student permit.
+- `work`: whether its holder may earn money next to the degree: "allowed", "limited" (with permission or up to some hours), "not_allowed", or null when the page says nothing. Open its regulations, handbook or FAQ before you write null. Look for it in the rules or the contract of the scheme, not in the rules of the student permit.
 - `places`: awards a year for foreigners when the page says it, else null.
 - `covers`, `not_covered`: one plain sentence each. `not_covered` names what an applicant pays anyway (application fee, tests, visa, flight, deposit), or "The page names nothing."
 - `closes_before_start`: whole months from the usual closing of the application to the usual start of the degree, 0 to 24, or null when it differs by country or is not published. Say in `conditions` where a nomination by the home country is needed.
