@@ -1,5 +1,9 @@
 """Fixed names and value sets shared by the engine."""
 
+# Where the data has no living cost, the one of a neighbour with a similar income stands in. Not always the nearest
+# capital: by distance Monaco would take Switzerland.
+COST_LIKE = {"AF": "PK", "CU": "DO", "GN": "SL", "KP": "CN", "LI": "CH", "MC": "FR", "MM": "LA", "PS": "JO", "SO": "ET",
+             "TM": "UZ", "VA": "IT", "VE": "CO", "YE": "DJ"}
 CATEGORY_KEYS = (
     "entry",
     "residence",

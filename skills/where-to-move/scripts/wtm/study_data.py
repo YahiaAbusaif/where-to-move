@@ -5,6 +5,8 @@ from .constants import AREAS, DEGREES, STUDY_SPECS
 from .data import DATE_RE, _check_value, _is_number, check_record
 
 SCHEME_TEXTS = ("key", "name", "covers", "not_covered", "conditions")
+# May its holder earn money next to the degree? Null when the page says nothing.
+WORK = ("allowed", "limited", "not_allowed", None)
 NEEDS = ("min_work_years", "max_age", "field_areas")
 OPEN_BY = ("passport", "residence", "either")
 OFFERS = ("widely", "some")
@@ -141,6 +143,8 @@ def _scheme(where, scheme, groups, countries):
         problems.append(f"{where}.closes_before_start: must be 0 to {MOST_MONTHS} months, or null")
     if places is not None and not (_is_number(places) and places > 0):
         problems.append(f"{where}.places: must be a number above 0, or null")
+    if scheme.get("work") not in WORK:
+        problems.append(f"{where}.work: must be allowed, limited or not_allowed, or null when the page says nothing")
     if not str(scheme.get("link", "")).startswith("https://"):
         problems.append(f"{where}.link: must start with https://")
     if not DATE_RE.match(str(scheme.get("date"))):

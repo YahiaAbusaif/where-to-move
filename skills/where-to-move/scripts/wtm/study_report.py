@@ -26,6 +26,7 @@ NO_WORK = "none off campus"
 ALWAYS = 168
 SCHEMES_SHOWN = 10
 UNIVERSITIES_SHOWN = 20
+WORK_WORDS = {"allowed": "allowed", "limited": "limited", "not_allowed": "not allowed", None: "not stated, ask"}
 DEGREES = {"bachelor": "Bachelor's", "master": "Master's"}
 FUNDING = {"self": "own money", "partial": "part of the money", "full": "full scholarship needed"}
 STARTS = {"scholarship": "a scholarship", "budget": "the budget", "university": "the level of the university",
@@ -103,7 +104,8 @@ def _graduation_text(code, living, answers, ctx):
 
 def _scheme_name(scheme):
     places = f", {scheme['places']:,} a year" if scheme.get("places") else ""
-    return f"{scheme['name']} ({scheme['funding']}{places})"
+    work = ", no paid work" if scheme.get("work") == "not_allowed" else ""
+    return f"{scheme['name']} ({scheme['funding']}{places}{work})"
 
 
 def _row(row, answers, ctx):
@@ -195,8 +197,8 @@ def section(found, answers):
         lines += [MONEY_NOTE, ""]
     if found["schemes"]:
         lines += [f"### Scholarships in the first {min(SCHEMES_SHOWN, len(found['rows']))}", ""]
-        lines += _table(("Scheme", "Pays", "Does not pay", "Asks for", "Awards a year", "Closes", "Link"),
-                        [(s["name"], s["covers"], s["not_covered"], s["conditions"], s.get("places") or "not published",
+        lines += _table(("Scheme", "Pays", "Does not pay", "Asks for", "Work alongside", "Awards a year", "Closes", "Link"),
+                        [(s["name"], s["covers"], s["not_covered"], s["conditions"], WORK_WORDS[s.get("work")], s.get("places") or "not published",
                           "not on file" if s.get("closes_before_start") is None else
                           f"about {s['closes_before_start']} months before the start", s["link"])
                          for s in found["schemes"]])

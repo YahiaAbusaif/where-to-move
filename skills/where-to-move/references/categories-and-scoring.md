@@ -221,6 +221,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | Flag | Meaning |
 | :--- | :--- |
 | `missing:<category>` | no data for the category, scored 5 |
+| `cost-like:<code>` | no living cost of its own on file: the one of this neighbour stands in, so it is an estimate. Read the real one live before it decides anything |
 | `unknown-must:<category>` | a "must have" could not be checked, the country stays |
 | `stale:<fact>` | the value is older than 18 months |
 | `old-data:<fact>` | the statistic describes a year more than 5 years back |

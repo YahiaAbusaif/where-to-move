@@ -37,6 +37,8 @@ from .scoring import (
     household_multiplier,
     household_size,
     live_cost,
+    cost_like,
+    like_words,
     living_cost,
     score_category,
     score_flags,
@@ -279,6 +281,8 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     free = all(code in p or may_live_in(ctx.free_movement, p, code) for p in travellers(answers))
     if answers.get("stay") == "short_visits" and zone and not free:
         flags.append(f"shared-90-180:{zone}" if zone == "schengen" else f"shared-90:{zone}")
+    if cost_like(code, country, answers, ctx):
+        flags.append(f"cost-like:{country['cost_like']}")
     flags.extend(_nationality_flags(code, country, answers))
     flags.extend(_family_point_flags(code, country, answers))
     days = visit_state(code, answers, ctx)
@@ -532,7 +536,8 @@ def _ranking_md(result, ctx, answers=None):
         for i, r in enumerate(result.ranked, 1):
             cells = " | ".join(_fmt(r.scores[c]) for c in cols)
             way = "; ".join(r.ways) or "none on file"
-            cost = "no data" if r.cost is None else f"{r.cost:,}{study.cost_note(r.code, answers, ctx)}"
+            cost = "no data" if r.cost is None else (f"{r.cost:,}{like_words(r.code, ctx.countries[r.code], answers or {}, ctx)}"
+                                                       f"{study.cost_note(r.code, answers, ctx)}")
             lines.append(f"| {i} | {r.name} | {r.total:g} | {cost} | {cells} | {way} | {', '.join(r.flags)} |")
         lines.append("")
     if result.no_data:

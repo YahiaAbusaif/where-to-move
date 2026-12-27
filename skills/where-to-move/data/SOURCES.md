@@ -117,6 +117,7 @@ Against the found rent, the model is in the median 17% lower for a room, 30% low
 - `tax_revenue_pct_gdp` mixes measures and is no longer in the score. OECD figures are total tax with social contributions. World Bank figures (33 countries) are central government tax without them, so those countries look lower taxed. OM also leaves out oil and gas taxes.
 - `healthcare_index` measures how much of the population essential services cover, not whether care is free.
 - `cost_single_usd` is a model from price levels, not a survey. Seven countries (BG BI IR LR SY TW ZW) use the GDP price level instead. SY and ZW describe 2021.
+- Thirteen countries have no living cost (AF CU GN KP LI MC MM PS SO TM VA VE YE). A ranking uses the figure of a neighbour with a similar income, listed in `COST_LIKE` in `constants.py`, and marks it `cost-like`. It is a rough estimate and is not stored here as a fact.
 - HK, SG and MO look cheaper than they are, because the price level behind `cost_single_usd` does not weigh rent the way a newcomer pays it.
 - `homicide_rate` in very small countries is one year of noise. One case moves PW or LI by several points.
 - Supplements (single gaps filled by hand) are not refreshed by an importer.

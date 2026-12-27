@@ -308,6 +308,19 @@ class PersonaTest(unittest.TestCase):
         self.assertIn("budget_usd", answers["assumed"])
         self.assertIn("budget_usd: 2400 (your monthly income)", assumed)
 
+    def test_the_pay_of_a_job_seeker_is_no_budget_there(self):
+        """They do not work there yet: what they earn at home says nothing about what they can spend there."""
+        for name in ("early_career", "family"):
+            answers, assumed, not_counted = self.build(name, quick(name, income_source="job_seeker", monthly_income_usd=700))
+            self.assertNotIn("budget_usd", answers)
+            self.assertIn("cost", not_counted)
+            self.assertIn("cost: not counted, pay from a job there decides what you can spend", assumed)
+            self.assertEqual(validate_answers(answers), [])
+        self.assertEqual(self.build("early_career", dict(quick("early_career", income_source="job_seeker"),
+                                                         budget_usd=900))[0]["budget_usd"], 900)
+        with self.assertRaisesRegex(ValueError, "budget_usd"):
+            self.build("early_career", quick("early_career", income_source="job_seeker", importance={"cost": "very"}))
+
     def test_climate_without_a_choice_is_not_counted(self):
         answers, _, not_counted = self.build("family", quick("family"))
         self.assertEqual(answers["importance"]["climate"], "none")

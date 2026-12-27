@@ -4,7 +4,7 @@ import json
 import math
 import re
 
-from .constants import FACT_SPECS, ROUTE_TYPES, TIERS
+from .constants import COST_LIKE, FACT_SPECS, ROUTE_TYPES, TIERS
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}$")
 ISO3_RE = re.compile(r"^[A-Z]{3}$")
@@ -26,6 +26,22 @@ def write_text(path, text):
 
 def load_countries(path):
     return load_json(path)["countries"]
+
+
+def with_neighbour_costs(countries):
+    """The countries, where one without a living cost has the prices of its neighbour and says so in `cost_like`."""
+    out = dict(countries)
+    for code, like in COST_LIKE.items():
+        there = countries.get(like)
+        if code not in countries or there is None or has_fact(countries[code], "cost_single_usd"):
+            continue
+        if not has_fact(there, "cost_single_usd"):
+            continue
+        prices = {key: dict(there["facts"][key], tier="C",
+                            source=f"Estimate, the figure of {there['name']}: {there['facts'][key]['source']}")
+                  for key in ("cost_single_usd", "housing_level", "price_levels") if has_fact(there, key)}
+        out[code] = dict(countries[code], cost_like=like, facts={**countries[code]["facts"], **prices})
+    return out
 
 
 def load_languages(path):

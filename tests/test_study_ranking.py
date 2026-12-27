@@ -196,6 +196,15 @@ class FilesTest(unittest.TestCase):
         ctx.study["BB"]["facts"]["work_hours"]["value"] = 0
         self.assertIn("| none off campus | 12 months |", files(person(), ctx)[0])
 
+    def test_a_scholarship_that_forbids_work_says_so(self):
+        ctx = world()
+        ctx.schemes = [dict(s, work="not_allowed") for s in ctx.schemes]
+        text = files(person(), ctx)[0]
+        self.assertIn("Beta Part (partial, no paid work)", text)
+        self.assertIn("| Work alongside |", text)
+        self.assertIn("| not allowed |", text)
+        self.assertIn("| not stated, ask |", files(person())[0])
+
     def test_medicine_says_what_the_table_does_not_know(self):
         note = "Medicine is not in these figures: its fees, its language of teaching and its admission are its own."
         self.assertIn(note, files(person(field_group="medicine"))[0])

@@ -4,7 +4,7 @@ from .data import fact, has_fact
 from .fit import assumes
 from .home import reference, reference_code
 from .knockouts import route_no_pr, route_text, ways_in
-from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, living_cost
+from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, like_words, living_cost
 from .study_report import after_words, compared_rows
 from .taxes import tax_take
 
@@ -86,7 +86,7 @@ def _times(there, home):
 def _living_cost(code, country, home, answers, ctx):
     there = living_cost(code, country, answers, ctx)
     here = living_cost(reference_code(answers), home, answers, ctx)
-    return _money(there), _money(here), _times(there, here)
+    return _money(there) + like_words(code, country, answers, ctx), _money(here), _times(there, here)
 
 
 def _housing(code, country, answers, ctx):

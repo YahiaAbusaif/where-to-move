@@ -13,7 +13,6 @@
   "savings_usd": 15000,
   "savings_band_max": null,
   "family": "married_children",
-  "children": 2,
   "why_move": [
     "safety",
     "schools"
@@ -37,16 +36,11 @@
       "schools"
     ]
   },
-  "age_band": "30_44",
-  "need_local_job": "maybe",
-  "career_change": "maybe",
-  "stay": "over_5y",
-  "budget_usd": 1800,
   "importance": {
     "entry": "nice",
     "residence": "very",
     "citizenship": "very",
-    "cost": "nice",
+    "cost": "none",
     "taxes": "none",
     "economy": "nice",
     "jobs": "nice",
@@ -60,14 +54,18 @@
     "distance": "none",
     "ownership": "none"
   },
+  "age_band": "30_44",
+  "need_local_job": "maybe",
+  "career_change": "maybe",
+  "stay": "over_5y",
+  "children": 2,
   "persona": "family",
   "assumed": {
-    "children": 2,
     "age_band": "30_44",
     "need_local_job": "maybe",
     "career_change": "maybe",
     "stay": "over_5y",
-    "budget_usd": 1800,
+    "children": 2,
     "preferences.entry_max": "easy_visa",
     "preferences.citizenship_within": null,
     "preferences.keep_nationality": true,
@@ -82,7 +80,7 @@
     "importance.entry": "nice",
     "importance.residence": "very",
     "importance.citizenship": "very",
-    "importance.cost": "nice",
+    "importance.cost": "none",
     "importance.taxes": "none",
     "importance.economy": "nice",
     "importance.jobs": "nice",

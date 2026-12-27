@@ -5,7 +5,7 @@ import datetime
 
 from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, NATIONALITY_YEARS, STABILITY_BANDS, VOICE_BANDS, WGI_RL_BANDS
 from . import study
-from .data import band_points, fact, has_fact
+from .data import band_points, fact, has_fact, with_neighbour_costs
 from .geo import flight_hours
 from .languages import language_score, target_score
 from .lifestyle import complete, single_cost
@@ -46,7 +46,7 @@ def make_context(countries, languages, matrix, today, matrix_date="", agreements
     for (passport, _dest), level in matrix.items():
         if level in ("visa_free", "on_arrival"):
             strength[passport] = strength.get(passport, 0) + 1
-    return Context(countries, languages, matrix, today, strength, matrix_date, list(agreements), dict(visa_days or {}))
+    return Context(with_neighbour_costs(countries), languages, matrix, today, strength, matrix_date, list(agreements), dict(visa_days or {}))
 
 
 def household_size(answers):
@@ -85,6 +85,16 @@ def living_cost(code, country, answers, ctx):
     cost = model_cost(country, answers) if live is None else live
     whole = cost is not None and (live is not None or answers.get("lifestyle"))
     return round(cost) if whole else cost
+
+
+def cost_like(code, country, answers, ctx):
+    """The code of the neighbour whose prices stand in for the missing ones here, None for a cost of its own."""
+    return country.get("cost_like") if live_cost(code, answers, ctx) is None else None
+
+
+def like_words(code, country, answers, ctx):
+    like = cost_like(code, country, answers, ctx)
+    return f" (as in {ctx.countries[like]['name']})" if like else ""
 
 
 def household_cost(code, country, answers, ctx):

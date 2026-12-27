@@ -24,7 +24,7 @@ All three write the same `answers.json` and end with the table in "What you unde
    - Family (the four options of screen 2). → `family`. How many move with them, when they already said it → `adults`, `children`
 4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
 5. How they want to live and when, from screen 5: where they would live (`lifestyle.housing`, not for a family with children), whether they would give some of it up (`lifestyle.flex`), when they want to have moved (`move_by`), and, unless that is open, what if it takes longer (`date_fixed`). `persona` takes an ordinary area, mixed food and public transport for the rest and lists them as assumed.
-6. Only when they apply, on one screen: how many children move with them (screen 2), which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, whether they would invest (`invest`, screen 3, not for a student or somebody who will look for a job there), and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
+6. Only when they apply, on one screen: how many children move with them (screen 2), for married people only and in the same screen: your spouse's passport, if it is another one than yours (optional), which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, whether they would invest (`invest`, screen 3, not for a student or somebody who will look for a job there), and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
 
 | Profile | Its own question | Values |
 | :--- | :--- | :--- |
@@ -33,7 +33,7 @@ All three write the same `answers.json` and end with the table in "What you unde
 | Remote worker | Who do you work for? Options: An employer in another country · My own business or clients | `income_source`: `remote_job`, `freelance_business` |
 | Retired on savings | Monthly living budget for your household (screen 4) | `budget_usd` |
 
-The budget is asked only of retired people and of people with no income. For the others `persona` takes their income as the budget, and the result says so.
+The budget is asked only of retired people and of people with no income. For somebody who will look for a job there, `persona` counts no budget and no cost, because today's pay says nothing about a salary there: say so, and that the living cost still stands in the list. A budget they name themselves counts. For the others `persona` takes their income as the budget, and the result says so.
 
 Then write only what they told you into `answers.json`, with these two additions. Do not write a level for a reason for moving: `persona` makes its category at least "very important" and says so.
 
@@ -51,7 +51,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
    - `importance`: every category they did not mention is `nice`, except `culture`, `religion`, `climate`, `distance`, `ownership` and, when no local job is needed, `jobs`, which are `none`.
    - In `preferences`: `entry_max` `easy_visa`, `taxes` `balanced`, `language` `{"mode": "close"}`, `keep_nationality` true (unless citizenship is a must, then ask).
    - `why_move`: only what they say is bad where they live now. A wish is not a reason (screen 4), and neither is what drove them out of a country they have left.
-   - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`. `budget_usd` = income only for somebody who will look for a job there (but see "The budget").
+   - Top level keys: `career_change` `maybe`, `religion` `prefer_not`, `stay` `over_5y`. No `budget_usd` for somebody who will look for a job there (see "The budget").
 3. Ask only for these, when the text does not give them, on as few screens as possible:
    - passports, current country, languages, income source, income, savings, age;
    - when they live outside their passport country, the comparison question and the question about moving back (screen 1);
@@ -70,7 +70,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
 
 One rule in every way of starting: the budget is what they can spend a month, from whomever it comes (pay, pension, savings, family, a grant). Money from family or others is never income. A student who gets support has a budget, also when they want to work there later.
 
-Only somebody who will live there from the start on a salary they do not know yet ("it depends what I earn there") has none: leave `budget_usd` out and set `importance.cost` to `none`. Say why: today's money says nothing about a salary there, and countries would be counted against the wrong number. The living cost stays in the table next to home. When they still want the cost to count, ask for a budget.
+Only somebody who will look for a job there and names no amount has none: leave `budget_usd` out and set `importance.cost` to `none`. Say why: today's money says nothing about a salary there, and countries would be counted against the wrong number. The living cost stays in the table next to home. When they still want the cost to count, ask for a budget.
 
 ## What you understood
 
@@ -80,7 +80,7 @@ End every way with this table, before `rarity`. Levels on one row each, so it st
 | :--- | :--- | :--- |
 | Passports and home | Kenyan passport, living in Kenya, English and Swahili | you |
 | Work and money | nurse looking for a job there; 900 USD a month; savings under 10,000 | you |
-| Monthly budget | 900 USD | my guess: your income |
+| Monthly budget | not counted, pay from a job there decides it | my guess |
 | How you want to live | your own room in a shared flat, ordinary area; you would give up some of it | you; my guess |
 | When | by June 2027, you would wait for a better option | you |
 | Must have | schools | you |

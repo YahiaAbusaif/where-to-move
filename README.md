@@ -226,6 +226,6 @@ The code and texts are open source under the MIT licence: use, change, share and
 - It needs at least one passport, so it cannot rank for stateless people, and it covers 199 countries: a few territories, such as the Cook Islands, are missing.
 - Stored figures are not live. Each is from its own year, and the visa table is from February 2026.
 - Laws were read by an AI from the pages named in the provenance files. It can misread a page, and a law can change the next day.
-- Tier C facts are estimates or rest on excerpts and single commercial pages. Living cost is a model from price levels, the tax number leaves out social contributions and special regimes, and some facts rest on general knowledge, which their source says.
+- Tier C facts are estimates or rest on excerpts and single commercial pages. Living cost is a model from price levels, 13 countries without one take the figure of a neighbour and say so, the tax number leaves out social contributions and special regimes, and some facts rest on general knowledge, which their source says.
 - A ranking is a filter, not a decision. Check the route and the costs for your own case.
 - It is not legal or immigration advice.

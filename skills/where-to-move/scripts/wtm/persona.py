@@ -77,6 +77,11 @@ def build_answers(name, given, personas):
     # A person who does not count the cost may not know a budget yet, so none is asked or put in.
     importance = answers.get("importance")
     no_budget = (isinstance(importance, dict) and importance.get("cost") == "none") or study.get("funding") == "full"
+    # Somebody who still looks for work there does not earn there yet, and today's pay says nothing about that one.
+    no_pay_yet = (not no_budget and answers.get("income_source") == "job_seeker" and answers.get("budget_usd") is None)
+    own_cost = isinstance(importance, dict) and importance.get("cost") is not None
+    if no_pay_yet and not own_cost:
+        no_budget = True
     quick = tuple(profile.get("quick", QUICK)) + ((profile["asks"],) if "asks" in profile else ())
     asked = [k for k in quick if not (no_budget and k == "budget_usd")]
     missing = [k for k in asked if answers.get(k) is None]
@@ -84,7 +89,7 @@ def build_answers(name, given, personas):
         missing += [f"study.{k} ({STUDY_WORDS[k]})" for k in STUDY_NEEDED if study.get(k) is None]
     # The budget defaults to the income, and an income of 0 says nothing about it.
     unsaid = not no_budget and "budget_usd" not in missing and "budget_usd" not in answers
-    if unsaid and answers.get("monthly_income_usd") == 0:
+    if unsaid and (no_pay_yet or answers.get("monthly_income_usd") == 0):
         missing.append("budget_usd")
     if missing:
         raise ValueError(f"answers.json still needs, for the {profile['label']} profile: {', '.join(missing)}")
@@ -125,10 +130,14 @@ def build_answers(name, given, personas):
                 value, note = "very", " (because you named it as a reason)"
             if group == "importance" and key == "climate" and not _named_climate(answers):
                 value, note = "none", ""
+            if group == "importance" and key == "cost" and no_pay_yet:
+                value, note = "none", ""
             if name == "student" and _by_study(f"{group}.{key}", value, study) != value:
                 value, note = "none", ""
             assume(own, key, value, f"{group}.{key}", note)
 
+    if no_pay_yet and not own_cost:
+        lines.append("cost: not counted, pay from a job there decides what you can spend")
     importance = answers["importance"] if isinstance(answers["importance"], dict) else {}
     not_counted = [k for k in category_keys(answers) if importance.get(k) == "none"]
     answers.update(persona=name, assumed=assumed)

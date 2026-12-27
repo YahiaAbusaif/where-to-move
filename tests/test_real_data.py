@@ -14,8 +14,8 @@ from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS, FAITHS
 from wtm.explain import explain_md
 from wtm.home import FEW, LEAVING, compared, home_numbers, homicide_fail, reference
 from wtm.persona import build_answers
-from wtm.rank import rank
-from wtm.scoring import SERVICE_FACTS, make_context, score_category
+from wtm.rank import _ranking_md, rank
+from wtm.scoring import SERVICE_FACTS, living_cost, make_context, score_category
 from wtm.study_data import validate_study
 from wtm.validate import validate_answers
 from wtm.weights import propose_weights
@@ -369,6 +369,21 @@ class RealDataTest(unittest.TestCase):
         self.assertFalse(result.budget_first)
         self.assertRegex(result.budget_line, r"The first country within 600 USD is number \d+ of \d+, with [\d.]+ "
                                              r"points against [\d.]+\. The lowest living cost among the first ten is")
+
+    def test_a_missing_living_cost_is_the_one_of_a_neighbour(self):
+        ctx = self.context()
+        for code, country in ctx.countries.items():
+            self.assertIsNotNone(data.fact(country, "cost_single_usd"), code)
+        self.assertIsNone(data.fact(self.countries["LI"], "cost_single_usd"))
+        like = {code: c["cost_like"] for code, c in ctx.countries.items() if "cost_like" in c}
+        self.assertEqual((like["LI"], like["MC"], like["VE"], len(like)), ("CH", "FR", "CO", 13))
+        person = data.load_json(PERSONA_DIR / "family_job_seeker.json")
+        self.assertEqual(living_cost("LI", ctx.countries["LI"], person, ctx), living_cost("CH", ctx.countries["CH"], person, ctx))
+        result = rank(person, propose_weights(person)[0], ctx)
+        row = next(r for r in result.ranked if r.code == "LI")
+        self.assertIn("cost-like:CH", row.flags)
+        self.assertNotIn("missing:cost", row.flags)
+        self.assertRegex(_ranking_md(result, ctx, person), r"\| Liechtenstein \| [\d.]+ \| [\d,]+ \(as in Switzerland\) \|")
 
     def leaving(self, home, profile, reason):
         """A person of one profile who leaves `home` for one reason."""

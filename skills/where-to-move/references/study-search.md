@@ -16,7 +16,7 @@ Ask how many countries. The default is the first 5.
 
 ## 1. Scholarships
 
-Not with `funding` `self`, unless they ask. The schemes on file for them, then those of the universities. On the official page of each: whether their passport and the country they live in may apply, the lowest grade, the language test, years of work, the fields, what it pays, how many are given, the closing date for their start, how to apply, and whether their own government must nominate them.
+Not with `funding` `self`, unless they ask. The schemes on file for them, then those of the universities. On the official page of each: whether their passport and the country they live in may apply, the lowest grade, the language test, years of work, the fields, what it pays, how many are given, the closing date for their start, how to apply, and whether their own government must nominate them, and whether its holder may work next to the degree.
 
 Write for each what it does **not** pay, with the amount in USD when a page gives one: application fees, tests, translations, visa, flight, deposit, the first weeks before the first payment. Somebody without money needs this before anything else.
 
@@ -28,7 +28,7 @@ On the pages of the immigration authority: the money to show and whether a schol
 
 ## 3. Programmes
 
-Up to 3 in their field, on the pages of the universities, found through the national list of programmes. For each: the fee for somebody with their passport, the language, what it asks for, the closing date, the link, and whether the state recognises the university. Leave a private school out when no public register lists it, and say so.
+Up to 3 in their field, on the pages of the universities, found through the national list of programmes. For each: the fee for somebody with their passport, the language, what it asks for, whether the university allows a job next to it (some full time programmes and laboratories forbid it or limit the hours), the closing date, the link, and whether the state recognises the university. Leave a private school out when no public register lists it, and say so.
 
 ## 4. Related fields
 
@@ -85,7 +85,7 @@ Count back from the start, with the published times: the application, the schola
 ## Searched and not found, and not known
 ```
 
-"Left to pay" is the fee and living for their way of living, less what the scholarship pays. A partial scholarship never makes it 0. A row with everything read on official pages and no "does not meet" is a **pass** for its country, in the deep dive and the recommendation too.
+"Left to pay" is the fee and living for their way of living, less what the scholarship pays. A partial scholarship never makes it 0. Wages count only when the permit, the scholarship and the programme all allow work, and then as a separate amount that is not certain. A row with everything read on official pages and no "does not meet" is a **pass** for its country, in the deep dive and the recommendation too.
 
 In chat, show at most 5 rows, over at least 2 countries when there are 2, then the first closing date and what they can do this week. Then offer the deep dive on the country they lean to, for housing, costs and daily life.
 

@@ -285,6 +285,12 @@ class SchemesTest(unittest.TestCase):
             ctx.today = today
         return tuple([s["key"] for s in part] for part in schemes_for(code, a, ctx))
 
+    def test_a_scheme_says_whether_its_holder_may_work(self):
+        scheme = dict(load("scholarships")[0])
+        for value, problems in (("not_allowed", 0), ("limited", 0), ("allowed", 0), (None, 0), ("maybe", 1)):
+            found = validate_study({}, [dict(scheme, work=value)], {}, load("country-groups"), study_context().countries, {})
+            self.assertEqual(len([p for p in found if ".work:" in p]), problems, (value, found))
+
     def test_a_scheme_opens_to_groups(self):
         self.assertEqual(self.keys()[0], ["beta-full", "beta-part"])
         self.assertEqual(self.keys(funding="full")[0], ["beta-full"])
