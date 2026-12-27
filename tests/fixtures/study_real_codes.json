@@ -1,0 +1,652 @@
+{
+ "countries": {
+  "DE": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "de",
+        "offer": "widely",
+        "low": 0,
+        "high": 3300
+       }
+      ],
+      "master": [
+       {
+        "language": "de",
+        "offer": "widely",
+        "low": 0,
+        "high": 3300
+       },
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 0,
+        "high": 3300
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "equal_treatment": {
+     "value": null,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "work_hours": {
+     "value": 20,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 18,
+      "master": 18
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "proof_funds_usd": {
+     "value": 12800,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 3,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    }
+   }
+  },
+  "CZ": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "cs",
+        "offer": "widely",
+        "low": 0,
+        "high": 0
+       }
+      ],
+      "master": [
+       {
+        "language": "cs",
+        "offer": "widely",
+        "low": 0,
+        "high": 0
+       },
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 0,
+        "high": 6500
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "equal_treatment": {
+     "value": null,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "work_hours": {
+     "value": 168,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 9,
+      "master": 9
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "proof_funds_usd": {
+     "value": 5100,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 3,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    }
+   }
+  },
+  "SE": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "sv",
+        "offer": "widely",
+        "low": 8000,
+        "high": 14000
+       },
+       {
+        "language": "en",
+        "offer": "some",
+        "low": 8000,
+        "high": 14000
+       }
+      ],
+      "master": [
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 8000,
+        "high": 15000
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "equal_treatment": {
+     "value": {
+      "passports": [
+       "AT",
+       "BE",
+       "CZ",
+       "DE",
+       "DK",
+       "ES",
+       "FI",
+       "FR",
+       "IE",
+       "IT",
+       "NL",
+       "PL",
+       "PT"
+      ],
+      "teaching": {
+       "bachelor": [
+        {
+         "language": "en",
+         "offer": "some",
+         "low": 0,
+         "high": 0
+        }
+       ],
+       "master": [
+        {
+         "language": "en",
+         "offer": "widely",
+         "low": 0,
+         "high": 0
+        }
+       ]
+      },
+      "no_limits": true
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "work_hours": {
+     "value": 168,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 12,
+      "master": 12
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "proof_funds_usd": {
+     "value": 11500,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 3,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    }
+   }
+  },
+  "US": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 20000,
+        "high": 40000
+       }
+      ],
+      "master": [
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 18000,
+        "high": 42000
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "equal_treatment": {
+     "value": null,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "work_hours": {
+     "value": 20,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 12,
+      "master": 12
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "proof_funds_usd": {
+     "value": null,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 4,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    }
+   }
+  },
+  "MY": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 2500,
+        "high": 6000
+       }
+      ],
+      "master": [
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 2500,
+        "high": 6000
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "equal_treatment": {
+     "value": null,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "work_hours": {
+     "value": 20,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 0,
+      "master": 0
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "proof_funds_usd": {
+     "value": 7500,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 3,
+      "master": 1.5
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    }
+   }
+  },
+  "JP": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "ja",
+        "offer": "widely",
+        "low": 3700,
+        "high": 3700
+       },
+       {
+        "language": "en",
+        "offer": "some",
+        "low": 3700,
+        "high": 3700
+       }
+      ],
+      "master": [
+       {
+        "language": "ja",
+        "offer": "widely",
+        "low": 3700,
+        "high": 3700
+       },
+       {
+        "language": "en",
+        "offer": "some",
+        "low": 3700,
+        "high": 3700
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "equal_treatment": {
+     "value": null,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "work_hours": {
+     "value": 28,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 12,
+      "master": 12
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "proof_funds_usd": {
+     "value": 13000,
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 4,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "made up for tests https://example.org",
+     "tier": "C"
+    }
+   }
+  }
+ },
+ "schemes": [
+  {
+   "key": "made-up-de",
+   "name": "Made Up De",
+   "hosts": [
+    "DE"
+   ],
+   "levels": [
+    "master"
+   ],
+   "open_to": {
+    "groups": [
+     "all"
+    ],
+    "add": [],
+    "except": [],
+    "by": "passport"
+   },
+   "needs": {},
+   "funding": "full",
+   "places": null,
+   "covers": "Fees and living.",
+   "not_covered": "Flight.",
+   "closes_before_start": 11,
+   "conditions": "A first degree.",
+   "link": "https://example.org",
+   "date": "2026-12",
+   "tier": "C"
+  },
+  {
+   "key": "made-up-se",
+   "name": "Made Up Se",
+   "hosts": [
+    "SE"
+   ],
+   "levels": [
+    "master"
+   ],
+   "open_to": {
+    "groups": [
+     "commonwealth"
+    ],
+    "add": [],
+    "except": [],
+    "by": "passport"
+   },
+   "needs": {
+    "min_work_years": 2
+   },
+   "funding": "full",
+   "places": null,
+   "covers": "Fees and living.",
+   "not_covered": "Flight.",
+   "closes_before_start": 8,
+   "conditions": "A first degree.",
+   "link": "https://example.org",
+   "date": "2026-12",
+   "tier": "C"
+  },
+  {
+   "key": "made-up-jp",
+   "name": "Made Up Jp",
+   "hosts": [
+    "JP"
+   ],
+   "levels": [
+    "bachelor",
+    "master"
+   ],
+   "open_to": {
+    "groups": [
+     "all"
+    ],
+    "add": [],
+    "except": [],
+    "by": "passport"
+   },
+   "needs": {},
+   "funding": "full",
+   "places": null,
+   "covers": "Fees and living.",
+   "not_covered": "Flight.",
+   "closes_before_start": 11,
+   "conditions": "A first degree.",
+   "link": "https://example.org",
+   "date": "2026-12",
+   "tier": "C"
+  },
+  {
+   "key": "made-up-cz",
+   "name": "Made Up Cz",
+   "hosts": [
+    "CZ"
+   ],
+   "levels": [
+    "bachelor",
+    "master"
+   ],
+   "open_to": {
+    "groups": [
+     "all"
+    ],
+    "add": [],
+    "except": [],
+    "by": "passport"
+   },
+   "needs": {},
+   "funding": "partial",
+   "places": null,
+   "covers": "Fees and living.",
+   "not_covered": "Flight.",
+   "closes_before_start": 6,
+   "conditions": "A first degree.",
+   "link": "https://example.org",
+   "date": "2026-12",
+   "tier": "C"
+  }
+ ],
+ "groups": {
+  "commonwealth": {
+   "name": "Commonwealth",
+   "members": [
+    "KE",
+    "BD",
+    "MY"
+   ],
+   "source": "https://example.org",
+   "date": "2026-12"
+  }
+ },
+ "universities": {
+  "source": "test",
+  "period": "2021-2024",
+  "min_publications": 100,
+  "areas": [
+   "all",
+   "health",
+   "life_earth",
+   "maths_computing",
+   "physical_engineering",
+   "social_humanities"
+  ],
+  "universities": [
+   [
+    "Test DE",
+    "DE",
+    11.0,
+    10,
+    10,
+    10,
+    11,
+    11
+   ],
+   [
+    "Test CZ",
+    "CZ",
+    7.0,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   [
+    "Test SE",
+    "SE",
+    12.0,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   [
+    "Test US",
+    "US",
+    15.0,
+    15,
+    15,
+    15,
+    15,
+    15
+   ],
+   [
+    "Test MY",
+    "MY",
+    8.0,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   [
+    "Test JP",
+    "JP",
+    6.0,
+    6,
+    6,
+    6,
+    6,
+    6
+   ]
+  ]
+ }
+}

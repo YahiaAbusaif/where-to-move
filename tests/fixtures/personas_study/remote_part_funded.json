@@ -1,0 +1,87 @@
+{
+  "nationalities": [
+    "MX"
+  ],
+  "current_country": "MX",
+  "languages": [
+    "es",
+    "en"
+  ],
+  "family": "single",
+  "income_source": "remote_job",
+  "monthly_income_usd": 2200,
+  "savings_usd": 15000,
+  "budget_usd": 1800,
+  "study": {
+    "lead": "value",
+    "degree": "master",
+    "field": "economics",
+    "field_area": "social_humanities",
+    "funding": "partial",
+    "after": "open",
+    "start": "2027-09",
+    "work_years": 5,
+    "then": "scholarship"
+  },
+  "why_move": [],
+  "need_local_job": "no",
+  "career_change": "maybe",
+  "age_band": "under_30",
+  "religion": "prefer_not",
+  "stay": "3_to_5y",
+  "preferences": {
+    "entry_max": "easy_visa",
+    "language": {
+      "mode": "speak"
+    }
+  },
+  "importance": {
+    "entry": "nice",
+    "residence": "nice",
+    "citizenship": "none",
+    "cost": "very",
+    "taxes": "none",
+    "economy": "nice",
+    "jobs": "nice",
+    "rule_of_law": "nice",
+    "safety": "very",
+    "culture": "none",
+    "religion": "none",
+    "language": "nice",
+    "services": "nice",
+    "climate": "none",
+    "distance": "none",
+    "ownership": "none",
+    "study": "very"
+  },
+  "persona": "student",
+  "assumed": {
+    "why_move": [],
+    "need_local_job": "no",
+    "career_change": "maybe",
+    "age_band": "under_30",
+    "religion": "prefer_not",
+    "stay": "3_to_5y",
+    "preferences.entry_max": "easy_visa",
+    "preferences.language": {
+      "mode": "speak"
+    },
+    "importance.entry": "nice",
+    "importance.residence": "nice",
+    "importance.citizenship": "none",
+    "importance.cost": "very",
+    "importance.taxes": "none",
+    "importance.economy": "nice",
+    "importance.jobs": "nice",
+    "importance.rule_of_law": "nice",
+    "importance.safety": "very",
+    "importance.culture": "none",
+    "importance.religion": "none",
+    "importance.language": "nice",
+    "importance.services": "nice",
+    "importance.climate": "none",
+    "importance.distance": "none",
+    "importance.ownership": "none",
+    "importance.study": "very"
+  }
+}

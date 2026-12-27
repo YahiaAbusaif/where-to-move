@@ -3,13 +3,17 @@
 import copy
 import json
 
-from .constants import category_keys
+from .constants import STUDY_NEEDED, category_keys
 from .lifestyle import REFERENCE
 from .scoring import SERVICE_FACTS
 
 # Somebody who studies or brings an income does not live on a work permit.
 EARLY_JOB = {"student": "maybe", "remote_job": "no", "freelance_business": "no"}
-# Asked of everyone. Each profile names one more answer in "asks".
+# What the profile puts in that rests on what they plan after the degree.
+AFTER_STAY = {"stay": "over_5y", "open": "3_to_5y", "return": "up_to_3y"}
+STUDY_WORDS = {"lead": "what the search starts from", "degree": "bachelor or master", "field": "what they want to study",
+               "funding": "who pays", "after": "stay there, go back or open"}
+# Asked of everyone, unless the profile has a list of its own in "quick". A profile can name one more in "asks".
 QUICK = ("nationalities", "current_country", "languages", "monthly_income_usd", "savings_usd", "family", "why_move")
 # The service a reason for moving asks about.
 REASON_SERVICES = {"health": "healthcare", "schools": "schools", "services": "utilities"}
@@ -41,6 +45,20 @@ def _given_only(answers):
     return given
 
 
+def _study(answers):
+    study = answers.get("study")
+    return study if isinstance(study, dict) else {}
+
+
+def _by_study(key, value, study):
+    """The value of a student profile that rests on their study answers."""
+    if key == "stay":
+        return AFTER_STAY.get(study.get("after"), value)
+    if key in ("importance.residence", "importance.jobs") and study.get("after") == "return":
+        return "none"
+    return "none" if key == "importance.cost" and study.get("funding") == "full" else value
+
+
 def _text(value):
     return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
 
@@ -50,11 +68,20 @@ def build_answers(name, given, personas):
     ValueError names the quick answers that are missing."""
     profile = personas[name]
     answers = _given_only(given)
+    study = _study(answers)
+    if study.get("funding") == "full":
+        # The scholarship pays, so nothing they said about money counts, see study.settle.
+        answers.pop("budget_usd", None)
+        if isinstance(answers.get("importance"), dict):
+            answers["importance"].pop("cost", None)
     # A person who does not count the cost may not know a budget yet, so none is asked or put in.
     importance = answers.get("importance")
-    no_budget = isinstance(importance, dict) and importance.get("cost") == "none"
-    asked = [k for k in QUICK + (profile["asks"],) if not (no_budget and k == "budget_usd")]
+    no_budget = (isinstance(importance, dict) and importance.get("cost") == "none") or study.get("funding") == "full"
+    quick = tuple(profile.get("quick", QUICK)) + ((profile["asks"],) if "asks" in profile else ())
+    asked = [k for k in quick if not (no_budget and k == "budget_usd")]
     missing = [k for k in asked if answers.get(k) is None]
+    if name == "student":
+        missing += [f"study.{k} ({STUDY_WORDS[k]})" for k in STUDY_NEEDED if study.get(k) is None]
     # The budget defaults to the income, and an income of 0 says nothing about it.
     unsaid = not no_budget and "budget_usd" not in missing and "budget_usd" not in answers
     if unsaid and answers.get("monthly_income_usd") == 0:
@@ -75,7 +102,7 @@ def build_answers(name, given, personas):
     for key, value in profile["defaults"].items():
         if key == "need_local_job" and name == "early_career":
             value = EARLY_JOB.get(answers["income_source"], value)
-        assume(answers, key, value, key)
+        assume(answers, key, _by_study(key, value, study) if name == "student" else value, key)
     if str(answers["family"]).endswith("_children") and answers.get("adults") is None:
         assume(answers, "children", 2, "children", " (under 14, how many was not said)")
     if not no_budget:
@@ -97,6 +124,8 @@ def build_answers(name, given, personas):
             if group == "importance" and key in _reason_categories(answers.get("why_move")):
                 value, note = "very", " (because you named it as a reason)"
             if group == "importance" and key == "climate" and not _named_climate(answers):
+                value, note = "none", ""
+            if name == "student" and _by_study(f"{group}.{key}", value, study) != value:
                 value, note = "none", ""
             assume(own, key, value, f"{group}.{key}", note)
 

@@ -72,5 +72,51 @@
       "taxes": "balanced", "language": {"mode": "close"}, "services": ["utilities"],
       "ownership": ["property", "business"]
     }
+  },
+  "student": {
+    "label": "Study abroad",
+    "quick": [
+      "nationalities",
+      "current_country",
+      "languages",
+      "family",
+      "savings_usd",
+      "budget_usd"
+    ],
+    "importance": {
+      "entry": "nice",
+      "residence": "nice",
+      "citizenship": "none",
+      "cost": "very",
+      "taxes": "none",
+      "economy": "nice",
+      "jobs": "nice",
+      "rule_of_law": "nice",
+      "safety": "very",
+      "culture": "none",
+      "religion": "none",
+      "language": "nice",
+      "services": "nice",
+      "climate": "nice",
+      "distance": "none",
+      "ownership": "none",
+      "study": "very"
+    },
+    "defaults": {
+      "income_source": "student",
+      "monthly_income_usd": 0,
+      "why_move": [],
+      "need_local_job": "no",
+      "career_change": "maybe",
+      "age_band": "under_30",
+      "religion": "prefer_not",
+      "stay": "over_5y"
+    },
+    "preferences": {
+      "entry_max": "easy_visa",
+      "language": {
+        "mode": "speak"
+      }
+    }
   }
 }

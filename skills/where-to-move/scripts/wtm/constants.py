@@ -42,7 +42,8 @@ CULTURE_REGIONS = (
 )
 
 # The starting profiles in data/personas.json.
-PERSONAS = ("early_career", "family", "retired", "remote_worker")
+# The first four are offered at the start. "student" goes with the key `study`.
+PERSONAS = ("early_career", "family", "retired", "remote_worker", "student")
 
 # "none" and "other" (a mix) appear in religion shares but are not faiths.
 FAITHS = ("muslim", "christian", "jewish", "hindu", "buddhist")

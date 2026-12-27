@@ -1,0 +1,89 @@
+{
+  "nationalities": [
+    "VN"
+  ],
+  "current_country": "VN",
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "family": "single",
+  "savings_usd": 40000,
+  "budget_usd": 2000,
+  "study": {
+    "lead": "university",
+    "degree": "bachelor",
+    "field": "mechanical engineering",
+    "field_area": "physical_engineering",
+    "funding": "self",
+    "after": "return",
+    "start": "2027-09",
+    "work_years": 0,
+    "then": "budget"
+  },
+  "income_source": "student",
+  "monthly_income_usd": 0,
+  "why_move": [],
+  "need_local_job": "no",
+  "career_change": "maybe",
+  "age_band": "under_30",
+  "religion": "prefer_not",
+  "stay": "up_to_3y",
+  "preferences": {
+    "entry_max": "easy_visa",
+    "language": {
+      "mode": "speak"
+    }
+  },
+  "importance": {
+    "entry": "nice",
+    "residence": "none",
+    "citizenship": "none",
+    "cost": "very",
+    "taxes": "none",
+    "economy": "nice",
+    "jobs": "none",
+    "rule_of_law": "nice",
+    "safety": "very",
+    "culture": "none",
+    "religion": "none",
+    "language": "nice",
+    "services": "nice",
+    "climate": "none",
+    "distance": "none",
+    "ownership": "none",
+    "study": "very"
+  },
+  "persona": "student",
+  "assumed": {
+    "income_source": "student",
+    "monthly_income_usd": 0,
+    "why_move": [],
+    "need_local_job": "no",
+    "career_change": "maybe",
+    "age_band": "under_30",
+    "religion": "prefer_not",
+    "stay": "up_to_3y",
+    "preferences.entry_max": "easy_visa",
+    "preferences.language": {
+      "mode": "speak"
+    },
+    "importance.entry": "nice",
+    "importance.residence": "none",
+    "importance.citizenship": "none",
+    "importance.cost": "very",
+    "importance.taxes": "none",
+    "importance.economy": "nice",
+    "importance.jobs": "none",
+    "importance.rule_of_law": "nice",
+    "importance.safety": "very",
+    "importance.culture": "none",
+    "importance.religion": "none",
+    "importance.language": "nice",
+    "importance.services": "nice",
+    "importance.climate": "none",
+    "importance.distance": "none",
+    "importance.ownership": "none",
+    "importance.study": "very"
+  }
+}

@@ -389,7 +389,8 @@ class RealDataTest(unittest.TestCase):
     def test_quick_fixtures_hold_what_persona_writes(self):
         """A changed profile fails here, so the fixtures never go stale unseen."""
         personas = data.load_json(common.DATA_DIR / "personas.json")
-        self.assertEqual(sorted(QUICK_PERSONAS.values()), sorted(personas))
+        # The student profile is not one of the four that are offered. Its people are in personas_study.
+        self.assertEqual(sorted([*QUICK_PERSONAS.values(), "student"]), sorted(personas))
         for name, profile in QUICK_PERSONAS.items():
             with self.subTest(name):
                 stored = data.load_json(PERSONA_DIR / f"{name}.json")

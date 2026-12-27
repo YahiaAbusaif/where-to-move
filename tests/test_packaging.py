@@ -100,7 +100,9 @@ class PackagingTest(unittest.TestCase):
 
     def test_readme_shows_every_profile(self):
         section = README.read_text(encoding="utf-8").split("## Four profiles", 1)[1].split("\n## ", 1)[0]
-        for profile in load(helpers.SKILL_DIR / "data" / "personas.json").values():
+        for name, profile in load(helpers.SKILL_DIR / "data" / "personas.json").items():
+            if name == "student":
+                continue  # it is not offered at the start, the README has a part of its own for it
             self.assertIn(f"| **{profile['label']}** |", section)
 
     def test_every_relative_link_resolves(self):

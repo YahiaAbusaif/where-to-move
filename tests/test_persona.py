@@ -36,6 +36,74 @@ def quick(name, **overrides):
     return a
 
 
+def applicant(study=None, **overrides):
+    """The quick answers of an invented applicant for a master's."""
+    a = {"nationalities": ["KE"], "current_country": "KE", "languages": ["en", "sw"], "family": "single",
+         "savings_usd": 9000, "budget_usd": 1100,
+         "study": dict({"lead": "balance", "degree": "master", "field": "public health", "field_area": "health",
+                        "funding": "partial", "after": "stay"}, **(study or {}))}
+    a.update(overrides)
+    return a
+
+
+class StudentTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.personas = data.load_json(PERSONAS)
+
+    def build(self, given):
+        return build_answers("student", given, self.personas)[0]
+
+    def test_what_the_profile_puts_in(self):
+        got = self.build(applicant())
+        self.assertEqual(validate_answers(got), [])
+        expected = {"income_source": "student", "monthly_income_usd": 0, "why_move": [], "need_local_job": "no",
+                    "career_change": "maybe", "age_band": "under_30", "religion": "prefer_not", "stay": "over_5y"}
+        for key, value in expected.items():
+            self.assertEqual((got[key], got["assumed"][key]), (value, value), key)
+        levels = got["importance"]
+        self.assertEqual({k for k, v in levels.items() if v == "very"}, {"study", "cost", "safety"})
+        self.assertEqual({k for k, v in levels.items() if v == "none"},
+                         {"taxes", "citizenship", "culture", "religion", "distance", "ownership", "climate"})
+        self.assertEqual(self.build(applicant(preferences={"climate": ["cold"]}))["importance"]["climate"], "nice")
+
+    def test_what_comes_after_moves_only_what_was_assumed(self):
+        first = self.build(applicant(importance={"jobs": "very"}))
+        for after, stay, residence in (("return", "up_to_3y", "none"), ("open", "3_to_5y", "nice")):
+            got = self.build(dict(first, study=dict(first["study"], after=after)))
+            self.assertEqual((got["stay"], got["importance"]["residence"], got["importance"]["jobs"]),
+                             (stay, residence, "very"))
+        self.assertEqual(self.build(applicant({"after": "return"}))["importance"]["jobs"], "none")
+
+    def test_a_full_scholarship_needs_no_budget(self):
+        given = applicant({"funding": "full", "lead": "scholarship"}, why_move=["cost"])
+        for budget in ({}, {"budget_usd": 1100, "importance": {"cost": "very"}}):
+            a = {k: v for k, v in given.items() if k != "budget_usd"} | budget
+            got = self.build(a)
+            self.assertNotIn("budget_usd", got)
+            self.assertEqual(got["importance"]["cost"], "none")
+            self.assertEqual(validate_answers(got), [])
+        with self.assertRaisesRegex(ValueError, "budget_usd"):
+            self.build(dict(got, study=dict(got["study"], funding="partial")))
+        back = self.build(dict(got, budget_usd=900, study=dict(got["study"], funding="partial")))
+        self.assertEqual(back["importance"]["cost"], "very")
+
+    def test_missing_answers_are_named_in_plain_words(self):
+        a = applicant({"lead": None})
+        del a["savings_usd"]
+        with self.assertRaises(ValueError) as caught:
+            self.build(a)
+        self.assertEqual(str(caught.exception), "answers.json still needs, for the Study abroad profile: savings_usd, "
+                         "study.lead (what the search starts from)")
+        with self.assertRaisesRegex(ValueError, r"study\.degree \(bachelor or master\)"):
+            self.build({k: v for k, v in a.items() if k != "study"})
+
+    def test_somebody_who_earns_keeps_their_income(self):
+        got = self.build(applicant(income_source="remote_job", monthly_income_usd=1700))
+        self.assertEqual((got["income_source"], got["monthly_income_usd"]), ("remote_job", 1700))
+        self.assertNotIn("income_source", got["assumed"])
+
+
 class PersonaTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -102,7 +170,7 @@ class PersonaTest(unittest.TestCase):
                 self.assertNotIn("must", self.personas[name]["importance"].values())
 
     def test_every_profile_names_all_sixteen_categories(self):
-        self.assertEqual(tuple(self.personas), NAMES)
+        self.assertEqual(tuple(self.personas), (*NAMES, "student"))
         for name in NAMES:
             with self.subTest(name):
                 self.assertEqual(set(self.personas[name]["importance"]), set(CATEGORY_KEYS))
@@ -260,7 +328,7 @@ class PersonaTest(unittest.TestCase):
 
     def test_persona_is_optional_and_must_be_a_known_profile(self):
         answers, _, _ = self.build("family", quick("family"))
-        answers["persona"] = "student"
+        answers["persona"] = "nobody"
         self.assertTrue(any(p.startswith("persona:") for p in validate_answers(answers)))
 
 
