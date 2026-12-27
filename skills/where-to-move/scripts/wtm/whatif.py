@@ -21,6 +21,8 @@ TOP_LEVEL = {*CODE_LISTS, *ENUMS, *NUMBERS, *BAND_MAXES, "current_country", "ref
 ROUTE_KEYS = {"nationalities", "spouse_nationalities", "income_source", "monthly_income_usd", "income_band_max",
               "savings_usd", "savings_band_max", "family", "adults", "children", "age_band", "stay", "invest",
               "need_local_job"}
+# With these a country can also come too late.
+TIME_KEYS = ROUTE_KEYS | {"move_by", "date_fixed"}
 BANDS = {"monthly_income_usd": "income_band_max", "savings_usd": "savings_band_max"}
 
 
@@ -97,6 +99,11 @@ def changed_answers(answers, changes, personas, countries=None):
     if new.get("route_failed") and any(new.get(key) != answers.get(key) for key in ROUTE_KEYS):
         notes.append(f"{len(new['route_failed'])} that failed your route check count again, they need a new check")
         new["route_failed"] = []
+    late = len(new.get("too_late") or [])
+    if late and any(new.get(key) != answers.get(key) for key in TIME_KEYS):
+        notes.append(f"{late} that came too late for your date " + (
+            "counts again, it needs a new check" if late == 1 else "count again, they need a new check"))
+        new["too_late"] = []
     return new, notes
 
 

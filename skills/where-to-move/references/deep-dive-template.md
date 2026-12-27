@@ -6,6 +6,8 @@ Deep dives use a lot of research. Ask once:
 
 - Options: Every country that passed the route screen · The top N (you pick N) · K countries per session (you pick K)
 
+Only countries with a pass in `route-screen.md` and without the flag `too-late`. One that moves up after a new run and was never screened goes through the route screen first.
+
 Record the choice in `STATUS.md` with the list of countries still to do.
 
 ## One file per country
@@ -34,7 +36,7 @@ Years to each for their passport (the `source` of `naturalization_years` in `dat
 Read on the tax authority's pages, in numbers for their income: income tax, whether income from abroad is taxed, special regimes for newcomers (how long, who qualifies) and treaties with where the money comes from, social contributions, the sales tax rate. Bringing their things: duty on household goods and a car, and up to what value a parcel is free. When they become tax resident.
 
 ## Cost in a suitable mid-sized city
-Named city, rent from real listings (stored housing figures are averages of long-standing tenants) and monthly costs for their household, against their budget and against what they pay now. `comparison.md` has the national numbers next to home: say where the city differs from them.
+Named city, rent from real listings (stored housing figures are averages of long-standing tenants) and monthly costs for their household, by the rules of `live-costs.md`. Three amounts: saver, their way of living, comfortable, each with what it assumes, against their budget and against what they pay now. `comparison.md` has the national numbers next to home: say where the city differs from them.
 
 ## How foreigners are treated by the law
 Three points, each with its source and tier:
@@ -70,7 +72,7 @@ What could not be confirmed.
 
 ## After each dive
 
-1. Write every changed score to `relocation-plan/<person>/verified-scores.json`, for example `{"PT": {"religion": 7.0, "cost": 6.0}}`. Only tier A (or tier B where no official page exists) changes a score.
+1. Write every changed score to `relocation-plan/<person>/verified-scores.json`, for example `{"PT": {"religion": 7.0, "taxes": 6.0}}`. Only tier A (or tier B where no official page exists) changes a score. A cost goes in `live-costs.json` as USD a month (`live-costs.md`), not here as a score.
 2. Re-run `python3 "<skill folder>/scripts/wtm.py" rank "relocation-plan/<person>"` and tell the person if the order changed.
 3. If the dive shows the country fails a "must have", add it to `route_failed` when no residence route is left, else to `blacklist`, and to `removed.md` below the script's block with the reason and date.
 4. Update `STATUS.md`: dives done, dives left, next step.

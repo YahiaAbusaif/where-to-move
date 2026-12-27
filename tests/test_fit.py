@@ -146,6 +146,16 @@ One step down in Malaysia saves about: transport (taxis and ride apps) 271, hous
         self.assertIn("Time: by December 2026.", self.text(move_by="2026-12"))
         self.assertNotIn("Time:", self.text())
 
+    def test_a_country_that_is_too_late_stays_with_a_flag(self):
+        a = dict(self.answers, move_by="2027-03", date_fixed=True, too_late=["GE", "DE", "AD"])
+        got = rank(a, {"cost": 100}, self.ctx)
+        self.assertEqual({r.code for r in got.ranked if "too-late" in r.flags}, {"DE", "GE"})
+        self.assertEqual([(r.code, r.total) for r in got.ranked], [(r.code, r.total) for r in self.result.ranked])
+        text = _ranking_md(got, self.ctx, a)
+        self.assertRegex(text, "Too late for your date, by the route screen: (Georgia, Germany|Germany, Georgia)\\. "
+                               "They stay in the table and are not offered for a deep dive or as the pick\\.")
+        self.assertNotIn("Too late", self.text())
+
     def test_a_live_cost_is_named(self):
         self.ctx.live_costs = {"MY": {"usd_month": 900, "for": dict(
             housing="own_flat", area="ordinary", food="mixed", transport="car", adults=1, children=0)}}

@@ -51,6 +51,18 @@ They spend their budget, or what is left after income tax when that is less. Som
 
 The first person counts 1.0, each other person aged 14 or more adds 0.5 and each younger child 0.3 (the OECD-modified scale). `adults` holds everybody aged 14 or more, `children` the younger ones. Without them: single 1.0, married 1.5, married with children 2.1, single with children (`single_children`) 1.6, other 1.0, so two children are counted when the number is not known. The scale is about shared costs: a third bedroom or school fees can cost more, and the deep dive looks at real prices.
 
+## Living cost for their way of living
+
+`cost_single_usd` stands for one person in a mid-sized city who lives like this: own flat, ordinary area, cooking and eating out about equally, public transport. Without `lifestyle` in `answers.json` it is used as it is.
+
+With `lifestyle` the number is `cost_single_usd x basket(their way) / basket(the way above)`, both at the prices of that country. A basket is housing, food at home, eating out, transport and the rest, in amounts of the United States (`data/SOURCES.md`, Lifestyle basket). Each part moves with its own price level: `housing_level` for rent, `price_levels` for food, eating out and transport, and the general level for the rest. A modern area takes the higher of the rent level and the general level, the lowest rent takes the lower one, because the stored rent level is what long-standing tenants pay. A part with no level of its own takes the general one, with the flag `general-prices`.
+
+- It is counted for the household, and it is the one number behind the score, `over-budget`, the budget list, `rarity`, `compare` and `what-if`. Home is counted for the same way of living.
+- `Your lifestyle and your budget` in `ranking.md` compares it with the budget in the middle one of the first ten: above the budget it is over, above 90% of it tight.
+- An amount in `live-costs.json` replaces the model for its country, as long as it was read for the same way of living and the same household.
+- With `lifestyle`, a `cost` in `verified-scores.json` is not used, because it was given for one way of living.
+- It is a model. How far it is from real rents is in `data/SOURCES.md`, Limits.
+
 ## Home country
 
 The home country is `reference_country`, or `current_country` without it. It changes no score and no total.
@@ -221,6 +233,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 | `unknown-route` | no cached routes for the country |
 | `route-funds:<type>:<usd>` | their study or job seeker route asks for more savings than they have |
 | `investor-only` | investing is the only way in that fits, and they did not say that they would invest |
+| `too-late` | the route screen found that the route takes longer than their fixed date allows; the country keeps its place and is not offered for a deep dive or as the pick |
 | `route-no-pr` | no route that fits them leads to permanent residence; `comparison.md` then writes "not by your way in" after the years |
 | `free-movement` | an agreement between countries lets them live there (`data/free-movement.json`); jobs and ownership scores still describe other foreigners |
 | `family-route` | their spouse holds that passport or may live there under such an agreement |
@@ -248,6 +261,7 @@ Codes in `kept_countries` skip the automatic exclusions, the no admission rule, 
 - A permit to live on with a known end (`max_months`) before the planned stay (3 years for 3 to 5 years, 5 for longer) and no permanent residence behind it does not open the country. The reason names the months. A stay that a profile assumed removes nothing: `ways in` still says when the permit ends.
 - `entry` takes level and allowed days from the same passport, and `short-visa` follows that passport. When a visa is acceptable, a passport that can apply for one counts before one that gives too few days. For short visits as a couple, the harder of the two entries counts.
 - `citizenship` uses 2 years in Spain and 7 in Portugal for the nationalities their laws name.
+- `too_late` holds countries whose route fits but takes longer than a fixed date allows. They stay in the ranking with the flag `too-late`.
 - `route_failed` holds countries that failed the live route check. It is separate from `blacklist`, which holds only what the person does not want.
 - `short-visa:<days>` and `unknown-visa-length`: see Short visits.
 - `dual-citizenship:restricted` and `dual-citizenship:no`: `keep_nationality` is true, `citizenship` is not "Doesn't matter" and they do not hold that passport. As a "must have", `no` removes the country.

@@ -23,7 +23,8 @@ All three write the same `answers.json` and end with the table in "What you unde
    - Savings. → `savings_usd`, `savings_band_max`
    - Family (the four options of screen 2). → `family`. How many move with them, when they already said it → `adults`, `children`
 4. What bothers you where you live now? The two "why move" questions of screen 4. → `why_move` (an empty list when nothing)
-5. Only when they apply, on one screen: how many children move with them (screen 2), which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, whether they would invest (`invest`, screen 3, not for a student or somebody who will look for a job there), and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
+5. How they want to live and when, from screen 5: where they would live (`lifestyle.housing`, not for a family with children), whether they would give some of it up (`lifestyle.flex`), when they want to have moved (`move_by`), and, unless that is open, what if it takes longer (`date_fixed`). `persona` takes an ordinary area, mixed food and public transport for the rest and lists them as assumed.
+6. Only when they apply, on one screen: how many children move with them (screen 2), which climate (when they chose climate), which family citizenship points (when they are married or have or plan children, never for repeated visits), the follow-up for a top money band, how much they can spend a month when their income is 0, whether they would invest (`invest`, screen 3, not for a student or somebody who will look for a job there), and `keep_nationality` when citizenship is a "must have" for them. Write an empty list for a multiple question where they pick nothing, so it is not asked again.
 
 | Profile | Its own question | Values |
 | :--- | :--- | :--- |
@@ -62,6 +63,7 @@ Ask: "Write what bothers you where you live now and what you want instead, in yo
    - whether they would invest (`invest`), for the people screen 3 asks;
    - the family citizenship points when married or with children, never for repeated visits;
    - `keep_nationality` when citizenship is a must, because then it removes countries;
+   - where they would live (`lifestyle.housing`), whether they would give some of it up (`lifestyle.flex`), when they want to have moved (`move_by`) and what if it takes longer (`date_fixed`), all from screen 5. Area, food and transport they did not mention are a guess: `ordinary`, `mixed`, `public`;
    - `safety_limit` when safety is a must.
 
 ## The budget
@@ -79,6 +81,8 @@ End every way with this table, before `rarity`. Levels on one row each, so it st
 | Passports and home | Kenyan passport, living in Kenya, English and Swahili | you |
 | Work and money | nurse looking for a job there; 900 USD a month; savings under 10,000 | you |
 | Monthly budget | 900 USD | my guess: your income |
+| How you want to live | your own room in a shared flat, ordinary area; you would give up some of it | you; my guess |
+| When | by June 2027, you would wait for a better option | you |
 | Must have | schools | you |
 | Very important | job market; safety | you; my guess |
 | Nice to have | visa, long-term residence, taxes, language | profile |
@@ -89,7 +93,7 @@ End every way with this table, before `rarity`. Levels on one row each, so it st
 
 ## Full setup
 
-About 30 questions, one of them the importance of all 16 categories in one message. Skip those already answered.
+About 35 questions, one of them the importance of all 16 categories in one message. Skip those already answered.
 
 ## Screen 1: about you (free text, in chat)
 
@@ -176,6 +180,34 @@ In the same case, ask in every way of starting: Is moving back to <passport coun
 An exact figure typed as "other" sets the value and the `*_band_max` to null. Convert other currencies to USD at today's rate and say which rate you used.
 
 A top band ("Over ...") has a very large maximum that no route reaches, not null. Null means the figure is exact, so the person would count as having only the floor and lose every route that asks for more. With the large maximum such a route stays, flagged `near-threshold`.
+
+## Screen 5: how you want to live, and when
+
+A living cost says nothing without a way of living behind it, so ask everybody. What they already said is not asked. "The same as now" is an answer: ask how they live now with the same questions, and write that.
+
+- Where would you live? → `lifestyle.housing`
+  Options: A shared room · My own room in a shared flat · My own flat
+  Values: `shared_room`, `own_room`, `own_flat`. Somebody who moves alone gets all three, a couple the last two. A family with children is not asked: `own_flat`.
+- Which kind of area? → `lifestyle.area`
+  Options: The lowest rent, also when it is basic · An ordinary area · A modern area
+  Values: `cheapest`, `ordinary`, `modern`.
+- How do you eat? → `lifestyle.food`
+  Options: I cook most days · About half and half · Mostly out or delivered
+  Values: `cook`, `mixed`, `eat_out`.
+- How do you get around? → `lifestyle.transport`
+  Options: Public transport · Taxis and ride apps · My own car
+  Values: `public`, `taxi`, `car`.
+- Is this how you want to live there, or would you give some of it up? → `lifestyle.flex`
+  Options: I want to keep it · I would give up some of it · I will live on as little as needed
+  Values: `keep`, `some`, `save`. After "some", ask which part (multiple: housing, area, food, transport) → `lifestyle.flex_on`, for example `["housing"]`.
+- When do you want to have moved? → `move_by`
+  Options: Within 3 months · Within 6 months · Within a year · Open, whatever is easier
+  Write the date and not the words, so that it does not move when the plan is resumed: today plus the months, `2027-06-27`. A month or a day they name stays as it is (`2027-06`, `2027-06-15`), "within 2 years" is 24 months, open is null.
+- Unless it is open: What if it takes longer? And what is behind the date? → `date_fixed`, `date_reason`
+  Options: The date is fixed · I would wait for a better option
+  Values: true, false. The reason is a few words ("the visa ends", "school starts") or left out.
+
+The date does not change the first ranking, and say so: how long a permit takes is read live in the route screen.
 
 ## Importance (one message)
 
@@ -281,13 +313,13 @@ One typed message, both optional: "Is there anything else that matters to you? A
 2. If it is truly new, add it to `custom_categories` with a short `key`, a `label` and its importance (same four options). At most 2.
 3. Before `rarity` when it is "must have" or "very important", otherwise in stage 4, estimate 0 to 10 for every country with facts, in one pass, into `custom-scores.json` (`{"pets": {"PT": 8, "NL": 6}}`). Each is an estimate [C]; a "must have" removal on it is marked unverified.
 
-Removed countries go to `blacklist` as ISO codes. `auto_exclusions_kept` starts empty; stage 4 fills it with the automatic exclusions the person wants kept in the ranking. `kept_countries` starts empty; it holds countries the person brings back after a removal they dispute.
+Removed countries go to `blacklist` as ISO codes. `auto_exclusions_kept` starts empty; stage 4 fills it with the automatic exclusions the person wants kept in the ranking. `kept_countries` starts empty; it holds countries the person brings back after a removal they dispute. `too_late` starts empty; the route screen fills it.
 
 `career_change` is not asked: write `maybe` unless they said otherwise.
 
 ## Continuing from a quick start
 
-Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. Three questions are the exception and not asked again, because a missing key is an answer: the comparison question (no `reference_country` means where they live), moving back (not in `blacklist` means yes) and investing (no `invest` means only if nothing else fits). When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights` (re-apply the points they changed before), `rank`, `compare`, without `persona`.
+Keep every answer. Ask a question only when its key is listed in `assumed` in `answers.json` or is not in the file yet. Three questions are the exception and not asked again, because a missing key is an answer: the comparison question (no `reference_country` means where they live), moving back (not in `blacklist` means yes) and investing (no `invest` means only if nothing else fits). The way of living and the date are asked like the rest: `lifestyle.housing`, `lifestyle.flex`, `move_by` and `date_fixed` when they are missing (a plan of an older version), area, food and transport when `assumed` lists them. When they answer or confirm, write the value and delete the key from `assumed`. Then `rarity`, `weights` (re-apply the points they changed before), `rank`, `compare`, without `persona`.
 
 ## The answers.json shape
 
@@ -299,6 +331,9 @@ Keep every answer. Ask a question only when its key is listed in `assumed` in `a
   "monthly_income_usd": 3000, "income_band_max": 5000,
   "savings_usd": 10000, "savings_band_max": 50000,
   "budget_usd": 2000, "rent_now_usd": 550,
+  "lifestyle": {"housing": "own_flat", "area": "ordinary", "food": "mixed", "transport": "public",
+                "flex": "some", "flex_on": ["area", "transport"]},
+  "move_by": "2027-09", "date_fixed": false, "date_reason": "school starts",
   "need_local_job": "no", "career_change": "maybe",
   "age_band": "30_44",
   "family": "married_children", "children": 3,
@@ -321,7 +356,7 @@ Keep every answer. Ask a question only when its key is listed in `assumed` in `a
     "climate": ["mild", "warm_hot"], "nature": ["coast"]
   },
   "custom_categories": [],
-  "blacklist": [], "route_failed": [],
+  "blacklist": [], "route_failed": [], "too_late": [],
   "auto_exclusions_kept": [],
   "kept_countries": []
 }

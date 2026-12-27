@@ -1,4 +1,5 @@
 import ast
+import json
 import re
 import subprocess
 import sys
@@ -8,7 +9,7 @@ from tests import helpers
 from tools.common import RESEARCHED_KEYS
 from wtm import data
 from wtm.constants import CATEGORY_KEYS
-from wtm.validate import WHY_MOVE
+from wtm.validate import WHY_MOVE, validate_answers, validate_live_costs
 
 SKILL = helpers.SKILL_DIR / "SKILL.md"
 REFS = helpers.SKILL_DIR / "references"
@@ -18,6 +19,7 @@ REQUIRED_REFS = (
     "reality-checks.md",
     "source-rules.md",
     "route-screen.md",
+    "live-costs.md",
     "deep-dive-template.md",
     "recommendation-template.md",
     "maintaining-data.md",
@@ -396,8 +398,8 @@ class DocsTest(unittest.TestCase):
         dive = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
         self.assertNotIn("(every quick start)", checks)
         self.assertIn("First question of a new workspace", skill)
-        self.assertIn("7 to 17 short choices", skill)
-        self.assertNotIn("7 to 10 short choices", skill)
+        self.assertIn("10 to 21 short choices", skill)
+        self.assertNotIn("7 to 17 short choices", skill)
         self.assertIn("missing or null", skill)
         self.assertIn("never for repeated visits", intake)
         continuing = intake.split("## Continuing from a quick start", 1)[1]
@@ -426,6 +428,73 @@ class DocsTest(unittest.TestCase):
                      "has not done it", "say whether theirs is named"):
             self.assertIn(part, skill)
         self.assertNotIn("today's income", skill)
+
+    def test_the_lifestyle_and_the_date_are_asked(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        full = text.split("## Screen 5", 1)[1].split("\n## ", 1)[0]
+        for question, options in (
+                ("Where would you live?", "A shared room · My own room in a shared flat · My own flat"),
+                ("Which kind of area?", "The lowest rent, also when it is basic · An ordinary area · A modern area"),
+                ("How do you eat?", "I cook most days · About half and half · Mostly out or delivered"),
+                ("How do you get around?", "Public transport · Taxis and ride apps · My own car"),
+                ("Is this how you want to live there, or would you give some of it up?",
+                 "I want to keep it · I would give up some of it · I will live on as little as needed"),
+                ("When do you want to have moved?",
+                 "Within 3 months · Within 6 months · Within a year · Open, whatever is easier"),
+                ("What if it takes longer?", "The date is fixed · I would wait for a better option")):
+            asked = full.split(question, 1)[1].split("Options: ", 1)[1].splitlines()[0]
+            self.assertEqual(asked, options, question)
+        for key in ("`lifestyle.housing`", "`lifestyle.area`", "`lifestyle.food`", "`lifestyle.transport`",
+                    "`lifestyle.flex`", "`lifestyle.flex_on`", "`move_by`", "`date_fixed`", "`date_reason`"):
+            self.assertIn(key, full)
+        self.assertIn("The same as now", full)
+        for heading in ("## Quick start", "## Tell me in your own words", "## Continuing from a quick start"):
+            part = text.split(heading, 1)[1].split("\n## ", 1)[0]
+            for key in ("`lifestyle.housing`", "`lifestyle.flex`", "`move_by`", "`date_fixed`"):
+                self.assertIn(key, part, heading)
+
+    def test_the_answers_shape_is_accepted(self):
+        text = (REFS / "intake-questions.md").read_text(encoding="utf-8").split("## The answers.json shape", 1)[1]
+        shape = json.loads(text.split("```json", 1)[1].split("```", 1)[0])
+        countries = data.load_countries(helpers.SKILL_DIR / "data" / "countries.json")
+        self.assertEqual(validate_answers(shape, countries), [])
+        for key in ("lifestyle", "move_by", "date_fixed", "date_reason", "too_late"):
+            self.assertIn(key, shape)
+
+    def test_the_route_screen_counts_the_time(self):
+        text = (REFS / "route-screen.md").read_text(encoding="utf-8")
+        for part in ("## Time", "| Time |", "**in time**", "**tight**", "**too late**", "**not known**", "`too_late`",
+                     "never guess", "## Later"):
+            self.assertIn(part, text)
+        for name in ("deep-dive-template.md", "recommendation-template.md"):
+            self.assertIn("`too-late`", (REFS / name).read_text(encoding="utf-8"), name)
+        recommend = (REFS / "recommendation-template.md").read_text(encoding="utf-8")
+        for part in ("## Calendar", "Latest day", "Second plan"):
+            self.assertIn(part, recommend)
+
+    def test_live_costs_are_for_this_way_of_living(self):
+        text = (REFS / "live-costs.md").read_text(encoding="utf-8")
+        for part in ("living-costs.md", "live-costs.json", "20%", "first 5", "whole household", "never used for a flat",
+                     "never the person's budget", "`usd_month`", "`for`"):
+            self.assertIn(part, text)
+        example = json.loads(text.split("```json", 1)[1].split("```", 1)[0])
+        countries = data.load_countries(helpers.SKILL_DIR / "data" / "countries.json")
+        self.assertEqual(validate_live_costs(example, countries), [])
+        skill = SKILL.read_text(encoding="utf-8")
+        self.assertIn("references/live-costs.md", skill)
+        self.assertIn("`live-costs.json`", skill)
+        dive = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
+        self.assertIn("`live-costs.json`", dive)
+        self.assertNotIn('"cost": 6.0', dive)
+        self.assertIn("shared room", (REFS / "source-rules.md").read_text(encoding="utf-8"))
+
+    def test_the_result_says_first_whether_the_lifestyle_fits(self):
+        result = SKILL.read_text(encoding="utf-8").split("## Showing a result", 1)[1].split("## After the ranking")[0]
+        self.assertLess(result.index("`Your lifestyle and your budget`"), result.index("3. The rows"))
+        self.assertIn("saver and comfortable", result)
+        scoring = (REFS / "categories-and-scoring.md").read_text(encoding="utf-8")
+        for part in ("## Living cost for their way of living", "own flat, ordinary area", "`too-late`"):
+            self.assertIn(part, scoring)
 
     def test_the_first_message_has_fixed_words(self):
         start = SKILL.read_text(encoding="utf-8").split("## Start", 1)[1].split("## Questions", 1)[0]
@@ -460,8 +529,8 @@ class DocsTest(unittest.TestCase):
                      "average of long-standing tenants", "pay there decides it"):
             self.assertIn(part, skill)
         self.assertNotIn("about 10 short answers", skill)
-        self.assertEqual(skill.count("7 to 17 short choices"), 1)
-        self.assertIn("7 to 17 short choices", (helpers.REPO / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual(skill.count("10 to 21 short choices"), 1)
+        self.assertIn("10 to 21 short choices", (helpers.REPO / "README.md").read_text(encoding="utf-8"))
         stage = next(line for line in skill.splitlines() if line.startswith("| 2 |"))
         self.assertIn("extra categor", stage)
 

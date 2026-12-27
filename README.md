@@ -131,8 +131,8 @@ The scripts need Python 3.9 or newer and nothing else. The assistant must be abl
 
 Ask something like "help me decide where to move". The first question is how you want to start:
 
-- **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 7 to 17 short choices.
-- **Full setup:** every question, about 30.
+- **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 10 to 21 short choices.
+- **Full setup:** every question, about 35.
 - **Tell me in your own words:** you write what bothers you and what you want, and it asks only for what is missing.
 
 To run the engine by hand, start in the repo root and type `python3` (`python` on Windows). On Windows the commands are for PowerShell or Git Bash. This repeats the run above:

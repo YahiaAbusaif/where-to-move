@@ -30,8 +30,8 @@ Options: Quick start with a profile · Full setup · Tell me in your own words
 Send these words, in their language, the same for everybody:
 
 > This is research help, not legal or immigration advice. How would you like to start?
-> 1. Quick start with a profile: pick a profile, one typed message and 7 to 17 short choices, a first ranking.
-> 2. Full setup: every question, about 30, one of them a list of 16 topics to rate.
+> 1. Quick start with a profile: pick a profile, one typed message and 10 to 21 short choices, a first ranking.
+> 2. Full setup: every question, about 35, one of them a list of 16 topics to rate.
 > 3. Tell me in your own words: you write what bothers you now and what you want, I ask only for what is missing.
 
 When their first message already tells something about them, add these words and name only what is missing: "What you already told me is kept and not asked again. Whichever you pick, I also need, in one message: your passports, the country you live in now, and the languages you speak well enough to work in." No sentence says which way they have already half done. If they answer only those, go on in their own words.
@@ -60,7 +60,8 @@ All state lives in `relocation-plan/<person>/` in the current folder, one privat
 | `ranking.md`, `ranking.json` | script | the ranking |
 | `removed.md` | script (its block) and you (below it) | every removed country, reason, information date |
 | `comparison.md` | script | each country's numbers next to the home country's |
-| `route-screen.md` | you | route check for the top N |
+| `route-screen.md` | you | route check for the top N, with the time each route takes |
+| `living-costs.md`, `live-costs.json` | you | real costs for their way of living in the first 5, the second one is read by the script |
 | `deep-dives/NN-<country>.md` | you | one file per country |
 | `recommendation.md` | you | the pick and backups |
 
@@ -86,8 +87,7 @@ python3 "<skill folder>/scripts/wtm.py" check-data                      # mainta
 ```
 
 - `persona` takes `early_career`, `family`, `retired` or `remote_worker`. It keeps every answer you wrote, adds the rest, lists what it assumed and what is not counted, and exits 1 naming the answers it still needs.
-- `rarity` exits 0 also when no country fits.
-- `weights` overwrites `weights.json`, and exits 1 when every category is "Doesn't matter". `rank` exits 1 without `weights.json`.
+- `rarity` exits 0 also when no country fits. `weights` overwrites `weights.json`, and exits 1 when every category is "Doesn't matter". `rank` exits 1 without `weights.json`.
 - `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and overwrites `comparison.md`. It exits 1 when there is no country or a code is not in the data.
 - `explain` and `what-if` only print, no file changes. `what-if` takes `--set` once per change, with the keys of `answers.json` (`importance.cost=must`, `preferences.taxes=low`, `preferences.language.mode=speak`, `monthly_income_usd=4000`). A list is written as JSON: `'why_move=["cost"]'`.
 - Every command exits 1 and lists the problems when `answers.json` does not match its shape, `rank` also for `weights.json`: fix the file and run again.
@@ -102,7 +102,7 @@ python3 "<skill folder>/scripts/wtm.py" check-data                      # mainta
 | 3 | Weights | `references/categories-and-scoring.md` | Run `weights`. Full setup: show each line, let them change any number, keep the total at 100 | `weights.json` |
 | 4 | Exclusions | `references/intake-questions.md` | Run `exclusions`; say how many and why; put kept ones in `auto_exclusions_kept`; estimate the other extra categories | updated `answers.json` |
 | 5 | Ranking | `references/categories-and-scoring.md` | Run `rank` and `compare`, show the result, then the three offers | `ranking.md`, `comparison.md` |
-| 6 | Route screen | `references/route-screen.md` | Live check of residence routes for the top N (default 20) | `route-screen.md` |
+| 6 | Route screen | `references/route-screen.md` | Live check of residence routes and their time for the top N (default 20), then the real costs of the first 5 that pass (`references/live-costs.md`) | `route-screen.md`, `living-costs.md` |
 | 7 | Deep dives | `references/deep-dive-template.md` | Ask the scope, research each country, write verified scores, re-run `rank` | `deep-dives/` |
 | 8 | Recommendation | `references/recommendation-template.md` | One country, one or two backups, confidence, first steps | `recommendation.md` |
 
@@ -115,7 +115,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 - **Stage 3:** "Must have" and "Very important" get the same shares on purpose. If asked why: a "must have" already removes every country that fails it, so extra points would count it twice. When they want one thing to count more, offer to move points to it in `weights.json` from the categories they care least about: name those, and keep the total at 100.
 - **Stage 4:** show the number of exclusions, then one line per reason with its count (the first line `exclusions` prints). By name, only countries they mentioned, neighbours of their home, and at most 8 that share their language. The full list on request. They stay out unless the person asks to keep one. Extra categories have no cached data: estimate 0 to 10 for every country with facts in `data/countries.json`, in one pass, into `custom-scores.json`, marked [C], before `rarity` when they are "must have" or "very important".
 - **Stage 5:** after `rank`, run `compare`, unless no country passed: then follow the reality checks instead. If `rent_now_usd` is missing or null in `answers.json`, leave housing out of the chat, and, only when it is missing, offer the rent question in one line; save the answer and run `compare` again.
-- **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`) and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
+- **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`), a cost to `live-costs.json`, and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
 
 ## Showing a result
 
@@ -126,6 +126,7 @@ Keep it short, the files hold the rest: a quick start message under 250 words, t
    - Who the living cost counts, from the `Household` line of `ranking.md`, when more than one person moves. The amounts a permit asks for are for one person: say that many ask more for each family member, and that the route check looks it up.
    - `Assumed:` what the profile put in, said by what it does ("work permit routes are checked only if you look for a job there"). Always name the age: "60 or older, routes with a minimum age count".
    - `Not counted:` the categories with no points.
+   - Whether the way they want to live fits, from `Your lifestyle and your budget` in `ranking.md`, with its numbers, just as plainly when it is over the budget: by how much, and what each part they would give up saves. Then what the cost numbers assume (`Living cost assumes`), and their date from the `Time` line. The saver and comfortable amounts only when they ask, from `explain`.
    - The budget used. When it was taken from their income, say so: an income band counts as one number, "Under 1,500" as 1,000 and the higher bands at their lower end. When none is used, say why.
    - When their money comes from outside the country and a country you show costs more than they have: how many of those shown are above their whole monthly income, and for the first of them what is missing a month and how long their savings cover it ("Germany costs 3,046 a month, you have 900: 80,000 in savings last about 3 years").
    - For every ranking, how many countries are left out, by reason. Among them: how many are no better than home on most of what they leave for, and how many a residence "must have" removed because their way in leads to no permanent residence (count the rows of `removed.md` that say "no route that fits you leads to permanent residence": the `residence` count in `ranking.md` also holds countries with no path at all). Say that they can have one back (`kept_countries`), or drop the whole rule about home by taking the reason out of `why_move`. When `ranking.md` says that the rule about home left a short list, say which reason brings most of them back. A country they kept and that is still out is named there too: say why.
@@ -136,7 +137,7 @@ Keep it short, the files hold the rest: a quick start message under 250 words, t
    Then: "The rest is in ranking.md. Ask me why any country is in or out, or what changes if one answer changes."
 4. Under the table, one line for each family citizenship point they chose, also when it is met: "Your children get the citizenship with you in Italy and Albania, later in Malaysia. From stored law data, the deep dive confirms it." Take it from the family rows of `comparison.md` ("with you", "later", "only if a parent lives there legally", "no data"), never from the absence of a flag. A country whose passport they hold has no family rows: say that they are a citizen there already, and that the deep dive looks up what their children and their wife or husband get through them. When another country you show is not in it, run `compare --codes` with every country you show, because it replaces the file. In the same place, say what the data does not know for them, only what applies, and which stage looks it up: whether a partner may work and children may come, and for a couple on one permit (retired, remote) whether the wife or husband may live there on the same permit (route check), whether their licence or diploma is accepted and what their job pays there (deep dive).
 5. From `comparison.md`, the first three countries you show, at most 5 rows: their reasons for moving and their "must have" and "very important" wishes first. Housing only with its label, "average of long-standing tenants". Where newcomers likely rent on another market (Singapore), say that the deep dive looks at real listings.
-6. One line, in every message with a ranking: these are stored figures, each from its own year, not checked today. The route check reads the residence rules on official pages, the deep dive checks costs and the rest.
+6. One line, in every message with a ranking: these are stored figures, each from its own year, not checked today. The route check reads the residence rules on official pages and then real costs for the first five, the deep dive checks the rest.
 
 After a small change, show only what moved.
 
@@ -158,7 +159,7 @@ The early career profile adds, under point 2:
 
 After every first result, offer these equally, with none recommended:
 
-- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before. For a new income or savings figure, follow the Stage 1 note. When any answer the route check used changes (income, savings, passports, family, age, planned stay, willing to invest or to work there), empty `route_failed`: those countries need a new route check. A new budget changes no residence route, because routes read income and savings: say so.
+- **Change some answers:** edit `answers.json`, delete each changed key from `assumed`, run `persona` again (quick start only), then `rarity`, `weights`, `rank`, `compare`. Re-apply point changes they made before. For a new income or savings figure, follow the Stage 1 note. When any answer the route check used changes (income, savings, passports, family, age, planned stay, willing to invest or to work there), empty `route_failed` and `too_late`: those countries need a new route check. A new date empties `too_late` alone. A new way of living ends the amounts in `live-costs.json`: read them again. A new budget changes no residence route, because routes read income and savings: say so.
 - **Continue to the full setup** (only for somebody who has not done it): only what is missing or was assumed (see the intake).
 - **Go on with this list:** stage 6.
 
@@ -168,7 +169,7 @@ If the person wants a removed country back (for example they know a route the ca
 
 Explain each in words; `references/categories-and-scoring.md` has one line per flag. The route screen and deep dives settle them.
 
-- Money and routes: `over-budget`, `route-funds:<type>:<usd>`, `near-threshold:<route>`, `unknown-minimum:<route>`, `unknown-route`, `investor-only`, `route-no-pr`
+- Money and routes: `over-budget`, `route-funds:<type>:<usd>`, `near-threshold:<route>`, `unknown-minimum:<route>`, `unknown-route`, `investor-only`, `route-no-pr`, `too-late`
 - Right to live there: `free-movement` (conditions in `data/free-movement.json`), `family-route`, `dual-citizenship:restricted`, `dual-citizenship:no`, `family-citizenship:<point>:<value>`
 - Visits: `shared-90-180:<zone>`, `shared-90:<zone>`, `short-visa:<days>`, `unknown-visa-length`
 - Next to home: `not-above-home`, `no-gain:<reason>`

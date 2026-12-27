@@ -10,7 +10,7 @@ from .timing import last_day
 CODE = re.compile(r"^[A-Z]{2}$")
 CODE_HINTS = {"UK": "GB"}
 CODE_LISTS = ("nationalities", "spouse_nationalities", "blacklist", "auto_exclusions_kept", "kept_countries",
-              "route_failed")
+              "route_failed", "too_late")
 ENUMS = {
     "income_source": ("remote_job", "freelance_business", "job_seeker", "retired_passive", "student"),
     "need_local_job": ("yes", "maybe", "no"),

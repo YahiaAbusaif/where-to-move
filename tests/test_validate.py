@@ -149,6 +149,11 @@ class TimeTest(unittest.TestCase):
                      {"move_by": None, "date_fixed": False}, {"move_by": None, "date_fixed": None}):
             self.assertEqual(validate_answers(full(**good)), [], good)
 
+    def test_too_late_is_a_code_list(self):
+        self.assertEqual(validate_answers(full(too_late=["PT"])), [])
+        self.assertEqual(len(validate_answers(full(too_late="PT"))), 1)
+        self.assertEqual(len(validate_answers(full(too_late=["Portugal"]))), 1)
+
     def test_one_line_for_each_mistake(self):
         for bad in ({"move_by": "June 2027"}, {"move_by": "2027-13"}, {"move_by": "2027-02-30"}, {"move_by": 6},
                     {"move_by": "2027-6"}, {"date_fixed": True}, {"move_by": None, "date_fixed": True},

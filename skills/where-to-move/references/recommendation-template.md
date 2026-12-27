@@ -1,6 +1,6 @@
 # Recommendation template (stage 8)
 
-Write it when the deep dives in scope are done and `rank` has been re-run with `verified-scores.json`. Use the verified scores, not the cached ones. Run `compare --codes` with the pick and the backups, and take the numbers next to home from `comparison.md`. This overwrites the comparison of the top 10.
+Write it when the deep dives in scope are done and `rank` has been re-run with `verified-scores.json`. Use the verified scores, not the cached ones. A country with the flag `too-late`, or without a pass in `route-screen.md`, is never the pick or a backup. Run `compare --codes` with the pick and the backups, and take the numbers next to home from `comparison.md`. This overwrites the comparison of the top 10.
 
 File: `relocation-plan/<person>/recommendation.md`
 
@@ -11,7 +11,7 @@ This is research help, not legal or immigration advice. Confirm each step on the
 
 ## Pick: <Country>
 - Why it fits: the three or four categories with the most weight where it scores well, with numbers from the ranking.
-- Next to home: living cost, housing and the numbers behind those categories, each with the home number.
+- Next to home: living cost for their way of living (say whether it was read live), housing and the numbers behind those categories, each with the home number.
 - Route: <route>, what they need to show, [tier].
 - Confidence: high, medium or low (see below).
 - What could break it: rule changes, thresholds near their band, open questions from the deep dive.
@@ -26,8 +26,15 @@ Same four points, shorter.
 | Category | Weight | Pick | Backup 1 | Backup 2 |
 | :--- | ---: | ---: | ---: | ---: |
 
-## First steps
-1. Concrete, ordered, with the official link for each (documents to gather, where to apply, what to book).
+## Calendar
+Counted back from their date (`move_by`), or forward from today when it is open. Concrete steps in order: documents to gather, where to apply, what to book.
+
+| Month | Step | Latest day | Official link |
+| :--- | :--- | :--- | :--- |
+
+The latest day is the last one on which the rest still fits before their date, with the published times of the route screen. Write "not known" where a time is not published.
+
+**Second plan** (only when the date is fixed): what they do if one step is late, for example a backup country with a shorter route or a legal first stay, and the day on which to switch.
 
 ## Sources
 | Fact | Source | Tier | Date |

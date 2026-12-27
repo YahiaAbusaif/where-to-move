@@ -19,4 +19,5 @@ Use these in the route screen, deep dives and recommendation, and whenever you a
 - **Mark facts.** In workspace files, put [A], [B] or [C] after key facts, with the source link and date in the file's sources list.
 - **The cached data is a filter.** The visa matrix is tier C; cached routes and judgment facts are often tier C. Fine for ranking, confirmed live before a verdict.
 - **Money.** Convert thresholds to USD at the current rate and name the rate and date.
+- **A cost says how somebody lives.** Write what each figure assumes: a shared room or a flat, the area, the city, the year. A figure for a shared room is never used for somebody who wants a flat, and the other way round. One that does not say is not used alone (`live-costs.md`).
 - **Not legal advice.** Point to the official page and suggest a licensed immigration lawyer for anything that decides a move.

@@ -263,6 +263,8 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     if days is not None:
         flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
     flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
+    if code in (answers.get("too_late") or []):
+        flags.append("too-late")
     if investor_only(code, country, answers, ctx.free_movement):
         flags.append("investor-only")
     if no_pr and (weights.get("residence") or weights.get("citizenship")):
@@ -445,6 +447,12 @@ def _assumption_line(result, ctx, answers):
     return assumes(answers) + (f" Read live instead: {', '.join(live)}." if live else "")
 
 
+def _late_lines(result):
+    late = [r.name for r in result.ranked if "too-late" in r.flags]
+    return [f"Too late for your date, by the route screen: {', '.join(late)}. They stay in the table and are not "
+            "offered for a deep dive or as the pick."] if late else []
+
+
 def _ranking_md(result, ctx, answers=None):
     answers = answers or {}
     lines = ["# Ranking", ""]
@@ -461,6 +469,7 @@ def _ranking_md(result, ctx, answers=None):
         f"Household: {result.household}",
         _assumption_line(result, ctx, answers),
         *time_lines(answers, ctx.today),
+        *_late_lines(result),
         "",
         *fit_lines(fit(result.ranked, answers, ctx)),
         "## Filters that removed countries",
