@@ -55,7 +55,9 @@ def equal(code, answers, ctx):
 
 def has_no_limits(code, answers, ctx):
     """Whether they may work and stay there without a student permit."""
-    return code in answers.get("nationalities", []) or bool((equal(code, answers, ctx) or {}).get("no_limits"))
+    mine = set(answers.get("nationalities", []))
+    free = (equal(code, answers, ctx) or {}).get("no_limits")
+    return code in mine or (bool(mine & set(free)) if isinstance(free, list) else bool(free))
 
 
 def _entries(code, answers, ctx):

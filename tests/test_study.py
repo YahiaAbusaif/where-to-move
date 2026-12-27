@@ -219,6 +219,15 @@ class ScoreTest(unittest.TestCase):
             found = parts("BB", a, ready(a, {("BB", "work_hours"): 0}))
             self.assertEqual((found["work"][0], found["stay"][0]), (10, 10))
 
+    def test_no_limits_for_a_part_of_the_passports(self):
+        record = dict(load("study")["countries"]["BB"]["facts"]["equal_treatment"]["value"], passports=["CC", "DD"],
+                      no_limits=["CC"])
+        for passport, points in (("CC", 10), ("DD", 0)):
+            a = student(nationalities=[passport])
+            ctx = ready(a, {("BB", "work_hours"): 0, ("BB", "equal_treatment"): record})
+            self.assertEqual(parts("BB", a, ctx)["work"][0], points)
+            self.assertEqual(fees("BB", a, ctx), (500, 500))
+
     def test_an_unknown_part_is_left_out_and_flagged(self):
         a = student()
         ctx = ready(a, {("BB", "work_hours"): None})
@@ -338,6 +347,8 @@ class StudyDataTest(unittest.TestCase):
             "stay as a number": fact("stay_after_months", 12), "years as null": fact("degree_years", "3"),
             "equal without passports": fact("equal_treatment", {"passports": [], "teaching": {"bachelor": [], "master": []},
                                                                 "no_limits": True}),
+            "no limits for somebody else": fact("equal_treatment", {
+                "passports": ["CC"], "teaching": {"bachelor": [], "master": []}, "no_limits": ["DD"]}),
             "unknown fact": lambda p: p["study"]["countries"]["AA"]["facts"].update(rent=1),
             "missing date": lambda p: p["study"]["countries"]["AA"]["facts"]["work_hours"].pop("date"),
             "unknown country": lambda p: p["study"]["countries"].update(QQ={"facts": {}}),

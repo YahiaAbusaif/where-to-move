@@ -11,7 +11,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from wtm import data  # noqa: E402
-from wtm.constants import FACT_SPECS  # noqa: E402
+from wtm.constants import FACT_SPECS, STUDY_SPECS  # noqa: E402
 
 DATA_DIR = REPO / "skills" / "where-to-move" / "data"
 BATCHES_PATH = pathlib.Path(__file__).resolve().parent / "batches.json"
@@ -44,6 +44,21 @@ def load_data(data_dir):
     doc = data.load_json(data_dir / "countries.json")
     languages = data.load_json(data_dir / "languages.json")
     return doc, languages
+
+
+def load_study(data_dir):
+    """(study.json, scholarships.json, universities.json, country-groups.json), empty where there is none."""
+    folder = pathlib.Path(data_dir)
+    return [data.load_json(folder / f"{name}.json") if (folder / f"{name}.json").is_file() else empty
+            for name, empty in (("study", {}), ("scholarships", []), ("universities", {}), ("country-groups", {}))]
+
+
+def write_study(data_dir, name, content):
+    """study.json by country code with the facts in the order of STUDY_SPECS, or scholarships.json as it comes."""
+    if name == "study":
+        content = {"countries": {code: {"facts": {k: country["facts"][k] for k in STUDY_SPECS if k in country["facts"]}}
+                                 for code, country in sorted(content["countries"].items())}}
+    data.write_text(pathlib.Path(data_dir) / f"{name}.json", _dump(content))
 
 
 def _dump(obj):

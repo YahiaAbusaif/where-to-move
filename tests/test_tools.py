@@ -10,7 +10,9 @@ import tempfile
 import unittest
 from unittest import mock
 
+from tests import helpers
 from tests.helpers import FIXTURES, REPO
+from tools import coverage, merge_study
 from tools.common import (
     BATCHES_PATH, DATA_DIR, IMPORTED_KEYS, LAW_KEYS, RESEARCHED_KEYS, drop_facts,
     iso3_index, load_data, merge, write_data,
@@ -189,6 +191,65 @@ class ToolsTests(unittest.TestCase):
             r = self.run_cli("tools.drop_facts", "cpi", "fixture", "--data-dir", str(data))
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("AA", r.stdout)
+
+
+class MergeStudyTests(unittest.TestCase):
+    """tools.merge_study and what coverage says, on a copy of the invented countries."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.dir = pathlib.Path(folder.name)
+        for name in ("countries", "languages", "study", "scholarships", "country-groups"):
+            shutil.copy(helpers.FIXTURES / f"{name}.json", self.dir / f"{name}.json")
+
+    def merge(self, batch, *more):
+        path = self.dir / "batch.json"
+        path.write_text(json.dumps(batch), encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = merge_study.main([str(path), "--data-dir", str(self.dir), *more])
+        return code, out.getvalue()
+
+    def read(self, name):
+        return json.loads((self.dir / f"{name}.json").read_text(encoding="utf-8"))
+
+    def hours(self, value):
+        return {"countries": {"AA": {"facts": {"work_hours": {"value": value, "date": "2026-12", "source": "x", "tier": "A"}}}}}
+
+    def test_a_batch_replaces_only_its_facts(self):
+        self.assertEqual(self.merge(self.hours(30)), (0, "merged 1 countries, 1 facts\n"))
+        facts = self.read("study")["countries"]["AA"]["facts"]
+        self.assertEqual((facts["work_hours"]["value"], facts["proof_funds_usd"]["value"]), (30, 9000))
+
+    def test_a_broken_batch_changes_nothing(self):
+        before = (self.dir / "study.json").read_bytes()
+        code, out = self.merge(self.hours(300))
+        self.assertEqual(code, 1)
+        self.assertIn("work_hours", out)
+        self.assertEqual((self.dir / "study.json").read_bytes(), before)
+
+    def test_the_first_batch_makes_the_file(self):
+        (self.dir / "study.json").unlink()
+        self.assertEqual(self.merge(self.hours(30))[0], 0)
+        self.assertEqual(list(self.read("study")["countries"]), ["AA"])
+
+    def test_schemes_replace_the_same_key_and_need_a_known_group(self):
+        schemes = self.read("scholarships")
+        changed = dict(schemes[0], places=40)
+        self.assertEqual(self.merge([changed], "--schemes")[0], 0)
+        now = {s["key"]: s for s in self.read("scholarships")}
+        self.assertEqual((len(now), now[changed["key"]]["places"]), (len(schemes), 40))
+        broken = dict(changed, open_to=dict(changed["open_to"], groups=["friends"]))
+        self.assertEqual(self.merge([broken], "--schemes")[0], 1)
+        self.assertEqual({s["key"]: s for s in self.read("scholarships")}, now)
+
+    def test_coverage_counts_the_study_facts(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            coverage.main(["--data-dir", str(self.dir)])
+        self.assertIn("study work_hours: 2 known, 1 stored as not found, of 3 countries", out.getvalue())
+        self.assertIn("study teaching: 3 known, 0 stored as not found, of 3 countries", out.getvalue())
 
 
 class BandsTests(unittest.TestCase):

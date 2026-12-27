@@ -83,6 +83,17 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(pt[6].split(", "),
                          [k for k in FACT_SPECS if k not in ("cpi", "coast", "pr_years")])
 
+    def test_study_facts_have_a_table_and_rows_of_their_own(self):
+        study = {"PT": {"facts": {"work_hours": record(20, date="2026-12"), "proof_funds_usd": record(None, tier="C")}}}
+        files = status.build({"PT": country(cpi=record(61)), "AF": country()}, study)
+        table = files["STATUS.md"].split("## Study facts")[1]
+        self.assertEqual(rows(table), [["PT", "Portugal", "2026-12", "1", "0", "1", "proof_funds_usd",
+                                        "teaching, equal_treatment, stay_after_months, degree_years"]])
+        page = files["provenance/PT.md"].split("## Study facts")[1]
+        self.assertEqual(rows(page)[0], ["work_hours", "20", "A", "2026-12", "not given", "Somewhere"])
+        self.assertNotIn("Study facts", files["provenance/AF.md"])
+        self.assertNotIn("Study facts", status.build({"PT": country()})["STATUS.md"])
+
     def test_nothing_missing(self):
         facts = {key: record(None) for key in FACT_SPECS}
         files = status.build({"PT": country(**facts)})

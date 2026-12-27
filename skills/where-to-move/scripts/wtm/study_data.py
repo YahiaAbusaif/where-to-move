@@ -51,8 +51,9 @@ def _equal(where, value, countries, languages):
         return [f"{where}: expected passports, teaching and no_limits, or null"]
     problems = _codes(f"{where}.passports", value["passports"], countries) if value["passports"] else [
         f"{where}.passports: name at least one passport"]
-    if not isinstance(value["no_limits"], bool):
-        problems.append(f"{where}.no_limits: must be true or false")
+    free = value["no_limits"]
+    if not isinstance(free, bool) and not (isinstance(free, list) and free and set(free) <= set(value["passports"])):
+        problems.append(f"{where}.no_limits: must be true, false or a list of some of the passports")
     return problems + _teaching(f"{where}.teaching", value["teaching"], languages)
 
 

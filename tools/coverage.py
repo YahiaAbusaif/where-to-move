@@ -4,13 +4,24 @@ import argparse
 import json
 import sys
 
-from tools.common import BATCHES_PATH, DATA_DIR, RESEARCHED_KEYS, load_data
-from wtm.constants import FACT_SPECS
+from tools.common import BATCHES_PATH, DATA_DIR, RESEARCHED_KEYS, load_data, load_study
+from wtm.constants import FACT_SPECS, STUDY_SPECS
 
 
 def absent(country, keys):
     """The keys the country has no fact for. A null value is a fact."""
     return [k for k in keys if k not in country.get("facts", {})]
+
+
+def study_lines(study):
+    """One line for each study fact: known, looked for and not found, and the covered countries that lack it."""
+    for key in STUDY_SPECS:
+        values = {code: country["facts"].get(key) for code, country in sorted(study.items())}
+        known = sum(1 for r in values.values() if r and r["value"] is not None)
+        nothing = sum(1 for r in values.values() if r and r["value"] is None)
+        lacking = ", ".join(code for code, r in values.items() if r is None)
+        yield (f"study {key}: {known} known, {nothing} stored as not found, of {len(values)} countries"
+               + (f", missing in {lacking}" if lacking else ""))
 
 
 def main(argv=None):
@@ -39,6 +50,9 @@ def main(argv=None):
             missing += 1
             print(f"{code}: {', '.join(lacking)}")
     print(f"{missing} countries missing researched facts")
+    study = load_study(args.data_dir)[0].get("countries", {})
+    if study:
+        print("\n".join(study_lines(study)))
     return 0
 
 
