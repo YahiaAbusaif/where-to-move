@@ -69,6 +69,11 @@ class WhatIfTest(unittest.TestCase):
         self.assertIn("Comes in: 1", text)
         self.assertIn("live cost of BB was read for your old answers", text)
 
+    def test_time_moves_nothing_in_the_ranking(self):
+        for change in ("move_by=2027-03", "date_reason=visa", "move_by=null"):
+            self.assertIn("The ranking stays the same", self.run_it([change]))
+        self.assertIn("The ranking stays the same", self.run_it(["date_fixed=true"], move_by="2027-03"))
+
     def test_a_country_that_comes_in(self):
         text = self.run_it(["monthly_income_usd=3500"])
         self.assertIn("monthly_income_usd: 2,600 to 3,500", text)

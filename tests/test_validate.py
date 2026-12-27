@@ -142,6 +142,20 @@ class LifestyleTest(unittest.TestCase):
             self.assertIn("lifestyle.housing", found[0])
 
 
+class TimeTest(unittest.TestCase):
+    def test_good_ones(self):
+        for good in ({}, {"move_by": None}, {"move_by": "2027-06"}, {"move_by": "2027-02-28", "date_fixed": True},
+                     {"move_by": "2020-01"}, {"move_by": "2027-06", "date_fixed": False, "date_reason": "school"},
+                     {"move_by": None, "date_fixed": False}, {"move_by": None, "date_fixed": None}):
+            self.assertEqual(validate_answers(full(**good)), [], good)
+
+    def test_one_line_for_each_mistake(self):
+        for bad in ({"move_by": "June 2027"}, {"move_by": "2027-13"}, {"move_by": "2027-02-30"}, {"move_by": 6},
+                    {"move_by": "2027-6"}, {"date_fixed": True}, {"move_by": None, "date_fixed": True},
+                    {"move_by": "2027-06", "date_fixed": "yes"}, {"move_by": "2027-06", "date_reason": 5}):
+            self.assertEqual(len(validate_answers(full(**bad))), 1, bad)
+
+
 class LiveCostsTest(unittest.TestCase):
     GOOD = {"usd_month": 1400, "city": "Kuala Lumpur", "read": "2026-12",
             "for": {"housing": "own_flat", "area": "modern", "food": "mixed", "transport": "taxi", "adults": 1,

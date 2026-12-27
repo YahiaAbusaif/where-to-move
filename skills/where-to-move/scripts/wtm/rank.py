@@ -40,6 +40,7 @@ from .scoring import (
     travellers,
     visit_state,
 )
+from .timing import time_lines
 from .visa import NO_TABLE, may_live_in
 
 START = "<!-- rank.py start -->"
@@ -459,6 +460,7 @@ def _ranking_md(result, ctx, answers=None):
         f"Ranked: {len(result.ranked)} · Removed: {len(result.removed)} · Not enough data yet: {len(result.no_data)}",
         f"Household: {result.household}",
         _assumption_line(result, ctx, answers),
+        *time_lines(answers, ctx.today),
         "",
         *fit_lines(fit(result.ranked, answers, ctx)),
         "## Filters that removed countries",

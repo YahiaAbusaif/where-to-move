@@ -133,6 +133,19 @@ One step down in Malaysia saves about: transport (taxis and ride apps) 271, hous
         self.assertNotIn("## Your lifestyle", text)
         self.assertIn("- Living cost assumes: own flat", comparison_md(["MY"], answers(), self.ctx))
 
+    def test_the_time_they_have(self):
+        check = " How long each permit takes is checked in the route screen, it does not change this ranking."
+        for given, line in ((dict(move_by="2027-06", date_fixed=True), "Time: by June 2027, the date is fixed." + check),
+                            (dict(move_by="2027-06-05", date_fixed=False),
+                             "Time: by 5 June 2027, you would wait for a better option." + check),
+                            (dict(move_by="2027-06"), "Time: by June 2027." + check),
+                            (dict(move_by=None), "Time: open."),
+                            (dict(move_by="2026-11"), "Time: November 2026 is already past. Which date holds now?"),
+                            (dict(move_by="2026-12-20"), "Time: 20 December 2026 is already past. Which date holds now?")):
+            self.assertIn("\n" + line + "\n", self.text(**given), given)
+        self.assertIn("Time: by December 2026.", self.text(move_by="2026-12"))
+        self.assertNotIn("Time:", self.text())
+
     def test_a_live_cost_is_named(self):
         self.ctx.live_costs = {"MY": {"usd_month": 900, "for": dict(
             housing="own_flat", area="ordinary", food="mixed", transport="car", adults=1, children=0)}}

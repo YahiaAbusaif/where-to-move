@@ -5,6 +5,7 @@ import re
 from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES, PERSONAS
 from .lifestyle import AREA, FOOD, HOUSING, REFERENCE, TRANSPORT
 from .scoring import household_size
+from .timing import last_day
 
 CODE = re.compile(r"^[A-Z]{2}$")
 CODE_HINTS = {"UK": "GB"}
@@ -195,6 +196,23 @@ def _lifestyle(answers):
     return []
 
 
+def _time(answers):
+    problems, move_by, fixed = [], answers.get("move_by"), answers.get("date_fixed")
+    if move_by is not None:
+        try:
+            last_day(move_by)
+        except (ValueError, OverflowError):
+            problems.append(f"move_by: {move_by!r} must be a month such as 2027-06, a day such as 2027-06-15, or null "
+                            "for open")
+    if fixed is not None and not isinstance(fixed, bool):
+        problems.append("date_fixed: must be true, false or null")
+    elif fixed and move_by is None:
+        problems.append("date_fixed: a fixed date needs move_by")
+    if not isinstance(answers.get("date_reason"), (str, type(None))):
+        problems.append("date_reason: must be text")
+    return problems
+
+
 def validate_live_costs(live, countries):
     """Plain-language problems with live-costs.json; empty when it is usable."""
     if not isinstance(live, dict):
@@ -253,7 +271,7 @@ def validate_answers(answers, countries=None):
         problems.append(f"visit_days: must be one of {', '.join(map(str, VISIT_DAYS))}, or null")
     if not isinstance(answers.get("religion"), (str, type(None))):
         problems.append("religion: must be a word such as muslim, none or prefer_not")
-    return problems + _household(answers) + _lifestyle(answers) + _importance(answers) + _preferences(answers) + _custom(answers)
+    return problems + _household(answers) + _lifestyle(answers) + _time(answers) + _importance(answers) + _preferences(answers) + _custom(answers)
 
 
 def validate_weights(weights, answers):

@@ -15,7 +15,8 @@ NAMED = 10
 PREFERENCES = {*PREF_ENUMS, *PREF_LISTS, "citizenship_within", "max_flight_hours", "keep_nationality", "health_costs",
                "language", "language.mode", "language.target"}
 TOP_LEVEL = {*CODE_LISTS, *ENUMS, *NUMBERS, *BAND_MAXES, "current_country", "reference_country", "languages",
-             "why_move", "custom_categories", "invest", "religion", "rent_now_usd", "visit_days", "adults", "children"}
+             "why_move", "custom_categories", "invest", "religion", "rent_now_usd", "visit_days", "adults", "children",
+             "move_by", "date_fixed", "date_reason"}
 # The answers a residence route is checked with. When one changes, a failed check no longer holds.
 ROUTE_KEYS = {"nationalities", "spouse_nationalities", "income_source", "monthly_income_usd", "income_band_max",
               "savings_usd", "savings_band_max", "family", "adults", "children", "age_band", "stay", "invest",
