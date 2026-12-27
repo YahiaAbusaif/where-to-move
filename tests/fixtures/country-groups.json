@@ -1,0 +1,12 @@
+{
+ "oda": {
+  "name": "countries that receive development aid",
+  "members": [
+   "AA",
+   "CC",
+   "DD"
+  ],
+  "source": "https://example.org",
+  "date": "2026-12"
+ }
+}

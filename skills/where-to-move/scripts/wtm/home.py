@@ -6,7 +6,7 @@ from typing import NamedTuple
 
 from .constants import TOP_FIFTH
 from .data import fact, percentile
-from .scoring import household_cost, score_category
+from .scoring import living_cost, score_category
 
 FIXED_LIMIT = 8
 FULL_SCORE = 10
@@ -99,8 +99,8 @@ def compared(reason, code, country, scores, answers, ctx, base):
     """(label, the number there, the number at home) for one reason for leaving, None when one is missing."""
     if reason == "cost":
         (_key, label, factor), home = REASON_FACTS[reason], reference(answers, ctx)
-        there = household_cost(code, country, answers, ctx)
-        here = home and household_cost(reference_code(answers), home, answers, ctx)
+        there = living_cost(code, country, answers, ctx)
+        here = home and living_cost(reference_code(answers), home, answers, ctx)
     elif reason in REASON_FACTS:
         key, label, factor = REASON_FACTS[reason]
         there, here = (fact(c, key) for c in (country, reference(answers, ctx)))

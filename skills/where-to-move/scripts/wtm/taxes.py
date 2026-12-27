@@ -26,6 +26,10 @@ class TaxTake:
 
 
 def works_there(answers):
+    """Somebody who earns a local salary there. A student who may stay does so after the degree."""
+    stays = (answers.get("study") or {}).get("after") in ("stay", "open")
+    if stays and answers.get("income_source") == "student":
+        return True
     return answers.get("income_source") == "job_seeker" or answers.get("need_local_job") == "yes"
 
 

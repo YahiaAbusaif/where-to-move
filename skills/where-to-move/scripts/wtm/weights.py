@@ -1,6 +1,6 @@
 """Propose a 100-point split from the person's answers."""
 
-from .constants import CATEGORY_KEYS, IMPORTANCE_SHARES
+from .constants import IMPORTANCE_SHARES, category_keys
 
 LABELS = {"must": "must have", "very": "very important", "nice": "nice to have"}
 # For each reason for moving: the category it adds a share to and what the person moves for.
@@ -19,7 +19,7 @@ ALL_NONE = "Every category is set to Doesn't matter, so there is nothing to rank
 
 def _categories(answers):
     importance = answers.get("importance", {})
-    out = [(k, importance.get(k, "none")) for k in CATEGORY_KEYS]
+    out = [(k, importance.get(k, "none")) for k in category_keys(answers)]
     for c in answers.get("custom_categories", []):
         out.append((f"custom:{c['key']}", c.get("importance", "none")))
     return out

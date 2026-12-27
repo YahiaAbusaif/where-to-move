@@ -9,6 +9,7 @@ from tests import helpers
 from tools.common import RESEARCHED_KEYS
 from wtm import data
 from wtm.constants import CATEGORY_KEYS
+from wtm.study import STUDY_FLAGS
 from wtm.validate import WHY_MOVE, validate_answers, validate_live_costs
 
 SKILL = helpers.SKILL_DIR / "SKILL.md"
@@ -183,9 +184,14 @@ class DocsTest(unittest.TestCase):
         # Guards the collector: one flag of each way the engine writes them.
         self.assertLessEqual({"missing", "stale", "over-budget", "near-threshold", "route-funds", "no-gain",
                               "not-above-home", "family-route", "unknown-family-citizenship"}, flags)
+        study = {flag.split(":")[0] for flag in STUDY_FLAGS} - {"partial"}
+        self.assertLessEqual(study, flags)
+        abroad = (REFS / "study-abroad.md").read_text(encoding="utf-8")
+        for flag in STUDY_FLAGS:
+            self.assertIn(f"`{flag}`", abroad)
         for path in (SKILL, REFS / "categories-and-scoring.md"):
             text = path.read_text(encoding="utf-8")
-            for flag in sorted(flags):
+            for flag in sorted(flags - study):
                 self.assertRegex(text, f"`{flag}(:[^`]*)?`", f"{flag} in {path.name}")
             self.assertIn("free-movement.json", text, path.name)
 

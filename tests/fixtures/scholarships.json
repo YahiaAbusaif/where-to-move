@@ -1,0 +1,145 @@
+[
+ {
+  "key": "beta-full",
+  "name": "Beta Full",
+  "hosts": [
+   "BB"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "oda"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "places": null,
+  "covers": "Fees and living.",
+  "not_covered": "Flight.",
+  "closes_before_start": 11,
+  "conditions": "A first degree.",
+  "link": "https://example.org",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "beta-part",
+  "name": "Beta Part",
+  "hosts": [
+   "BB"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "places": null,
+  "covers": "Fees and living.",
+  "not_covered": "Flight.",
+  "closes_before_start": 4,
+  "conditions": "A first degree.",
+  "link": "https://example.org",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "alpha-full",
+  "name": "Alpha Full",
+  "hosts": [
+   "AA"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "oda"
+   ],
+   "add": [],
+   "except": [
+    "DD"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 2
+  },
+  "funding": "full",
+  "places": null,
+  "covers": "Fees and living.",
+  "not_covered": "Flight.",
+  "closes_before_start": 8,
+  "conditions": "A first degree.",
+  "link": "https://example.org",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "resident",
+  "name": "Resident",
+  "hosts": [
+   "AA"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "DD"
+   ],
+   "except": [],
+   "by": "residence"
+  },
+  "needs": {},
+  "funding": "full",
+  "places": null,
+  "covers": "Fees and living.",
+  "not_covered": "Flight.",
+  "closes_before_start": null,
+  "conditions": "A first degree.",
+  "link": "https://example.org",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "worldwide",
+  "name": "Worldwide",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "places": null,
+  "covers": "Fees and living.",
+  "not_covered": "Flight.",
+  "closes_before_start": 8,
+  "conditions": "A first degree.",
+  "link": "https://example.org",
+  "date": "2026-12",
+  "tier": "A"
+ }
+]

@@ -4,6 +4,7 @@ import unittest
 
 from tests import helpers
 from tests.scoring_helpers import answers, context
+from tests.study_helpers import give_study_route, student, study_context
 from wtm import data
 from wtm.constants import CATEGORY_KEYS
 from wtm.weights import propose_weights
@@ -61,6 +62,34 @@ class ChangeTest(unittest.TestCase):
             self.assertIn("1 that came too late for your date counts again, it needs a new check", notes)
         for change in (("budget_usd", 900), ("date_reason", "school"), ("move_by", "2027-03")):
             self.assertEqual(changed_answers(a, [change], PERSONAS)[0]["too_late"], ["BB"], change)
+
+
+class StudyChangeTest(unittest.TestCase):
+    def test_a_study_answer_is_a_known_path(self):
+        self.assertEqual(parse_changes(["study.funding=full", "study.start=2027-09", "importance.study=must"]),
+                         [("study.funding", "full"), ("study.start", "2027-09"), ("importance.study", "must")])
+        for bad in ("study.nonsense=1", "study=1"):
+            with self.assertRaises(ValueError, msg=bad):
+                parse_changes([bad])
+
+    def test_full_funding_takes_the_budget_out(self):
+        new, notes = changed_answers(student(), [("study.funding", "full")], PERSONAS)
+        self.assertNotIn("budget_usd", new)
+        self.assertEqual(new["importance"]["cost"], "none")
+        self.assertEqual(notes, ["budget_usd and the cost are not counted: a full scholarship pays for living there"])
+
+    def test_a_study_answer_asks_for_a_new_check(self):
+        a = student(route_failed=["BB"], too_late=["AA"], start="2027-09", date_fixed=True)
+        for change in (("study.after", "return"), ("languages", ["pt"]), ("budget_usd", 700)):
+            new, _notes = changed_answers(a, [change], PERSONAS)
+            self.assertEqual((new["route_failed"], new["too_late"]), ([], []), change)
+        new, _notes = changed_answers(a, [("religion", "none")], PERSONAS)
+        self.assertEqual((new["route_failed"], new["too_late"]), (["BB"], ["AA"]))
+
+    def test_the_permit_of_both_sides_is_a_students(self):
+        ctx = give_study_route(study_context(), "AA", 1000)
+        text = what_if_md(student(), propose_weights(student())[0], parse_changes(["savings_usd=9000"]), ctx, PERSONAS)
+        self.assertIn("no longer route-funds:study:9000", text)
 
 
 class WhatIfTest(unittest.TestCase):

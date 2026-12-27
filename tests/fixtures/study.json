@@ -1,0 +1,227 @@
+{
+ "countries": {
+  "AA": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "ar",
+        "offer": "widely",
+        "low": 1000,
+        "high": 2000
+       }
+      ],
+      "master": [
+       {
+        "language": "ar",
+        "offer": "widely",
+        "low": 1000,
+        "high": 2000
+       },
+       {
+        "language": "en",
+        "offer": "widely",
+        "low": 4000,
+        "high": 12000
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "equal_treatment": {
+     "value": null,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "work_hours": {
+     "value": 10,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 0,
+      "master": 0
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "proof_funds_usd": {
+     "value": 9000,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 4,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    }
+   }
+  },
+  "BB": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [
+       {
+        "language": "pt",
+        "offer": "widely",
+        "low": 0,
+        "high": 0
+       }
+      ],
+      "master": [
+       {
+        "language": "pt",
+        "offer": "widely",
+        "low": 0,
+        "high": 0
+       },
+       {
+        "language": "en",
+        "offer": "some",
+        "low": 3000,
+        "high": 9000
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "equal_treatment": {
+     "value": {
+      "passports": [
+       "CC"
+      ],
+      "teaching": {
+       "bachelor": [
+        {
+         "language": "pt",
+         "offer": "widely",
+         "low": 0,
+         "high": 0
+        }
+       ],
+       "master": [
+        {
+         "language": "pt",
+         "offer": "widely",
+         "low": 0,
+         "high": 0
+        },
+        {
+         "language": "en",
+         "offer": "some",
+         "low": 500,
+         "high": 500
+        }
+       ]
+      },
+      "no_limits": true
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "work_hours": {
+     "value": 20,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": 12,
+      "master": 12
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "proof_funds_usd": {
+     "value": 12000,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 3,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    }
+   }
+  },
+  "CC": {
+   "facts": {
+    "teaching": {
+     "value": {
+      "bachelor": [],
+      "master": [
+       {
+        "language": "ja",
+        "offer": "widely",
+        "low": 5000,
+        "high": 6000
+       }
+      ]
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "equal_treatment": {
+     "value": null,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "work_hours": {
+     "value": null,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "stay_after_months": {
+     "value": {
+      "bachelor": null,
+      "master": 18
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "proof_funds_usd": {
+     "value": null,
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    },
+    "degree_years": {
+     "value": {
+      "bachelor": 4,
+      "master": 2
+     },
+     "date": "2026-12",
+     "source": "test https://example.org",
+     "tier": "A"
+    }
+   }
+  }
+ }
+}

@@ -20,6 +20,11 @@ def last_day(move_by):
     return (first + datetime.timedelta(days=31)).replace(day=1) - datetime.timedelta(days=1)
 
 
+def deadline(answers):
+    """The month or day they want to be there by, for a degree the month it starts. None when open or not asked."""
+    return (answers.get("study") or {}).get("start") or answers.get("move_by")
+
+
 def time_lines(answers, today):
     """The line of ranking.md, none when they were not asked."""
     if "move_by" not in answers:

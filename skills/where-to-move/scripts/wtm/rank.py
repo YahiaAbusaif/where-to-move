@@ -3,7 +3,7 @@
 from dataclasses import asdict, dataclass, field
 import json
 
-from .constants import CATEGORY_FACTS, CATEGORY_KEYS, CUSTOM_PASS
+from .constants import CATEGORY_FACTS, CUSTOM_PASS, category_keys
 from .data import fact, fact_date, months_between, old_facts, write_text
 from .fit import assumes, fit, fit_lines
 from .home import REASON_FACTS, home_flags, home_numbers, no_better_than_home, short_list_reason
@@ -40,7 +40,7 @@ from .scoring import (
     travellers,
     visit_state,
 )
-from .timing import time_lines
+from .timing import deadline, time_lines
 from .visa import NO_TABLE, may_live_in
 
 START = "<!-- rank.py start -->"
@@ -223,7 +223,7 @@ def _lowest_cost(ranked):
 
 def _score_row(code, country, answers, weights, ctx, verified, custom, customs, base, flags, no_pr):
     scores = {}
-    for key in list(CATEGORY_KEYS) + [f"custom:{c['key']}" for c in customs]:
+    for key in list(category_keys(answers)) + [f"custom:{c['key']}" for c in customs]:
         if not weights.get(key):
             continue
         if code in verified and key in verified[code]:
@@ -263,7 +263,7 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     if days is not None:
         flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
     flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
-    if answers.get("move_by") and answers.get("date_fixed") and code in (answers.get("too_late") or []):
+    if deadline(answers) and answers.get("date_fixed") and code in (answers.get("too_late") or []):
         flags.append("too-late")
     if investor_only(code, country, answers, ctx.free_movement):
         flags.append("investor-only")
@@ -318,7 +318,7 @@ def check_musts(code, country, answers, custom, ctx, no_pr):
     """(reasons, categories that failed, flags, count keys) of the "must have" filters."""
     importance = answers.get("importance", {})
     reasons, failed, flags, counted = [], [], [], []
-    for key in CATEGORY_KEYS:
+    for key in category_keys(answers):
         if importance.get(key) != "must":
             continue
         reason = must_fail(key, code, country, answers, ctx)

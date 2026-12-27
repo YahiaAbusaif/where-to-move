@@ -1,6 +1,7 @@
 """Hard filters: "must have" knockouts, the residence route gate, automatic exclusions."""
 
 from .constants import CATEGORY_FACTS, FLOOR_COUNT, FLOOR_LIMITS, LOWEST_THIRD, SERVICE_PASS, TAX_LIMITS
+from . import study
 from .data import fact, has_fact
 from .geo import flight_hours
 from .home import homicide_fail
@@ -324,7 +325,14 @@ def _ownership(code, country, answers, ctx):
     return _first((_property, _business), code, country, answers, ctx)
 
 
+def _study(code, country, answers, ctx):
+    if study.offer(code, answers, ctx) in (None, "widely"):
+        return None
+    return "degrees in a language you can study in are not taught widely"
+
+
 MUST_CHECKS = {
+    "study": _study,
     "entry": _entry,
     "residence": _residence,
     "citizenship": _citizenship,
@@ -473,6 +481,11 @@ def ends_too_soon(country, answers):
     return max(months, default=None)
 
 
+def _studies(answers):
+    """Somebody who goes for a degree, also when they live on other income than a student's."""
+    return bool(answers.get("study")) or answers.get("income_source") == "student"
+
+
 def _route_result(route, answers):
     """How a route fits: yes, near (top of a band only), unknown (no known minimum) or no."""
     passports = answers.get("nationalities", [])
@@ -505,7 +518,7 @@ def _route_result(route, answers):
     if kind in ("job_seeker", "work_permit"):
         return "yes" if src == "job_seeker" or answers.get("need_local_job") == "yes" else "no"
     if kind == "study":
-        return "yes" if src == "student" else "no"
+        return "yes" if _studies(answers) else "no"
     return "no"
 
 
@@ -529,7 +542,7 @@ def _miss(route, answers):
     if _too_short(route, answers):
         return f"ends after {route['max_months']} months, before the stay you plan"
     sources, words = MADE_FOR.get(kind, (None, ""))
-    if sources and answers.get("income_source") not in sources:
+    if sources and answers.get("income_source") not in sources and not (kind == "study" and _studies(answers)):
         return words
     if kind in ("job_seeker", "work_permit"):
         return "for somebody who looks for a job there"
@@ -584,7 +597,7 @@ def _funds_out_of_reach(fits, answers):
     """The route-funds flag when every fitting route of the person's own type asks for more savings than they
     have and no fitting money route is within reach, else None. An unknown amount writes no flag. A work permit
     route does not count, because it needs a job offer first."""
-    kind = OWN_ROUTE.get(answers.get("income_source"))
+    kind = "study" if answers.get("study") else OWN_ROUTE.get(answers.get("income_source"))
     amounts = [route.get("min_funds_usd") for route, _result in fits if route["type"] == kind]
     if not amounts or None in amounts:
         return None
@@ -598,7 +611,7 @@ def _funds_out_of_reach(fits, answers):
 
 def _study_unknown(fits, answers):
     """A student's study route with no amount on file, when no known amount and no money route is within reach."""
-    if answers.get("income_source") != "student":
+    if not _studies(answers):
         return None
     amounts = [route.get("min_funds_usd") for route, _result in fits if route["type"] == "study"]
     if None not in amounts:

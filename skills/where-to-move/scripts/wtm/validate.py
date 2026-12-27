@@ -3,12 +3,22 @@
 import math
 import re
 
-from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES, PERSONAS
+from .constants import (
+    CULTURE_REGIONS,
+    IMPORTANCE_SHARES,
+    PERSONAS,
+    STUDY_CHOICES,
+    STUDY_KEYS,
+    STUDY_NEEDED,
+    STUDY_TEXTS,
+    category_keys,
+)
 from .lifestyle import AREA, FOOD, HOUSING, REFERENCE, TRANSPORT
 from .scoring import household_size
 from .timing import last_day
 
 CODE = re.compile(r"^[A-Z]{2}$")
+MONTH = re.compile(r"\d{4}-(0[1-9]|1[0-2])")
 CODE_HINTS = {"UK": "GB"}
 CODE_LISTS = ("nationalities", "spouse_nationalities", "blacklist", "auto_exclusions_kept", "kept_countries",
               "route_failed", "too_late")
@@ -101,11 +111,12 @@ def _importance(answers):
     if not isinstance(importance, dict):
         return ["importance: must give must, very, nice or none for each category"]
     problems = []
-    missing = [k for k in CATEGORY_KEYS if k not in importance]
+    allowed = category_keys(answers)
+    missing = [k for k in allowed if k not in importance]
     if missing:
         problems.append(f"importance: missing for {', '.join(missing)}")
     for k, v in importance.items():
-        if k not in CATEGORY_KEYS:
+        if k not in allowed:
             problems.append(f"importance: unknown category {k!r}")
         elif not isinstance(v, str) or v not in IMPORTANCE_SHARES:
             problems.append(f"importance.{k}: {v!r} is not one of must, very, nice, none")
@@ -207,10 +218,48 @@ def _time(answers):
                             "for open")
     if fixed is not None and not isinstance(fixed, bool):
         problems.append("date_fixed: must be true, false or null")
+    elif fixed and answers.get("study"):
+        if not (isinstance(answers["study"], dict) and answers["study"].get("start")):
+            problems.append("date_fixed: a fixed date needs study.start")
     elif fixed and move_by is None:
         problems.append("date_fixed: a fixed date needs move_by")
     if not isinstance(answers.get("date_reason"), (str, type(None))):
         problems.append("date_reason: must be text")
+    return problems
+
+
+def _study(answers):
+    study = answers.get("study")
+    if study is None:
+        return []
+    if not isinstance(study, dict) or not study:
+        return [f"study: must be an object with {', '.join(STUDY_NEEDED[:-1])} and {STUDY_NEEDED[-1]}"]
+    problems = [f"study: unknown key {k!r}" for k in study if k not in STUDY_KEYS]
+    for key, allowed in STUDY_CHOICES.items():
+        if key in STUDY_NEEDED or study.get(key) is not None:
+            problems += _one_of(f"study.{key}", study.get(key), allowed)
+    if study.get("then") is not None and study.get("then") == study.get("lead"):
+        problems.append("study.then: must be another one than lead, or left out")
+    for key in STUDY_TEXTS:
+        value = study.get(key)
+        if key == "field" or value is not None:
+            if not isinstance(value, str) or not value.strip():
+                problems.append(f"study.{key}: must be text")
+    others, years, start = (study.get(k) for k in ("other_fields", "work_years", "start"))
+    if others is not None and not (isinstance(others, list) and all(isinstance(x, str) for x in others)):
+        problems.append("study.other_fields: must be a list of fields")
+    if years is not None and (not _is_number(years) or years < 0):
+        problems.append("study.work_years: must be a number of years, 0 or more")
+    if study.get("learn_first") is not None and not isinstance(study["learn_first"], bool):
+        problems.append("study.learn_first: must be true or false")
+    if start is not None and not (isinstance(start, str) and MONTH.fullmatch(start)):
+        problems.append(f"study.start: {start!r} must be a month such as 2027-09, or left out when open")
+    if study.get("funding") == "full":
+        importance = answers.get("importance")
+        if answers.get("budget_usd") is not None or (isinstance(importance, dict) and importance.get("cost") != "none"):
+            problems.append("study.funding: full counts no budget. Leave budget_usd out and set importance.cost to none")
+        if study.get("lead") == "budget":
+            problems.append("study.lead: a budget does not go with a full scholarship")
     return problems
 
 
@@ -273,7 +322,7 @@ def validate_answers(answers, countries=None):
         problems.append(f"visit_days: must be one of {', '.join(map(str, VISIT_DAYS))}, or null")
     if not isinstance(answers.get("religion"), (str, type(None))):
         problems.append("religion: must be a word such as muslim, none or prefer_not")
-    return problems + _household(answers) + _lifestyle(answers) + _time(answers) + _importance(answers) + _preferences(answers) + _custom(answers)
+    return problems + _household(answers) + _lifestyle(answers) + _time(answers) + _study(answers) + _importance(answers) + _preferences(answers) + _custom(answers)
 
 
 def validate_weights(weights, answers):
@@ -281,7 +330,7 @@ def validate_weights(weights, answers):
     if not isinstance(weights, dict):
         return ["weights.json must hold one JSON object"]
     customs = answers.get("custom_categories", []) if isinstance(answers, dict) else []
-    allowed = set(CATEGORY_KEYS) | {f"custom:{c['key']}" for c in customs if isinstance(c, dict) and c.get("key")}
+    allowed = set(category_keys(answers if isinstance(answers, dict) else {})) | {f"custom:{c['key']}" for c in customs if isinstance(c, dict) and c.get("key")}
     problems = []
     for k, v in weights.items():
         if k not in allowed:

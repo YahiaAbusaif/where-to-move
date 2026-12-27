@@ -3,10 +3,11 @@
 import copy
 import json
 
-from .constants import CATEGORY_KEYS
+from .constants import CATEGORY_KEYS, STUDY_KEYS
 from .persona import build_answers
 from .rank import rank
 from .scoring import live_cost
+from .study import prepare, settle
 from .validate import BAND_MAXES, CODE_LISTS, ENUMS, LIFESTYLE, NUMBERS, PREF_ENUMS, PREF_LISTS, validate_answers
 from .weights import propose_weights
 
@@ -21,6 +22,8 @@ TOP_LEVEL = {*CODE_LISTS, *ENUMS, *NUMBERS, *BAND_MAXES, "current_country", "ref
 ROUTE_KEYS = {"nationalities", "spouse_nationalities", "income_source", "monthly_income_usd", "income_band_max",
               "savings_usd", "savings_band_max", "family", "adults", "children", "age_band", "stay", "invest",
               "need_local_job"}
+# The search for a degree also rests on these.
+STUDY_ROUTE_KEYS = {"study", "languages", "budget_usd"}
 # With these a country can also come too late. Where they live decides which consulate takes the papers.
 TIME_KEYS = ROUTE_KEYS | {"move_by", "date_fixed", "current_country"}
 BANDS = {"monthly_income_usd": "income_band_max", "savings_usd": "savings_band_max"}
@@ -29,11 +32,13 @@ BANDS = {"monthly_income_usd": "income_band_max", "savings_usd": "savings_band_m
 def _known_path(path):
     group, _dot, key = path.partition(".")
     if group == "importance":
-        return key in CATEGORY_KEYS
+        return key in (*CATEGORY_KEYS, "study")
     if group == "preferences":
         return key in PREFERENCES
     if group == "lifestyle":
         return key in (*LIFESTYLE, "flex", "flex_on")
+    if group == "study":
+        return key in STUDY_KEYS
     return path in TOP_LEVEL
 
 
@@ -81,6 +86,7 @@ def changed_answers(answers, changes, personas, countries=None):
     new = copy.deepcopy(answers)
     assumed = new.get("assumed") or {}
     paths = {path for path, _value in changes}
+    settled = []
     for path, value in changes:
         _set(new, path, value)
         assumed.pop(".".join(path.split(".")[:2]), None)
@@ -88,19 +94,24 @@ def changed_answers(answers, changes, personas, countries=None):
             new[BANDS[path]] = None
     if "family" in paths and "children" in assumed:
         del assumed["children"], new["children"]  # the profile assumes it again when it applies
+    new, counted = settle(new), new
+    if new is not counted and answers.get("budget_usd") is not None:
+        paths.add("budget_usd")
+        settled = ["budget_usd and the cost are not counted: a full scholarship pays for living there"]
     if new.get("persona") in personas:
         _check(new, countries)
         new = build_answers(new["persona"], new, personas)[0]
-    notes = []
+    notes = settled
+    searched = STUDY_ROUTE_KEYS if new.get("study") else set()
     for path in ("budget_usd", "children"):
         if path not in paths and _get(new, path) != _get(answers, path):
             notes.append(f"{path}: {_text(_get(answers, path))} to {_text(_get(new, path))}, "
                          "because the profile takes it from your other answers")
-    if new.get("route_failed") and any(new.get(key) != answers.get(key) for key in ROUTE_KEYS):
+    if new.get("route_failed") and any(new.get(key) != answers.get(key) for key in ROUTE_KEYS | searched):
         notes.append(f"{len(new['route_failed'])} that failed your route check count again, they need a new check")
         new["route_failed"] = []
     late = len(new.get("too_late") or [])
-    if late and any(new.get(key) != answers.get(key) for key in TIME_KEYS):
+    if late and any(new.get(key) != answers.get(key) for key in TIME_KEYS | searched):
         notes.append(f"{late} that came too late for your date " + (
             "counts again, it needs a new check" if late == 1 else "count again, they need a new check"))
         new["too_late"] = []
@@ -164,7 +175,7 @@ def what_if_md(answers, weights, changes, ctx, personas, verified=None, custom=N
         notes.append(f"The live cost of {', '.join(lost)} was read for your old answers, so the change is counted "
                      "with the model")
     new_weights, points = _new_weights(answers, new, weights)
-    then, now = (rank(a, w, ctx, verified, custom) for a, w in ((answers, weights), (new, new_weights)))
+    then, now = (rank(a, w, prepare(ctx, a), verified, custom) for a, w in ((answers, weights), (new, new_weights)))
     lines = ["# What if", ""]
     lines += [f"- {path}: {_text(_get(answers, path))} to {_text(value)}" for path, value in changes]
     lines += [f"- {note}" for note in notes] + ([f"- {points}"] if points else [])

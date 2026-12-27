@@ -42,6 +42,11 @@ def percentile(values, p):
     return ordered[max(math.ceil(p / 100 * len(ordered)) - 1, 0)]
 
 
+def band_points(value, bands):
+    """10, 7.5, 5 or 2.5 for the first of four falling limits the value reaches, else 0."""
+    return next((points for points, floor in zip((10, 7.5, 5, 2.5), bands) if value >= floor), 0.0)
+
+
 def fact(country, key):
     record = country.get("facts", {}).get(key)
     return None if record is None else record.get("value")
@@ -178,6 +183,25 @@ def _check_value(where, value, spec, languages, problems):
                 problems.append(f"{rw}.excluded_nationalities: expected a list")
 
 
+def check_record(where, record, problems):
+    """Whether a fact record has a value to look at. What is wrong around the value goes into problems."""
+    if not isinstance(record, dict):
+        problems.append(f"{where}: expected a fact record")
+        return False
+    for field in ("value", "date", "source", "tier"):
+        if field not in record:
+            problems.append(f"{where}: missing {field}")
+    if "date" in record and not DATE_RE.match(str(record["date"])):
+        problems.append(f"{where}: date '{record['date']}' must be YYYY-MM")
+    if "data_year" in record:
+        year = record["data_year"]
+        if not isinstance(year, int) or isinstance(year, bool) or not 1900 <= year <= 2100:
+            problems.append(f"{where}: data_year must be a whole year from 1900 to 2100")
+    if "tier" in record and record["tier"] not in TIERS:
+        problems.append(f"{where}: tier '{record['tier']}' must be A, B or C")
+    return "value" in record
+
+
 def validate(countries, languages):
     problems = []
     for code, lang in languages.items():
@@ -198,21 +222,7 @@ def validate(countries, languages):
             if spec is None:
                 problems.append(f"{where}: unknown fact")
                 continue
-            if not isinstance(record, dict):
-                problems.append(f"{where}: expected a fact record")
-                continue
-            for field in ("value", "date", "source", "tier"):
-                if field not in record:
-                    problems.append(f"{where}: missing {field}")
-            if "date" in record and not DATE_RE.match(str(record["date"])):
-                problems.append(f"{where}: date '{record['date']}' must be YYYY-MM")
-            if "data_year" in record:
-                year = record["data_year"]
-                if not isinstance(year, int) or isinstance(year, bool) or not 1900 <= year <= 2100:
-                    problems.append(f"{where}: data_year must be a whole year from 1900 to 2100")
-            if "tier" in record and record["tier"] not in TIERS:
-                problems.append(f"{where}: tier '{record['tier']}' must be A, B or C")
-            if "value" in record:
+            if check_record(where, record, problems):
                 _check_value(where, record["value"], spec, languages, problems)
     return problems
 

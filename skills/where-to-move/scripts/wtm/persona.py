@@ -3,7 +3,7 @@
 import copy
 import json
 
-from .constants import CATEGORY_KEYS
+from .constants import category_keys
 from .lifestyle import REFERENCE
 from .scoring import SERVICE_FACTS
 
@@ -101,7 +101,7 @@ def build_answers(name, given, personas):
             assume(own, key, value, f"{group}.{key}", note)
 
     importance = answers["importance"] if isinstance(answers["importance"], dict) else {}
-    not_counted = [k for k in CATEGORY_KEYS if importance.get(k) == "none"]
+    not_counted = [k for k in category_keys(answers) if importance.get(k) == "none"]
     answers.update(persona=name, assumed=assumed)
     return answers, lines, not_counted
 

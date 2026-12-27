@@ -19,6 +19,13 @@ CATEGORY_KEYS = (
     "ownership",
 )
 
+
+
+def category_keys(answers):
+    """The categories of this person: `study` counts only for somebody who wants a degree abroad."""
+    return CATEGORY_KEYS + (("study",) if answers.get("study") else ())
+
+
 IMPORTANCE_SHARES = {"must": 3, "very": 3, "nice": 1, "none": 0}
 
 CULTURE_REGIONS = (
@@ -169,4 +176,33 @@ CATEGORY_FACTS = {
     "climate": ("climate", "coast", "mountains", "forests"),
     "distance": (),
     "ownership": ("foreign_property", "business_without_partner"),
+    # Its facts are in study.json, see study.py.
+    "study": (),
+}
+
+DEGREES = ("bachelor", "master")
+# The main fields of the university data.
+AREAS = ("health", "life_earth", "maths_computing", "physical_engineering", "social_humanities")
+LEADS = ("scholarship", "budget", "university", "balance", "value")
+# The answers under `study`. The first five are needed.
+STUDY_CHOICES = {
+    "lead": LEADS,
+    "degree": DEGREES,
+    "funding": ("self", "partial", "full"),
+    "after": ("stay", "return", "open"),
+    "then": LEADS,
+    "field_group": ("medicine", "other"),
+    "field_area": AREAS,
+}
+STUDY_NEEDED = ("lead", "degree", "field", "funding", "after")
+STUDY_TEXTS = ("field", "field_why", "language_tests", "grade", "background")
+STUDY_KEYS = (*STUDY_CHOICES, *STUDY_TEXTS, "learn_first", "start", "work_years", "other_fields")
+# The facts of study.json. Each of them may be a stored null.
+STUDY_SPECS = {
+    "teaching": {"kind": "teaching"},
+    "equal_treatment": {"kind": "equal"},
+    "work_hours": {"kind": "int", "min": 0, "max": 168},
+    "stay_after_months": {"kind": "by_degree", "number": "int", "min": 0},
+    "proof_funds_usd": {"kind": "number", "min": 0},
+    "degree_years": {"kind": "by_degree", "number": "number", "min": 1, "max": 8},
 }

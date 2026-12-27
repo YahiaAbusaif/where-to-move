@@ -19,6 +19,8 @@ from wtm.persona import build_answers  # noqa: E402
 from wtm.rank import NO_COUNTRY, rank, write_outputs  # noqa: E402
 from wtm.rarity import rarity, rarity_md  # noqa: E402
 from wtm.scoring import live_cost, make_context  # noqa: E402
+from wtm.study import prepare  # noqa: E402
+from wtm.study_data import merge_facts, validate_study, validate_study_facts  # noqa: E402
 from wtm.validate import CODE_HINTS, validate_answers, validate_live_costs, validate_weights  # noqa: E402
 from wtm.weights import propose_weights  # noqa: E402
 from wtm.whatif import parse_changes, what_if_md  # noqa: E402
@@ -35,25 +37,49 @@ def _load(data_dir, today):
     meta_path = data_dir / "visa-matrix.meta.json"
     matrix_date = data.load_json(meta_path).get("date", "") if meta_path.exists() else ""
     agreements = _optional_json(data_dir / "free-movement.json") or []
-    return make_context(countries, languages, matrix, today, matrix_date, agreements, visa_days)
+    ctx = make_context(countries, languages, matrix, today, matrix_date, agreements, visa_days)
+    study, ctx.schemes, ctx.universities, ctx.groups = _study_files(data_dir)
+    ctx.study = study.get("countries", {})
+    return ctx
 
 
-def _load_for_person(args, say_no_table=True):
-    """The data and the costs read live for this person. None when live-costs.json has problems."""
+def _study_files(data_dir):
+    """study.json, scholarships.json, universities.json and country-groups.json, empty where there is none."""
+    return [_optional_json(data_dir / f"{name}.json") or empty for name, empty in (
+        ("study", {}), ("scholarships", []), ("universities", {}), ("country-groups", {}))]
+
+
+def _own_file(args, name, check):
+    """(what was read live for this person, whether it is usable). A file that is not there is usable."""
+    try:
+        found = _optional_json(args.workspace / name)
+    except ValueError as e:
+        print(f"{name} is not valid JSON: {e}")
+        return None, False
+    problems = [] if found is None else check(found)
+    if problems:
+        _report(f"{name} has problems. Fix them and run the command again:", problems)
+    return found, not problems
+
+
+def _load_for_person(args, answers, say_no_table=True, ready=True):
+    """The data and what was read live for this person. None when one of their files has problems. `ready` prepares it
+    for a person who wants a degree."""
     ctx = _load(args.data_dir, args.today)
     if say_no_table and not ctx.matrix:
         print(visa.NO_TABLE)
-    try:
-        live = _optional_json(args.workspace / "live-costs.json")
-    except ValueError as e:
-        print(f"live-costs.json is not valid JSON: {e}")
-        return None
-    problems = [] if live is None else validate_live_costs(live, ctx.countries)
-    if problems:
-        _report("live-costs.json has problems. Fix them and run the command again:", problems)
+    live, usable = _own_file(args, "live-costs.json", lambda found: validate_live_costs(found, ctx.countries))
+    if not usable:
         return None
     ctx.live_costs = live or {}
-    return ctx
+    if answers.get("study"):
+        own, usable = _own_file(args, "study-facts.json",
+                                lambda found: validate_study_facts(found, ctx.groups, ctx.countries, ctx.languages))
+        if not usable:
+            return None
+        ctx.study = merge_facts(ctx.study, (own or {}).get("countries", {}))
+        ctx.schemes = ctx.schemes + (own or {}).get("scholarships", [])
+    return prepare(ctx, answers) if ready else ctx
 
 
 def _optional_json(path):
@@ -101,6 +127,7 @@ def cmd_check_data(args):
         problems.append("free-movement.json is missing")
     else:
         problems += data.validate_free_movement(agreements, countries)
+    problems += validate_study(*_study_files(args.data_dir), countries, languages)
     for p in problems:
         print(p)
     stale = data.stale_facts(countries, args.today)
@@ -169,7 +196,7 @@ def cmd_exclusions(args):
 
 def cmd_rarity(args):
     answers = _answers(args)
-    ctx = None if answers is None else _load_for_person(args)
+    ctx = None if answers is None else _load_for_person(args, answers)
     if ctx is None:
         return 1
     result = rarity(
@@ -200,7 +227,7 @@ def cmd_rank(args):
     ws = args.workspace
     answers = _answers(args)
     weights = None if answers is None else _weights(ws, answers)
-    ctx = None if weights is None else _load_for_person(args)
+    ctx = None if weights is None else _load_for_person(args, answers)
     if ctx is None:
         return 1
     verified = _optional_json(ws / "verified-scores.json")
@@ -274,7 +301,7 @@ def cmd_explain(args):
     codes = None if weights is None else _compared_codes(args)
     if codes is None:
         return 1
-    ctx = _load_for_person(args)
+    ctx = _load_for_person(args, answers)
     if ctx is None or not _all_known(codes, ctx):
         return 1
     print(explain_md(codes, answers, weights, ctx, _optional_json(args.workspace / "verified-scores.json"),
@@ -285,7 +312,7 @@ def cmd_explain(args):
 def cmd_what_if(args):
     answers = _answers(args)
     weights = None if answers is None else _weights(args.workspace, answers)
-    ctx = None if weights is None else _load_for_person(args)
+    ctx = None if weights is None else _load_for_person(args, answers, ready=False)
     if ctx is None:
         return 1
     try:
@@ -307,7 +334,7 @@ def cmd_compare(args):
     codes = _compared_codes(args)
     if codes is None:
         return 1
-    ctx = _load_for_person(args, say_no_table=False)
+    ctx = _load_for_person(args, answers, say_no_table=False)
     if ctx is None or not _all_known(codes, ctx):
         return 1
     data.write_text(args.workspace / "comparison.md", comparison_md(codes, answers, ctx))

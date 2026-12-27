@@ -1,0 +1,75 @@
+{
+ "source": "test",
+ "period": "2021-2024",
+ "min_publications": 100,
+ "areas": [
+  "all",
+  "health",
+  "life_earth",
+  "maths_computing",
+  "physical_engineering",
+  "social_humanities"
+ ],
+ "universities": [
+  [
+   "Alpha University",
+   "AA",
+   8.0,
+   null,
+   null,
+   6.0,
+   null,
+   null
+  ],
+  [
+   "Beta University",
+   "BB",
+   14.0,
+   12.0,
+   null,
+   16.0,
+   null,
+   null
+  ],
+  [
+   "Beta Tech",
+   "BB",
+   12.0,
+   null,
+   null,
+   14.0,
+   null,
+   null
+  ],
+  [
+   "Beta College",
+   "BB",
+   10.0,
+   null,
+   null,
+   12.0,
+   null,
+   null
+  ],
+  [
+   "Beta Small",
+   "BB",
+   2.0,
+   null,
+   null,
+   1.0,
+   null,
+   null
+  ],
+  [
+   "Côte University",
+   "DD",
+   20.0,
+   null,
+   null,
+   20.0,
+   null,
+   null
+  ]
+ ]
+}

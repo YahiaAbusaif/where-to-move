@@ -5,7 +5,7 @@ Each condition is an integer bitmask over the countries that have facts."""
 from itertools import combinations
 
 from .compare import reference_code
-from .constants import CATEGORY_KEYS, CUSTOM_PASS, FAITHS, LOWEST_THIRD, SERVICE_PASS, TAX_LIMITS
+from .constants import CUSTOM_PASS, FAITHS, LOWEST_THIRD, SERVICE_PASS, TAX_LIMITS, category_keys
 from .data import fact
 from .home import FIXED_LIMIT, LIMITS, reference
 from .knockouts import (
@@ -146,6 +146,8 @@ def _parts(category, answers, ctx):
     if category == "ownership":
         labels = {"property": "foreigners can buy property", "business": "a business needs no local partner"}
         return [(part, part, label) for part, label in labels.items() if part in (prefs.get("ownership") or [])]
+    if category == "study":
+        return one("degrees in a language you can study in are taught widely")
     raise KeyError(category)
 
 
@@ -169,7 +171,7 @@ def _conditions(answers, ctx, custom):
         return check
 
     out = [(key, label, category_check(category, part))
-           for category in CATEGORY_KEYS if importance.get(category) == "must"
+           for category in category_keys(answers) if importance.get(category) == "must"
            for key, part, label in _parts(category, answers, ctx)]
     for c in answers.get("custom_categories", []):
         if c.get("importance") == "must":
@@ -239,7 +241,7 @@ def _nearest(masks, codes, listable, answers, ctx):
 def _very(survivors, answers, ctx, verified, custom):
     """How many survivors score 7 or more on every "very important" category, None when there is none."""
     importance = answers.get("importance", {})
-    keys = [k for k in CATEGORY_KEYS if importance.get(k) == "very"]
+    keys = [k for k in category_keys(answers) if importance.get(k) == "very"]
     mine = [c["key"] for c in answers.get("custom_categories", []) if c.get("importance") == "very"]
     if not keys and not mine:
         return None
@@ -310,7 +312,7 @@ def _fill(answers, ctx, verified, custom):
 
     importance = answers.get("importance", {})
     out = {key: listed(importance=dict(importance, **{key: "very"}))
-           for key in CATEGORY_KEYS if importance.get(key) == "must"}
+           for key in category_keys(answers) if importance.get(key) == "must"}
     customs = answers.get("custom_categories", [])
     for chosen in customs:
         if chosen.get("importance") == "must":

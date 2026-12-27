@@ -4,7 +4,8 @@ from dataclasses import dataclass, field
 import datetime
 
 from .constants import CPI_BANDS, EQUAL_LAW_BANDS, FAITHS, NATIONALITY_YEARS, STABILITY_BANDS, VOICE_BANDS, WGI_RL_BANDS
-from .data import fact, has_fact
+from . import study
+from .data import band_points, fact, has_fact
 from .geo import flight_hours
 from .languages import language_score, target_score
 from .lifestyle import complete, single_cost
@@ -29,6 +30,15 @@ class Context:
     visa_days: dict = field(default_factory=dict)
     # What was read live for this person, by country: live-costs.json.
     live_costs: dict = field(default_factory=dict)
+    # Only read for somebody with `study` in the answers: the facts of study.json by country, the scholarship schemes,
+    # the groups of countries they are open to, and the universities.
+    study: dict = field(default_factory=dict)
+    schemes: list = field(default_factory=list)
+    groups: dict = field(default_factory=dict)
+    universities: dict = field(default_factory=dict)
+    # Worked out by study.prepare: how good the universities of each country are in the person's field, and the limits.
+    levels: dict = field(default_factory=dict)
+    level_limits: tuple = ()
 
 
 def make_context(countries, languages, matrix, today, matrix_date="", agreements=(), visa_days=None):
@@ -68,8 +78,8 @@ def model_cost(country, answers):
     return None if single is None else round(single * household_multiplier(answers), 2)
 
 
-def household_cost(code, country, answers, ctx):
-    """The one number every part of the engine reads: the live cost when there is one, else the model. A live cost and
+def living_cost(code, country, answers, ctx):
+    """What living there costs a month: the live cost when there is one, else the model. A live cost and
     a cost for a way of living are whole dollars, so that what is shown is also what is held against the budget."""
     live = live_cost(code, answers, ctx)
     cost = model_cost(country, answers) if live is None else live
@@ -77,10 +87,16 @@ def household_cost(code, country, answers, ctx):
     return round(cost) if whole else cost
 
 
+def household_cost(code, country, answers, ctx):
+    """The one number that is held against the budget: living there, and for a degree a twelfth of a year's fees."""
+    cost = living_cost(code, country, answers, ctx)
+    return cost if cost is None or not answers.get("study") else round(cost + study.fees_month(code, answers, ctx))
+
+
 def counted_scores(verified, answers):
-    """The verified scores that count. With a lifestyle the cost comes from the monthly amount and not from a score,
+    """The verified scores that count. With a lifestyle or fees the cost comes from the monthly amount and not from a score,
     because a score given for another way of living would hide this one."""
-    if not answers.get("lifestyle"):
+    if not answers.get("lifestyle") and not answers.get("study"):
         return verified or {}
     return {code: {k: v for k, v in scores.items() if k != "cost"} for code, scores in (verified or {}).items()}
 
@@ -245,11 +261,6 @@ JUSTICE_BANDS = {
     "voice_score": VOICE_BANDS,
 }
 LAW_DISAGREE_POINTS = 5
-
-
-def band_points(value, bands):
-    """10, 7.5, 5 or 2.5 for the first of four falling limits the value reaches, else 0."""
-    return next((points for points, floor in zip((10, 7.5, 5, 2.5), bands) if value >= floor), 0.0)
 
 
 def chosen_justice(answers):
@@ -503,7 +514,12 @@ def _score_distance(code, country, answers, ctx):
     return _band(h, [(lambda x: x <= 2, 10), (lambda x: x <= 4, 8), (lambda x: x <= 6, 6), (lambda x: x <= 9, 3)], 1)
 
 
+def _score_study(code, country, answers, ctx):
+    return study.score(code, answers, ctx)
+
+
 SCORERS = {
+    "study": _score_study,
     "entry": _score_entry,
     "culture": _score_culture,
     "religion": _score_religion,

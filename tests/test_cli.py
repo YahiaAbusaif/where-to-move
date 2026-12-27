@@ -8,6 +8,7 @@ import unittest
 
 from tests import helpers
 from tests.scoring_helpers import answers
+from tests.study_helpers import load, student
 from wtm.constants import CATEGORY_KEYS
 
 CLI = helpers.SCRIPTS / "wtm.py"
@@ -83,6 +84,40 @@ class CliTest(unittest.TestCase):
     def test_a_verified_cost_with_a_lifestyle_is_named(self):
         (self.ws / "verified-scores.json").write_text(json.dumps({"BB": {"cost": 9}}), encoding="utf-8")
         self.assertIn("verified cost score of BB", self.rank_with_live({}).stdout)
+
+    def add_study_files(self):
+        for name in ("study", "scholarships", "universities", "country-groups"):
+            shutil.copy(helpers.FIXTURES / f"{name}.json", self.data_dir / f"{name}.json")
+
+    def test_check_data_reads_the_study_files(self):
+        self.add_study_files()
+        self.assertEqual(self.run_cli("check-data").returncode, 0)
+        path = self.data_dir / "scholarships.json"
+        path.write_text(path.read_text(encoding="utf-8").replace('"oda"', '"friends"', 1), encoding="utf-8")
+        p = self.run_cli("check-data")
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("'friends' is not in country-groups.json", p.stdout)
+
+    def test_bad_study_facts_stop_every_command_that_reads_them(self):
+        self.add_study_files()
+        self.write_answers(student(auto_exclusions_kept=["CC"], nationalities=["BB"]))
+        self.assertEqual(self.run_cli("weights", str(self.ws)).returncode, 0)
+        own = {"countries": {"AA": {"facts": {"work_hours": dict(load("study")["countries"]["AA"]["facts"]["work_hours"])}}}}
+        for hours, code in ((40, 0), (400, 1)):
+            own["countries"]["AA"]["facts"]["work_hours"]["value"] = hours
+            (self.ws / "study-facts.json").write_text(json.dumps(own), encoding="utf-8")
+            for args in (["rank"], ["rarity"], ["compare", "--codes", "BB"], ["explain", "--codes", "BB"],
+                         ["what-if", "--set", "budget_usd=900"]):
+                p = self.run_cli(args[0], str(self.ws), *args[1:])
+                self.assertEqual(p.returncode, code, (args, p.stdout, p.stderr))
+                self.assertEqual("work_hours" in p.stdout, bool(code), args)
+                self.assertNotIn("Traceback", p.stderr, args)
+
+    def test_study_facts_are_not_read_for_others(self):
+        self.write_answers(known(importance=dict({k: "none" for k in CATEGORY_KEYS}, cost="very")))
+        (self.ws / "study-facts.json").write_text("{", encoding="utf-8")
+        self.run_cli("weights", str(self.ws))
+        self.assertEqual(self.run_cli("rank", str(self.ws)).returncode, 0)
 
     def test_cli_check_data_reports_missing_free_movement(self):
         (self.data_dir / "free-movement.json").unlink()
