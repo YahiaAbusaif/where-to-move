@@ -28,7 +28,7 @@ All three write the same `answers.json` and end with the table in "What you unde
 
 | Profile | Its own question | Values |
 | :--- | :--- | :--- |
-| Early career or student | Study first or work first? Options: Study first · Work first · I already work remotely | `income_source`: `student`, `job_seeker`, `remote_job` |
+| Early career or student | Study first or work first? Options: Study first · Work first · I already work remotely | `income_source`: `student`, `job_seeker`, `remote_job`. After "Study first" go on with `study-abroad.md` |
 | Family with children | Where does your income come from? (the income source question of screen 3) | `income_source` |
 | Remote worker | Who do you work for? Options: An employer in another country · My own business or clients | `income_source`: `remote_job`, `freelance_business` |
 | Retired on savings | Monthly living budget for your household (screen 4) | `budget_usd` |
@@ -139,6 +139,7 @@ In the same case, ask in every way of starting: Is moving back to <passport coun
 - Where does your income come from? → `income_source`
   Options: Work I do remotely · I will look for a job there · Student · Retired, passive income or savings
   Values: `job_seeker`, `student`, `retired_passive`. After "Work I do remotely": For a foreign employer or your own business? → `remote_job`, `freelance_business`.
+  After "Student", or when they said that they want to study there: `study-abroad.md` says whether it applies and what else to ask.
 - Do you or your spouse need a local job there? when married, "Do you need a local job there?" otherwise → `need_local_job`
   Options: Yes · Maybe later, as a backup · No, my income does not depend on it
   Values: `yes`, `maybe`, `no`. Say: "Yes" also checks work permit routes; "Maybe later" leaves them closed.

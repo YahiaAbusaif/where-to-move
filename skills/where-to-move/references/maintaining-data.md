@@ -11,6 +11,8 @@ For the maintainer of this repo, not for a person choosing a country.
 | `data/visa-matrix.csv` | passport to destination visa levels | published under MIT when we took it, see `data/SOURCES.md` |
 | `data/visa-matrix.meta.json` | the matrix's source, commit and date | |
 | `data/free-movement.json` | agreements that let nationals of one country live in another | facts with their sources |
+| `data/study.json` | study facts of the countries with 3 or more universities in the open list and a few more, read only for somebody who wants a degree | facts with their sources |
+| `data/scholarships.json`, `data/country-groups.json` | government scholarship schemes, and the groups of countries they name | facts with their sources |
 | `data/universities.json` | research level of universities, read only for somebody who wants a degree | CC0, see `data/SOURCES.md` |
 | `data/STATUS.md`, `data/provenance/<CODE>.md` | per country: how fresh and how trusted its facts are, and where each value came from | generated from `countries.json` |
 | `data/refresh-log.md` | one entry per refresh: steps, changed values, errors | written by `tools.refresh` |
@@ -69,10 +71,11 @@ python3 -m tools.merge_facts research/<B>.json
 3. Judgment facts (`foreign_job_openness`, `worship_access`, `culture_regions`, the four service indices) are tier C unless a source backs them.
 4. Residence routes: official immigration pages are tier A; anything else is C. Researched facts follow `research-rubric.md`.
 5. Add any new language code to `languages.json`.
+6. Study facts and scholarships change with `python3 -m tools.merge_study <batch>` (add `--schemes` for scholarships), by the parts "Study facts" and "Scholarship schemes" of `research-rubric.md`. A batch replaces what it holds, so nothing is dropped first.
 
 ## Status and provenance
 
-After every change to `countries.json`, run this from the repo root, with `python3` (`python` on Windows), and commit what it writes, or the test suite fails:
+After every change to `countries.json` or `study.json`, run this from the repo root, with `python3` (`python` on Windows), and commit what it writes, or the test suite fails:
 
 ```bash
 python3 -m tools.status
@@ -114,7 +117,8 @@ Run from the repo root, in this order, with `python3` (`python` on Windows). Imp
 5. `python3 -m tools.importers.oecd`: tax revenue from OECD Global Revenue Statistics. It replaces the World Bank fallback where it has data.
 6. `python3 -m tools.importers.globalcit <zip>`: `citizenship_by_birth`, `children_follow` and `spouse_follows` from the GLOBALCIT Citizenship Law Dataset. Only when a new version is out. A person downloads it in a browser from https://hdl.handle.net/1814/73190 (the repository refuses automated reading) and gives the importer the zip's path. Keep the zip out of git. The importer only fills a missing fact or replaces one whose `source` names GLOBALCIT, and prints each researched fact it kept: check those against the new version, and drop one (`tools.drop_facts`) to take the dataset's value again. A warning about the father list means a listed country's article or text changed: read the rule again, then update `BY_FATHER` in the importer and the list in `data/SOURCES.md`. When the text changed, the importer leaves the words about the father out. Then update the citation year and the law date in `data/SOURCES.md`, and the citation year in `tools/importers/globalcit.py`.
 7. `python3 -m tools.importers.leiden <file>`: university level, `universities.json`. Only when a new Open Edition is out, once a year. Download the results workbook (about 680 MB) from the CWTS community on https://zenodo.org, check that its licence still allows publishing (the 2026 edition is CC0), and keep it out of git. The import takes about two minutes. It stops at a country or field name it does not know: add it to `COUNTRIES` or `FIELDS` in the importer. Then change `SOURCE` in the importer, the row in `data/SOURCES.md` and the counts there.
-8. Research batches for stale researched facts, one batch at a time, under `research-rubric.md`. Batches are listed in `tools/batches.json`.
+8. Study facts and scholarships, by the same rules: fees and amounts to show change every year, schemes open and close. Read every scheme again before the autumn, when most rounds open, and compare the groups with the lists of the bodies that keep them.
+9. Research batches for stale researched facts, one batch at a time, under `research-rubric.md`. Batches are listed in `tools/batches.json`.
 
 For a country an importer cannot cover, see Supplements in `research-rubric.md`. No importer refreshes a supplement: check each one by hand.
 

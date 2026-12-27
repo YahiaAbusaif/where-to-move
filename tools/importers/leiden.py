@@ -12,7 +12,8 @@ import zipfile
 from tools.common import DATA_DIR, data, load_data
 
 SOURCE = "CWTS Leiden Ranking Open Edition 2026, https://zenodo.org/records/23598718 (CC0 1.0)"
-MIN_PUBLICATIONS = 100
+# With fewer, a handful of much cited papers puts a university above all the large ones.
+MIN_PUBLICATIONS = 500
 FIELDS = {"All sciences": "all", "Biomedical and health sciences": "health", "Life and earth sciences": "life_earth",
           "Mathematics and computer science": "maths_computing",
           "Physical sciences and engineering": "physical_engineering",
@@ -58,15 +59,16 @@ def _records(book):
                 columns = [header[name] for name in COLUMNS]
                 last = max(columns, key=lambda letter: (len(letter), letter))
                 continue
-            cells = {}
+            cells, wanted = {}, True
             for cell in CELL.finditer(row):
                 letter, attributes, raw = cell.groups()
                 if letter in columns and raw:
                     cells[letter] = value(attributes, raw)
-                if letter == last:
+                    wanted = letter not in columns[4:6] or raw == "1"
+                if letter == last or not wanted:
                     break
             name, country, field, period, core, frac, papers, share = (cells.get(letter) for letter in columns)
-            if core == "1" and frac == "1":
+            if wanted and core == "1" and frac == "1":
                 yield name, country, field, period, float(papers or 0), share
 
 

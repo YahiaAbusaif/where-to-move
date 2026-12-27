@@ -1,6 +1,6 @@
 ---
 name: where-to-move
-description: Use when someone asks where to move, relocate, emigrate or live abroad, wants countries compared as a place to live, or wants to continue a relocation-plan/ workspace. Ranks every country against their passports, income, budget and priorities and ends with one recommended country and backups, checked on official sources.
+description: Use when someone asks where to move, relocate, emigrate or live abroad, wants countries compared as a place to live, wants to study abroad for a bachelor's or master's or find a scholarship for it, or wants to continue a relocation-plan/ workspace. Ranks every country against their passports, income, budget and priorities and ends with one recommended country and backups, checked on official sources.
 license: MIT
 compatibility: Needs an assistant that can read and write local files and run Python 3.9 or newer. Checking residence routes also needs web access.
 ---
@@ -34,7 +34,7 @@ Send these words, in their language, the same for everybody:
 > 2. Full setup: every question, about 35, one of them a list of 16 topics to rate.
 > 3. Tell me in your own words: you write what bothers you now and what you want, I ask only for what is missing.
 
-When their first message already tells something about them, add these words and name only what is missing: "What you already told me is kept and not asked again. Whichever you pick, I also need, in one message: your passports, the country you live in now, and the languages you speak well enough to work in." No sentence says which way they have already half done. If they answer only those, go on in their own words. If they say they have no time, add only this: the quick start has the fewest questions.
+When their first message already tells something about them, add these words and name only what is missing: "What you already told me is kept and not asked again. Whichever you pick, I also need, in one message: your passports, the country you live in now, and the languages you speak well enough to work in." No sentence says which way they have already half done. If they answer only those, go on in their own words. If they say they have no time, add only this: the quick start has the fewest questions. Somebody who asks for a bachelor's or master's abroad gets no start question: read `references/study-abroad.md` and begin there. To everybody else say nothing about it.
 
 ## Questions
 
@@ -61,6 +61,7 @@ All state lives in `relocation-plan/<person>/` in the current folder, one privat
 | `route-screen.md` | you | route check for the top N, with the time each route takes |
 | `living-costs.md`, `live-costs.json` | you | real costs for their way of living in the first 5, the second one is read by the script |
 | `deep-dives/NN-<country>.md` | you | one file per country |
+| `study-options.md`, `study-facts.json` | you | only for a degree abroad: programmes, scholarships and dates, and the study facts read live |
 | `recommendation.md` | you | the pick and backups |
 
 **Resume:** run `person relocation-plan`. When the request is about the person of a folder (`me` for themselves), read its `STATUS.md` and `facts.md` and continue from the next step, without restarting the intake. When it is not about the person named, or there are several and they did not say, ask who this is about before you open a folder. `STATUS.md` directly in `relocation-plan/` is a plan of an older version: go on there, with `facts.md` next to it.
@@ -84,7 +85,7 @@ python3 "<skill folder>/scripts/wtm.py" what-if relocation-plan/me --set budget_
 python3 "<skill folder>/scripts/wtm.py" check-data                      # maintainers: validate the cached data
 ```
 
-- `persona` takes `early_career`, `family`, `retired` or `remote_worker`. It keeps every answer you wrote, adds the rest, lists what it assumed and what is not counted, and exits 1 naming the answers it still needs.
+- `persona` takes `early_career`, `family`, `retired` or `remote_worker`, and `student` for a degree abroad (never offered as a profile). It keeps every answer you wrote, adds the rest, lists what it assumed and what is not counted, and exits 1 naming the answers it still needs.
 - `rarity` exits 0 also when no country fits. `weights` overwrites `weights.json`, and exits 1 when every category is "Doesn't matter". `rank` exits 1 without `weights.json`.
 - `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and overwrites `comparison.md`. It exits 1 when there is no country or a code is not in the data.
 - `explain` and `what-if` only print, no file changes. `explain` also says what each step down in their way of living saves there. `what-if` takes `--set` once per change, with the keys of `answers.json` (`importance.cost=must`, `preferences.taxes=low`, `preferences.language.mode=speak`, `monthly_income_usd=4000`). A list is written as JSON: `'why_move=["cost"]'`.
@@ -100,7 +101,7 @@ python3 "<skill folder>/scripts/wtm.py" check-data                      # mainta
 | 3 | Weights | `references/categories-and-scoring.md` | Run `weights`. Full setup: show each line, let them change any number, keep the total at 100 | `weights.json` |
 | 4 | Exclusions | `references/intake-questions.md` | Run `exclusions`; say how many and why; put kept ones in `auto_exclusions_kept`; estimate the other extra categories | updated `answers.json` |
 | 5 | Ranking | `references/categories-and-scoring.md` | Run `rank` and `compare`, show the result, then the three offers | `ranking.md`, `comparison.md` |
-| 6 | Route screen | `references/route-screen.md` | Live check of residence routes and their time for the top N (default 20), then the real costs of the first 5 that pass (`references/live-costs.md`) | `route-screen.md`, `living-costs.md` |
+| 6 | Route screen | `references/route-screen.md`, with `study`: `references/study-search.md` | Live check of residence routes and their time for the top N (default 20), then the real costs of the first 5 that pass (`references/live-costs.md`) | `route-screen.md`, `living-costs.md` |
 | 7 | Deep dives | `references/deep-dive-template.md` | Ask the scope, research each country, write verified scores, re-run `rank` | `deep-dives/` |
 | 8 | Recommendation | `references/recommendation-template.md` | One country, one or two backups, confidence, first steps | `recommendation.md` |
 
@@ -146,7 +147,7 @@ The early career profile adds, under point 2:
 
 - When a budget is used: it is what they can spend today, from whomever it comes, not a local salary.
 - The tax number is an estimate for a salary of 36,000 USD a year there, because their future pay is not known. It leaves out social contributions and special regimes, so it is not their tax bill.
-- The study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
+- With "Work first", the study routes in the data say little about the right to work while studying or after. The route check looks up both for the first ten countries.
 
 ## Why this country, and what if
 

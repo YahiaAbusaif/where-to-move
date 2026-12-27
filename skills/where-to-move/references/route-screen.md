@@ -2,6 +2,8 @@
 
 A quick live check, before any deep dive, that a residence route exists for this person. It saves deep dives on countries they could not live in.
 
+With the key `study` in `answers.json`, read `study-search.md` in place of this file. Its `study-options.md` then stands for `route-screen.md` in the later stages.
+
 ## Scope
 
 The top N countries of `ranking.md`, default 20. Ask whether they want a different N. Skip this stage when `stay` is `short_visits` (the visa level is enough, unless there is no visa table, or a spouse travels on another passport: then read the entry rule of each on an official page, for both passports) and for countries whose passport they hold.
@@ -10,7 +12,7 @@ The top N countries of `ranking.md`, default 20. Ask whether they want a differe
 
 Flagged `free-movement`: check the agreement's conditions (`data/free-movement.json`) on an official page instead of a route. Flagged `unknown-minimum:<route>`: find the amount first. Flagged `investor-only`: look for another route first, then confirm what must be invested and in what. Flagged `route-funds:<type>:<usd>`: confirm the amount, which is more than their savings. Flagged `dual-citizenship:restricted` or `dual-citizenship:no`: note the rule, it matters only if they naturalize.
 
-Early career or student: for the first ten countries also look up the income tax and social contributions on a salary in their field, and the right to work during study and after it. Add both under Notes.
+Early career: for the first ten countries also look up the income tax and social contributions on a salary in their field, and the right to work during study and after it. Add both under Notes.
 
 1. List the routes that could fit their `income_source`, income band, savings band, age band and family (the cached routes are in `data/countries.json`; also look for routes the cache lacks).
 2. For each route, note whether their partner may work and whether their children may come, when they have either. For a couple on one permit (retired, remote): whether the wife or husband may live there on the same permit. For everybody who moves with family: how much more money it asks for each family member, because the stored amounts are for one person.

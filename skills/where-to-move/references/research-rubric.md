@@ -87,6 +87,45 @@ For the maintainer. Every research batch and every deep dive uses these definiti
 - `mountains`: true (bool) when its highest point is over 1,500 m, from Wikipedia's list of elevation extremes by country. Tier C.
 - `short_stay_zone`: `schengen` for countries applying the Schengen rules in full, `ca4` for Guatemala, El Salvador, Honduras and Nicaragua, null otherwise. Tier A.
 
+## Study facts
+
+Stored in `data/study.json`, for countries with 3 or more universities in the Leiden Open Edition and a few other hosts of foreign students. They describe an ordinary public university (where there is almost none, the ordinary private one, said in `source`), a foreign student who takes a full degree, and leave medicine and dentistry out. Look at the official place first: the immigration authority for hours, stay and money to show, the ministry or the national study portal for fees and language. Every fact may be null, when no page says it: then `source` starts with `Not found:` and says where you looked, and the tier is C.
+
+- `teaching`: an object with `bachelor` and `master`, each a list with one entry for each language in which full degrees of that level are taught to foreigners. An entry is `{"language", "offer", "low", "high"}`.
+  - `language`: the codes of `languages.json` (ISO 639-1 where it has one).
+  - `offer`: `widely` when the national portal or a comparable list names 100 or more full degrees at that level in that language, or most public universities teach in it. `some` when there are fewer. A language with no more than two or three programmes in the whole country is left out.
+  - `low` and `high`: the usual tuition a year in USD for a foreign student who has no right to the fees of residents, whole dollars, both ends of the ordinary range and not the single lowest or highest programme. Fixed fees that every student pays each year count. 0 when there are none. Both null when the offer is known and the fees are not. When the same fees hold for every language, repeat them.
+  - An empty list means that no full degree at that level is open to foreigners.
+- `equal_treatment`: null when no group of foreigners pays the fees of residents. Else an object with `passports`, `teaching` (the shape above, with the fees that these people pay) and `no_limits`: true when a page says that all of them may also live, work and stay after the degree without a student permit, false when none may, or the list of those passports when only some may.
+  - `passports`: ISO2 codes of the nationalities that pay the fees of residents by their passport alone. The EU, EEA and Switzerland are written out as codes, without the country itself. Groups that need years of residence, refugees and grant holders do not count.
+- `work_hours`: whole hours a week that a student permit allows during term, for a degree student. A yearly or monthly limit is turned into hours a week of term, with the original in `source`. 0 when work is not allowed or only inside the university or an internship. 168 when there is no limit.
+- `stay_after_months`: an object with `bachelor` and `master`: the stay in whole months that any ordinary graduate of that level may get to look for work or to work without a job offer, extensions that everybody can ask for included. A longer stay for some passports, regions, subjects, top universities or founders goes in `source` and not in the value. 0 when they must leave or need a job offer first. One of the two may be null.
+- `proof_funds_usd`: the money in USD that one applicant shows for the student permit for living in the first year, without tuition. A monthly amount is multiplied by 12, or by the months that the rule names. Null when the rule names no amount.
+- `degree_years`: an object with `bachelor` and `master`: the usual length in years, such as 3 and 2. Halves are allowed.
+- Money: USD at the rate of the research month. The original amount, currency, academic year and rate stand in `source`.
+
+A batch is `{"countries": {"<CODE>": {"facts": {...}}}}`. Merge it with `python3 -m tools.merge_study research/<file>.json`: it replaces the facts it holds and writes nothing when one of them is wrong. A second reader who has not seen the values checks at least every fourth country.
+
+## Scholarship schemes
+
+Only schemes run by a government or a body that it funds, for a full bachelor's or master's degree abroad, open to foreigners from more than one country, and still running (a round in 2026 or 2027, or a page that says when the next one opens). No single university's own scholarship, no exchange semester, no PhD only scheme, no loan. Every value is read on the official page of the scheme. A scheme whose eligible countries cannot be read on an official page is left out.
+
+- `key`: short kebab-case name, unique. `name`: the official name in English.
+- `hosts`: ISO2 codes of the countries where people study, or "many" when it pays for study in several countries chosen by the programme.
+- `levels`: some of "bachelor", "master".
+- `open_to`: `groups`, `add`, `except`, `by`.
+  - `groups`: "all", or some of africa, asia, europe, latin_america, oceania, middle_east_north_africa, sub_saharan_africa, eu, eea, commonwealth, oda (OECD list of countries that receive development aid), oic, asean, low, lower_middle, upper_middle (World Bank income levels). Use a group only when the page names that group or when its list is that group, and correct it with `add` and `except` (ISO2 codes). Otherwise leave `groups` empty and put the whole list of the scheme in `add`.
+  - `by`: "passport", "residence" (where somebody lives decides) or "either".
+- `needs`: only hard rules stated on the page: `min_work_years` (number), `max_age` (number, for a master's when it differs by level), `field_areas` (some of "health", "life_earth", "maths_computing", "physical_engineering", "social_humanities", only when other fields are refused). Leave out what is not stated.
+- `funding`: "full" when it pays tuition and a living allowance, else "partial".
+- `places`: awards a year for foreigners when the page says it, else null.
+- `covers`, `not_covered`: one plain sentence each. `not_covered` names what an applicant pays anyway (application fee, tests, visa, flight, deposit), or "The page names nothing."
+- `closes_before_start`: whole months from the usual closing of the application to the usual start of the degree, 0 to 24, or null when it differs by country or is not published. Say in `conditions` where a nomination by the home country is needed.
+- `conditions`: one or two plain sentences: age, years of work, grade, return duty.
+- `link`: the official https page. `date`: "2026-12". `tier`: "A" for the official page, else "B". Members of the groups are in `data/country-groups.json`, each with the body that keeps the list.
+
+A batch is a list of schemes. Merge it with `python3 -m tools.merge_study research/<file>.json --schemes`: a scheme replaces the stored one with the same `key`. A second reader checks every scheme. A deadline is never stored, only how many months before the start a round usually closes.
+
 ## Batch procedure
 
 Batches are defined in `tools/batches.json`. A batch file lives in `research/<B>.json` (git-ignored).

@@ -27,6 +27,10 @@ Check these:
   foreign_property, business_without_partner
 - Situation: conflict_risk, sanctions_daily_life, collapsed_services,
   religious_restrictions, majority_practice_restricted, short_stay_zone
+- Studying there, when the country is in data/study.json: teaching,
+  equal_treatment, work_hours, stay_after_months, proof_funds_usd,
+  degree_years. They go in a file of their own, research/<CODE>-study.json,
+  merged with python3 -m tools.merge_study research/<CODE>-study.json
 - Any other researched fact whose source says general knowledge, where you
   find a page for it
 

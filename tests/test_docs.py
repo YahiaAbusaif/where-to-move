@@ -8,8 +8,10 @@ import unittest
 from tests import helpers
 from tools.common import RESEARCHED_KEYS
 from wtm import data
-from wtm.constants import CATEGORY_KEYS
+from wtm.constants import CATEGORY_KEYS, STUDY_CHOICES, STUDY_KEYS, STUDY_SPECS
+from wtm.persona import build_answers
 from wtm.study import STUDY_FLAGS
+from wtm.study_data import validate_study_facts
 from wtm.validate import WHY_MOVE, validate_answers, validate_live_costs
 
 SKILL = helpers.SKILL_DIR / "SKILL.md"
@@ -25,6 +27,8 @@ REQUIRED_REFS = (
     "recommendation-template.md",
     "maintaining-data.md",
     "refreshing-a-country.md",
+    "study-abroad.md",
+    "study-search.md",
 )
 
 
@@ -296,7 +300,10 @@ class DocsTest(unittest.TestCase):
         text = (REFS / "research-rubric.md").read_text(encoding="utf-8")
         for key in sorted(RESEARCHED_KEYS):
             self.assertIn(f"`{key}`", text, key)
+        for key in STUDY_SPECS:
+            self.assertIn(f"- `{key}`:", text, key)
         self.assertIn("tools.merge_facts", text)
+        self.assertIn("tools.merge_study", text)
         self.assertIn("tools.coverage", text)
 
     def test_rubric_tiers_and_direct_grants_match_the_data(self):
@@ -358,7 +365,7 @@ class DocsTest(unittest.TestCase):
         text = (REFS / "refreshing-a-country.md").read_text(encoding="utf-8")
         modules = re.findall(r"python3 -m ([\w.]+)([^`\n]*)", text)
         self.assertEqual({m for m, _ in modules}, {f"tools.{n}" for n in (
-            "refresh", "drop_facts", "merge_facts", "coverage", "status")})
+            "refresh", "drop_facts", "merge_facts", "merge_study", "coverage", "status")})
         for module, args in modules:
             source = (helpers.REPO / (module.replace(".", "/") + ".py")).read_text(encoding="utf-8")
             for flag in re.findall(r"--[\w-]+", args):
@@ -466,6 +473,69 @@ class DocsTest(unittest.TestCase):
         self.assertEqual(validate_answers(shape, countries), [])
         for key in ("lifestyle", "move_by", "date_fixed", "date_reason", "too_late"):
             self.assertIn(key, shape)
+
+    def test_the_study_path_asks_every_question(self):
+        text = (REFS / "study-abroad.md").read_text(encoding="utf-8")
+        questions = text.split("## Questions", 1)[1].split("\n## ", 1)[0]
+        for key in STUDY_KEYS:
+            self.assertIn(f"`study.{key}`", questions)
+        for key in ("budget_usd", "savings_usd", "languages", "date_fixed", "lifestyle.housing"):
+            self.assertIn(f"`{key}`", questions)
+        for choices in STUDY_CHOICES.values():
+            for value in choices:
+                self.assertIn(f"`{value}`", questions)
+        options = [line for line in questions.splitlines() if line.strip().startswith("Options:")]
+        self.assertEqual(len(options), 9)
+        for line in options:
+            self.assertLessEqual(len(line.split("·")), 4, line)
+        self.assertIn("Options: Getting a scholarship · Staying within a small budget · The level of the university · "
+                      "A good university and a good life\n", questions)
+        first = questions.split("**Screen 2", 1)[0]
+        for key in ("`study.lead`", "`study.then`", "`languages`", "`study.language_tests`"):
+            self.assertIn(key, first)
+
+    def test_the_study_answers_are_accepted(self):
+        text = (REFS / "study-abroad.md").read_text(encoding="utf-8")
+        written = json.loads(text.split("```json", 1)[1].split("```", 1)[0])
+        countries = data.load_countries(helpers.SKILL_DIR / "data" / "countries.json")
+        profiles = data.load_json(helpers.SKILL_DIR / "data" / "personas.json")
+        answers = build_answers("student", written, profiles)[0]
+        self.assertEqual(validate_answers(answers, countries), [])
+
+    def test_the_study_path_opens_without_a_question_for_others(self):
+        skill, intake = SKILL.read_text(encoding="utf-8"), (REFS / "intake-questions.md").read_text(encoding="utf-8")
+        for name in ("study-abroad.md", "study-search.md"):
+            self.assertIn(f"`references/{name}`", skill)
+        for word in ("study abroad", "scholarship", "bachelor's", "master's"):
+            self.assertIn(word, skill.split("---", 2)[1])
+        self.assertEqual(intake.count("study-abroad.md"), 2)
+        for word in ("scholarship", "degree", "tuition", "university"):
+            self.assertNotIn(word, intake.lower())
+
+    def test_nothing_promises_a_result_to_a_student(self):
+        for path in (SKILL, *REFS.glob("*.md")):
+            self.assertNotIn("you will get", path.read_text(encoding="utf-8").lower(), path.name)
+
+    def test_the_study_search_and_what_follows_it(self):
+        search = (REFS / "study-search.md").read_text(encoding="utf-8")
+        steps = [search.index(f"## {n}. {name}") for n, name in enumerate(
+            ("Scholarships", "Student permit", "Programmes", "Related fields", "Recognition"), 1)]
+        self.assertEqual(steps, sorted(steps))
+        for part in ("`study-options.md`", "`study-facts.json`", "`route_failed`", "`removed.md`", "meets",
+                     "does not meet", "not known", "## Dates"):
+            self.assertIn(part, search)
+        for value in STUDY_CHOICES["lead"]:
+            self.assertIn(f"`{value}`", search)
+        for name in ("route-screen.md", "recommendation-template.md", "deep-dive-template.md"):
+            self.assertIn("`study-options.md`", (REFS / name).read_text(encoding="utf-8"), name)
+        self.assertIn("never grades", (REFS / "privacy.md").read_text(encoding="utf-8"))
+
+    def test_the_example_of_study_facts_is_accepted(self):
+        text = (REFS / "study-abroad.md").read_text(encoding="utf-8").split("## A country that is not covered", 1)[1]
+        facts = json.loads(text.split("```json", 1)[1].split("```", 1)[0])
+        countries = data.load_countries(helpers.SKILL_DIR / "data" / "countries.json")
+        languages = data.load_json(helpers.SKILL_DIR / "data" / "languages.json")
+        self.assertEqual(validate_study_facts(facts, {}, countries, languages), [])
 
     def test_the_route_screen_counts_the_time(self):
         text = (REFS / "route-screen.md").read_text(encoding="utf-8")

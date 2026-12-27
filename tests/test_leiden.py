@@ -60,7 +60,7 @@ class LeidenTest(unittest.TestCase):
     def test_one_row_a_university_with_every_area(self):
         code, out, doc = self.run_main([row("A & B University", "Germany"), row("A & B University", "Germany", HEALTH, share=0.2)],
                                        [row("Other University", "Egypt", share=0.05)])
-        self.assertEqual((code, doc["min_publications"], doc["period"]), (0, 100, "2021-2024"))
+        self.assertEqual((code, doc["min_publications"], doc["period"]), (0, 500, "2021-2024"))
         self.assertEqual(doc["areas"], ["all", "health", "life_earth", "maths_computing", "physical_engineering",
                                         "social_humanities"])
         self.assertEqual(doc["universities"], [["A & B University", "DE", 12.3, 20.0, None, None, None, None],
@@ -73,9 +73,9 @@ class LeidenTest(unittest.TestCase):
             row("One", "Germany", frac=0, share=0.7), row("One", "Germany")]),
             [["One", "DE", 12.3, None, None, None, None, None]])
 
-    def test_under_a_hundred_publications_is_unknown(self):
+    def test_too_few_publications_is_unknown(self):
         self.assertEqual(self.universities([
-            row("One", "Germany", papers=100), row("One", "Germany", HEALTH, papers=99.9), row("Small", "Germany", papers=40)]),
+            row("One", "Germany", papers=500), row("One", "Germany", HEALTH, papers=499.9), row("Small", "Germany", papers=106)]),
             [["One", "DE", 12.3, None, None, None, None, None]])
 
     def test_hong_kong_and_macau_are_listed_under_china(self):

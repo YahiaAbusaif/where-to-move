@@ -58,13 +58,13 @@ class RealDataTest(unittest.TestCase):
         doc = data.load_json(path)
         self.assertEqual(validate_study({}, [], doc, {}, self.countries, self.languages), [])
         rows = doc["universities"]
-        self.assertGreaterEqual(len(rows), 2800)
+        self.assertGreaterEqual(len(rows), 2500)
         self.assertLess(path.stat().st_size, 400_000)
         counts = collections.Counter(row[1] for row in rows)
-        self.assertEqual(sum(1 for n in counts.values() if n >= 3), 80)
-        self.assertEqual({code: counts[code] for code in ("HK", "MO", "TR", "EG")}, {"HK": 7, "MO": 4, "TR": 119, "EG": 31})
+        self.assertEqual(sum(1 for n in counts.values() if n >= 3), 78)
+        self.assertEqual({code: counts[code] for code in ("HK", "MO", "TR", "EG")}, {"HK": 7, "MO": 4, "TR": 91, "EG": 28})
         for i, area in enumerate(doc["areas"], 2):
-            self.assertGreater(sum(1 for row in rows if row[i] is not None), 1500, area)
+            self.assertGreater(sum(1 for row in rows if row[i] is not None), 400, area)
 
     def test_free_movement_validates(self):
         self.assertEqual(data.validate_free_movement(self.agreements, self.countries), [])
