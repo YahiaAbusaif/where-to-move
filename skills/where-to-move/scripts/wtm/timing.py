@@ -25,8 +25,19 @@ def deadline(answers):
     return (answers.get("study") or {}).get("start") or answers.get("move_by")
 
 
+def _fixed_words(answers):
+    return {True: ", the date is fixed", False: ", you would wait for a better option"}.get(answers.get("date_fixed"), "")
+
+
 def time_lines(answers, today):
     """The line of ranking.md, none when they were not asked."""
+    start = (answers.get("study") or {}).get("start")
+    if start:
+        end = last_day(start)
+        words = f"{MONTHS[end.month - 1]} {end.year}"
+        if end < today:
+            return [f"Time: {words} is already past. Which date holds now?"]
+        return [f"Time: starts {words}{_fixed_words(answers)}. Closing dates and permits are checked live."]
     if "move_by" not in answers:
         return []
     move_by = answers["move_by"]
@@ -36,6 +47,5 @@ def time_lines(answers, today):
     words = f"{end.day if len(move_by) > 7 else ''} {MONTHS[end.month - 1]} {end.year}".strip()
     if end < today:
         return [f"Time: {words} is already past. Which date holds now?"]
-    late = {True: ", the date is fixed", False: ", you would wait for a better option"}.get(answers.get("date_fixed"), "")
-    return [f"Time: by {words}{late}. How long each permit takes is checked in the route screen, it does not change "
+    return [f"Time: by {words}{_fixed_words(answers)}. How long each permit takes is checked in the route screen, it does not change "
             "this ranking."]

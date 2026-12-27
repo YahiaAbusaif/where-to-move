@@ -7,7 +7,7 @@ from .constants import CATEGORY_KEYS, STUDY_KEYS
 from .persona import build_answers
 from .rank import rank
 from .scoring import live_cost
-from .study import prepare, settle
+from .study import cost_words, prepare, settle
 from .validate import BAND_MAXES, CODE_LISTS, ENUMS, LIFESTYLE, NUMBERS, PREF_ENUMS, PREF_LISTS, validate_answers
 from .weights import propose_weights
 
@@ -191,7 +191,7 @@ def what_if_md(answers, weights, changes, ctx, personas, verified=None, custom=N
     lines += ["| | Now | With the change |", "| :--- | ---: | ---: |",
               f"| Countries in the ranking | {len(then.ranked)} | {len(now.ranked)} |"]
     if None not in within:
-        lines.append(f"| Of those, living cost within the budget | {within[0]} | {within[1]} |")
+        lines.append(f"| Of those, {cost_words(new)} within the budget | {within[0]} | {within[1]} |")
     lines += ["", *_top_table(then.ranked, now.ranked)]
     out = {r.code: r.reason for r in now.removed}
     lines += _named("Comes in", [f"{r.name}, number {place[r.code]}, through {'; '.join(r.ways) or 'no route on file'}"

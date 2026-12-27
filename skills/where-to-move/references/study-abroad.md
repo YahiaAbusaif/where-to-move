@@ -12,3 +12,4 @@ Read this only when the person wants a bachelor's or a master's degree abroad, t
 | `unknown-fees` | the fees for them are not on file, so the cost is for living only |
 | `fees-live` | medicine has its own fees, which are looked up live, so the cost is for living only |
 | `fees-near-budget` | the lowest fees fit the budget and the highest do not |
+| `route-after-study` | the student permit leads to no permanent residence, a permit after the degree and a job can |

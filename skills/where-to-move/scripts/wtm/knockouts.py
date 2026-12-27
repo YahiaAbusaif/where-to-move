@@ -126,7 +126,8 @@ def _cost(code, country, answers, ctx):
     if household is None or not budget:
         return None
     if household > budget:
-        return f"cost {household:,.0f} USD/month for the household is above the {budget:,.0f} budget"
+        what = "cost" if study.cost_words(answers) == "living cost" else "living and fees of"
+        return f"{what} {household:,.0f} USD/month for the household is above the {budget:,.0f} budget"
     return None
 
 
@@ -711,6 +712,13 @@ def route_no_pr(code, country, answers, agreements=()):
     if answers.get("invest") != "yes":
         fits = [route for route in fits if route["type"] != "investor"] or fits
     return bool(fits) and not any(_leads_to_pr(route, answers) for route in fits)
+
+
+def fails_for_no_pr(code, country, answers, ctx):
+    """Whether a "must have" on residence removes a country because of the way in. A degree that a permit and a job
+    can follow keeps it."""
+    return (route_no_pr(code, country, answers, ctx.free_movement)
+            and not study.after_path(code, country, answers, ctx))
 
 
 def investor_only(code, country, answers, agreements=()):

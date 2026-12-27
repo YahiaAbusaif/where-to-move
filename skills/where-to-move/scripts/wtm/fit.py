@@ -4,6 +4,7 @@ from statistics import median_low
 
 from .lifestyle import AREA, FOOD, HOUSING, REFERENCE, TRANSPORT, complete
 from .scoring import household_size, live_cost, model_cost
+from .study import cost_words
 
 # How many of the first ranked countries the answer is about.
 FIRST = 10
@@ -99,7 +100,8 @@ def fit(ranked, answers, ctx):
     state = None
     if budget:
         state = "over" if middle > budget else "tight" if middle > round(TIGHT * budget, 2) else "fits"
-    return {"middle": middle, "country": row.name, "first": min(FIRST, len(ranked)), "shown": len(priced),
+    counted = {"fees": True} if cost_words(answers) != "living cost" else {}
+    return {**counted, "middle": middle, "country": row.name, "first": min(FIRST, len(ranked)), "shown": len(priced),
             "live": live_cost(row.code, answers, ctx) is not None, "budget": budget, "within": [r.name for r in priced if budget and r.cost <= budget], "state": state,
             "savings": _savings(ctx.countries[row.code], answers,
                                                                        _given_up(answers["lifestyle"]))}
@@ -110,7 +112,8 @@ def fit_lines(found):
     if found is None:
         return []
     known = "" if found["shown"] == found["first"] else f" ({found['shown']} of them have a cost on file)"
-    text = (f"The way you want to live costs about {found['middle']:,} USD a month in the middle one, by cost, of "
+    what = "The way you want to live, with the fees," if found.get("fees") else "The way you want to live"
+    text = (f"{what} costs about {found['middle']:,} USD a month in the middle one, by cost, of "
             f"the first {found['first']}{known}.")
     lines = ["## Your lifestyle and your budget", ""]
     if found["state"] is None:

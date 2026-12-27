@@ -11,14 +11,16 @@ from .home import FIXED_LIMIT, LIMITS, reference
 from .knockouts import (
     JUSTICE_LABELS,
     MAJORITY_ASKED,
+    fails_for_no_pr,
     justice_musts,
     must_fail,
     part_fail,
     part_unknown,
     route_no_pr,
 )
-from .rank import NO_PR_REASON, rank
+from .rank import NO_PR_REASON, category_points, rank
 from .scoring import JUSTICE_FACTS, counted_scores, household_cost, score_category
+from .study import ABOVE_BUDGET, NO_SCHEME, NO_STUDY_DATA, NOT_TAUGHT, cost_words
 from .weights import propose_weights
 
 NEAREST = 5
@@ -36,6 +38,10 @@ BEFORE_CONDITIONS = (
     ("no admission", "with no admission for your passport"),
     ("on your blacklist", "on your blacklist"),
     ("your current country", "your current country"),
+    (NO_STUDY_DATA, "without study data"),
+    (NOT_TAUGHT, "with no degree in a language you can study in"),
+    (NO_SCHEME, "with no scholarship on file that is open to you"),
+    (ABOVE_BUDGET, "with living and fees above what you can spend"),
 )
 VERY_SCORE = 7
 ENTRY_LABELS = {
@@ -117,7 +123,7 @@ def _parts(category, answers, ctx):
         return out
     if category == "cost":
         budget = answers.get("budget_usd")
-        return one(budget and f"living cost of your household within {budget:,.0f} USD a month")
+        return one(budget and f"{cost_words(answers)} of your household within {budget:,.0f} USD a month")
     if category == "taxes":
         limit = TAX_LIMITS.get(prefs.get("taxes", "balanced"))
         return one(limit and f"taxes of {limit} USD or less out of every 100")
@@ -249,7 +255,11 @@ def _very(survivors, answers, ctx, verified, custom):
     def score(key, code):
         if key in verified.get(code, {}):
             return verified[code][key]
-        return score_category(key, code, ctx.countries[code], answers, ctx)
+        country = ctx.countries[code]
+        if answers.get("study"):
+            no_pr = route_no_pr(code, country, answers, ctx.free_movement)
+            return category_points(key, code, country, answers, ctx, no_pr)
+        return score_category(key, code, country, answers, ctx)
 
     def high(code):
         values = [score(k, code) for k in keys]
@@ -277,7 +287,7 @@ def _listable(answers, ctx, verified):
     codes, no_pr = {row.code for row in free.ranked}, set()
     if answers.get("importance", {}).get("residence") == "must":
         no_pr = {c for c in codes if c not in answers.get("kept_countries", [])
-                 and route_no_pr(c, ctx.countries[c], answers, ctx.free_movement)}
+                 and fails_for_no_pr(c, ctx.countries[c], answers, ctx)}
     return codes - no_pr, _gap(free.removed, len(no_pr), answers, ctx)
 
 
@@ -328,7 +338,8 @@ def _within_budget(codes, answers, ctx):
         return None
     within = [c for c in codes if not must_fail("cost", c, ctx.countries[c], answers, ctx)]
     unknown = sum(1 for c in within if household_cost(c, ctx.countries[c], answers, ctx) is None)
-    return {"usd": budget, "count": len(within), "unknown": unknown}
+    return {"usd": budget, "count": len(within), "unknown": unknown,
+            **({"what": cost_words(answers)} if answers.get("study") else {})}
 
 
 def rarity(answers, ctx, verified=None, custom=None):
@@ -404,7 +415,7 @@ def _budget_lines(result):
     budget = result["budget"]
     if not budget:
         return []
-    return [f"Living cost within your budget of {budget['usd']:,.0f} USD a month: {budget['count']} of "
+    return [f"{budget.get('what', 'living cost').capitalize()} within your budget of {budget['usd']:,.0f} USD a month: {budget['count']} of "
             f"{result['total']} countries, {budget['unknown']} of them only because the fact is missing.", ""]
 
 

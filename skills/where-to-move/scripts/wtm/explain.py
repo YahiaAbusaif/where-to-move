@@ -3,9 +3,11 @@
 from .data import fact, fact_date, has_fact
 from .fit import savings_line, three
 from .home import no_better_than_home
-from .knockouts import residence_gate, route_misses, route_no_pr
+from .knockouts import residence_gate, route_misses
 from .rank import always_out, before_musts, check_musts, facts_used, rank, setup
 from .scoring import counted_scores, live_cost
+from .study import NO_STUDY_DATA, cost_note, cost_words, order_words
+from .study_report import cost_parts, figures
 from .taxes import tax_text
 
 
@@ -13,8 +15,7 @@ def _reasons_out(code, country, answers, ctx, known, verified, custom):
     """Every reason, where the ranking stops at the first."""
     reasons = [out[0] for out in always_out(code, answers, known)]
     reasons += [out[1] for out in before_musts(code, country, answers, ctx, known)]
-    no_pr = route_no_pr(code, country, answers, ctx.free_movement)
-    reasons += check_musts(code, country, answers, custom, ctx, no_pr)[0]
+    reasons += check_musts(code, country, answers, custom, ctx)[0]
     if code not in known["kept"]:
         worse = no_better_than_home(code, country, verified.get(code, {}), answers, ctx, known["base"])
         reasons += [worse[0]] if worse else []
@@ -63,13 +64,14 @@ def _points_table(row, first, country, answers, weights, verified, ctx):
              "| :--- |" + " ---: |" * (len(head) - 1) + " :--- |"]
     lost = {k: weights[k] * (10 - s) / 10 for k, s in row.scores.items()}
     for key in sorted(lost, key=lambda k: -lost[k]):
-        figures = "from your deep dive" if key in verified else _figures(key, country, answers)
+        shown = "from your deep dive" if key in verified else (
+            figures(row.code, answers, ctx) if key == "study" else _figures(key, country, answers))
         if key == "cost" and key not in verified:
-            figures = _cost_figure(row, answers, ctx) + figures
+            shown = cost_parts(row, answers, ctx) + _cost_figure(row, answers, ctx) + shown
         cells = [key, f"{weights[key]:g}", f"{row.scores[key]:g}", f"{weights[key] - lost[key]:.1f}", f"{lost[key]:.1f}"]
         if first:
             cells.append(f"{weights[key] * first.scores[key] / 10:.1f}")
-        lines.append("| " + " | ".join([*cells, figures]) + " |")
+        lines.append("| " + " | ".join([*cells, shown]) + " |")
     return lines + [""]
 
 
@@ -81,12 +83,16 @@ def _row_lines(place, ranked, country, answers, weights, verified, ctx):
     row = ranked[place - 1]
     first = None if place == 1 else ranked[0]
     lines = []
-    if first:
+    if first and first.total < row.total:
+        lines += [f"{first.name} is number 1 with {first.total:g} points, because the total does not come first in "
+                  "the order.", ""]
+    elif first:
         lines += [f"{first.total - row.total:.1f} points behind {first.name}, number 1.", ""]
     lines += [f"Way in: {'; '.join(row.ways) or 'none on file'}", ""]
     if row.cost is not None:
         budget = answers.get("budget_usd")
-        lines += [f"Living cost for the household: {row.cost:,} USD a month"
+        lines += [f"{cost_words(answers).capitalize()} for the household: {row.cost:,} USD a month"
+                  + cost_note(row.code, answers, ctx)
                   + (f", your budget is {budget:,.0f}." if budget else "."), ""]
     amounts = three(country, answers)
     if amounts:
@@ -110,12 +116,16 @@ def _explain_one(code, answers, weights, ctx, known, ranked, verified, custom):
     routes = _route_lines(code, country, answers, ctx)
     place = _place(code, ranked)
     if place:
-        lines += [f"Number {place} of {len(ranked)}, {ranked[place - 1].total:g} points.", ""]
+        order = f"ordered by {order_words(answers)}, " if answers.get("study") else ""
+        lines += [f"Number {place} of {len(ranked)}, {order}{ranked[place - 1].total:g} points.", ""]
         if reasons:
             lines += ["You kept it. Without that it would be out:", "", *(f"- {r}" for r in reasons), "", *routes]
         return lines + _row_lines(place, ranked, country, answers, weights, verified.get(code, {}), ctx)
     lines += ["Not in the ranking. Every reason:", "", *(f"- {r}" for r in reasons), "", *routes]
-    if code == answers.get("current_country"):
+    if NO_STUDY_DATA in reasons:
+        lines += ["Its fees, languages of teaching and rules for students can be looked up and saved in "
+                  "study-facts.json. Then it is ranked.", ""]
+    if code == answers.get("current_country") or NO_STUDY_DATA in reasons:
         return lines
     kept = dict(answers, kept_countries=[*answers.get("kept_countries", []), code],
                 **{key: [c for c in answers.get(key, []) if c != code] for key in ("blacklist", "route_failed")})

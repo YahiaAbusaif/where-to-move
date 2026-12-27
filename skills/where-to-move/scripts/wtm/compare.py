@@ -5,6 +5,7 @@ from .fit import assumes
 from .home import reference, reference_code
 from .knockouts import route_no_pr, route_text, ways_in
 from .scoring import FAMILY_FACTS, chosen_family, citizenship_years, living_cost
+from .study_report import after_words, compared_rows
 from .taxes import tax_take
 
 NO_DATA = "no data"
@@ -192,7 +193,9 @@ def _years_rows(code, answers, country, ctx):
                          ("Years to citizenship", _years_to_citizenship)):
         shown = "you hold the passport" if held else years(code, country, answers)
         if no_pr and shown not in (NO_DATA, NO_PATH):
-            shown += OTHER_WAY
+            later = after_words(code, country, answers, ctx)
+            shown = later if later and fact(country, "pr_years") == 0 and years is _years_to_residence else (
+                shown + (f", {later}" if later else OTHER_WAY))
         yield label, shown, "not compared", "not compared"
 
 
@@ -223,6 +226,7 @@ def _rows(code, answers, ctx):
     yield ("Taxes out of every 100 USD", *_tax_row(country, home, answers))
     for label, key, factor in ROWS:
         yield (label, *_number_row(key, factor, country, home))
+    yield from compared_rows(code, answers, ctx)
     yield from _years_rows(code, answers, country, ctx)
     yield from _second_passport_rows(code, answers, country)
     yield from _family_rows(code, answers, country, home)
