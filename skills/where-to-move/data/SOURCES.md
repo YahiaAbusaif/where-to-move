@@ -71,6 +71,24 @@ Statistics still missing, by two letter country code. Every other kind of fact h
 - `naturalization_years` counts from arrival. GLOBALCIT counts what the law states, often from permanent residence, so the two can differ without either being wrong.
 - The 12 countries the skill proposes to leave out by itself where the two sources differ were not read again. Their rows are tier C and name both values, except LY and SY `dual_citizenship`, which took the dataset's value at tier B.
 
+## Lifestyle basket
+
+What one person spends a month in the United States, in USD, by way of living (`scripts/wtm/lifestyle.py`). Each part is priced at the level of the other country, and the result scales `cost_single_usd`. An amount more than 15% away from its source was replaced by the source. Read 2026-12.
+
+| Part | Amount | Source |
+| :--- | ---: | :--- |
+| Own flat | 1,100 | [HUD Fair Market Rents 2027](https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY2027_FMR_Schedule.pdf), one bedroom with utilities: Columbus 1,346, Kansas City 1,366, Pittsburgh 1,146, mean 1,286. Ours is 14% lower, for a flat outside the centre |
+| Own room in a shared flat | 650 | [PadSplit](https://www.padsplit.com/impact/) 2026, a room with utilities at one operator: 729. No national median found |
+| Shared room | 400 | Assumption, tier C. The one price found, 800 in downtown Los Angeles, is not typical |
+| Area with the lowest rents, modern area | 0.8 and 1.4 times | [RealPage](https://www.realpage.com/analytics/asset-class-occupancy-october-2025/), October 2025: lowest class of buildings 18% below the mean rent, highest class 28% above it |
+| Food, about half and half | 300 at home, 200 out | [BLS Consumer Expenditure Survey 2025](https://fred.stlouisfed.org/release/tables?eid=1215380&rid=479), one person: 282 at home, 192 out |
+| Food, cooks most days | 380 at home, 60 out | [USDA food plans](https://www.fna.usda.gov/sites/default/files/resource-files/CostofFoodNov2026LowModLib.pdf), November 2026, one adult: low cost 333 to 383, moderate 407 to 480. The 60 is an assumption |
+| Food, eats out | 120 at home, 560 out | Assumption, tier C |
+| Public transport | 70 | 30 or 31 day passes in 2026: [Chicago](https://www.transitchicago.com/fares/) 75, [Columbus](https://www.cota.com/riding-cota/fare-overview/) 62, [Minneapolis](https://www.metrotransit.org/fares-passes/go-to-card/) 65, [Pittsburgh](https://rideprt.org/fares-and-payment) 97.50 |
+| Taxis and ride apps | 300 | Assumption, tier C |
+| Own car | 800 | [AAA](https://newsroom.aaa.com/wp-content/uploads/2026/09/8-YDC-Brochure_2026-1.pdf) 2026, a small sedan: 772 with depreciation, insurance, fuel and repairs |
+| Everything else | 830 | What is left of the 2,500 USD reference. The BLS survey gives 620 for health, leisure and clothes alone |
+
 ## Limits
 
 - `income_tax_pct` is worked out from the tax bands for a single employee without children, at one exchange rate in December 2026. It leaves out social contributions and special regimes, and it is not a tax bill.
