@@ -1,6 +1,6 @@
 # Recommendation template (stage 8)
 
-Write it when the deep dives in scope are done and `rank` has been re-run with `verified-scores.json`. Use the verified scores, not the cached ones. A country with the flag `too-late`, or without a pass in `route-screen.md`, is never the pick or a backup. Run `compare --codes` with the pick and the backups, and take the numbers next to home from `comparison.md`. This overwrites the comparison of the top 10.
+Write it when the deep dives in scope are done and `rank` has been re-run with `verified-scores.json`. Use the verified scores, not the cached ones. A country with the flag `too-late`, or without a pass in `route-screen.md`, is never the pick or a backup. Countries the route screen skips for repeated visits and a passport they hold need no pass. Run `compare --codes` with the pick and the backups, and take the numbers next to home from `comparison.md`. This overwrites the comparison of the top 10.
 
 File: `relocation-plan/<person>/recommendation.md`
 

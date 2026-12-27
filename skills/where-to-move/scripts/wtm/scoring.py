@@ -69,9 +69,12 @@ def model_cost(country, answers):
 
 
 def household_cost(code, country, answers, ctx):
-    """The one number every part of the engine reads: the live cost when there is one, else the model."""
+    """The one number every part of the engine reads: the live cost when there is one, else the model. A live cost and
+    a cost for a way of living are whole dollars, so that what is shown is also what is held against the budget."""
     live = live_cost(code, answers, ctx)
-    return model_cost(country, answers) if live is None else live
+    cost = model_cost(country, answers) if live is None else live
+    whole = cost is not None and (live is not None or answers.get("lifestyle"))
+    return round(cost) if whole else cost
 
 
 def counted_scores(verified, answers):

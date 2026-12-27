@@ -93,7 +93,7 @@ def _row_lines(place, ranked, country, answers, weights, verified, ctx):
         way = "your way" if answers.get("lifestyle") else "an ordinary way"
         lines += [f"Living there a month: saver {amounts[0]:,}, {way} {amounts[1]:,}, comfortable {amounts[2]:,} "
                   "(model).", ""]
-    steps = savings_line(country, answers)
+    steps = savings_line(row.code, country, answers, ctx)
     if steps:
         lines += [steps, ""]
     if row.flags:

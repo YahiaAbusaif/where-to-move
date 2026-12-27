@@ -1,5 +1,6 @@
 """Check answers.json and weights.json before the engine uses them."""
 
+import math
 import re
 
 from .constants import CATEGORY_KEYS, CULTURE_REGIONS, IMPORTANCE_SHARES, PERSONAS
@@ -49,7 +50,7 @@ FLEX = ("keep", "some", "save")
 
 
 def _is_number(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def _one_of(name, value, allowed):
@@ -225,7 +226,8 @@ def validate_live_costs(live, countries):
         elif not _is_number(usd) or usd <= 0:
             problems.append(f"{code}.usd_month: must be the USD a month for the whole household, above 0")
         elif not isinstance(made_for, dict) or set(made_for) != {*LIFESTYLE, "adults", "children"} or any(
-                made_for[part] not in values for part, values in LIFESTYLE.items()):
+                made_for[part] not in values for part, values in LIFESTYLE.items()) or any(
+                type(made_for[who]) is not int or made_for[who] < least for who, least in (("adults", 1), ("children", 0))):
             problems.append(f"{code}.for: must hold housing, area, food, transport, adults and children, "
                             "with the values of answers.json")
     return problems

@@ -21,8 +21,8 @@ TOP_LEVEL = {*CODE_LISTS, *ENUMS, *NUMBERS, *BAND_MAXES, "current_country", "ref
 ROUTE_KEYS = {"nationalities", "spouse_nationalities", "income_source", "monthly_income_usd", "income_band_max",
               "savings_usd", "savings_band_max", "family", "adults", "children", "age_band", "stay", "invest",
               "need_local_job"}
-# With these a country can also come too late.
-TIME_KEYS = ROUTE_KEYS | {"move_by", "date_fixed"}
+# With these a country can also come too late. Where they live decides which consulate takes the papers.
+TIME_KEYS = ROUTE_KEYS | {"move_by", "date_fixed", "current_country"}
 BANDS = {"monthly_income_usd": "income_band_max", "savings_usd": "savings_band_max"}
 
 

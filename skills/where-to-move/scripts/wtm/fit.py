@@ -3,7 +3,7 @@
 from statistics import median_low
 
 from .lifestyle import AREA, FOOD, HOUSING, REFERENCE, TRANSPORT, complete
-from .scoring import household_size, model_cost
+from .scoring import household_size, live_cost, model_cost
 
 # How many of the first ranked countries the answer is about.
 FIRST = 10
@@ -77,10 +77,15 @@ def _steps(savings):
     return ", ".join(f"{part} ({WORDS[value]}) {usd:,}" for part, value, usd in savings)
 
 
-def savings_line(country, answers):
+def _model_note(live):
+    return " These savings compare two model amounts, the cost there was read live." if live else ""
+
+
+def savings_line(code, country, answers, ctx):
     """What each step down saves in this country, also for parts they want to keep, because they asked about it."""
     found = _savings(country, answers, REFERENCE) if answers.get("lifestyle") else []
-    return f"One step down there saves about: {_steps(found)}." if found else None
+    note = _model_note(live_cost(code, answers, ctx) is not None)
+    return f"One step down there saves about: {_steps(found)}.{note}" if found else None
 
 
 def fit(ranked, answers, ctx):
@@ -95,7 +100,7 @@ def fit(ranked, answers, ctx):
     if budget:
         state = "over" if middle > budget else "tight" if middle > round(TIGHT * budget, 2) else "fits"
     return {"middle": middle, "country": row.name, "first": min(FIRST, len(ranked)), "shown": len(priced),
-            "budget": budget, "within": [r.name for r in priced if budget and r.cost <= budget], "state": state,
+            "live": live_cost(row.code, answers, ctx) is not None, "budget": budget, "within": [r.name for r in priced if budget and r.cost <= budget], "state": state,
             "savings": _savings(ctx.countries[row.code], answers,
                                                                        _given_up(answers["lifestyle"]))}
 
@@ -123,5 +128,6 @@ def fit_lines(found):
         lines.append(f"That leaves {left:,} USD a month"
                      + (", less than a tenth of the budget." if found["state"] == "tight" else "."))
     if found["savings"] and found["state"] != "fits":
-        lines.append(f"One step down in {found['country']} saves about: {_steps(found['savings'])}.")
+        lines.append(f"One step down in {found['country']} saves about: {_steps(found['savings'])}."
+                     + _model_note(found["live"]))
     return [*lines, ""]

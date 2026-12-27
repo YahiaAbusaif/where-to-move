@@ -45,7 +45,7 @@ It asks about your passports, income, budget and what matters to you. It turns t
 | Paraguay | 695 (6th) | 952 (5th) | 1,357 (5th) |
 | **Within the budget, of 27** | **20** | **14** | **3** |
 
-This is a model from price levels, not a survey. Against real rents in ten countries it was 10 to 24% too low in the median and far off in some ([the table](skills/where-to-move/data/SOURCES.md)), so the skill reads real rents for the first five.
+This is a model from price levels, not a survey. Against real rents in ten countries it was 10 to 30% too low in the median and far off in some ([the table](skills/where-to-move/data/SOURCES.md)), so the skill reads real rents for the first five.
 
 **Tax in one number.** For the same person with the Turkish passport, income tax, sales tax and customs take about 21 of every 100 USD in Uruguay, 27 in Lithuania and 20 in Moldova, against 33 at home. It is an estimate, without social contributions.
 

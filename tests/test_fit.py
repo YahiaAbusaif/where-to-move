@@ -8,6 +8,7 @@ from tests.scoring_helpers import answers, context, country
 from wtm.compare import comparison_md
 from wtm.explain import explain_md
 from wtm.fit import fit, three
+from wtm.knockouts import must_fail
 from wtm.rank import Row, _ranking_md, rank, write_outputs
 
 C = country(cost_single_usd=1000, housing_level=10,
@@ -132,6 +133,27 @@ One step down in Malaysia saves about: transport (taxis and ride apps) 271, hous
                       "transport, in a mid-sized city. A model from price levels, not a survey.", text)
         self.assertNotIn("## Your lifestyle", text)
         self.assertIn("- Living cost assumes: own flat", comparison_md(["MY"], answers(), self.ctx))
+
+    def test_one_cost_never_fits_and_exceeds_the_budget(self):
+        for usd, fits in ((700.49, True), (700.51, False)):
+            self.ctx.live_costs = {"MY": {"usd_month": usd, "for": dict(
+            housing="own_flat", area="ordinary", food="mixed", transport="car", adults=1, children=0)}}
+            row = next(r for r in rank(self.answers, {"cost": 100}, self.ctx).ranked if r.code == "MY")
+            self.assertEqual((row.cost <= 700, "over-budget" in row.flags), (fits, not fits), usd)
+            self.assertEqual(must_fail("cost", "MY", self.ctx.countries["MY"], self.answers, self.ctx) is None, fits)
+
+    def test_savings_next_to_a_live_cost_say_that_they_are_the_model(self):
+        note = "These savings compare two model amounts, the cost there was read live."
+        self.assertNotIn(note, self.text() + explain_md(["MY"], self.answers, {"cost": 100}, self.ctx))
+        self.ctx.live_costs = {"MY": {"usd_month": 1000, "for": dict(
+            housing="own_flat", area="ordinary", food="mixed", transport="car", adults=1, children=0)}}
+        self.assertIn(note, self.text())
+        self.assertIn(note, explain_md(["MY"], self.answers, {"cost": 100}, self.ctx))
+
+    def test_too_late_needs_a_fixed_date(self):
+        for given in (dict(move_by=None), dict(move_by="2027-03", date_fixed=False), {}):
+            got = rank(dict(self.answers, too_late=["GE"], **given), {"cost": 100}, self.ctx)
+            self.assertFalse([r for r in got.ranked if "too-late" in r.flags], given)
 
     def test_the_time_they_have(self):
         check = " How long each permit takes is checked in the route screen, it does not change this ranking."

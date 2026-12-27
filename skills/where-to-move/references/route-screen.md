@@ -35,7 +35,7 @@ For every country that passes, count from today to the day they could live there
 4. **too late**, and the date is not fixed: it stays an option. Say how many months more it needs.
 5. Open (`move_by` is null): say what waiting gains only when a number shows it (a quota that opens in March, savings that reach the amount in 8 months). Otherwise nothing.
 
-A new date, or a new answer the route rests on, empties `too_late`: those countries are counted again.
+A new date, a move to another country meanwhile, or a new answer the route rests on, empties `too_late`: those countries are counted again.
 
 ## Output
 

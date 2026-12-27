@@ -142,6 +142,19 @@ class LifestyleTest(unittest.TestCase):
             self.assertIn("lifestyle.housing", found[0])
 
 
+class OddNumberTest(unittest.TestCase):
+    def test_a_number_without_end_is_refused(self):
+        for key in ("budget_usd", "savings_usd", "monthly_income_usd"):
+            self.assertTrue(validate_answers(full(**{key: float("inf")})), key)
+        made_for = {"housing": "own_flat", "area": "ordinary", "food": "mixed", "transport": "public", "adults": 1,
+                    "children": 0}
+        self.assertEqual(validate_live_costs({"BB": {"usd_month": 900, "for": made_for}}, {"BB": {}}), [])
+        self.assertEqual(len(validate_live_costs({"BB": {"usd_month": float("inf"), "for": made_for}}, {"BB": {}})), 1)
+        for people in ({"adults": True}, {"children": False}, {"adults": 0}, {"adults": 1.5}, {"children": -1}):
+            self.assertEqual(len(validate_live_costs(
+                {"BB": {"usd_month": 900, "for": dict(made_for, **people)}}, {"BB": {}})), 1, people)
+
+
 class TimeTest(unittest.TestCase):
     def test_good_ones(self):
         for good in ({}, {"move_by": None}, {"move_by": "2027-06"}, {"move_by": "2027-02-28", "date_fixed": True},

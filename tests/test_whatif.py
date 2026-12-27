@@ -54,7 +54,8 @@ class ChangeTest(unittest.TestCase):
 
     def test_too_late_counts_again_when_the_date_or_a_route_answer_changes(self):
         a = answers(too_late=["BB"], move_by="2027-03", date_fixed=True, savings_usd=10000)
-        for change in (("move_by", "2027-09"), ("date_fixed", False), ("savings_usd", 90000)):
+        for change in (("move_by", "2027-09"), ("date_fixed", False), ("savings_usd", 90000),
+                       ("current_country", "DD")):
             new, notes = changed_answers(a, [change], PERSONAS)
             self.assertEqual(new["too_late"], [], change)
             self.assertIn("1 that came too late for your date counts again, it needs a new check", notes)

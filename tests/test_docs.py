@@ -472,6 +472,11 @@ class DocsTest(unittest.TestCase):
         for part in ("## Calendar", "Latest day", "Second plan"):
             self.assertIn(part, recommend)
 
+    def test_countries_the_route_screen_skips_can_still_be_the_pick(self):
+        for name in ("deep-dive-template.md", "recommendation-template.md"):
+            text = (REFS / name).read_text(encoding="utf-8")
+            self.assertIn("repeated visits and a passport they hold need no pass", text, name)
+
     def test_live_costs_are_for_this_way_of_living(self):
         text = (REFS / "live-costs.md").read_text(encoding="utf-8")
         for part in ("living-costs.md", "live-costs.json", "20%", "first 5", "whole household", "never used for a flat",

@@ -263,7 +263,7 @@ def _score_row(code, country, answers, weights, ctx, verified, custom, customs, 
     if days is not None:
         flags.append("unknown-visa-length" if days == "unknown" else f"short-visa:{days}")
     flags.extend(home_flags(code, country, verified.get(code, {}), answers, ctx, base))
-    if code in (answers.get("too_late") or []):
+    if answers.get("move_by") and answers.get("date_fixed") and code in (answers.get("too_late") or []):
         flags.append("too-late")
     if investor_only(code, country, answers, ctx.free_movement):
         flags.append("investor-only")

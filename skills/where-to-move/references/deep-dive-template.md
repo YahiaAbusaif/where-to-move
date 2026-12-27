@@ -6,7 +6,7 @@ Deep dives use a lot of research. Ask once:
 
 - Options: Every country that passed the route screen · The top N (you pick N) · K countries per session (you pick K)
 
-Only countries with a pass in `route-screen.md` and without the flag `too-late`. One that moves up after a new run and was never screened goes through the route screen first.
+Only countries with a pass in `route-screen.md` and without the flag `too-late`. Countries the route screen skips for repeated visits and a passport they hold need no pass. One that moves up after a new run and was never screened goes through the route screen first.
 
 Record the choice in `STATUS.md` with the list of countries still to do.
 
