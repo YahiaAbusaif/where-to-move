@@ -11,7 +11,7 @@ For the maintainer of this repo, not for a person choosing a country.
 | `data/visa-matrix.csv` | passport to destination visa levels | published under MIT when we took it, see `data/SOURCES.md` |
 | `data/visa-matrix.meta.json` | the matrix's source, commit and date | |
 | `data/free-movement.json` | agreements that let nationals of one country live in another | facts with their sources |
-| `data/study.json` | study facts of the countries with 3 or more universities in the open list and a few more, read only for somebody who wants a degree | facts with their sources |
+| `data/study.json` | study facts of the countries with 3 or more universities in the open list and a few more, without most of those at war or under sanctions, read only for somebody who wants a degree | facts with their sources |
 | `data/scholarships.json`, `data/country-groups.json` | government scholarship schemes, and the groups of countries they name | facts with their sources |
 | `data/universities.json` | research level of universities, read only for somebody who wants a degree | CC0, see `data/SOURCES.md` |
 | `data/STATUS.md`, `data/provenance/<CODE>.md` | per country: how fresh and how trusted its facts are, and where each value came from | generated from `countries.json` |

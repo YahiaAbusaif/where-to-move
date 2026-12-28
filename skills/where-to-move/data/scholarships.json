@@ -1,0 +1,5822 @@
+[
+ {
+  "key": "ad-futura-western-balkans",
+  "name": "Ad Futura Scholarships for Western Balkan Students",
+  "hosts": [
+   "SI"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BA",
+    "ME",
+    "MK",
+    "RS",
+    "XK"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The award provides EUR 9,600 per year for living costs for the standard duration of the master's programme.",
+  "not_covered": "Recipients pay any tuition charged by their institution.",
+  "closes_before_start": 0,
+  "conditions": "Applicants must complete undergraduate study in an eligible Western Balkan country, have an average equivalent to at least 8 out of 10 and enter a programme in a listed field. Casual student work is permitted if it does not constitute employment.",
+  "link": "https://www.srips-rs.si/storage/app/media/RAZPISI/380%20-%20%C5%A1tipendije%20za%20tuje%20dr%C5%BEavljane%20za%20%C5%A1tudij%20v%20Sloveniji/380-javni-razpis-zahodni-balkan.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "adb-japan-scholarship",
+  "name": "ADB-Japan Scholarship Program",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AF",
+    "AM",
+    "AZ",
+    "BD",
+    "BT",
+    "FJ",
+    "FM",
+    "GE",
+    "ID",
+    "IN",
+    "KG",
+    "KH",
+    "KI",
+    "KZ",
+    "LA",
+    "LK",
+    "MH",
+    "MM",
+    "MN",
+    "MV",
+    "MY",
+    "NP",
+    "NR",
+    "PG",
+    "PH",
+    "PK",
+    "PW",
+    "SB",
+    "TH",
+    "TJ",
+    "TL",
+    "TM",
+    "TO",
+    "TV",
+    "UZ",
+    "VN",
+    "VU",
+    "WS"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 2,
+   "max_age": 35
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The scholarship pays full tuition, a monthly allowance including housing, books, medical insurance, and travel.",
+  "not_covered": "Scholars pay for family expenses, extra travel, extracurricular training, and educational equipment such as computers.",
+  "closes_before_start": null,
+  "conditions": "Applicants need a strong bachelor’s record, two years of full time professional experience after graduation, and admission to an approved programme, and normally must be 35 or younger. Scholars must return and work in their home country for at least two years.",
+  "link": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "adisu-puglia",
+  "name": "ADISU Puglia Scholarship",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award provides a living grant and regional tax reimbursement, with catering and housing benefits for eligible students.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 2,
+  "conditions": "Applicants must pursue an eligible degree in Puglia and meet household income, asset and academic credit requirements.",
+  "link": "https://adisupuglia.it/output_allegato.php?id=1444596",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "adisurc-campania",
+  "name": "ADISURC Campania Scholarship",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award provides a cash living grant and reimbursement of university and regional fees, with ranked access to accommodation and reduced catering rates.",
+  "not_covered": "Recipients advance applicable university and regional charges and pay any canteen fees.",
+  "closes_before_start": 1,
+  "conditions": "Students must meet household financial and academic credit requirements and be pursuing their first degree at the applicable level.",
+  "link": "https://www.adisurcampania.it/wp-content/uploads/2026/09/Bando-di-Concorso-a.a.-2026.27_ENG.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "asean-china-young-leaders",
+  "name": "ASEAN-China Young Leaders Scholarship",
+  "hosts": [
+   "CN"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asean"
+   ],
+   "add": [],
+   "except": [
+    "TL"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 1,
+   "max_age": 44
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays tuition and school fees, a monthly living stipend, a settlement allowance, accommodation, medical insurance and eligible economy flights.",
+  "not_covered": "Students pay any airfare above the reimbursement ceilings.",
+  "closes_before_start": 6,
+  "conditions": "Master's applicants need a bachelor's degree, must be under 45 and need at least one year of qualifying work experience. The national focal point handles home country nomination for the general route.",
+  "link": "https://studychina.chinaservicesinfo.com/s/202508/07/WS68b8f62b498e23165e06780d/guidebook-to-the-asean-china-young-leaders-scholarship.html",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "asean-india-agriculture",
+  "name": "ASEAN-India Fellowship for Higher Education in Agriculture and Allied Sciences",
+  "hosts": [
+   "IN"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asean"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "life_earth"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": 10,
+  "covers": "It pays institutional fees, living and accommodation allowances, return airfare, local travel and contingencies.",
+  "not_covered": "Fellows pay medical insurance from their allowance or their own funds.",
+  "closes_before_start": null,
+  "conditions": "Applicants must meet the university's subject prerequisites and provide certified academic progress to retain funding.",
+  "link": "https://audit.embindpp.gov.in/pdf/menu/ASEAN_India_Fellowship_for_Higher_Education_in_Agriculture_and_Allied_Sciences.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "australia-awards",
+  "name": "Australia Awards Scholarships",
+  "hosts": [
+   "AU"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AO",
+    "BD",
+    "BN",
+    "BT",
+    "BW",
+    "CD",
+    "CI",
+    "DZ",
+    "EG",
+    "ET",
+    "FJ",
+    "FM",
+    "GH",
+    "GM",
+    "GN",
+    "ID",
+    "KE",
+    "KH",
+    "KI",
+    "LA",
+    "LK",
+    "MA",
+    "MG",
+    "MH",
+    "MM",
+    "MN",
+    "MU",
+    "MV",
+    "MW",
+    "MY",
+    "MZ",
+    "NA",
+    "NG",
+    "NP",
+    "NR",
+    "PG",
+    "PH",
+    "PK",
+    "PW",
+    "RW",
+    "SB",
+    "SG",
+    "SL",
+    "TH",
+    "TL",
+    "TO",
+    "TV",
+    "TZ",
+    "UG",
+    "VN",
+    "VU",
+    "WS",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays full tuition, a fortnightly living allowance, return airfare, an establishment allowance, and basic health cover.",
+  "not_covered": "Scholars pay their dependants’ costs and medical costs for conditions excluded from the award’s health cover.",
+  "closes_before_start": null,
+  "conditions": "Degree levels, priority courses, and work experience requirements vary by country. Scholars must leave Australia for at least two years after completing the award.",
+  "link": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "australia-research-training-program",
+  "name": "Research Training Program",
+  "hosts": [
+   "AU"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "Universities may award a full tuition offset, a living stipend, allowances for additional research degree costs, or a combination of these benefits.",
+  "not_covered": "Students pay any tuition that their offer does not offset.",
+  "closes_before_start": null,
+  "conditions": "Applicants must enrol in an accredited research master’s degree at an eligible Australian university. Each university sets its selection criteria and determines which benefits it offers.",
+  "link": "https://www.education.gov.au/research-block-grants/research-training-program",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "bayhost",
+  "name": "One-Year Scholarship Program Sponsored by the Free State of Bavaria for Graduates of Central, Eastern and Southeastern European States",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BG",
+    "CZ",
+    "HR",
+    "HU",
+    "PL",
+    "RO",
+    "RS",
+    "RU",
+    "SK",
+    "UA"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The award pays €992 per month, offers a supplement for recipients with children and can be renewed for up to three years in total.",
+  "not_covered": "Recipients pay for travel to Bavaria and any bank account fees.",
+  "closes_before_start": 10,
+  "conditions": "Applicants must generally be under 30 when funding begins, hold permanent residence in their home country and have academic results well above average. Justified exceptions to the age rule are possible.",
+  "link": "https://www.uni-regensburg.de/en/bayhost/funding-and-scholarships/coming-to-bavaria/study-in-bavaria",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "beijing-government",
+  "name": "Beijing Government Scholarship",
+  "hosts": [
+   "CN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "CN",
+    "HK",
+    "MO",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 35
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "Category A pays tuition, accommodation, living expenses and medical insurance, and Categories B and C provide smaller packages.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Applicants must be no older than 25 for bachelor's study or 35 for master's study at enrolment. Category A normally requires an average of at least 85 or a GPA of 3.6 for applicants who have graduated, and every recipient undergoes an annual review.",
+  "link": "https://english.beijing.gov.cn/studyinginbeijing/news/202601/t20260123_4459326.html",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "british-council-women-in-stem-asean",
+  "name": "British Council Women in STEM Scholarships (ASEAN) (women only)",
+  "hosts": [
+   "GB"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asean"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "health",
+    "life_earth",
+    "maths_computing",
+    "physical_engineering"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition, a living stipend, travel, visa and health costs, and English language support.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 5,
+  "conditions": "Applicants must be women who need financial support, meet the course entry requirements, and hold eligible travel documents and permanent residence. Scholars agree to return to their country of citizenship or residence for at least two years, subject to exceptional circumstances.",
+  "link": "https://cambodia.britishcouncil.org/british-council-scholarships-women-stem-1",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "brunei-government",
+  "name": "Government of Brunei Darussalam Scholarship for Foreign Students Tenable in Brunei Darussalam",
+  "hosts": [
+   "BN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "BN"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 35
+  },
+  "funding": "full",
+  "work": "not_allowed",
+  "places": null,
+  "covers": "It pays tuition and compulsory fees, accommodation, return economy airfare, personal and meal allowances, a book allowance, insurance and an eligible baggage allowance.",
+  "not_covered": "Recipients pay for any additional insurance and expenses for accompanying dependants.",
+  "closes_before_start": 5,
+  "conditions": "Applicants must be 25 or younger for undergraduate study or 35 or younger for master's study on 1 July, and Brunei permanent residents and former local tertiary students are ineligible. Scholars must leave Brunei on completing their programme.",
+  "link": "https://www.mfa.gov.bn/scholarships/government",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "camoes-cooperation-scholarships",
+  "name": "Camões Cooperation Scholarships for Study in Portugal",
+  "hosts": [
+   "PT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AO",
+    "CO",
+    "CV",
+    "ET",
+    "GW",
+    "MZ",
+    "SN",
+    "ST",
+    "TL"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The award pays monthly living and housing allowances, a settling allowance and tuition up to a ceiling, plus teaching materials for bachelor’s students.",
+  "not_covered": "Students pay any tuition above the applicable ceiling.",
+  "closes_before_start": null,
+  "conditions": "Applicants must hold eligible citizenship and residence and apply through the authorities in their home country. Scholars must return home when the award ends.",
+  "link": "https://www.instituto-camoes.pt/activity/o-que-fazemos/bolsas-estudo/bolsas-camoes/bolsas-cooperacao/formacao-em-portugal",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "chevening",
+  "name": "Chevening Scholarships",
+  "hosts": [
+   "GB"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AD",
+    "AG",
+    "AL",
+    "AM",
+    "AO",
+    "AR",
+    "AT",
+    "AU",
+    "AZ",
+    "BA",
+    "BB",
+    "BD",
+    "BE",
+    "BF",
+    "BG",
+    "BI",
+    "BJ",
+    "BN",
+    "BO",
+    "BR",
+    "BS",
+    "BT",
+    "BW",
+    "BY",
+    "BZ",
+    "CA",
+    "CD",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CL",
+    "CN",
+    "CO",
+    "CR",
+    "CU",
+    "CV",
+    "CY",
+    "CZ",
+    "DE",
+    "DJ",
+    "DM",
+    "DO",
+    "DZ",
+    "EC",
+    "EE",
+    "EG",
+    "ER",
+    "ES",
+    "ET",
+    "FI",
+    "FJ",
+    "FM",
+    "FR",
+    "GA",
+    "GD",
+    "GE",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GR",
+    "GT",
+    "GW",
+    "GY",
+    "HK",
+    "HN",
+    "HR",
+    "HT",
+    "HU",
+    "ID",
+    "IE",
+    "IL",
+    "IN",
+    "IQ",
+    "IR",
+    "IS",
+    "IT",
+    "JM",
+    "JO",
+    "JP",
+    "KE",
+    "KG",
+    "KH",
+    "KI",
+    "KM",
+    "KN",
+    "KR",
+    "KZ",
+    "LA",
+    "LB",
+    "LC",
+    "LI",
+    "LK",
+    "LR",
+    "LS",
+    "LT",
+    "LU",
+    "LV",
+    "LY",
+    "MA",
+    "MC",
+    "MD",
+    "ME",
+    "MG",
+    "MH",
+    "MK",
+    "ML",
+    "MN",
+    "MR",
+    "MT",
+    "MU",
+    "MV",
+    "MW",
+    "MX",
+    "MY",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "NI",
+    "NL",
+    "NO",
+    "NP",
+    "NR",
+    "NZ",
+    "OM",
+    "PA",
+    "PE",
+    "PG",
+    "PH",
+    "PK",
+    "PL",
+    "PS",
+    "PT",
+    "PW",
+    "PY",
+    "RO",
+    "RS",
+    "RU",
+    "RW",
+    "SB",
+    "SC",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "SL",
+    "SM",
+    "SN",
+    "SO",
+    "SR",
+    "SS",
+    "ST",
+    "SV",
+    "SY",
+    "SZ",
+    "TD",
+    "TG",
+    "TH",
+    "TJ",
+    "TL",
+    "TM",
+    "TN",
+    "TO",
+    "TR",
+    "TT",
+    "TV",
+    "TW",
+    "TZ",
+    "UA",
+    "UG",
+    "UY",
+    "UZ",
+    "VA",
+    "VC",
+    "VE",
+    "VN",
+    "VU",
+    "WS",
+    "XK",
+    "YE",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 2
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award pays tuition, a monthly living allowance, approved return travel, one visa application, and arrival and departure allowances.",
+  "not_covered": "Scholars pay MBA tuition above £22,000, TB test costs above the £75 contribution, and expenses for dependants.",
+  "closes_before_start": 11,
+  "conditions": "Applicants need 2,800 hours of work experience after completing their undergraduate degree and an unconditional offer from one of their three course choices by the published deadline. Applicants for an award from a country eligible for development aid must live in a country eligible for that aid, and scholars must return to their country of award for at least two years.",
+  "link": "https://www.chevening.org/apply/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "chile-south-south",
+  "name": "Republic of Chile South South Cooperation Scholarship Program",
+  "hosts": [
+   "CL"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AG",
+    "AR",
+    "BB",
+    "BO",
+    "BR",
+    "BS",
+    "BZ",
+    "CO",
+    "CR",
+    "CU",
+    "DM",
+    "DO",
+    "EC",
+    "GD",
+    "GT",
+    "GY",
+    "HN",
+    "HT",
+    "JM",
+    "KN",
+    "LC",
+    "MX",
+    "PA",
+    "PE",
+    "PY",
+    "SR",
+    "SV",
+    "TT",
+    "UY",
+    "VC"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "not_allowed",
+  "places": null,
+  "covers": "The award pays tuition, enrollment and graduation fees, a monthly living allowance for study in Chile, insurance, a book allowance and eligible thesis support.",
+  "not_covered": "Recipients pay for flights, visa processing, university applications and airport taxes.",
+  "closes_before_start": null,
+  "conditions": "Applicants need unconditional admission to an eligible master's and nomination by their home country's focal point. Recipients must return home after completing the degree.",
+  "link": "https://www.gob.mx/cms/uploads/attachment/file/1091716/CONVOCATORIA_REP_BLICA_DE_CHILE_2027.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "china-aun",
+  "name": "China-AUN Scholarship",
+  "hosts": [
+   "CN"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asean"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 34
+  },
+  "funding": "full",
+  "work": null,
+  "places": 30,
+  "covers": "It pays tuition, university housing or an accommodation subsidy, a monthly living stipend and medical insurance.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 6,
+  "conditions": "Master's applicants must be under 35, hold a bachelor's degree or equivalent with excellent results, meet the language standard and obtain a university preadmission document.",
+  "link": "https://aunsec.org/aun-action/scholarships/china-aun-scholarship",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "chinese-government-scholarship",
+  "name": "Chinese Government Scholarship",
+  "hosts": [
+   "CN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "CN",
+    "HK",
+    "MO",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 34
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "Full awards pay tuition, university housing or a housing subsidy, a monthly stipend and medical insurance.",
+  "not_covered": "Applicants pay for required tests, and many bilateral awards leave international airfare to the student or sending country.",
+  "closes_before_start": 6,
+  "conditions": "Applicants generally must be under 25 for a bachelor's degree or under 35 for a master's degree and meet academic and language requirements. The bilateral route requires nomination or recommendation by the designated authority in the applicant's home country.",
+  "link": "https://english.shanghai.gov.cn/en-Individuals-HigherEducation-Scholarships/20260813/305c553a1e5946929d81b3715bff50e0.html",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "commonwealth-masters",
+  "name": "Commonwealth Master’s Scholarships",
+  "hosts": [
+   "GB"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "commonwealth"
+   ],
+   "add": [],
+   "except": [
+    "AG",
+    "AU",
+    "BB",
+    "BN",
+    "BS",
+    "CA",
+    "CM",
+    "CY",
+    "GB",
+    "KN",
+    "MT",
+    "NZ",
+    "SC",
+    "SG",
+    "TT"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award pays approved tuition, a monthly living allowance, approved return airfare, and applicable study travel and other allowances.",
+  "not_covered": "Scholars pay for dependants’ airfare and journeys made before the award is confirmed.",
+  "closes_before_start": 11,
+  "conditions": "Applicants need eligible citizenship or refugee status and permanent residence, a nomination through a national agency or approved organisation, and normally a degree equivalent to UK upper second class honours. Scholars must return home when the award ends.",
+  "link": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "commonwealth-shared",
+  "name": "Commonwealth Shared Scholarships",
+  "hosts": [
+   "GB"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "commonwealth"
+   ],
+   "add": [],
+   "except": [
+    "AG",
+    "AU",
+    "BB",
+    "BN",
+    "BS",
+    "CA",
+    "CM",
+    "CY",
+    "GB",
+    "KN",
+    "MT",
+    "NZ",
+    "SC",
+    "SG",
+    "TT"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award pays full tuition, a monthly living allowance, approved return airfare, and eligible study and tuberculosis test costs.",
+  "not_covered": "Scholars pay for dependants’ airfare and journeys made before the award is confirmed.",
+  "closes_before_start": 9,
+  "conditions": "Applicants need eligible citizenship or refugee status and permanent residence, and normally a degree equivalent to UK upper second class honours. A participating UK university nominates candidates for an approved course, and scholars must return home when the award ends.",
+  "link": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "croatia-bilateral-full-degree",
+  "name": "Croatian Government Bilateral Scholarships",
+  "hosts": [
+   "HR"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "CN",
+    "HU",
+    "RO",
+    "SK"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 30
+  },
+  "funding": "full",
+  "work": "allowed",
+  "places": null,
+  "covers": "The full degree award pays tuition and EUR 300 a month outside July and August and subsidises student housing and meals.",
+  "not_covered": "Recipients pay international travel, visa fees and other costs of their stay outside the scholarship package.",
+  "closes_before_start": 6,
+  "conditions": "Applicants aged 18 to 30 need home country nomination and admission to a Croatian language degree at a public institution. Hungarian, Romanian and Slovak applicants must belong to the Croatian national minority.",
+  "link": "https://www.ampeu.hr/files/Call_for_Applications_Croatia_2026_2027.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "cyprusaid-cut",
+  "name": "CyprusAid Scholarships at Cyprus University of Technology",
+  "hosts": [
+   "CY"
+  ],
+  "levels": [
+   "bachelor"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AM",
+    "BH",
+    "EG",
+    "ET",
+    "FJ",
+    "GH",
+    "ID",
+    "JO",
+    "KE",
+    "KI",
+    "KM",
+    "KZ",
+    "LB",
+    "LR",
+    "LS",
+    "MH",
+    "MU",
+    "MG",
+    "NR",
+    "PG",
+    "PH",
+    "PS",
+    "SB",
+    "SC",
+    "ST",
+    "SZ",
+    "TJ",
+    "TL",
+    "TM",
+    "TO",
+    "TV",
+    "TZ",
+    "UG",
+    "UZ",
+    "VU",
+    "WS",
+    "ZA"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "health"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays full tuition, dormitory accommodation and a €400 monthly allowance, and helps with airfare, a laptop, permits, medical costs and insurance.",
+  "not_covered": "Recipients pay costs above the stated caps and receive no living allowance in July or August if they return home in those months.",
+  "closes_before_start": 2,
+  "conditions": "Applicants must hold eligible citizenship and permanent residence and provide a school leaving certificate and proof of English. Nursing students must complete a funded preparatory year of Greek.",
+  "link": "https://www.cut.ac.cy/students/news-and-events/article?contentId=636570&languageId=1",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "cyprusaid-university-of-limassol",
+  "name": "CyprusAid Scholarships at the University of Limassol",
+  "hosts": [
+   "CY"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "CD",
+    "CI",
+    "CV",
+    "DO",
+    "GM",
+    "GN",
+    "GQ",
+    "GW",
+    "KE",
+    "KZ",
+    "LB",
+    "LC",
+    "NG",
+    "SL",
+    "TJ",
+    "TM",
+    "TZ",
+    "UZ"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "maths_computing",
+    "social_humanities"
+   ]
+  },
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The award may cover tuition, accommodation, a monthly allowance, a laptop, annual airfare, permits, insurance and medical exams.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 1,
+  "conditions": "Applicants must meet the academic and English requirements of a listed campus degree programme.",
+  "link": "https://www.uol.ac.cy/en/uol-scholarships-2026-2027/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "cyprusaid-university-of-nicosia",
+  "name": "CyprusAid Scholarships at the University of Nicosia",
+  "hosts": [
+   "CY"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BW",
+    "GH",
+    "KE",
+    "MG",
+    "MU",
+    "RW",
+    "SN",
+    "TZ",
+    "UG",
+    "ZM"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award covers full tuition, accommodation, a monthly allowance, medical examinations, permit fees and insurance.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 3,
+  "conditions": "Applicants must meet the academic and English requirements of their programme. The award excludes the Medical School and limits master’s study to business administration, international relations and digital media.",
+  "link": "https://www.unic.ac.cy/university-of-nicosia-announces-cyprusaid-scholarship-opportunities-for-students-from-selected-countries/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "czech-government-developing-countries",
+  "name": "Government Scholarships for Developing Countries",
+  "hosts": [
+   "CZ"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BA",
+    "BD",
+    "BY",
+    "ET",
+    "GA",
+    "GE",
+    "GT",
+    "HN",
+    "KH",
+    "MR",
+    "PS",
+    "UA",
+    "ZM"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition, CZK 16,000 per month, eligible health care and Czech language preparation where required.",
+  "not_covered": "The student or nominating organisation pays for travel to and from Czechia.",
+  "closes_before_start": 11,
+  "conditions": "Applicants need a bachelor's degree, must pass the required tests and agree to return after their studies. Belarusian eligibility is limited to democratic forces, and Czech permanent residents and EU citizens are ineligible.",
+  "link": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "daad-epos",
+  "name": "Development-Related Postgraduate Courses (EPOS)",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "oda"
+   ],
+   "add": [],
+   "except": [
+    "BA",
+    "HR",
+    "ME",
+    "MK",
+    "RS",
+    "TR",
+    "XK"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 2
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "Recipients pay no tuition and receive €992 per month, insurance support and a travel allowance where travel is not funded separately.",
+  "not_covered": "Universities may charge registration or enrolment fees.",
+  "closes_before_start": null,
+  "conditions": "Applicants need a relevant degree with grades in the upper third and at least two years of relevant work after their first degree. The latest degree should normally be no more than six years old.",
+  "link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database.pdf?detail=50076777&intention=1&page=1",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "daad-helmut-schmidt",
+  "name": "Helmut-Schmidt-Programme (Master’s Scholarships for Public Policy and Good Governance)",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "oda"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "social_humanities"
+   ]
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award waives tuition and provides a monthly stipend, health insurance, travel and study allowances, and a preparatory German course.",
+  "not_covered": "Scholars pay the semester registration fee.",
+  "closes_before_start": 14,
+  "conditions": "Applicants need a relevant first degree with grades in the top third, a latest degree no more than six years old, and relevant practical experience, which can include internships or volunteering. Applicants who have lived for more than 15 months in a country outside the applicable DAC list are ineligible.",
+  "link": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/daad_helmut_schmidt_programme_current_announcement.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "daad-in-region-sub-saharan-africa",
+  "name": "In-Country/In-Region Programme Sub-Saharan Africa",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "sub_saharan_africa"
+   ],
+   "add": [],
+   "except": [],
+   "by": "either"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The regional award pays standard tuition, a monthly living stipend, research and thesis publication allowances, travel support and health insurance.",
+  "not_covered": "Scholars pay repeat examination fees and may owe registration fees, deposits or tuition increases depending on the host.",
+  "closes_before_start": null,
+  "conditions": "Applicants generally need at least an upper second class bachelor's degree or equivalent and must have completed their most recent degree within six years. The regional track requires study outside the applicant's home country and any country where the applicant holds a residence permit.",
+  "link": "https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/infos-services-fuer-hochschulen/daad_icir_overview_open_calls.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "daad-master-all-disciplines",
+  "name": "Study Scholarships for Master Studies for All Academic Disciplines",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AD",
+    "AF",
+    "AL",
+    "AM",
+    "AT",
+    "AU",
+    "AZ",
+    "BA",
+    "BE",
+    "BG",
+    "BY",
+    "CA",
+    "CH",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GE",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IL",
+    "IS",
+    "IT",
+    "JP",
+    "KG",
+    "KR",
+    "KZ",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MC",
+    "MD",
+    "ME",
+    "MK",
+    "MT",
+    "NL",
+    "NO",
+    "NZ",
+    "PL",
+    "PS",
+    "PT",
+    "RO",
+    "RS",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "SM",
+    "SY",
+    "TJ",
+    "TM",
+    "UA",
+    "US",
+    "UZ",
+    "VA",
+    "XK",
+    "YE"
+   ],
+   "except": [],
+   "by": "residence"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award provides EUR 992 a month, a EUR 460 annual study allowance, insurance contributions, and a travel allowance on application. It does not pay tuition, and most public universities in Germany charge none.",
+  "not_covered": "Recipients pay any university tuition and generally pay for admission language tests, with specified German tests reimbursable after an award.",
+  "closes_before_start": 11,
+  "conditions": "Applicants need a first degree by the start of funding and normally must have earned their latest degree within six years. DAAD uses country of origin or qualifying residence rather than citizenship alone and excludes applicants who have lived in Germany for more than 15 months by the deadline.",
+  "link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database.pdf?detail=50026200&origin=68&page=1&status=3",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "danish-government-scholarships",
+  "name": "Danish Government Scholarships",
+  "hosts": [
+   "DK"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "Each institution may offer a full or partial tuition waiver, a living grant, or both.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Applicants must enrol in a full degree and hold a temporary Danish study residence permit. Institutions select highly qualified applicants, and eligibility for Danish state study support disqualifies a candidate.",
+  "link": "https://studyindenmark.dk/study-options/tuition-fees-and-scholarships/scholarships",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "dsti-nrf-postgraduate-funding",
+  "name": "DSTI-NRF Postgraduate Student Funding",
+  "hosts": [
+   "ZA"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "ZA"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "International recipients receive a partial cost award of 145,000 rand a year for up to two years of master's study.",
+  "not_covered": "Recipients pay study and living costs beyond the award.",
+  "closes_before_start": 7,
+  "conditions": "Applicants need a qualifying prior degree with marks equivalent to at least 65% and an eligible research based master's at a South African public university. The main allocation has a master's age ceiling of 30, and a separate allocation accepts applicants of any age.",
+  "link": "https://www.nrf.ac.za/dsti-nrf-postgraduate-student-funding-for-the-2027-academic-year/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "dsu-toscana",
+  "name": "DSU Toscana Scholarship",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award provides a living grant, a tuition and regional levy waiver, meals, and eligible housing or rent support.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 1,
+  "conditions": "Applicants must be pursuing their first degree at the relevant level and meet household financial and academic credit requirements. They must reapply annually.",
+  "link": "https://www.dsu.toscana.it/documents/4390857/32478257/EN_bando%2Bborsa%2Balloggio%2B2026-2027.pdf/eeffc852-e4e4-5539-dab2-9aebbd3c7a46",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "eac-scholarship",
+  "name": "EAC Scholarship Programme",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BI",
+    "CD",
+    "KE",
+    "RW",
+    "SO",
+    "SS",
+    "TZ",
+    "UG"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 34
+  },
+  "funding": "full",
+  "work": null,
+  "places": 120,
+  "covers": "The award pays tuition, a monthly living allowance, return airfare, medical insurance, required entry or student pass fees, and allowances for arrival, study materials and research.",
+  "not_covered": "Applicants pay the university application fee where required.",
+  "closes_before_start": null,
+  "conditions": "Applicants must be under 35, hold a bachelor's degree with upper second class honours, distinction or equivalent, and apply to an approved master's programme in another EAC country.",
+  "link": "https://iucea.org/eacsp2/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "edisu-piemonte",
+  "name": "EDISU Piemonte Scholarship",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The scholarship provides a living grant, tuition exemption under university rules and a regional tax refund, with accommodation allocated separately.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 1,
+  "conditions": "Students must meet household financial thresholds and academic credit requirements. Continued support depends on academic progress.",
+  "link": "https://edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "er-go",
+  "name": "ER.GO Scholarship",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award provides a living grant based on finances and residence category, a tuition exemption and a regional tax refund.",
+  "not_covered": "Students pay applicable charges for separately allocated accommodation.",
+  "closes_before_start": 1,
+  "conditions": "Applicants must meet household income and asset ceilings and the applicable credit requirements. They must reapply annually.",
+  "link": "https://www.er-go.it/international-students/benefits/focus-on-scholarship",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "erasmus-mundus-joint-masters",
+  "name": "Erasmus Mundus Joint Masters",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The scholarship covers programme participation costs and contributes to travel, visas, settling in, and living expenses.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Applicants need a bachelor’s degree or a recognised equivalent by the start of the master’s. Each consortium sets its admissions requirements and application deadline.",
+  "link": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "ersu-palermo",
+  "name": "ERSU Palermo Scholarship",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award provides a living grant, tuition relief, a regional tax refund, meals and eligible accommodation.",
+  "not_covered": "Students pay any applicable housing charges and a €50 or €100 deposit at residences that require one.",
+  "closes_before_start": 2,
+  "conditions": "Applicants must meet household income and asset limits and the academic credit requirements for their year of study.",
+  "link": "https://www.ersupalermo.it/wp-content/uploads/2026/06/Bando-di-Concorso-dellERSU-di-Palermo-a.a.-2026_2027.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "estonian-degree-scholarship",
+  "name": "Scholarship for Degree and Exchange Study in Estonia",
+  "hosts": [
+   "EE"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AM",
+    "AZ",
+    "BE",
+    "BG",
+    "BR",
+    "CA",
+    "CN",
+    "CY",
+    "CZ",
+    "DE",
+    "EG",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GE",
+    "GR",
+    "HR",
+    "HU",
+    "ID",
+    "IL",
+    "IN",
+    "IT",
+    "KR",
+    "KZ",
+    "LK",
+    "LT",
+    "LV",
+    "MD",
+    "MX",
+    "PH",
+    "PL",
+    "PT",
+    "SI",
+    "TH",
+    "TN",
+    "TR",
+    "UA",
+    "US"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": 15,
+  "covers": "The degree track pays EUR 350 per month for up to one academic year per award.",
+  "not_covered": "Students pay tuition and other costs outside the monthly award.",
+  "closes_before_start": null,
+  "conditions": "Applicants need confirmation from an Estonian institution, and bachelor's funding is restricted to Estonian language and culture. Continuing degree students must study full time and meet the 75 percent cumulative coursework requirement.",
+  "link": "https://www.harno.ee/en/scholarships-and-grants/scholarships-studying-and-working-estonia/scholarships-international",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "fao-hungarian-government",
+  "name": "FAO Hungarian Government Scholarship Programme",
+  "hosts": [
+   "HU"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AF",
+    "AL",
+    "AM",
+    "AO",
+    "AZ",
+    "BA",
+    "BD",
+    "BF",
+    "BY",
+    "CD",
+    "CV",
+    "DZ",
+    "EG",
+    "ET",
+    "GE",
+    "GH",
+    "GM",
+    "JO",
+    "KE",
+    "KG",
+    "KH",
+    "KP",
+    "KZ",
+    "LA",
+    "LB",
+    "MD",
+    "ME",
+    "MG",
+    "MK",
+    "ML",
+    "MM",
+    "MN",
+    "NA",
+    "NG",
+    "PH",
+    "PS",
+    "RS",
+    "SD",
+    "SO",
+    "SS",
+    "TD",
+    "TJ",
+    "TM",
+    "UA",
+    "UG",
+    "UZ",
+    "VN",
+    "XK",
+    "YE"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "life_earth"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": 15,
+  "covers": "The award pays application and tuition fees, basic books, dormitory accommodation, a subsistence allowance and health insurance.",
+  "not_covered": "Recipients pay costs for accompanying family members.",
+  "closes_before_start": 6,
+  "conditions": "Applicants must live in their eligible country of citizenship, have a relevant degree and meet the English and admission requirements for a listed programme. The scheme gives preference to applicants under 30.",
+  "link": "https://www.fao.org/europe/events/detail/fao-hungarian-government-scholarship-programme-2026-2027/en",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "france-excellence-eiffel",
+  "name": "France Excellence Eiffel Scholarship Program",
+  "hosts": [
+   "FR"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "FR"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 29
+  },
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The award provides €1,200 per month, travel, insurance, housing assistance and cultural activities, with a tuition exemption for qualifying public degrees.",
+  "not_covered": "Students pay tuition outside the public degree exemption and any fees for preparatory language courses.",
+  "closes_before_start": 8,
+  "conditions": "A French institution must nominate the applicant, who must be 29 or younger. Master’s applicants already studying in France and applicants who also hold French nationality are ineligible.",
+  "link": "https://www.bolivie.campusfrance.org/system/files/medias/documents/2026-10/reglementation_bourse_eiffel_2027.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "friedrich-ebert-international",
+  "name": "Friedrich Ebert Foundation Scholarship for International Students",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "africa",
+    "asia",
+    "latin_america"
+   ],
+   "add": [
+    "AM",
+    "AZ",
+    "BG",
+    "BY",
+    "GE",
+    "HR",
+    "MD",
+    "RO",
+    "RU",
+    "UA"
+   ],
+   "except": [
+    "CL",
+    "CO",
+    "CR",
+    "IL",
+    "JP",
+    "KR",
+    "MX",
+    "TR"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": 40,
+  "covers": "The foundation provides €992 a month, health insurance costs, and an additional monthly allowance for scholars with a child.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Applicants need above average grades, German at B2 level, and social or political engagement. Bachelor’s applicants apply after their first semester, while master’s applicants apply before or at the beginning of their first semester.",
+  "link": "https://www.fes.de/studienfoerderung/stipendium/grundfoerderung-fuer-auslaender-innen",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "friedrich-naumann-non-eu",
+  "name": "Friedrich Naumann Foundation Scholarships for Foreign Students from Non-EU Countries",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The foundation provides a monthly living grant, initially for one year, with renewal possible through completion.",
+  "not_covered": "The foundation does not pay tuition at private universities.",
+  "closes_before_start": 5,
+  "conditions": "Applicants need very good grades, German at B2 level, and social or political engagement. At least two semesters of funding must remain, and MBA and LL.M. programmes are excluded.",
+  "link": "https://www.freiheit.org/scholarships-foreign-students-non-eu-countries-1",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "fulbright-foreign-student-mena",
+  "name": "Fulbright Foreign Student Program",
+  "hosts": [
+   "US"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BH",
+    "DZ",
+    "EG",
+    "IQ",
+    "JO",
+    "LB",
+    "LY",
+    "MA",
+    "PS",
+    "TN",
+    "YE"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The Middle East and North Africa degree awards generally cover tuition, a living stipend, return airfare, and health benefit coverage, with exact terms set by the country office.",
+  "not_covered": "Participants pay all expenses for accompanying dependants.",
+  "closes_before_start": 15,
+  "conditions": "This entry covers the Middle East and North Africa route, where applicants need a qualifying bachelor's degree and nomination through the responsible Fulbright commission or US embassy. Local residence and work rules vary, the Palestinian call shown covers the West Bank and Jerusalem, and recipients must return to their place of nomination for at least two years.",
+  "link": "https://www.amideast.org/fulbright/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "fundacion-carolina-postgraduate",
+  "name": "Fundación Carolina Postgraduate Scholarships",
+  "hosts": [
+   "ES"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "DO",
+    "EC",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PE",
+    "PT",
+    "PY",
+    "SV",
+    "UY",
+    "VE"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "Funding varies by programme, with some awards paying full tuition, a monthly living allowance, return travel and health insurance.",
+  "not_covered": "Recipients may owe a share of tuition and pay university administrative or degree issuance fees.",
+  "closes_before_start": 7,
+  "conditions": "Applicants must reside in an eligible country, hold a degree and show strong academic or professional credentials. Recipients must return to their country or another eligible Ibero American country outside Spain after the award.",
+  "link": "https://www.fundacioncarolina.es/formacion/postgrado/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "gcub-international-mobility",
+  "name": "GCUB International Mobility Program",
+  "hosts": [
+   "BR"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "BR",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 539,
+  "covers": "The award waives tuition and enrollment fees and provides a monthly stipend for the master's program.",
+  "not_covered": "Recipients pay for airfare, visas, international health insurance, document legalization, certificate fees and living costs before the first stipend payment.",
+  "closes_before_start": 8,
+  "conditions": "Applicants must hold citizenship of a country with diplomatic relations with Brazil and meet the host program's entry requirements. Recipients must demonstrate intermediate Portuguese before their thesis defense and return to their country of origin within 30 days of completing the course.",
+  "link": "https://www.gcub.org.br/destaque/fifth-edition-of-the-gcub-international-mobility-program-gcub-mob-gcub-mob-call-for-applications-no-001-2026/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "germany-scholarship",
+  "name": "Germany Scholarship",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "allowed",
+  "places": null,
+  "covers": "The award pays €300 per month and can continue through the standard duration of the degree.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Participating institutions assess academic or professional achievement and may consider social engagement and personal circumstances.",
+  "link": "https://verwaltung.bund.de/leistungsverzeichnis/EN/leistung/99061013017000/herausgeber/BY-99462/region/090000000000",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "global-korea",
+  "name": "Global Korea Scholarship",
+  "hosts": [
+   "KR"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "KR"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 39
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays tuition, Korean language training, airfare and study and living allowances.",
+  "not_covered": "Applicants pay document authentication fees and any international travel insurance required before departure.",
+  "closes_before_start": 5,
+  "conditions": "Applicants and their parents must have foreign citizenship, and applicants generally need at least 80 percent or a class rank in the top 20 percent. The usual age limits are under 25 for undergraduate study and under 40 for graduate study, with a graduate exception for qualifying professors and country quotas on the main tracks.",
+  "link": "https://www.studyinkorea.go.kr/en/plan/scholarship.do?tab=gks-tab1",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "government-of-ireland-international-education",
+  "name": "Government of Ireland International Education Scholarships",
+  "hosts": [
+   "IE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ],
+   "by": "residence"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 60,
+  "covers": "The award provides a €10,000 stipend and a full tuition and registration fee waiver for one academic year.",
+  "not_covered": "Applicants pay any admission application fee charged by their institution.",
+  "closes_before_start": 6,
+  "conditions": "Applicants need an offer for an eligible course taught in person and cannot have held this award before. Russian and Belarusian citizens are ineligible.",
+  "link": "https://hea.ie/policy/internationalisation/goi-ies/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "great-scholarships",
+  "name": "GREAT Scholarships",
+  "hosts": [
+   "GB"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BD",
+    "CN",
+    "DE",
+    "EG",
+    "ES",
+    "GH",
+    "GR",
+    "ID",
+    "IN",
+    "IT",
+    "KE",
+    "MX",
+    "MY",
+    "NG",
+    "PK",
+    "TH",
+    "TR",
+    "US",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "Each award contributes at least £10,000 towards tuition for a one year taught postgraduate course.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Applicants need an undergraduate degree and must meet the participating university’s academic and English language requirements. Available courses and deadlines depend on the applicant’s country and chosen university.",
+  "link": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "guangxi-asean",
+  "name": "Guangxi Government Full Scholarship for ASEAN Students",
+  "hosts": [
+   "CN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asean"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 34
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays tuition, registration, accommodation, basic study fees, insurance and a monthly living allowance.",
+  "not_covered": "Students pay any dormitory utilities the host charges and any required entrance test fee.",
+  "closes_before_start": 4,
+  "conditions": "Applicants generally must be under 25 for a bachelor's or under 35 for a master's and meet the academic and language requirements. Some reserved places require a recommendation from the applicant's consulate.",
+  "link": "https://www.gxtcmu.edu.cn/fie/zsjz/gxzyydx2023nlxszsjz/content_85510",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "guillaume-dupaix",
+  "name": "The Guillaume Dupaix International Excellence Scholarship",
+  "hosts": [
+   "LU"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The scholarship provides €5,763 per semester for living costs and accommodation for up to two years.",
+  "not_covered": "Recipients pay tuition and registration fees.",
+  "closes_before_start": 6,
+  "conditions": "The ministry requires exceptional academic results and evidence of financial need, and the university invites shortlisted applicants to submit a scholarship application. Applicants must study full time in an eligible master’s programme without a mandatory semester abroad and cannot receive Luxembourg’s state financial aid for higher education.",
+  "link": "https://www.uni.lu/life-en/scholarships/the-guillaume-dupaix-international-excellence-scholarship/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "hk-belt-road-designated",
+  "name": "Belt and Road Scholarship (Designated Countries)",
+  "hosts": [
+   "HK"
+  ],
+  "levels": [
+   "bachelor"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "ID",
+    "KZ",
+    "MM",
+    "MN",
+    "MY",
+    "TH"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "It pays full tuition for the normal duration of a publicly funded bachelor's programme.",
+  "not_covered": "The award leaves living expenses to the student.",
+  "closes_before_start": null,
+  "conditions": "Applicants must be nonlocal students entering their first year of full time publicly funded undergraduate study. Renewal is subject to satisfactory academic performance.",
+  "link": "https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "hk-outstanding-performance",
+  "name": "Scholarships for Outstanding Performance",
+  "hosts": [
+   "HK"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "residence"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "It pays HK$80,000 per year to a nonlocal recipient for the normal duration of a qualifying publicly funded degree.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Institutions select students for excellent academic performance and other published selection criteria. Renewal requires satisfactory academic performance.",
+  "link": "https://www.edb.gov.hk/en/edu-system/postsecondary/local-higher-edu/publicly-funded-programmes/scholarship.html",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "hungarian-bilateral-state-scholarships",
+  "name": "Hungarian Bilateral State Scholarships",
+  "hosts": [
+   "HU"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AT",
+    "BE",
+    "BG",
+    "CA",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "IE",
+    "IS",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "US"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition and a monthly stipend of HUF 56,600, with a separate home country rate for Polish nominees.",
+  "not_covered": "Students pay for travel, visa costs and accommodation.",
+  "closes_before_start": 6,
+  "conditions": "Applicants must meet the minimum age of 18 by the start of September and pass the host institution's entrance examination. The call accepts direct applications and gives priority to eligible nominations from Poland.",
+  "link": "https://tka.hu/call_incoming_full_degree_studies_2026_27.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "iccr-africa-maitri",
+  "name": "The India-Africa Maitri Scholarship Scheme",
+  "hosts": [
+   "IN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "africa"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "not_allowed",
+  "places": null,
+  "covers": "It pays tuition, a stipend, housing and contingency allowances and eligible return economy airfare.",
+  "not_covered": "Students pay their insurance, applicable deposits, immigration charges and credential fees.",
+  "closes_before_start": 3,
+  "conditions": "Applicants must meet the age and academic requirements published for their national application route. Recipients must return home after study.",
+  "link": "https://a2ascholarships.iccr.gov.in/home/scheme",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "iccr-mekong-ganga",
+  "name": "Mekong Ganga Cooperation Scholarship Scheme",
+  "hosts": [
+   "IN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "KH",
+    "LA",
+    "MM",
+    "TH",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 35
+  },
+  "funding": "full",
+  "work": "not_allowed",
+  "places": 171,
+  "covers": "It pays tuition, a stipend, housing and contingency allowances and eligible return economy airfare.",
+  "not_covered": "Students pay their insurance, applicable deposits, immigration charges and credential fees.",
+  "closes_before_start": 3,
+  "conditions": "Bachelor's and master's applicants generally must be 18 to 35 and meet the institution's entry requirements. Recipients must return home after study.",
+  "link": "https://mgc.gov.in/team",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "icelandic-government-scholarships",
+  "name": "Icelandic Government Scholarships",
+  "hosts": [
+   "IS"
+  ],
+  "levels": [
+   "bachelor"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AT",
+    "BG",
+    "CA",
+    "CH",
+    "CN",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "HR",
+    "HU",
+    "IT",
+    "JP",
+    "LT",
+    "LV",
+    "NL",
+    "NO",
+    "PL",
+    "RU",
+    "SE",
+    "SK",
+    "US"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "social_humanities"
+   ]
+  },
+  "funding": "partial",
+  "work": null,
+  "places": 12,
+  "covers": "The award pays university registration fees and a monthly stipend for room and board from September through April.",
+  "not_covered": "Applicants pay any applicable application processing fee and tuition charged by the university.",
+  "closes_before_start": 9,
+  "conditions": "Applicants need at least one year of university humanities study, basic Icelandic and proficiency in English. Applicants under 35 are preferred, US applicants apply through Fulbright and recipients may reapply for up to three academic years in total.",
+  "link": "https://www.arnastofnun.is/en/about-scholarship",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "intra-africa-academic-mobility",
+  "name": "Intra-Africa Academic Mobility Scheme",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "africa"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition and registration, provides a living allowance and insurance, and contributes to visa, travel and eligible research costs.",
+  "not_covered": "Recipients pay any visa and travel costs above the award's contribution.",
+  "closes_before_start": null,
+  "conditions": "Applicants must also live in Africa and be admitted to, enrolled at or hold a degree from an African higher education institution. They apply to a consortium offering a complete degree in a country other than their country of citizenship or residence.",
+  "link": "https://www.eacea.ec.europa.eu/scholarships/intra-africa-scholarships-0_en",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "invest-your-talent-in-italy",
+  "name": "Invest Your Talent in Italy",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AR",
+    "AM",
+    "AZ",
+    "BD",
+    "BR",
+    "CL",
+    "CO",
+    "EG",
+    "ET",
+    "GH",
+    "IN",
+    "ID",
+    "IR",
+    "KZ",
+    "MX",
+    "MN",
+    "PY",
+    "PE",
+    "CN",
+    "TN",
+    "TR",
+    "UY",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 26,
+   "field_areas": [
+    "life_earth",
+    "maths_computing",
+    "physical_engineering",
+    "social_humanities"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The programme waives enrolment fees and university contributions and pays €10,800 per academic year.",
+  "not_covered": "Recipients pay travel, accommodation, insurance, regional education tax and stamp duty.",
+  "closes_before_start": 4,
+  "conditions": "Applicants must have citizenship and permanent residence in the same listed country and must have been born on or after 1 January 2000 for the 2026 call. Scholars must complete an internship in Italy, and renewal requires at least 30 credits and attendance at an Italian course.",
+  "link": "https://investyourtalentapplication.esteri.it/SITOIYT/EN/current-call",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "ireland-fellows-africa",
+  "name": "Ireland Fellows Programme (Africa)",
+  "hosts": [
+   "IE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AO",
+    "BI",
+    "CD",
+    "DJ",
+    "ER",
+    "ET",
+    "GH",
+    "KE",
+    "LR",
+    "LS",
+    "MW",
+    "MZ",
+    "RW",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "SZ",
+    "TZ",
+    "UG",
+    "ZM",
+    "ZW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 2
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The fellowship pays programme fees, visa fees, insurance, return economy flights, accommodation support, and a living allowance.",
+  "not_covered": "Fellows pay their dependants’ expenses and visa costs.",
+  "closes_before_start": 13,
+  "conditions": "Applicants must be resident nationals, normally have a bachelor’s GPA of at least 3.0 out of 4.0, and have two or three years of directly relevant work depending on their country. Some countries require an embassy invitation through an approved partner organisation.",
+  "link": "https://assets.ireland.ie/documents/IrelandFellows_AfricaGuidanceNote.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "ireland-fellows-sids",
+  "name": "Ireland Fellows Programme (SIDS)",
+  "hosts": [
+   "IE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AG",
+    "BB",
+    "BS",
+    "CU",
+    "CV",
+    "DM",
+    "DO",
+    "FJ",
+    "FM",
+    "GD",
+    "GW",
+    "GY",
+    "HT",
+    "JM",
+    "KI",
+    "KM",
+    "KN",
+    "LC",
+    "MH",
+    "MU",
+    "MV",
+    "NR",
+    "PG",
+    "PW",
+    "SB",
+    "SC",
+    "SR",
+    "ST",
+    "TL",
+    "TO",
+    "TT",
+    "TV",
+    "VC",
+    "VU",
+    "WS"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 3
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The fellowship pays programme fees, visa fees, insurance, return economy flights, accommodation support, and a living allowance.",
+  "not_covered": "Fellows pay their dependants’ expenses and visa costs.",
+  "closes_before_start": 13,
+  "conditions": "Applicants must be nationals and residents of eligible states in the same region, have three years of directly relevant work, and normally have a bachelor’s GPA of at least 3.0 out of 4.0. Applicants who already hold a master’s or higher qualification are ineligible.",
+  "link": "https://api.ireland.ie/en/ireland-fellows-programme/applying-for-the-ireland-fellows-programme/ireland-fellows-sids/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "italian-government-maeci",
+  "name": "Scholarships for Foreign Citizens and Italian Citizens Living Abroad Awarded by the Italian Government",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AF",
+    "AL",
+    "DZ",
+    "AO",
+    "AR",
+    "AM",
+    "AU",
+    "AT",
+    "AZ",
+    "BS",
+    "BH",
+    "BD",
+    "BE",
+    "BJ",
+    "BY",
+    "BO",
+    "BA",
+    "BW",
+    "BR",
+    "BG",
+    "BF",
+    "BI",
+    "KH",
+    "CM",
+    "CA",
+    "CV",
+    "TD",
+    "CL",
+    "CN",
+    "CY",
+    "CO",
+    "KM",
+    "CG",
+    "CD",
+    "KR",
+    "CI",
+    "CR",
+    "HR",
+    "CU",
+    "EC",
+    "EG",
+    "SV",
+    "ER",
+    "EE",
+    "SZ",
+    "ET",
+    "RU",
+    "PH",
+    "FR",
+    "GA",
+    "GM",
+    "GE",
+    "DE",
+    "GH",
+    "JP",
+    "DJ",
+    "JO",
+    "GR",
+    "GT",
+    "GN",
+    "GW",
+    "GQ",
+    "IN",
+    "ID",
+    "IR",
+    "IQ",
+    "IL",
+    "KZ",
+    "KE",
+    "KG",
+    "XK",
+    "KW",
+    "LA",
+    "LS",
+    "LV",
+    "LB",
+    "LR",
+    "LY",
+    "LT",
+    "MK",
+    "MG",
+    "MW",
+    "MY",
+    "ML",
+    "MT",
+    "MA",
+    "MR",
+    "MU",
+    "MX",
+    "MD",
+    "MN",
+    "ME",
+    "MZ",
+    "MM",
+    "NA",
+    "NE",
+    "NG",
+    "OM",
+    "PA",
+    "PY",
+    "PE",
+    "PL",
+    "PT",
+    "GB",
+    "CZ",
+    "CF",
+    "DO",
+    "RO",
+    "RW",
+    "SM",
+    "ST",
+    "SN",
+    "RS",
+    "SC",
+    "SL",
+    "SG",
+    "SY",
+    "SK",
+    "SI",
+    "SO",
+    "ES",
+    "LK",
+    "ZA",
+    "SS",
+    "SD",
+    "CH",
+    "TJ",
+    "TW",
+    "TZ",
+    "PS",
+    "TH",
+    "TL",
+    "TG",
+    "TN",
+    "TR",
+    "TM",
+    "UA",
+    "UG",
+    "HU",
+    "UY",
+    "UZ",
+    "VE",
+    "VN",
+    "YE",
+    "ZM",
+    "ZW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 28
+  },
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The award provides €10,800 over nine months and health and accident insurance, with renewal possible for degree study.",
+  "not_covered": "Recipients pay regional fees and any tuition or enrolment fees charged by their institution.",
+  "closes_before_start": 7,
+  "conditions": "New applicants must be at least 18 and no older than 28 at the deadline, and new bachelor’s awards are limited to first cycle fine arts, music and dance programmes. A separate quota covers applicants holding only Italian nationality who reside in designated countries.",
+  "link": "https://www.esteri.it/it/servizi-opportunita/opportunita/borse-di-studio/per-cittadini-stranieri/borsestudio_stranieri/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "japan-africa-dream",
+  "name": "Japan Africa Dream Scholarship Program",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "africa"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 1,
+   "max_age": 35
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition, a monthly stipend, return airfare and health insurance, with possible thesis support.",
+  "not_covered": "Scholars pay visa costs, and Hiroshima applicants pay the application fee upfront before it is covered for successful scholars.",
+  "closes_before_start": null,
+  "conditions": "Applicants must be 35 or younger and have a relevant bachelor's degree, excellent grades and at least one year of paid work in Africa after graduation within the last three years. Applicants need admission and endorsement from a participating university, and scholars are expected to return home after study.",
+  "link": "https://www.hiroshima-u.ac.jp/en/iao/JADS",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "jica-abe",
+  "name": "Master's Degree and Internship Program of African Business Education Initiative for Youth",
+  "hosts": [
+   "JP"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "africa"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 39
+  },
+  "funding": "full",
+  "work": "not_allowed",
+  "places": null,
+  "covers": "It pays university fees, a monthly living allowance, airfare, settlement and moving allowances, research support and medical coverage.",
+  "not_covered": "Applicants pay for passports, transit visas, home country transport, airport taxes, excess baggage and medical certification.",
+  "closes_before_start": 12,
+  "conditions": "Candidates must be under 40, have relevant professional experience and obtain home government endorsement for their dispatch. Public sector applicants need employer permission, and participants must return home after the programme.",
+  "link": "https://www.jica.go.jp/english/overseas/tunisia/activities/__icsFiles/afieldfile/2025/09/01/General_Information_ABE.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "joint-japan-world-bank-developing-countries",
+  "name": "Joint Japan/World Bank Graduate Scholarship Program (Developing Country Nationals)",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AF",
+    "AO",
+    "BD",
+    "BF",
+    "BI",
+    "BJ",
+    "BO",
+    "BT",
+    "BZ",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CV",
+    "DJ",
+    "DM",
+    "EG",
+    "ER",
+    "ET",
+    "FJ",
+    "GD",
+    "GH",
+    "GM",
+    "GN",
+    "GW",
+    "HN",
+    "HT",
+    "IN",
+    "IQ",
+    "KE",
+    "KG",
+    "KH",
+    "KI",
+    "KM",
+    "KN",
+    "LA",
+    "LB",
+    "LC",
+    "LK",
+    "LR",
+    "LS",
+    "LY",
+    "MA",
+    "MG",
+    "MH",
+    "ML",
+    "MM",
+    "MR",
+    "MV",
+    "MW",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "NI",
+    "NP",
+    "PG",
+    "PK",
+    "PS",
+    "RW",
+    "SB",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SR",
+    "SS",
+    "ST",
+    "SY",
+    "SZ",
+    "TD",
+    "TG",
+    "TJ",
+    "TL",
+    "TN",
+    "TO",
+    "TV",
+    "TZ",
+    "UA",
+    "UG",
+    "UZ",
+    "VC",
+    "VE",
+    "VU",
+    "XK",
+    "YE",
+    "ZM",
+    "ZW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 3
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition, a monthly living stipend, basic medical insurance, return airfare, and a travel allowance.",
+  "not_covered": "Scholars pay visa application fees, family expenses, extra travel, and supplementary research or course costs.",
+  "closes_before_start": null,
+  "conditions": "Applicants need admission and shortlisting from a participating master’s programme and normally need three years of paid development work, with an exception for applicants from listed fragile or conflict affected countries. Scholars commit to returning home after graduation.",
+  "link": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "konrad-adenauer-international",
+  "name": "Konrad Adenauer Foundation International Scholarship Program",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "DE"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The award provides up to €992 a month, with possible insurance and family allowances and limited tuition reimbursement in exceptional cases.",
+  "not_covered": "Scholars pay enrolment and registration charges and any tuition beyond the reimbursement awarded.",
+  "closes_before_start": null,
+  "conditions": "Applicants need above average grades, German at B2 level, and social or political engagement, and bachelor’s applicants must have completed two semesters. Applicants in Germany can use the domestic selection route, while applicants abroad must apply through a foundation office participating in that year’s selection.",
+  "link": "https://www.kas.de/en/web/begabtenfoerderung-und-kultur/international-talent-development",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "latvian-state-scholarships",
+  "name": "Latvian State Scholarships",
+  "hosts": [
+   "LV"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AT",
+    "AZ",
+    "BE",
+    "BG",
+    "CA",
+    "CH",
+    "CN",
+    "CY",
+    "CZ",
+    "DE",
+    "EE",
+    "EG",
+    "ES",
+    "FI",
+    "FR",
+    "GE",
+    "HR",
+    "HU",
+    "ID",
+    "IL",
+    "IS",
+    "IT",
+    "JP",
+    "KG",
+    "KR",
+    "KZ",
+    "LT",
+    "MD",
+    "MN",
+    "MX",
+    "PE",
+    "PL",
+    "SK",
+    "TJ",
+    "TM",
+    "TR",
+    "UA",
+    "US",
+    "UZ",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": 104,
+  "covers": "The award provides EUR 500 per month for up to ten months, and recipients may apply once more in the same study cycle.",
+  "not_covered": "Recipients pay travel, insurance and any tuition or living costs above the award.",
+  "closes_before_start": 5,
+  "conditions": "Applicants need confirmation from a Latvian institution, and bachelor's applicants must have completed one year of higher education. Belgian eligibility is limited to the Wallonia Brussels Federation, and applicants must follow any home country nomination procedure that applies.",
+  "link": "https://www.viaa.gov.lv/en/latvian-state-scholarships",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "lazio-disco",
+  "name": "DiSCo Lazio Right to Study Scholarship",
+  "hosts": [
+   "IT"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award includes a living grant and university fee exemption, with separate eligibility for housing and meals.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 2,
+  "conditions": "Applicants must enrol in an eligible degree in Lazio and meet household financial and academic credit requirements.",
+  "link": "https://laziodisco.it/wp-content/uploads/2026/06/BANDO-DIRITTO-ALLO-STUDIO-26-27-1.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "lithuanian-state-masters-scholarships",
+  "name": "Lithuanian State Scholarships for Full Time Master’s Degree Studies",
+  "hosts": [
+   "LT"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AM",
+    "AZ",
+    "CN",
+    "GE",
+    "ID",
+    "IL",
+    "JP",
+    "KR",
+    "KZ",
+    "MD",
+    "NZ",
+    "PH",
+    "TW",
+    "UA",
+    "US",
+    "UZ",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": 70,
+  "covers": "The award pays EUR 592 per month at the 2026 rate and covers tuition up to the national standard study cost.",
+  "not_covered": "Students pay tuition above the national standard study cost.",
+  "closes_before_start": 4,
+  "conditions": "For a full master's, applicants need a bachelor's degree, admission or provisional admission, sufficient language proficiency and no previous master's degree. Other applicants of Lithuanian origin with citizenship outside the EU and EFTA can compete for a separate quota under the same call.",
+  "link": "https://studyin.lt/scholarships/full-time-master-degree-studies/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "loom-nam-khong-pijai",
+  "name": "Loom Nam Khong Pijai (GMS Scholarships) for Master's Programs",
+  "hosts": [
+   "TH"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "CN",
+    "KH",
+    "LA",
+    "MM",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "life_earth",
+    "physical_engineering"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays tuition, accommodation and a living bursary for the full master's programme.",
+  "not_covered": "Applicants pay the institute's admission application fee.",
+  "closes_before_start": 4,
+  "conditions": "Applicants need an undergraduate GPA of at least 3.5 or equivalent and must meet the English requirement. Chinese eligibility is limited to Yunnan and Guangxi.",
+  "link": "https://ait.ac.th/financial/royal-thai-government-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "malaysia-international",
+  "name": "Malaysia International Scholarship",
+  "hosts": [
+   "MY"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asean",
+    "commonwealth"
+   ],
+   "add": [
+    "AE",
+    "AF",
+    "AL",
+    "AZ",
+    "BH",
+    "BR",
+    "CL",
+    "CN",
+    "DZ",
+    "EG",
+    "GE",
+    "HK",
+    "HU",
+    "IQ",
+    "IR",
+    "JO",
+    "JP",
+    "KG",
+    "KR",
+    "KW",
+    "KZ",
+    "LY",
+    "MA",
+    "PS",
+    "QA",
+    "RS",
+    "RU",
+    "SA",
+    "SD",
+    "SN",
+    "SY",
+    "TJ",
+    "TL",
+    "TM",
+    "TN",
+    "TR",
+    "UZ",
+    "XK",
+    "YE"
+   ],
+   "except": [
+    "MY"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 40
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays tuition and a monthly living allowance of RM1,500.",
+  "not_covered": "Students pay their travel, initial accommodation and applicable thesis and publication fees.",
+  "closes_before_start": null,
+  "conditions": "Master's applicants must be 40 or younger and have at least a 3.0 CGPA or upper second class honours at bachelor's level. Paid work requires written approval from the university.",
+  "link": "https://biasiswa.mohe.gov.my/INTER/doc/MIS/Guidelines%20MIS%202026.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "malaysian-technical-cooperation",
+  "name": "Malaysian Technical Cooperation Programme Scholarship",
+  "hosts": [
+   "MY"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AE",
+    "AF",
+    "AG",
+    "AL",
+    "AO",
+    "AR",
+    "AZ",
+    "BA",
+    "BB",
+    "BD",
+    "BF",
+    "BH",
+    "BJ",
+    "BN",
+    "BO",
+    "BR",
+    "BS",
+    "BT",
+    "BW",
+    "BZ",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CL",
+    "CM",
+    "CN",
+    "CO",
+    "CR",
+    "CU",
+    "CV",
+    "DJ",
+    "DM",
+    "DO",
+    "DZ",
+    "EC",
+    "EG",
+    "ER",
+    "ET",
+    "FJ",
+    "FM",
+    "GA",
+    "GD",
+    "GE",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GW",
+    "GY",
+    "HR",
+    "HT",
+    "ID",
+    "IN",
+    "IQ",
+    "IR",
+    "JM",
+    "JO",
+    "KE",
+    "KG",
+    "KH",
+    "KI",
+    "KM",
+    "KN",
+    "KW",
+    "KZ",
+    "LA",
+    "LB",
+    "LC",
+    "LK",
+    "LR",
+    "LS",
+    "LY",
+    "MA",
+    "MG",
+    "MH",
+    "ML",
+    "MM",
+    "MN",
+    "MR",
+    "MU",
+    "MV",
+    "MW",
+    "MX",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "NP",
+    "NR",
+    "OM",
+    "PA",
+    "PE",
+    "PG",
+    "PH",
+    "PK",
+    "PS",
+    "PW",
+    "PY",
+    "QA",
+    "RW",
+    "SA",
+    "SB",
+    "SC",
+    "SD",
+    "SG",
+    "SL",
+    "SN",
+    "SO",
+    "SR",
+    "SS",
+    "ST",
+    "SY",
+    "SZ",
+    "TG",
+    "TH",
+    "TJ",
+    "TL",
+    "TM",
+    "TN",
+    "TO",
+    "TR",
+    "TT",
+    "TV",
+    "TZ",
+    "UA",
+    "UG",
+    "UY",
+    "VC",
+    "VN",
+    "WS",
+    "YE",
+    "ZA"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 45
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays tuition, a monthly allowance and eligible economy flights to Malaysia and back home.",
+  "not_covered": "Applicants pay university application fees, the medical examination and visa expenses.",
+  "closes_before_start": 3,
+  "conditions": "Applicants must be 45 or younger and have at least a 3.0 CGPA or upper second class honours, and medicine, nursing and clinical pharmacy are excluded. Paid work requires written approval, and scholars are expected to return home when the programme ends.",
+  "link": "https://mtcp.kln.gov.my/scholarship",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "manaaki-new-zealand",
+  "name": "Manaaki New Zealand Scholarships",
+  "hosts": [
+   "NZ"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "FJ",
+    "FM",
+    "ID",
+    "KH",
+    "KI",
+    "LA",
+    "MH",
+    "MY",
+    "NP",
+    "NR",
+    "PG",
+    "PH",
+    "PW",
+    "SB",
+    "TH",
+    "TL",
+    "TO",
+    "TV",
+    "VN",
+    "VU",
+    "WS"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "min_work_years": 1
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award pays full tuition, a living allowance, establishment and reintegration allowances, insurance, and approved return travel.",
+  "not_covered": "Applicants pay passport and police clearance fees, visa courier charges, and travel to visa appointments or medical checks.",
+  "closes_before_start": 11,
+  "conditions": "Applicants generally must be 18 and have lived in their home country for two years, and master’s applicants need one year of relevant full time work or two years of part time work. Bachelor’s awards are available for eligible Pacific applicants except Fiji and the French Pacific, and for Timor Leste in Asia, and scholars must return home for two years.",
+  "link": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "master-mind",
+  "name": "Master Mind Scholarship",
+  "hosts": [
+   "BE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The scholarship pays €5,375 or €10,750 per academic year and reduces international tuition to the EEA rate.",
+  "not_covered": "Recipients pay tuition at the EEA rate.",
+  "closes_before_start": null,
+  "conditions": "Recipients must enrol and make satisfactory academic progress. A previous Flemish degree or current Flemish enrolment generally makes an applicant ineligible.",
+  "link": "https://www.studyinflanders.be/scholarships/master-mind-scholarships",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "mexican-government-excellence",
+  "name": "Mexican Government Excellence Scholarships for Foreigners",
+  "hosts": [
+   "MX"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AE",
+    "AG",
+    "AL",
+    "AM",
+    "AO",
+    "AR",
+    "AT",
+    "AU",
+    "AZ",
+    "BA",
+    "BB",
+    "BD",
+    "BE",
+    "BF",
+    "BG",
+    "BH",
+    "BI",
+    "BJ",
+    "BN",
+    "BO",
+    "BR",
+    "BS",
+    "BW",
+    "BZ",
+    "CA",
+    "CD",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CL",
+    "CM",
+    "CN",
+    "CO",
+    "CR",
+    "CU",
+    "CV",
+    "CY",
+    "CZ",
+    "DE",
+    "DJ",
+    "DK",
+    "DM",
+    "DO",
+    "DZ",
+    "EE",
+    "EG",
+    "ER",
+    "ES",
+    "ET",
+    "FI",
+    "FJ",
+    "FM",
+    "FR",
+    "GA",
+    "GB",
+    "GD",
+    "GE",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GR",
+    "GT",
+    "GW",
+    "GY",
+    "HN",
+    "HR",
+    "HT",
+    "HU",
+    "ID",
+    "IE",
+    "IL",
+    "IN",
+    "IQ",
+    "IR",
+    "IT",
+    "JM",
+    "JO",
+    "JP",
+    "KE",
+    "KG",
+    "KH",
+    "KI",
+    "KM",
+    "KN",
+    "KP",
+    "KR",
+    "KW",
+    "KZ",
+    "LA",
+    "LB",
+    "LC",
+    "LK",
+    "LR",
+    "LS",
+    "LT",
+    "LU",
+    "LV",
+    "LY",
+    "MA",
+    "MC",
+    "MD",
+    "ME",
+    "MG",
+    "MH",
+    "MK",
+    "ML",
+    "MN",
+    "MR",
+    "MT",
+    "MU",
+    "MV",
+    "MW",
+    "MY",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "NI",
+    "NL",
+    "NO",
+    "NP",
+    "NR",
+    "NZ",
+    "OM",
+    "PA",
+    "PE",
+    "PG",
+    "PH",
+    "PK",
+    "PL",
+    "PS",
+    "PT",
+    "PW",
+    "PY",
+    "QA",
+    "RO",
+    "RS",
+    "RU",
+    "RW",
+    "SA",
+    "SB",
+    "SC",
+    "SD",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "SL",
+    "SM",
+    "SN",
+    "SO",
+    "SR",
+    "SS",
+    "ST",
+    "SV",
+    "SY",
+    "SZ",
+    "TD",
+    "TG",
+    "TH",
+    "TJ",
+    "TL",
+    "TM",
+    "TN",
+    "TO",
+    "TR",
+    "TT",
+    "TV",
+    "TZ",
+    "UA",
+    "UG",
+    "UY",
+    "UZ",
+    "VC",
+    "VE",
+    "VN",
+    "VU",
+    "WS",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award provides a monthly stipend, tuition and enrollment support under the host institution's terms, a visa fee waiver, medical insurance from month seven and eligible return airfare and domestic transport.",
+  "not_covered": "Recipients pay for their flight to Mexico and their medical costs before the scholarship insurance starts.",
+  "closes_before_start": null,
+  "conditions": "Applicants must be at least 18, have admission to a participating institution and have a previous average of at least 85 out of 100 or equivalent. Applicants normally apply from their country of nationality, and Mexican dual nationals are ineligible.",
+  "link": "https://www.gob.mx/cms/uploads/attachment/file/1080055/ING_Convocatoria_Beca_de_Excelencia_2026.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "mext-research",
+  "name": "Japanese Government (MEXT) Scholarship for Research Students",
+  "hosts": [
+   "JP"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "JP",
+    "KP",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 34
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It waives tuition, entrance examination and matriculation fees, pays a monthly stipend and provides eligible economy airfare to and from Japan.",
+  "not_covered": "Students pay for travel to the departure airport, airport taxes, travel insurance, excess baggage and local transport.",
+  "closes_before_start": 11,
+  "conditions": "Applicants generally must be under 35 and eligible for Japanese graduate admission in their previous field or a related field. The Japanese diplomatic mission handles embassy nominations, and students who start as research students need approval to extend funding into the degree.",
+  "link": "https://www.studyinjapan.go.jp/en/_mt/2026/04/01-2027_Research_Guidelines_E.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "mext-undergraduate",
+  "name": "Japanese Government (MEXT) Scholarship for Undergraduate Students",
+  "hosts": [
+   "JP"
+  ],
+  "levels": [
+   "bachelor"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "JP",
+    "KP",
+    "PS",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 24
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It waives tuition, entrance examination and matriculation fees, pays a monthly stipend and provides eligible economy airfare to and from Japan.",
+  "not_covered": "Students pay for travel to the departure airport, airport taxes, travel insurance, excess baggage and local transport.",
+  "closes_before_start": 11,
+  "conditions": "Applicants generally must be under 25 and have completed 12 years of schooling or its equivalent. The Japanese diplomatic mission handles embassy nominations and publishes the routes and fields available in its territory.",
+  "link": "https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "moe-taiwan",
+  "name": "Ministry of Education Taiwan Scholarship",
+  "hosts": [
+   "TW"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "CN",
+    "HK",
+    "MO",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays eligible tuition and fees up to NT$40,000 per semester and a monthly living allowance of NT$15,000 for bachelor's or NT$20,000 for master's study.",
+  "not_covered": "Students pay tuition above the ceiling, administration charges, thesis supervision fees, insurance, accommodation and internet.",
+  "closes_before_start": 5,
+  "conditions": "The ordinary GPA minimum is 3.0 out of 4.5 for a bachelor's application and 3.5 for a master's application or the equivalent. Applicants use their designated Taiwan representative office, whose allocation and application dates determine local availability.",
+  "link": "https://edu.law.moe.gov.tw/EngLawContent.aspx?id=20492",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "nalanda-asean",
+  "name": "ASEAN Scholarship",
+  "hosts": [
+   "IN"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asean"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 20,
+  "covers": "It pays application and admission fees, tuition, housing, a monthly stipend, a contingency allowance and one round trip.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 1,
+  "conditions": "Applicants must meet the master's programme entry requirements and complete the selection interview.",
+  "link": "https://nalandauniv.edu.in/asean/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "nalanda-bimstec",
+  "name": "BIMSTEC Scholarship for Nalanda University",
+  "hosts": [
+   "IN"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BD",
+    "BT",
+    "LK",
+    "MM",
+    "NP",
+    "TH"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays admission fees, tuition, housing, a monthly stipend, a contingency allowance and one round trip.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 1,
+  "conditions": "Applicants must meet the master's programme entry requirements and complete the selection interview.",
+  "link": "https://nalandauniv.edu.in/bimstec/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "nl-scholarship",
+  "name": "NL Scholarship",
+  "hosts": [
+   "NL"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK",
+    "SR"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The scholarship pays €5,000 in the first year.",
+  "not_covered": "Students pay remaining tuition and their costs in later years.",
+  "closes_before_start": null,
+  "conditions": "Applicants must meet the participating institution’s requirements and hold no Dutch degree. Applicants entitled to the Dutch statutory tuition rate are ineligible.",
+  "link": "https://www.studyinnl.org/finances/nl-scholarship",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "oas-academic-scholarship",
+  "name": "OAS Academic Scholarship Program",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AG",
+    "AR",
+    "BB",
+    "BO",
+    "BR",
+    "BS",
+    "BZ",
+    "CA",
+    "CL",
+    "CO",
+    "CR",
+    "DM",
+    "DO",
+    "EC",
+    "GD",
+    "GT",
+    "GY",
+    "HN",
+    "HT",
+    "JM",
+    "KN",
+    "LC",
+    "MX",
+    "PA",
+    "PE",
+    "PY",
+    "SR",
+    "SV",
+    "TT",
+    "US",
+    "UY",
+    "VC",
+    "VE"
+   ],
+   "except": [],
+   "by": "either"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The award provides up to 10,000 US dollars a year toward tuition and mandatory fees and may also contribute to living costs, health insurance, return airfare and books.",
+  "not_covered": "Recipients pay costs above the award, family expenses and any language training outside the approved degree requirements.",
+  "closes_before_start": null,
+  "conditions": "Applicants need preselection by their country's National Liaison Office, with the OAS handling this step for the United States and Venezuela. Recipients study outside their sponsoring country and must return to reside there for at least 24 months after the program.",
+  "link": "https://www.oas.org/en/sedi/dhdee/DOCs/2023/ASP-ENG.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "oas-university-west-indies",
+  "name": "OAS-UWI Scholarship Programme",
+  "hosts": "many",
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AG",
+    "AR",
+    "BS",
+    "BB",
+    "BZ",
+    "BO",
+    "BR",
+    "CA",
+    "CL",
+    "CO",
+    "CR",
+    "DM",
+    "DO",
+    "EC",
+    "SV",
+    "GD",
+    "GT",
+    "GY",
+    "HT",
+    "HN",
+    "JM",
+    "MX",
+    "PA",
+    "PY",
+    "PE",
+    "KN",
+    "LC",
+    "VC",
+    "SR",
+    "TT",
+    "US",
+    "UY",
+    "VE"
+   ],
+   "except": [],
+   "by": "either"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The onsite award provides a single US$3,000 tuition contribution, with an additional US$1,000 tuition waiver for top ranked recipients.",
+  "not_covered": "Scholars pay the remaining tuition, mandatory university fees, books, health insurance, living costs, travel, visas and graduation costs.",
+  "closes_before_start": null,
+  "conditions": "Onsite applicants must choose a campus outside their country of citizenship and permanent residence, and applicants from Argentina must also file a form with their National Liaison Office. Scholars must maintain a GPA of at least 3.0 and meet the return and service obligation.",
+  "link": "https://www.oas.org/en/scholarships/PAEC/2026/2026%20OAS%20-%20UWI%20Scholarship-Programme%20Announcement.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "ontario-graduate-scholarship",
+  "name": "Ontario Graduate Scholarship Program",
+  "hosts": [
+   "CA"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The scholarship pays CAD 10,000 for two consecutive terms or CAD 15,000 for three consecutive terms.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "International applicants need a valid Canadian study permit by the applicable deadline and must study at a participating Ontario university. Universities set their own merit criteria and conditions for paid work.",
+  "link": "https://osap.gov.on.ca/OSAPPortal/en/A-ZListofAid/PRDR019245",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "open-doors",
+  "name": "Open Doors Russian Scholarship Project",
+  "hosts": [
+   "RU"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "RU"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 33
+  },
+  "funding": "partial",
+  "work": "allowed",
+  "places": null,
+  "covers": "The award covers tuition and provides a monthly stipend set by the host university.",
+  "not_covered": "Students pay for travel, food, accommodation, communications, medical insurance and any required notarized translations.",
+  "closes_before_start": 9,
+  "conditions": "Applicants must be aged 16 to 23 for a bachelor's or 20 to 33 for a master's and have the relevant prior education by enrollment. Winners and eligible runners up receive places through the federal quota after a portfolio review and competition.",
+  "link": "https://od.globaluni.ru/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "pan-african-university",
+  "name": "Pan African University Scholarships",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "africa"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 28,
+   "field_areas": [
+    "health",
+    "life_earth",
+    "physical_engineering",
+    "social_humanities"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition and a monthly stipend for living costs and medical insurance, with return airfare for scholars who live outside the host country.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 9,
+  "conditions": "Applicants need a relevant undergraduate degree with at least upper second class honours or equivalent and must be no older than 25 if male or 28 if female. Scholars must serve in an African Union member state for at least the duration of the award.",
+  "link": "https://www.au.int/en/announcements/20251115/pan-african-university-call-scholarships-applications-academic-year-2026-2027",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "poland-my-first-choice-nawa",
+  "name": "Poland My First Choice NAWA",
+  "hosts": [
+   "PL"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AT",
+    "AU",
+    "BE",
+    "BG",
+    "CA",
+    "CH",
+    "CL",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HK",
+    "HR",
+    "HU",
+    "IE",
+    "IL",
+    "IS",
+    "IT",
+    "JP",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MO",
+    "MT",
+    "NL",
+    "NO",
+    "NZ",
+    "PT",
+    "RO",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "TW",
+    "US",
+    "UY"
+   ],
+   "except": [],
+   "by": "either"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 25,
+  "covers": "The award pays PLN 2,000 per month, a travel allowance to Poland and tuition at public universities.",
+  "not_covered": "Recipients may owe private university tuition.",
+  "closes_before_start": 4,
+  "conditions": "Applicants need a recent bachelor's degree from an eligible country or territory and B2 proficiency in the language of instruction. Eligibility uses residence for Hong Kong, Macao and Taiwan and citizenship for the other listed places.",
+  "link": "https://nawa.gov.pl/images/Poland-My-first-choice/2026/PMFC-2026---Ogloszenie-EN.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "qatar-scholarships",
+  "name": "Qatar Scholarships",
+  "hosts": [
+   "QA"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "oda"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award generally covers tuition, a living stipend, furnished housing, local medical insurance, return airfare and local transport where needed.",
+  "not_covered": "The standard health plan excludes routine checkups and preventive care.",
+  "closes_before_start": null,
+  "conditions": "Applicants must also live in an eligible aid recipient country and meet the partner institution's admission requirements, after which the institution can nominate them. Recipients are expected to return home after completing their studies.",
+  "link": "https://www.qatarfund.org.qa/qatar-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "quebec-merit-scholarship",
+  "name": "Merit Scholarship Program for Foreign Students",
+  "hosts": [
+   "CA"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "CA"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The research master’s award pays CAD 20,000 per year up to CAD 40,000, waives the international tuition surcharge, and provides Québec public health coverage.",
+  "not_covered": "Scholars remain responsible for base tuition fees.",
+  "closes_before_start": 5,
+  "conditions": "A Québec university must preselect applicants for a research master’s that leads to a thesis. Applicants cannot hold Canadian permanent residence or have a pending application for it.",
+  "link": "https://frq.gouv.qc.ca/programme/bourses-dexcellence-pour-etudiantes-etrangeres-et-etudiants-etrangers-pbeee-2027-2028/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "queen-elizabeth-commonwealth",
+  "name": "Queen Elizabeth Commonwealth Scholarships",
+  "hosts": "many",
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "commonwealth"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays tuition, a living allowance, return economy airfare, an arrival allowance and approved research support.",
+  "not_covered": "Applicants pay any university application fee or deposit.",
+  "closes_before_start": null,
+  "conditions": "Applicants must have completed a bachelor's degree equivalent to a UK upper second class degree and apply to study in a different Commonwealth country.",
+  "link": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "romania-mfa-scholarships",
+  "name": "Romanian Government Scholarships through the Ministry of Foreign Affairs",
+  "hosts": [
+   "RO"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award pays tuition, a monthly stipend, Romanian language preparation when needed and dormitory costs within the subsidy and available space.",
+  "not_covered": "Applicants pay the costs of applying for a visa.",
+  "closes_before_start": 6,
+  "conditions": "Applicants need a previous average equivalent to at least 7 out of 10 or a grade of Good, and degree study is in Romanian with medicine, dentistry and pharmacy excluded. Separate eligibility rules exclude people of Romanian origin, people who have applied for or received protection in Romania, certain diplomatic and international organisation staff and families, and recipients already funded by Romania for the same cycle.",
+  "link": "https://scholarships.studyinromania.gov.ro/scholarship-about",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "rosa-luxemburg-international",
+  "name": "Rosa Luxemburg Foundation Scholarship Program for International Students",
+  "hosts": [
+   "DE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "DE"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The foundation provides a €992 monthly living stipend and may add individual supplements.",
+  "not_covered": "Scholars pay any tuition fees charged by their university.",
+  "closes_before_start": 6,
+  "conditions": "Applicants need excellent grades, German at B2 level, social or political engagement, and admission to a first master’s degree at a recognised German institution. Applicants must be in Germany for study and ineligible under Section 8 of BAföG, and the foundation generally limits prior residence in Germany to 15 months.",
+  "link": "https://www.rosalux.de/stiftung/studienwerk/stipendien/studienstipendium",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "russian-government-quota",
+  "name": "Russian Government Quota",
+  "hosts": [
+   "RU"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "RU"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "allowed",
+  "places": 30000,
+  "covers": "The award pays tuition and a monthly state stipend and covers Russian language preparation where needed.",
+  "not_covered": "Students pay for travel, housing, health insurance and personal expenses.",
+  "closes_before_start": null,
+  "conditions": "Applicants pass a competitive selection through Rossotrudnichestvo or the Russian embassy before their applications go to Russian institutions for review.",
+  "link": "https://studyinrussia.ru/en/education/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "sarao-freestanding-masters",
+  "name": "SARAO Freestanding Master’s Scholarships",
+  "hosts": [
+   "ZA"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BW",
+    "GH",
+    "KE",
+    "MG",
+    "MU",
+    "MZ",
+    "NA",
+    "ZM"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "maths_computing",
+    "physical_engineering"
+   ]
+  },
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The award provides a study grant of 200,000 rand and covers the international student fee, annual travel home, emergency medical insurance and eligible research travel and equipment.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Applicants must meet a 65% academic threshold in an eligible science or engineering degree and obtain written agreement from the supervisor of an approved research project.",
+  "link": "https://www.sarao.ac.za/researchandstudy/masters-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "secihti-national-postgraduate",
+  "name": "National Scholarships for Postgraduate Studies",
+  "hosts": [
+   "MX"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "MX"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "The award provides a monthly stipend and access to public medical services for eligible recipients.",
+  "not_covered": "Recipients pay any tuition their program is permitted to charge and their student immigration costs.",
+  "closes_before_start": null,
+  "conditions": "Applicants must be enrolled in an eligible postgraduate program registered in Mexico's National Postgraduate System. Foreign applicants need the applicable student immigration documentation, and recipients need their institution's authorization to work.",
+  "link": "https://www.secihti.mx/convocatoria/becas-nacionales/convocatoria-de-becas-nacionales-para-estudios-de-posgrado-2026/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "serbian-government-bilateral-scholarships",
+  "name": "Serbian Government Scholarships for Foreign Citizens under Bilateral Agreements",
+  "hosts": [
+   "RS"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "CN",
+    "DE",
+    "HU",
+    "RU",
+    "UA"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The award provides tuition, RSD 15,000 per month, housing, meals, basic health insurance, a residence visa and recognition of prior qualifications.",
+  "not_covered": "Recipients pay international travel, local transport, study materials and biometric residence card charges.",
+  "closes_before_start": null,
+  "conditions": "Applicants need home authority nomination, the previous degree or school qualification required for admission and confirmation from a Serbian state institution. The German offer is limited to Bavaria and covers master's study for up to 24 months.",
+  "link": "https://prosveta.gov.rs/wp-content/uploads/2026/04/INFORMACIJA-O-PONUDI-REPUBLIKE-SRBIJE-ZA-STIPENDIJE-STRANIM-DRZAVLJANIMA-2026-2027.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "sg-asean-undergraduate",
+  "name": "ASEAN Undergraduate Scholarship",
+  "hosts": [
+   "SG"
+  ],
+  "levels": [
+   "bachelor"
+  ],
+  "open_to": {
+   "groups": [
+    "asean"
+   ],
+   "add": [],
+   "except": [
+    "SG"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays tuition after the Ministry of Education Tuition Grant and provides living, accommodation and computer allowances at rates set by the university.",
+  "not_covered": "At NUS, students ordinarily pay tuition for special terms.",
+  "closes_before_start": 5,
+  "conditions": "Applicants need strong academic results and must accept the Tuition Grant. Its standard bond requires three years of work for a Singapore registered company after graduation.",
+  "link": "https://vientiane.mfa.gov.sg/singapore-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "shanghai-government",
+  "name": "Shanghai Government Scholarship for Foreign Students",
+  "hosts": [
+   "CN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "CN",
+    "HK",
+    "MO",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "Category A pays tuition, accommodation, a living allowance and medical insurance, while Category B pays tuition and insurance.",
+  "not_covered": "Applicants pay any application fee charged by the university.",
+  "closes_before_start": 5,
+  "conditions": "Applicants generally must be 25 or younger for undergraduate study or 35 or younger for a master's, and must meet the university's admission standards. Renewal depends on an annual review of grades, attendance and conduct.",
+  "link": "https://english.shanghai.gov.cn/en-Individuals-HigherEducation-Scholarships/20260813/f1060aadeac645bfa23ac14a0ae29af2.html",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "si-global-professionals",
+  "name": "SI Scholarship for Global Professionals",
+  "hosts": [
+   "SE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AM",
+    "AZ",
+    "BD",
+    "BO",
+    "BR",
+    "BY",
+    "CO",
+    "EC",
+    "EG",
+    "ET",
+    "GE",
+    "GT",
+    "ID",
+    "IQ",
+    "JO",
+    "KE",
+    "LR",
+    "MA",
+    "MD",
+    "MX",
+    "MY",
+    "NG",
+    "PE",
+    "PH",
+    "RW",
+    "SN",
+    "TH",
+    "TZ",
+    "UA",
+    "UG",
+    "UZ",
+    "VN",
+    "ZA",
+    "ZM"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 189,
+  "covers": "The award pays full tuition, SEK 12,000 a month and a travel grant for recipients living outside Sweden.",
+  "not_covered": "Applicants pay the university application fee and any costs for accompanying family members or separate insurance.",
+  "closes_before_start": 6,
+  "conditions": "Applicants must qualify for an eligible master's programme, be liable for tuition and document work and leadership experience. Most eligible nationalities need 3,000 hours of work, while applicants from Armenia, Azerbaijan, Belarus, Georgia, Moldova and Ukraine need documented experience without a minimum number of hours.",
+  "link": "https://www.kau.se/en/si-scholarship-global-professionals",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "si-pioneering-women-stem",
+  "name": "SI Scholarship Pioneering Women in STEM (women only)",
+  "hosts": [
+   "SE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BD",
+    "ID",
+    "KE",
+    "MY",
+    "NG",
+    "PH",
+    "RW",
+    "TH",
+    "VN",
+    "ZA"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 43,
+  "covers": "The award pays full tuition, SEK 12,000 a month and a SEK 15,000 travel grant for recipients living outside Sweden.",
+  "not_covered": "Applicants pay the university application fee.",
+  "closes_before_start": 6,
+  "conditions": "Applicants must be women liable for tuition who apply to a designated STEM programme and document work and leadership experience. Previous SI study awards and Swedish degrees disqualify applicants.",
+  "link": "https://www.kau.se/en/si-scholarship-pioneering-women-stem",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "slovak-government-oda-scholarships",
+  "name": "Scholarships of the Government of the Slovak Republic",
+  "hosts": [
+   "SK"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AF",
+    "AL",
+    "AM",
+    "AZ",
+    "BA",
+    "BY",
+    "CU",
+    "ET",
+    "GE",
+    "ID",
+    "IN",
+    "IQ",
+    "JO",
+    "KE",
+    "KG",
+    "KZ",
+    "LB",
+    "MD",
+    "MK",
+    "MN",
+    "PS",
+    "RS",
+    "SD",
+    "SY",
+    "TJ",
+    "TN",
+    "TZ",
+    "UA",
+    "UZ",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 26
+  },
+  "funding": "full",
+  "work": null,
+  "places": 65,
+  "covers": "The award pays EUR 700 monthly, grants at the start and completion of study, and Slovak language preparation where needed. It is given only for programmes without a tuition fee.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": 3,
+  "conditions": "Applicants must be aged 18 to 26, meet the 80 percent academic threshold and choose a field open to their country. Applicants who need Slovak language preparation take it before starting the degree.",
+  "link": "https://www.vladnestipendia.sk/files/files/2026-2027/list-of-the-scholarships-of-the-government-of-the-sr-2026-2027-final-2.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "slovakia-talented-students",
+  "name": "Scholarships for Talented Students from Abroad",
+  "hosts": [
+   "SK"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "SK"
+   ],
+   "by": "residence"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": 225,
+  "covers": "The award pays EUR 500 per month from September through June for up to three bachelor's years or two master's years.",
+  "not_covered": "Applicants pay applicable tuition and the SAT or SCIO test fee.",
+  "closes_before_start": 0,
+  "conditions": "Applicants must enter a designated degree programme and score at least 1100 on the SAT or reach a mean SCIO percentile of at least 63. The 2026 call excludes applicants with permanent residence in Slovakia since 2021.",
+  "link": "https://scholarships.portalvs.sk/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "stefan-banach-nawa",
+  "name": "Stefan Banach NAWA Programme",
+  "hosts": [
+   "PL"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AL",
+    "AM",
+    "AO",
+    "AR",
+    "AZ",
+    "BA",
+    "BR",
+    "BY",
+    "GE",
+    "ID",
+    "IN",
+    "IQ",
+    "IR",
+    "JO",
+    "KE",
+    "KZ",
+    "LB",
+    "MD",
+    "ME",
+    "MK",
+    "MN",
+    "MX",
+    "NG",
+    "PE",
+    "PG",
+    "PH",
+    "PS",
+    "RS",
+    "RW",
+    "SN",
+    "TN",
+    "TZ",
+    "UA",
+    "UZ",
+    "VN",
+    "XK"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 130,
+  "covers": "The award pays PLN 2,500 per month, a travel allowance to Poland and tuition at public universities.",
+  "not_covered": "Students pay university admission fees where charged, arrange health insurance and pay private university tuition unless the institution waives it.",
+  "closes_before_start": 5,
+  "conditions": "Applicants need a recent bachelor's degree from an eligible country and must have no previous master's degree. Direct admission requires B2 Polish or English, and the Polish preparatory route requires B1 Polish.",
+  "link": "https://nawa.gov.pl/en/students/foreign-students/the-banach-scholarship-programme/call-for-proposals",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "stipendium-hungaricum",
+  "name": "Stipendium Hungaricum Scholarship Programme",
+  "hosts": [
+   "HU"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AE",
+    "AL",
+    "AM",
+    "AO",
+    "AR",
+    "AZ",
+    "BA",
+    "BD",
+    "BF",
+    "BH",
+    "BI",
+    "BN",
+    "BO",
+    "BR",
+    "BW",
+    "BY",
+    "BZ",
+    "CD",
+    "CL",
+    "CN",
+    "CO",
+    "CR",
+    "CU",
+    "CV",
+    "DO",
+    "DZ",
+    "EC",
+    "EG",
+    "ER",
+    "ET",
+    "GE",
+    "GM",
+    "GQ",
+    "GW",
+    "HN",
+    "ID",
+    "IL",
+    "IN",
+    "IQ",
+    "IR",
+    "JO",
+    "JP",
+    "KE",
+    "KG",
+    "KH",
+    "KR",
+    "KZ",
+    "LA",
+    "LB",
+    "LC",
+    "LK",
+    "LR",
+    "LY",
+    "MA",
+    "MD",
+    "ME",
+    "MG",
+    "MH",
+    "MK",
+    "MN",
+    "MU",
+    "MV",
+    "MX",
+    "MY",
+    "MZ",
+    "NG",
+    "OM",
+    "PA",
+    "PE",
+    "PH",
+    "PK",
+    "PS",
+    "PY",
+    "RS",
+    "RU",
+    "RW",
+    "SC",
+    "SD",
+    "SG",
+    "SL",
+    "SV",
+    "SY",
+    "TD",
+    "TH",
+    "TJ",
+    "TM",
+    "TR",
+    "TW",
+    "TZ",
+    "UA",
+    "UG",
+    "UY",
+    "UZ",
+    "VE",
+    "VN",
+    "XK",
+    "YE"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award pays full tuition, HUF 43,700 per month, medical cover and either a dormitory place or a housing contribution.",
+  "not_covered": "Recipients pay any rent and other living costs above the allowances.",
+  "closes_before_start": 7,
+  "conditions": "Applicants need nomination from their sending partner, which determines available fields and levels. The standard call requires applicants to be at least 18 by 31 August 2027, with an exception for dance, and to score at least 56 out of 100 in the entrance assessment.",
+  "link": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "study-in-kazakhstan",
+  "name": "Study in Kazakhstan Scholarship Program",
+  "hosts": [
+   "KZ"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "KZ"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": 550,
+  "covers": "The award pays tuition and a monthly stipend subject to academic progress.",
+  "not_covered": "Students pay for travel, accommodation, visa costs and medical insurance.",
+  "closes_before_start": 3,
+  "conditions": "Applicants must be pursuing the degree level for the first time and need at least good secondary school marks for a bachelor's or a GPA of 3.0 out of 4.0 or equivalent for a master's. The annual total includes 490 bachelor's and 50 master's awards.",
+  "link": "https://www.gov.kz/org/kazaid/activities/30352?lang=en",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "swedish-tuition-fee-scholarship",
+  "name": "Swedish Tuition Fee Scholarship",
+  "hosts": [
+   "SE"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The award pays all or part of the tuition fee.",
+  "not_covered": "Applicants pay the application fee, their living costs and any remaining tuition.",
+  "closes_before_start": null,
+  "conditions": "Applicants must be liable for Swedish tuition fees, and participating institutions select recipients.",
+  "link": "https://www.uhr.se/internationella-mojligheter/samarbete-och-utbyte/sok-finansiering/stipendier-for-studieavgiftsskyldiga-studenter/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "taiwan-europe",
+  "name": "Taiwan-Europe Scholarship",
+  "hosts": [
+   "TW"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AL",
+    "CZ",
+    "LT",
+    "PL",
+    "SK",
+    "XK"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "maths_computing",
+    "physical_engineering",
+    "social_humanities"
+   ]
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays tuition and credit fees, a monthly living stipend, dormitory accommodation, approved textbooks, insurance and return economy airfare.",
+  "not_covered": "Applicants pay any separate university application fee and expenses outside the award.",
+  "closes_before_start": 5,
+  "conditions": "Applicants must obtain admission to an eligible programme and satisfy any requirements published for their country.",
+  "link": "https://www.icdf.org.tw/wSite/ct?ctNode=31566&mp=3&xItem=69338",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "taiwanicdf-bachelor",
+  "name": "TaiwanICDF International Higher Education Scholarship Program (bachelor's)",
+  "hosts": [
+   "TW"
+  ],
+  "levels": [
+   "bachelor"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BZ",
+    "GT",
+    "HT",
+    "KN",
+    "LC",
+    "MH",
+    "PW",
+    "PY",
+    "SZ",
+    "TV",
+    "VC"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "maths_computing",
+    "physical_engineering"
+   ]
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays eligible tuition and academic fees, a monthly living stipend, designated accommodation, insurance and eligible economy airfare.",
+  "not_covered": "Applicants pay any university application charge and any costs for family members.",
+  "closes_before_start": 5,
+  "conditions": "Applicants must meet the partner university's requirements and apply to one eligible programme. The designated Taiwan overseas office may require documents or an interview.",
+  "link": "https://www.icdf.org.tw/wSite/ct?ctNode=31572&mp=2&xItem=12505",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "taiwanicdf-master",
+  "name": "TaiwanICDF International Higher Education Scholarship Program (master's)",
+  "hosts": [
+   "TW"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AL",
+    "AR",
+    "BA",
+    "BO",
+    "BR",
+    "BZ",
+    "CI",
+    "CO",
+    "DJ",
+    "EC",
+    "ET",
+    "FJ",
+    "GT",
+    "HT",
+    "HU",
+    "ID",
+    "IN",
+    "JO",
+    "KE",
+    "KN",
+    "LA",
+    "LC",
+    "LK",
+    "LV",
+    "ME",
+    "MH",
+    "MK",
+    "MM",
+    "MN",
+    "MX",
+    "MY",
+    "PE",
+    "PH",
+    "PL",
+    "PW",
+    "PY",
+    "RS",
+    "RU",
+    "SN",
+    "SO",
+    "SZ",
+    "TH",
+    "TL",
+    "TR",
+    "TV",
+    "TZ",
+    "UG",
+    "UY",
+    "VC",
+    "VN",
+    "XK",
+    "ZA"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "It pays eligible tuition and academic fees, a monthly living stipend, designated accommodation, insurance and eligible economy airfare.",
+  "not_covered": "Applicants pay any university application charge and any costs for family members.",
+  "closes_before_start": 5,
+  "conditions": "Applicants must meet the partner university's requirements and follow the designated Taiwan overseas office's procedures. The eligibility entry represented by SO applies specifically to Somaliland.",
+  "link": "https://www.icdf.org.tw/wSite/ct?ctNode=31572&mp=2&xItem=12505",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "thai-king-masters",
+  "name": "His Majesty the King's Scholarships for Master's Programs",
+  "hosts": [
+   "TH"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asia"
+   ],
+   "add": [],
+   "except": [
+    "TH"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "life_earth",
+    "maths_computing",
+    "physical_engineering",
+    "social_humanities"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays tuition, accommodation and a living bursary for the full master's programme.",
+  "not_covered": "Applicants pay the institute's admission application fee.",
+  "closes_before_start": 4,
+  "conditions": "Applicants need an undergraduate GPA of at least 3.5 or equivalent and must be seeking their first master's degree in an eligible faculty.",
+  "link": "https://ait.ac.th/financial/royal-thai-government-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "thai-queen-masters",
+  "name": "Her Majesty the Queen's Scholarships for Master's Programs",
+  "hosts": [
+   "TH"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "asia"
+   ],
+   "add": [],
+   "except": [
+    "TH"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "field_areas": [
+    "life_earth",
+    "physical_engineering",
+    "social_humanities"
+   ]
+  },
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays tuition, accommodation and a living bursary for the full master's programme.",
+  "not_covered": "Applicants pay the institute's admission application fee.",
+  "closes_before_start": 4,
+  "conditions": "Applicants need an undergraduate GPA of at least 3.5 or equivalent and must qualify for a programme in the designated faculties.",
+  "link": "https://ait.ac.th/financial/royal-thai-government-scholarships/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "thailand-scholarships-clmv",
+  "name": "Thailand Scholarships (Year 2026) Group 1 (For CLMV Applicants Only)",
+  "hosts": [
+   "TH"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "KH",
+    "LA",
+    "MM",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The programme provides tuition and a living allowance, with insurance, travel, housing and study materials specified by the host.",
+  "not_covered": "The page names nothing.",
+  "closes_before_start": null,
+  "conditions": "Applicants apply to one programme at one participating university and must meet its academic and English language requirements. They cannot hold another scholarship for the same period.",
+  "link": "https://are.eco.ku.ac.th/wp-content/uploads/2026/01/thailand-scholarships-2026-group-1-clmv-1.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "turkiye-scholarships",
+  "name": "Türkiye Scholarships",
+  "hosts": [
+   "TR"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "TR"
+   ],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 29
+  },
+  "funding": "full",
+  "work": null,
+  "places": 5000,
+  "covers": "The award provides university placement, tuition, a monthly stipend, housing support, health insurance, Turkish language instruction and flights at the start and end of studies.",
+  "not_covered": "Applicants pay for any external language or admissions tests their chosen program requires.",
+  "closes_before_start": 6,
+  "conditions": "Applicants must be under 21 for a bachelor's or under 30 for a master's and meet minimum grades of 70% or 75% respectively, with 90% required for undergraduate medicine, dentistry and pharmacy. Former Turkish citizens are ineligible, graduate health sciences are excluded, and the scholarship's work provision applies to approved graduate employment after preparation.",
+  "link": "https://turkiyeburslari.gov.tr/fulltimeprograms",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "ukraine-state-scholarships",
+  "name": "State Scholarships for International Students",
+  "hosts": [
+   "UA"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "CN",
+    "CZ",
+    "IQ",
+    "JO",
+    "KM",
+    "KZ",
+    "LV",
+    "MD",
+    "MN",
+    "PL",
+    "QA",
+    "RS",
+    "TJ",
+    "TM",
+    "TN",
+    "TR",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The award covers tuition and Ukrainian language preparation, gives access to dormitories on local student terms and provides a monthly allowance during the degree where the country agreement includes one.",
+  "not_covered": "Students pay for recognition of foreign qualifications, annual medical insurance, the visa, the residence permit and travel.",
+  "closes_before_start": null,
+  "conditions": "Applicants need nomination by their home country's education authority and complete a Ukrainian language preparatory year before the degree. The agreements with Poland and Tunisia offer master's places only among the degree levels listed here.",
+  "link": "https://studyinukraine.gov.ua/scholarship-to-study-in-ukraine/",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "us-south-pacific",
+  "name": "U.S. South Pacific Scholarship Program",
+  "hosts": [
+   "US"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "FJ",
+    "FM",
+    "KI",
+    "MH",
+    "NR",
+    "PG",
+    "PW",
+    "SB",
+    "TV",
+    "VU",
+    "WS"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": 13,
+  "covers": "The scholarship pays tuition and fees, housing, a monthly living allowance, health coverage, and approved travel.",
+  "not_covered": "Scholars pay all costs for accompanying dependants.",
+  "closes_before_start": 6,
+  "conditions": "Bachelor’s applicants must complete secondary school, and master’s applicants must have at least a three year bachelor’s degree and may need a bridging year. Scholars must return home after the award, and professional degrees such as law, medicine, and architecture are ineligible.",
+  "link": "https://pg.usembassy.gov/wp-content/uploads/sites/39/2024/11/USSP-Competition-Announcement-2026.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "vliruos-icp-connect",
+  "name": "ICP Connect Scholarships",
+  "hosts": [
+   "BE"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "BF",
+    "BI",
+    "BJ",
+    "BO",
+    "CD",
+    "CM",
+    "CU",
+    "EC",
+    "ET",
+    "GN",
+    "ID",
+    "KE",
+    "MA",
+    "MG",
+    "MZ",
+    "NE",
+    "PE",
+    "PH",
+    "PS",
+    "SN",
+    "TZ",
+    "UG",
+    "VN",
+    "ZA",
+    "ZW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {
+   "max_age": 45
+  },
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The scholarship covers tuition, travel, insurance and living expenses for the full degree.",
+  "not_covered": "Students pay for excess luggage and optional flights home during breaks.",
+  "closes_before_start": 6,
+  "conditions": "Applicants must also reside in a listed country, and the age ceiling on 1 January is 35 for bachelor’s and initial master’s applicants or 45 for advanced master’s applicants. The 2027 call announces that Mali was added, while its linked eligibility list omits Mali.",
+  "link": "https://www.vliruos.be/get-funded/calls/icp-connect-2027-2028",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "wbi-master-in",
+  "name": "WBI MASTER.IN Scholarship",
+  "hosts": [
+   "BE"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": null,
+  "covers": "The grant pays €12,744 in monthly instalments and provides health, repatriation and personal liability insurance.",
+  "not_covered": "Students pay tuition at the domestic rate, application costs, food and travel insurance, and advance visa charges.",
+  "closes_before_start": 5,
+  "conditions": "Applicants must be admitted and have obtained their qualifying degree in their country of origin within five years of the course start. Current enrolment in Belgian higher education makes applicants ineligible.",
+  "link": "https://www.studyinbelgium.be/en/master-wbi-grants",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "western-australian-premiers-university",
+  "name": "Western Australian Premier’s University Scholarship Program",
+  "hosts": [
+   "AU"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "AE",
+    "BD",
+    "BR",
+    "BT",
+    "CN",
+    "CO",
+    "GB",
+    "HK",
+    "ID",
+    "IN",
+    "JP",
+    "KE",
+    "KR",
+    "LK",
+    "MY",
+    "NP",
+    "OM",
+    "PH",
+    "SA",
+    "SG",
+    "VN"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "partial",
+  "work": null,
+  "places": 10,
+  "covers": "The award credits AUD 50,000 towards eligible course fees at one of Western Australia’s five universities.",
+  "not_covered": "Students pay any course fees above the award amount.",
+  "closes_before_start": null,
+  "conditions": "Applicants must apply from outside Australia and have an offer to start directly in an eligible degree requiring at least two years of full time study. Recipients must remain enrolled as international students liable for fees.",
+  "link": "https://www.wa.gov.au/government/publications/western-australian-premiers-university-scholarship-semester-1-2027-application-information",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "yunnan-provincial-government",
+  "name": "Yunnan Provincial Government Scholarship for International Students",
+  "hosts": [
+   "CN"
+  ],
+  "levels": [
+   "bachelor",
+   "master"
+  ],
+  "open_to": {
+   "groups": [
+    "all"
+   ],
+   "add": [],
+   "except": [
+    "CN",
+    "HK",
+    "MO",
+    "TW"
+   ],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "It pays tuition, accommodation, medical insurance and a monthly living allowance.",
+  "not_covered": "Bachelor's applicants pay any required entrance test fee.",
+  "closes_before_start": null,
+  "conditions": "Universities set admissions requirements and recommend candidates to the provincial education department. South and Southeast Asian applicants are a priority, and the age requirements can vary by university.",
+  "link": "https://www.kmmc.cn/upload/20261202/2026120214214512.pdf",
+  "date": "2026-12",
+  "tier": "A"
+ },
+ {
+  "key": "zawacka-nawa",
+  "name": "Zawacka NAWA Programme",
+  "hosts": [
+   "PL"
+  ],
+  "levels": [
+   "master"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "TN",
+    "TW"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": null,
+  "places": null,
+  "covers": "The Polish funded full degree awards waive public university tuition and pay PLN 2,000 per month for up to ten months a year.",
+  "not_covered": "Recipients must arrange their own health insurance.",
+  "closes_before_start": null,
+  "conditions": "Applicants need nomination from their designated home partner. The Tunisian full master's offer is limited to humanities and social sciences.",
+  "link": "https://nawa.gov.pl/en/international-cooperation-and-exchange/zawacka-nawa/incoming/offer-for-the-2026-2027-academic-year/call-for-applications",
+  "date": "2026-12",
+  "tier": "A"
+ }
+]

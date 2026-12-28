@@ -205,3 +205,89 @@ One row per country. A, B and C count its facts by tier. `provenance/<CODE>.md` 
 | ZA | South Africa | 2026-12 | 23 | 11 | 15 | none |
 | ZM | Zambia | 2026-12 | 21 | 13 | 15 | none |
 | ZW | Zimbabwe | 2026-12 | 21 | 11 | 15 | housing_level, price_levels |
+
+## Study facts
+
+Countries with facts for somebody who wants a degree there. "Not found" was looked for.
+
+| Code | Country | Newest fact | A | B | C | Not found | Missing facts |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AE | United Arab Emirates | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| AR | Argentina | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| AT | Austria | 2026-12 | 6 | 0 | 0 | none | none |
+| AU | Australia | 2026-12 | 6 | 0 | 0 | none | none |
+| AZ | Azerbaijan | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| BD | Bangladesh | 2026-12 | 5 | 0 | 1 | equal_treatment, proof_funds_usd | none |
+| BE | Belgium | 2026-12 | 6 | 0 | 0 | none | none |
+| BG | Bulgaria | 2026-12 | 6 | 0 | 0 | none | none |
+| BN | Brunei | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| BR | Brazil | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| CA | Canada | 2026-12 | 5 | 1 | 0 | none | none |
+| CH | Switzerland | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| CL | Chile | 2026-12 | 5 | 0 | 1 | equal_treatment, proof_funds_usd | none |
+| CN | China | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| CY | Cyprus | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| CZ | Czechia | 2026-12 | 6 | 0 | 0 | none | none |
+| DE | Germany | 2026-12 | 6 | 0 | 0 | none | none |
+| DK | Denmark | 2026-12 | 6 | 0 | 0 | none | none |
+| DZ | Algeria | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| EC | Ecuador | 2026-12 | 5 | 0 | 1 | equal_treatment | none |
+| EE | Estonia | 2026-12 | 6 | 0 | 0 | none | none |
+| EG | Egypt | 2026-12 | 3 | 0 | 3 | equal_treatment, proof_funds_usd | none |
+| ES | Spain | 2026-12 | 6 | 0 | 0 | none | none |
+| FI | Finland | 2026-12 | 6 | 0 | 0 | none | none |
+| FR | France | 2026-12 | 6 | 0 | 0 | none | none |
+| GB | United Kingdom | 2026-12 | 5 | 0 | 1 | equal_treatment | none |
+| GE | Georgia | 2026-12 | 4 | 1 | 1 | equal_treatment | none |
+| GH | Ghana | 2026-12 | 4 | 1 | 1 | equal_treatment, proof_funds_usd | none |
+| GR | Greece | 2026-12 | 6 | 0 | 0 | none | none |
+| HK | Hong Kong | 2026-12 | 5 | 0 | 1 | equal_treatment, proof_funds_usd | none |
+| HR | Croatia | 2026-12 | 6 | 0 | 0 | none | none |
+| HU | Hungary | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| ID | Indonesia | 2026-12 | 5 | 0 | 1 | equal_treatment | none |
+| IE | Ireland | 2026-12 | 6 | 0 | 0 | equal_treatment | none |
+| IL | Israel | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| IN | India | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| IS | Iceland | 2026-12 | 6 | 0 | 0 | none | none |
+| IT | Italy | 2026-12 | 6 | 0 | 0 | none | none |
+| JO | Jordan | 2026-12 | 2 | 3 | 1 | equal_treatment, proof_funds_usd | none |
+| JP | Japan | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| KE | Kenya | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| KR | South Korea | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| KZ | Kazakhstan | 2026-12 | 4 | 2 | 0 | none | none |
+| LK | Sri Lanka | 2026-12 | 3 | 0 | 3 | equal_treatment, proof_funds_usd | none |
+| LT | Lithuania | 2026-12 | 6 | 0 | 0 | none | none |
+| LU | Luxembourg | 2026-12 | 6 | 0 | 0 | none | none |
+| LV | Latvia | 2026-12 | 6 | 0 | 0 | none | none |
+| MA | Morocco | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| MO | Macau | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| MT | Malta | 2026-12 | 6 | 0 | 0 | none | none |
+| MX | Mexico | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| MY | Malaysia | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| NL | Netherlands | 2026-12 | 6 | 0 | 0 | none | none |
+| NO | Norway | 2026-12 | 6 | 0 | 0 | none | none |
+| NP | Nepal | 2026-12 | 4 | 1 | 1 | equal_treatment | none |
+| NZ | New Zealand | 2026-12 | 6 | 0 | 0 | none | none |
+| PE | Peru | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| PH | Philippines | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| PL | Poland | 2026-12 | 6 | 0 | 0 | none | none |
+| PT | Portugal | 2026-12 | 6 | 0 | 0 | none | none |
+| QA | Qatar | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| RO | Romania | 2026-12 | 6 | 0 | 0 | none | none |
+| RS | Serbia | 2026-12 | 6 | 0 | 0 | none | none |
+| RU | Russia | 2026-12 | 4 | 1 | 1 | proof_funds_usd | none |
+| SA | Saudi Arabia | 2026-12 | 4 | 0 | 2 | work_hours, proof_funds_usd | none |
+| SE | Sweden | 2026-12 | 6 | 0 | 0 | none | none |
+| SG | Singapore | 2026-12 | 5 | 0 | 1 | equal_treatment, proof_funds_usd | none |
+| SI | Slovenia | 2026-12 | 6 | 0 | 0 | none | none |
+| SK | Slovakia | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| TH | Thailand | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| TN | Tunisia | 2026-12 | 5 | 0 | 1 | equal_treatment | none |
+| TR | Türkiye | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| TW | Taiwan | 2026-12 | 5 | 0 | 1 | equal_treatment, proof_funds_usd | none |
+| TZ | Tanzania | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| UA | Ukraine | 2026-12 | 2 | 3 | 1 | proof_funds_usd | none |
+| UG | Uganda | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |
+| US | United States | 2026-12 | 3 | 2 | 1 | proof_funds_usd | none |
+| VN | Vietnam | 2026-12 | 4 | 0 | 2 | equal_treatment, proof_funds_usd | none |
+| ZA | South Africa | 2026-12 | 5 | 0 | 1 | proof_funds_usd | none |

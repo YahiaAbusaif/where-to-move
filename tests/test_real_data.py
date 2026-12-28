@@ -10,12 +10,13 @@ from tests import helpers
 from tools import common
 from wtm import data, knockouts, visa
 from wtm.compare import comparison_md
-from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS, FAITHS
+from wtm.constants import CATEGORY_FACTS, CATEGORY_KEYS, FAITHS, STUDY_SPECS
 from wtm.explain import explain_md
 from wtm.home import FEW, LEAVING, compared, home_numbers, homicide_fail, reference
 from wtm.persona import build_answers
 from wtm.rank import _ranking_md, rank
 from wtm.scoring import SERVICE_FACTS, living_cost, make_context, score_category
+from wtm.study import eligible
 from wtm.study_data import validate_study
 from wtm.validate import validate_answers
 from wtm.weights import propose_weights
@@ -52,6 +53,51 @@ class RealDataTest(unittest.TestCase):
 
     def test_real_data_validates(self):
         self.assertEqual(data.validate(self.countries, self.languages), [])
+
+    def test_study_facts(self):
+        study = data.load_json(common.DATA_DIR / "study.json")["countries"]
+        self.assertEqual(validate_study({"countries": study}, [], {}, {}, self.countries, self.languages), [])
+        known = {key: {code for code, c in study.items() if c["facts"][key]["value"] is not None} for key in STUDY_SPECS}
+        for code, country in study.items():
+            for key, record in country["facts"].items():
+                self.assertIn("https://", record["source"], f"{code}.{key}")
+        self.assertGreaterEqual(len(study), 78)
+        self.assertGreaterEqual(len(known["teaching"]), 72)
+        # Nobody picks a country at war to study in.
+        self.assertFalse({"IR", "SY", "IQ", "CM", "ET", "LB"} & set(study))
+        for key in ("work_hours", "stay_after_months", "degree_years"):
+            self.assertGreaterEqual(len(known[key]), 60, key)
+        free = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IT LV LT MT NL NO PL PT RO SK SI ES SE".split()
+        self.assertLessEqual(set(free), known["equal_treatment"])
+
+    def test_study_facts_read_by_hand(self):
+        study = {code: {k: r["value"] for k, r in c["facts"].items()}
+                 for code, c in data.load_json(common.DATA_DIR / "study.json")["countries"].items()}
+        self.assertEqual((study["DE"]["work_hours"], study["DE"]["stay_after_months"]["master"]), (20, 18))
+        swedish = study["SE"]["equal_treatment"]
+        self.assertIn("DE", swedish["passports"])
+        self.assertEqual({e["high"] for e in swedish["teaching"]["master"]}, {0})
+        czech = {e["language"]: e for e in study["CZ"]["teaching"]["master"]}
+        self.assertEqual(czech["cs"]["high"], 0)
+        self.assertGreater(czech["en"]["high"], 0)
+        self.assertEqual(study["GB"]["stay_after_months"], {"bachelor": 18, "master": 18})
+        self.assertEqual((study["AU"]["stay_after_months"]["master"], study["CN"]["stay_after_months"]["master"]), (24, 0))
+
+    def test_scholarship_schemes(self):
+        schemes = data.load_json(common.DATA_DIR / "scholarships.json")
+        groups = data.load_json(common.DATA_DIR / "country-groups.json")
+        study = data.load_json(common.DATA_DIR / "study.json")["countries"]
+        self.assertEqual(validate_study({}, schemes, {}, groups, self.countries, self.languages), [])
+        self.assertGreaterEqual(len(schemes), 40)
+        self.assertEqual(len({s["key"] for s in schemes}), len(schemes))
+        self.assertEqual(len({s["name"] for s in schemes}), len(schemes))
+        for scheme in schemes:
+            if scheme["hosts"] != "many":
+                self.assertLessEqual(set(scheme["hosts"]), set(study), scheme["key"])
+        self.assertEqual({g for s in schemes for g in s["open_to"]["groups"]} - {"all"}, set(groups))
+        for passport in ("KE", "BD", "VN", "MX", "JO"):
+            person = {"nationalities": [passport], "current_country": passport}
+            self.assertTrue([s for s in schemes if s["funding"] == "full" and eligible(s, person, groups)], passport)
 
     def test_university_level(self):
         path = common.DATA_DIR / "universities.json"

@@ -29,6 +29,7 @@ GLOBALCIT_VERSION = "3.1"
 BY_HAND = f"""Commands run from the repo root, with python3 (python on Windows).
 - Visa table (skills/where-to-move/data/visa-matrix.csv and visa-matrix.meta.json): see "Refresh the visa matrix" in skills/where-to-move/references/maintaining-data.md.
 - Free movement (skills/where-to-move/data/free-movement.json): see "Refresh free movement" in the same file.
+- Study facts and scholarships (skills/where-to-move/data/study.json, scholarships.json, country-groups.json, universities.json): see "Yearly refresh" in the same file, steps 7 and 8.
 - Family citizenship: GLOBALCIT Citizenship Law Dataset, v{GLOBALCIT_VERSION} is in the data. If a newer one is out: Create the research/ folder if it is missing (it is not in the repo), download the zip in a browser from https://hdl.handle.net/1814/73190, save it as research/globalcit.zip, run `python3 -m tools.importers.globalcit research/globalcit.zip`, then `python3 -m tools.status`.
 - Researched facts and hand filled gaps: research batches, see skills/where-to-move/references/refreshing-a-country.md and skills/where-to-move/references/research-rubric.md."""
 
