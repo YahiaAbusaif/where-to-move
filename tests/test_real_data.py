@@ -304,6 +304,23 @@ class RealDataTest(unittest.TestCase):
                            "savings_usd": floor, "savings_band_max": ceiling}
                 self.assertEqual(knockouts._route_result(kuwait, answers), "near")
 
+    def test_a_scheme_that_asks_to_go_home_is_marked(self):
+        """The duty stands in the conditions, the mark is what the ranking shows."""
+        schemes = data.load_json(common.DATA_DIR / "scholarships.json")
+        marked = {s["key"] for s in schemes if s.get("return_home")}
+        duty = re.compile(r"(must|agree to|expected to|commit to) (return|leave)|commit to returning", re.I)
+        self.assertEqual({s["key"] for s in schemes if duty.search(s["conditions"])} - marked, set())
+        self.assertLessEqual({"chevening", "commonwealth-masters", "commonwealth-shared", "australia-awards",
+                              "fundacion-carolina-postgraduate", "gcub-international-mobility"}, marked)
+
+    def test_manaaki_offers_a_bachelors_only_where_its_page_does(self):
+        schemes = [s for s in data.load_json(common.DATA_DIR / "scholarships.json") if s["key"].startswith("manaaki")]
+        open_to = {level: {c for s in schemes if level in s["levels"] for c in s["open_to"]["add"]}
+                   for level in ("bachelor", "master")}
+        self.assertLessEqual({"TL", "WS", "TO", "KI", "PG"}, open_to["bachelor"])
+        self.assertFalse(open_to["bachelor"] & {"VN", "ID", "PH", "NP", "FJ"})
+        self.assertLessEqual({"VN", "ID", "PH", "NP", "FJ", "TL", "WS"}, open_to["master"])
+
     def test_version(self):
         with open(MANIFESTS / "plugin.json", encoding="utf-8") as f:
             self.assertEqual(json.load(f)["version"], "0.7.0")

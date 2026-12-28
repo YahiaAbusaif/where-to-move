@@ -135,10 +135,10 @@ def _ruled_out(needs, answers):
             or ("field_areas" in needs and area is not None and area not in needs["field_areas"]))
 
 
-def _round_passed(scheme, answers, today):
-    """Whether the usual closing month for a fixed start is over."""
+def round_passed(scheme, answers, today):
+    """Whether the usual closing month for their start is over."""
     start, months = answers["study"].get("start"), scheme.get("closes_before_start")
-    if not start or not answers.get("date_fixed") or months is None:
+    if not start or months is None:
         return False
     year, month = (int(x) for x in start.split("-"))
     after = year * 12 + month - 1 - months + 1  # the month after the one it closes in
@@ -153,9 +153,9 @@ def open_schemes(answers, ctx):
 
 
 def schemes_for(code, answers, ctx):
-    """(the schemes on file they may apply for, those whose round for their start is over)."""
+    """(the schemes on file they may apply for, those whose round for a fixed start is over)."""
     found = [s for s in open_schemes(answers, ctx) if s["hosts"] != "many" and code in s["hosts"]]
-    late = [s for s in found if _round_passed(s, answers, ctx.today)]
+    late = [s for s in found if answers.get("date_fixed") and round_passed(s, answers, ctx.today)]
     return [s for s in found if s not in late], late
 
 

@@ -362,6 +362,7 @@ class StudyDataTest(unittest.TestCase):
             "link without https": scheme(link="http://example.org"), "same key": scheme(key="beta-part"),
             "need": scheme(needs={"height": 2}), "need area": scheme(needs={"field_areas": ["art"]}),
             "months": scheme(closes_before_start=30),
+            "return": scheme(return_home="yes"),
             "unknown group": opened(groups=["friends"]), "nobody": opened(groups=[], add=[]), "by": opened(by="birth"),
             "group member": lambda p: p["groups"]["oda"]["members"].append("QQ"),
             "university without a number": lambda p: p["universities"]["universities"].append(["X", "AA"] + [None] * 6),

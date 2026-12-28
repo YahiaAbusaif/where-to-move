@@ -12,6 +12,7 @@ from .study import (
     open_schemes,
     order_words,
     parts,
+    round_passed,
     schemes_for,
     study_fact,
     teaching_for,
@@ -34,8 +35,11 @@ STARTS = {"scholarship": "a scholarship", "budget": "the budget", "university": 
 HEAD = ("Rank", "Country", "Total", "Living a month (USD)", "Fees a year (USD)", "Until graduation (USD)", "Taught in",
         "Schemes you may apply for", "Money to show (USD)", "Work in term", "Stay after",
         "Universities (share in the top 10%)")
-MONEY_NOTE = ("A scholarship can replace the money to show. Until graduation counts living and the lowest fees over the "
-              "usual length of the degree, without flights, insurance and the permit.")
+MONEY_NOTE = ("A scholarship can replace the money to show. Until graduation counts {} over the usual length of the "
+              "degree, without flights, insurance and the permit.")
+COUNTED = "living and the lowest fees"
+COUNTED_FULL = "living alone, because a full scholarship pays the fees,"
+STAY_NOTE = "You want to stay after the degree: a scheme marked \"go home after\" asks you to leave when it ends."
 MEDICINE_NOTE = ("Medicine is not in these figures: its fees, its language of teaching and its admission are its own. "
                  "They are looked up live.")
 LEVEL_NOTE = ("This measures research in broad fields, not teaching. A university that is not here is not in the data, "
@@ -102,10 +106,16 @@ def _graduation_text(code, living, answers, ctx):
     return f"{total:,}" + ("" if known else " (living only)")
 
 
-def _scheme_name(scheme):
+def _goes_home(scheme, answers):
+    """Whether to say that the scheme asks its holder to leave. Somebody who returns anyway needs no warning."""
+    return bool(scheme.get("return_home")) and answers["study"]["after"] != "return"
+
+
+def _scheme_name(scheme, answers):
     places = f", {scheme['places']:,} a year" if scheme.get("places") else ""
     work = ", no paid work" if scheme.get("work") == "not_allowed" else ""
-    return f"{scheme['name']} ({scheme['funding']}{places}{work})"
+    home = ", go home after" if _goes_home(scheme, answers) else ""
+    return f"{scheme['name']} ({scheme['funding']}{places}{work}{home})"
 
 
 def _row(row, answers, ctx):
@@ -116,7 +126,7 @@ def _row(row, answers, ctx):
             "fees": fees(code, answers, ctx), "fees_text": fees_text(code, answers, ctx),
             "until_graduation": _graduation_text(code, living, answers, ctx),
             "taught": taught_text(code, answers, ctx), "schemes": [s["key"] for s in schemes_for(code, answers, ctx)[0]],
-            "schemes_text": ", ".join(map(_scheme_name, schemes_for(code, answers, ctx)[0])) or "none on file",
+            "schemes_text": ", ".join(_scheme_name(s, answers) for s in schemes_for(code, answers, ctx)[0]) or "none on file",
             "money": money_text(code, answers, ctx), "work": work_text(code, answers, ctx),
             "stay": stay_text(code, answers, ctx), "universities": None if level is None else round(level, 1)}
 
@@ -140,10 +150,13 @@ def report(result, answers, ctx):
         return None
     covered = [code for code in ctx.study if not no_data(code, ctx.study)]
     found = {code: schemes_for(code, answers, ctx) for code in covered}
-    late = {}
-    for code, (_open, passed) in found.items():
+    late, closed = {}, {}
+    for code, (now, passed) in found.items():
         for scheme in passed:
             late.setdefault(scheme["name"], []).append(ctx.countries[code]["name"])
+        for scheme in now:
+            if round_passed(scheme, answers, ctx.today):
+                closed.setdefault(scheme["name"], []).append(ctx.countries[code]["name"])
     top = [scheme for row in result.ranked[:SCHEMES_SHOWN] for scheme in schemes_for(row.code, answers, ctx)[0]]
     level = "university" in (study["lead"], study.get("then"))
     return {
@@ -151,6 +164,7 @@ def report(result, answers, ctx):
         "with_scheme": sum(1 for now, _late in found.values() if now),
         "many": [s for s in open_schemes(answers, ctx) if s["hosts"] == "many"],
         "next_round": [{"name": name, "countries": where} for name, where in late.items()],
+        "closed_now": [{"name": name, "countries": where} for name, where in closed.items()],
         "rows": [_row(row, answers, ctx) for row in result.ranked],
         "schemes": list({s["key"]: s for s in top}.values()),
         "universities": [{"name": name, "country": ctx.countries[code]["name"], "share": share,
@@ -182,10 +196,15 @@ def section(found, answers):
              f"{'has' if count == 1 else 'have'} a scholarship on file that you may apply for. Grades and language are "
              "checked live."]
     if found["many"]:
-        lines.append("Schemes across many countries: " + ", ".join(s["name"] + _closes(s) for s in found["many"]) + ".")
+        lines.append("Schemes across many countries: " + ", ".join(
+            s["name"] + (" (go home after)" if _goes_home(s, answers) else "") + _closes(s) for s in found["many"]) + ".")
     if found["next_round"]:
         names = ", ".join(f"{s['name']} ({', '.join(s['countries'])})" for s in found["next_round"])
         lines.append(f"Next round, closed for {month_words(study['start'])}: {names}.")
+    if found["closed_now"]:
+        names = ", ".join(f"{s['name']} ({', '.join(s['countries'])})" for s in found["closed_now"])
+        lines.append(f"Usually closed by now for {month_words(study['start'])}, a later start reaches the next round: "
+                     f"{names}.")
     if study.get("field_group") == "medicine":
         lines.append(MEDICINE_NOTE)
     lines.append("")
@@ -194,7 +213,9 @@ def section(found, answers):
                                 r["fees_text"], r["until_graduation"], r["taught"], r["schemes_text"], r["money"],
                                 r["work"], r["stay"], NO_DATA if r["universities"] is None else r["universities"])
                                for i, r in enumerate(found["rows"], 1)])
-        lines += [MONEY_NOTE, ""]
+        lines += [MONEY_NOTE.format(COUNTED_FULL if study["funding"] == "full" else COUNTED), ""]
+        if study["after"] == "stay" and any("go home after" in r["schemes_text"] for r in found["rows"]):
+            lines += [STAY_NOTE, ""]
     if found["schemes"]:
         lines += [f"### Scholarships in the first {min(SCHEMES_SHOWN, len(found['rows']))}", ""]
         lines += _table(("Scheme", "Pays", "Does not pay", "Asks for", "Work alongside", "Awards a year", "Closes", "Link"),

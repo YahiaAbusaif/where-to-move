@@ -178,7 +178,7 @@ In the same case, ask in every way of starting: Is moving back to <passport coun
   A reason they already stated is taken, here too ("I leave for better pay" is `jobs`): show it as taken and ask only for further reasons. A wish is not a reason: "good schools" is a reason only when they say that schools are bad where they live now, because each reason removes the countries that are no better than home on it.
   A reason their home already has the full score for (they like it warm and home is warm) cannot rank any country higher. When they mean something else about it (typhoons), say the data has no number for it and offer it as their own category (see "Extra categories").
 
-An exact figure typed as "other" sets the value and the `*_band_max` to null. Convert other currencies to USD at today's rate and say which rate you used.
+An exact figure typed as "other" goes in as the value, and only the `*_band_max` becomes null. Convert other currencies to USD at today's rate and say which rate you used.
 
 A top band ("Over ...") has a very large maximum that no route reaches, not null. Null means the figure is exact, so the person would count as having only the floor and lose every route that asks for more. With the large maximum such a route stays, flagged `near-threshold`.
 

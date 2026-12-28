@@ -6,7 +6,7 @@ Read this only when the person wants a bachelor's or a master's degree abroad, t
 
 Three ways, and none adds a question for anybody else:
 
-1. Their first message says it ("I want a master's in Germany", "is there a scholarship for me?"). Send the first line about research help and the line about where answers are kept, skip the question how to start, and begin with screen 1.
+1. Their first message says it ("I want a master's in Germany", "is there a scholarship for me?"). Send the first line about research help and the line about where answers are kept, skip the question how to start, and go to the typed message under "Questions", then screen 1.
 2. Quick start with the profile "Early career or student", and then "Study first".
 3. Full setup or own words, and they want a degree: "Student" as the source of income, or a wish to study. Keep what they already answered.
 
@@ -23,7 +23,7 @@ One typed message first, for what is still missing: passports, the country they 
   Values: `scholarship`, `budget`, `university`, `balance`. "I pay and want to know what I get for it" is the fifth, `value`: name it in the question ("or type: I pay and want to know what I get").
 - And what second? → `study.then`
   Options: Getting a scholarship · Staying within a small budget · The level of the university · Nothing else
-  The same values. "Nothing else" leaves the key out. Leave out the option they chose first.
+  The same values. "Nothing else" leaves the key out, and so does the same answer twice. Both questions stand on one screen, so show all the options.
 - In which languages could you study for a degree? (typed) → `languages`, codes from `data/languages.json`
 - Do you have a language test? Which, with what score and when? (typed) → `study.language_tests`, text. Without a test their own estimate goes there, marked as an estimate.
 
@@ -53,7 +53,7 @@ One typed message first, for what is still missing: passports, the country they 
 
 **Screen 4: what they bring, and after**
 
-- Your last grade, with its scale (typed: "3.1 of 4", "78 of 100", "still at school") → `study.grade`
+- Your last grade, with its scale (typed: "3.1 of 4", "78 of 100", "still at school") → `study.grade`. Still at school: also ask which average they expect and in which month the final results come, and write both there.
 - Only for a master's: the field of your first degree and years of work (typed) → `study.background`, and the number alone in `study.work_years`
 - Would you spend a year learning a language first? → `study.learn_first`
   Options: Yes · No
@@ -113,9 +113,10 @@ Use "Showing a result" in `SKILL.md`, with these changes. The numbers are in the
 
 1. Medicine only, before everything: "Medicine has its own fees, often several times those of other fields, its own admission and often another language than the one in the list. The list counts living only. I look the rest up for the first countries."
 2. One line for what the list starts from, one for how many countries have no study facts, and, with a scholarship in play, one for the schemes across many countries, because they belong to no single row.
-3. The rows, 5 in a quick start and 10 otherwise: rank, country, total, living a month next to the home number, fees a year apart from it, taught in their language, schemes they may apply for ("no paid work" when the scheme forbids it), work in term, which is what the permit allows ("none off campus" can still allow a job at the university or in the breaks), stay after. With `value`, also the cost until graduation. With `university`, the table of universities first and the countries after it.
-4. "Next round" when a scheme for their date has already closed: name it, and say that a later start would reach it.
-5. The last line: "These are stored figures, not checked today. Before you apply I read each scheme and each programme on its official page."
+3. The rows, 5 in a quick start and 10 otherwise: rank, country, total, living a month next to the home number, fees a year apart from it, taught in their language, schemes they may apply for ("no paid work" when the scheme forbids it, "go home after" when it asks its holder to leave), work in term, which is what the permit allows ("none off campus" can still allow a job at the university or in the breaks), stay after. With `value`, also the cost until graduation. With `university`, the table of universities first and the countries after it.
+4. "Next round" when a scheme for their date has already closed: name it, and say that a later start would reach it. The line "Usually closed by now" is the same for somebody who can wait: these schemes still count in the list, so say which of them are only for a later start.
+5. Somebody who wants to stay: say which schemes ask them to go home after the degree, before they build a plan on one. A scheme without the mark was not checked for it on every page, so the live search asks.
+6. The last line: "These are stored figures, not checked today. Before you apply I read each scheme and each programme on its official page."
 
 Say "you may apply for", never that they will receive it. Grades and language are not in the list yet, so say that too.
 

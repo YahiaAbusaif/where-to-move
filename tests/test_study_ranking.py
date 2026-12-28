@@ -205,6 +205,34 @@ class FilesTest(unittest.TestCase):
         self.assertIn("| not allowed |", text)
         self.assertIn("| not stated, ask |", files(person())[0])
 
+    def test_a_scholarship_that_asks_to_go_home_says_so(self):
+        ctx = world()
+        ctx.schemes = [dict(s, return_home=True) for s in ctx.schemes]
+        note = "You want to stay after the degree: a scheme marked \"go home after\" asks you to leave when it ends."
+        text = files(person(after="stay"), ctx)[0]
+        self.assertIn("Beta Part (partial, go home after)", text)
+        self.assertIn(note, text)
+        self.assertNotIn(note, files(person(after="open"), ctx)[0])
+        self.assertNotIn("go home after", files(person(after="return"), ctx)[0])
+        self.assertNotIn("go home after", files(person(after="stay"))[0])
+
+    def test_a_round_that_is_over_is_named_for_somebody_who_can_wait(self):
+        line = "Usually closed by now for September 2027, a later start reaches the next round: Beta Full (Betaland)."
+        ctx = world()
+        ctx.today = datetime.date(2026, 11, 1)
+        text = files(person(start="2027-09", date_fixed=False), ctx)[0]
+        self.assertIn(line, text)
+        self.assertIn("Beta Full (full)", text)
+        ctx.today = datetime.date(2026, 11, 1)
+        self.assertNotIn("Usually closed by now", files(person(start="2027-09", date_fixed=True, move_by="2027-09"), ctx)[0])
+        ctx.today = datetime.date(2026, 11, 1)
+        self.assertNotIn("Usually closed by now", files(person(start=None, date_fixed=None), ctx)[0])
+
+    def test_the_cost_until_graduation_says_that_a_full_scholarship_pays_the_fees(self):
+        full = "Until graduation counts living alone, because a full scholarship pays the fees,"
+        self.assertIn(full, files(person(funding="full"))[0])
+        self.assertNotIn(full, files(person())[0])
+
     def test_medicine_says_what_the_table_does_not_know(self):
         note = "Medicine is not in these figures: its fees, its language of teaching and its admission are its own."
         self.assertIn(note, files(person(field_group="medicine"))[0])

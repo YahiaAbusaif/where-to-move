@@ -145,6 +145,8 @@ def _scheme(where, scheme, groups, countries):
         problems.append(f"{where}.places: must be a number above 0, or null")
     if scheme.get("work") not in WORK:
         problems.append(f"{where}.work: must be allowed, limited or not_allowed, or null when the page says nothing")
+    if not isinstance(scheme.get("return_home", False), bool):
+        problems.append(f"{where}.return_home: must be true or false")
     if not str(scheme.get("link", "")).startswith("https://"):
         problems.append(f"{where}.link: must start with https://")
     if not DATE_RE.match(str(scheme.get("date"))):

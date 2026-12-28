@@ -119,6 +119,7 @@ Only schemes run by a government or a body that it funds, for a full bachelor's 
 - `needs`: only hard rules stated on the page: `min_work_years` (number), `max_age` (number, for a master's when it differs by level), `field_areas` (some of "health", "life_earth", "maths_computing", "physical_engineering", "social_humanities", only when other fields are refused). Leave out what is not stated.
 - `funding`: "full" when it pays tuition and a living allowance, else "partial".
 - `work`: whether its holder may earn money next to the degree: "allowed", "limited" (with permission or up to some hours), "not_allowed", or null when the page says nothing. Open its regulations, handbook or FAQ before you write null. Look for it in the rules or the contract of the scheme, not in the rules of the student permit.
+- `return_home`: true when the page asks its holder to leave the country or go home after the degree, or expects it. Left out when the page does not say.
 - `places`: awards a year for foreigners when the page says it, else null.
 - `covers`, `not_covered`: one plain sentence each. `not_covered` names what an applicant pays anyway (application fee, tests, visa, flight, deposit), or "The page names nothing."
 - `closes_before_start`: whole months from the usual closing of the application to the usual start of the degree, 0 to 24, or null when it differs by country or is not published. Say in `conditions` where a nomination by the home country is needed.

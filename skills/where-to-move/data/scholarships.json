@@ -97,7 +97,8 @@
   "conditions": "Applicants need a strong bachelor’s record, two years of full time professional experience after graduation, and admission to an approved programme, and normally must be 35 or younger. Scholars must return and work in their home country for at least two years.",
   "link": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "adisu-puglia",
@@ -308,7 +309,8 @@
   "conditions": "Degree levels, priority courses, and work experience requirements vary by country. Scholars must leave Australia for at least two years after completing the award.",
   "link": "https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "australia-research-training-program",
@@ -448,7 +450,8 @@
   "conditions": "Applicants must be women who need financial support, meet the course entry requirements, and hold eligible travel documents and permanent residence. Scholars agree to return to their country of citizenship or residence for at least two years, subject to exceptional circumstances.",
   "link": "https://cambodia.britishcouncil.org/british-council-scholarships-women-stem-1",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "brunei-government",
@@ -482,7 +485,8 @@
   "conditions": "Applicants must be 25 or younger for undergraduate study or 35 or younger for master's study on 1 July, and Brunei permanent residents and former local tertiary students are ineligible. Scholars must leave Brunei on completing their programme.",
   "link": "https://www.mfa.gov.bn/scholarships/government",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "camoes-cooperation-scholarships",
@@ -520,7 +524,8 @@
   "conditions": "Applicants must hold eligible citizenship and residence and apply through the authorities in their home country. Scholars must return home when the award ends.",
   "link": "https://www.instituto-camoes.pt/activity/o-que-fazemos/bolsas-estudo/bolsas-camoes/bolsas-cooperacao/formacao-em-portugal",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "chevening",
@@ -735,7 +740,8 @@
   "conditions": "Applicants need 2,800 hours of work experience after completing their undergraduate degree and an unconditional offer from one of their three course choices by the published deadline. Applicants for an award from a country eligible for development aid must live in a country eligible for that aid, and scholars must return to their country of award for at least two years.",
   "link": "https://www.chevening.org/apply/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "chile-south-south",
@@ -793,7 +799,8 @@
   "conditions": "Applicants need unconditional admission to an eligible master's and nomination by their home country's focal point. Recipients must return home after completing the degree.",
   "link": "https://www.gob.mx/cms/uploads/attachment/file/1091716/CONVOCATORIA_REP_BLICA_DE_CHILE_2027.pdf",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "china-aun",
@@ -906,7 +913,8 @@
   "conditions": "Applicants need eligible citizenship or refugee status and permanent residence, a nomination through a national agency or approved organisation, and normally a degree equivalent to UK upper second class honours. Scholars must return home when the award ends.",
   "link": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "commonwealth-shared",
@@ -951,7 +959,8 @@
   "conditions": "Applicants need eligible citizenship or refugee status and permanent residence, and normally a degree equivalent to UK upper second class honours. A participating UK university nominates candidates for an approved course, and scholars must return home when the award ends.",
   "link": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "croatia-bilateral-full-degree",
@@ -1187,7 +1196,8 @@
   "conditions": "Applicants need a bachelor's degree, must pass the required tests and agree to return after their studies. Belarusian eligibility is limited to democratic forces, and Czech permanent residents and EU citizens are ineligible.",
   "link": "https://msmt.gov.cz/en/scholarships/government-scholarships-developing-countries",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "daad-epos",
@@ -1984,7 +1994,8 @@
   "conditions": "This entry covers the Middle East and North Africa route, where applicants need a qualifying bachelor's degree and nomination through the responsible Fulbright commission or US embassy. Local residence and work rules vary, the Palestinian call shown covers the West Bank and Jerusalem, and recipients must return to their place of nomination for at least two years.",
   "link": "https://www.amideast.org/fulbright/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "fundacion-carolina-postgraduate",
@@ -2032,7 +2043,8 @@
   "conditions": "Applicants must reside in an eligible country, hold a degree and show strong academic or professional credentials. Recipients must return to their country or another eligible Ibero American country outside Spain after the award.",
   "link": "https://www.fundacioncarolina.es/formacion/postgrado/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "gcub-international-mobility",
@@ -2064,7 +2076,8 @@
   "conditions": "Applicants must hold citizenship of a country with diplomatic relations with Brazil and meet the host program's entry requirements. Recipients must demonstrate intermediate Portuguese before their thesis defense and return to their country of origin within 30 days of completing the course.",
   "link": "https://www.gcub.org.br/destaque/fifth-edition-of-the-gcub-international-mobility-program-gcub-mob-gcub-mob-call-for-applications-no-001-2026/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "germany-scholarship",
@@ -2451,7 +2464,8 @@
   "conditions": "Applicants must meet the age and academic requirements published for their national application route. Recipients must return home after study.",
   "link": "https://a2ascholarships.iccr.gov.in/home/scheme",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "iccr-mekong-ganga",
@@ -2487,7 +2501,8 @@
   "conditions": "Bachelor's and master's applicants generally must be 18 to 35 and meet the institution's entry requirements. Recipients must return home after study.",
   "link": "https://mgc.gov.in/team",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "icelandic-government-scholarships",
@@ -2956,7 +2971,8 @@
   "conditions": "Applicants must be 35 or younger and have a relevant bachelor's degree, excellent grades and at least one year of paid work in Africa after graduation within the last three years. Applicants need admission and endorsement from a participating university, and scholars are expected to return home after study.",
   "link": "https://www.hiroshima-u.ac.jp/en/iao/JADS",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "jica-abe",
@@ -2987,7 +3003,8 @@
   "conditions": "Candidates must be under 40, have relevant professional experience and obtain home government endorsement for their dispatch. Public sector applicants need employer permission, and participants must return home after the programme.",
   "link": "https://www.jica.go.jp/english/overseas/tunisia/activities/__icsFiles/afieldfile/2025/09/01/General_Information_ABE.pdf",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "joint-japan-world-bank-developing-countries",
@@ -3104,7 +3121,8 @@
   "conditions": "Applicants need admission and shortlisting from a participating master’s programme and normally need three years of paid development work, with an exception for applicants from listed fragile or conflict affected countries. Scholars commit to returning home after graduation.",
   "link": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "konrad-adenauer-international",
@@ -3555,7 +3573,8 @@
   "conditions": "Applicants must be 45 or younger and have at least a 3.0 CGPA or upper second class honours, and medicine, nursing and clinical pharmacy are excluded. Paid work requires written approval, and scholars are expected to return home when the programme ends.",
   "link": "https://mtcp.kln.gov.my/scholarship",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "manaaki-new-zealand",
@@ -3564,7 +3583,6 @@
    "NZ"
   ],
   "levels": [
-   "bachelor",
    "master"
   ],
   "open_to": {
@@ -3604,10 +3622,52 @@
   "covers": "The award pays full tuition, a living allowance, establishment and reintegration allowances, insurance, and approved return travel.",
   "not_covered": "Applicants pay passport and police clearance fees, visa courier charges, and travel to visa appointments or medical checks.",
   "closes_before_start": 11,
-  "conditions": "Applicants generally must be 18 and have lived in their home country for two years, and master’s applicants need one year of relevant full time work or two years of part time work. Bachelor’s awards are available for eligible Pacific applicants except Fiji and the French Pacific, and for Timor Leste in Asia, and scholars must return home for two years.",
+  "conditions": "Applicants generally must be 18 and have lived in their home country for two years, and need one year of relevant full time work or two years of part time work. Scholars must return home for two years.",
   "link": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
+ },
+ {
+  "key": "manaaki-new-zealand-bachelor",
+  "name": "Manaaki New Zealand Scholarships (bachelor's)",
+  "hosts": [
+   "NZ"
+  ],
+  "levels": [
+   "bachelor"
+  ],
+  "open_to": {
+   "groups": [],
+   "add": [
+    "FM",
+    "KI",
+    "MH",
+    "NR",
+    "PG",
+    "PW",
+    "SB",
+    "TL",
+    "TO",
+    "TV",
+    "VU",
+    "WS"
+   ],
+   "except": [],
+   "by": "passport"
+  },
+  "needs": {},
+  "funding": "full",
+  "work": "limited",
+  "places": null,
+  "covers": "The award pays full tuition, a living allowance, establishment and reintegration allowances, insurance, and approved return travel.",
+  "not_covered": "Applicants pay passport and police clearance fees, visa courier charges, and travel to visa appointments or medical checks.",
+  "closes_before_start": 11,
+  "conditions": "Applicants generally must be 18 and have lived in their home country for two years. Bachelor's awards are only for Timor Leste and eligible Pacific countries. Scholars must return home for two years.",
+  "link": "https://www.nzscholarships.govt.nz/international-tertiary-students/",
+  "date": "2026-12",
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "master-mind",
@@ -4138,7 +4198,8 @@
   "conditions": "Applicants need preselection by their country's National Liaison Office, with the OAS handling this step for the United States and Venezuela. Recipients study outside their sponsoring country and must return to reside there for at least 24 months after the program.",
   "link": "https://www.oas.org/en/sedi/dhdee/DOCs/2023/ASP-ENG.pdf",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "oas-university-west-indies",
@@ -4198,7 +4259,8 @@
   "conditions": "Onsite applicants must choose a campus outside their country of citizenship and permanent residence, and applicants from Argentina must also file a form with their National Liaison Office. Scholars must maintain a GPA of at least 3.0 and meet the return and service obligation.",
   "link": "https://www.oas.org/en/scholarships/PAEC/2026/2026%20OAS%20-%20UWI%20Scholarship-Programme%20Announcement.pdf",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "ontario-graduate-scholarship",
@@ -4398,7 +4460,8 @@
   "conditions": "Applicants must also live in an eligible aid recipient country and meet the partner institution's admission requirements, after which the institution can nominate them. Recipients are expected to return home after completing their studies.",
   "link": "https://www.qatarfund.org.qa/qatar-scholarships/",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "quebec-merit-scholarship",
@@ -5617,7 +5680,8 @@
   "conditions": "Bachelor’s applicants must complete secondary school, and master’s applicants must have at least a three year bachelor’s degree and may need a bridging year. Scholars must return home after the award, and professional degrees such as law, medicine, and architecture are ineligible.",
   "link": "https://pg.usembassy.gov/wp-content/uploads/sites/39/2024/11/USSP-Competition-Announcement-2026.pdf",
   "date": "2026-12",
-  "tier": "A"
+  "tier": "A",
+  "return_home": true
  },
  {
   "key": "vliruos-icp-connect",

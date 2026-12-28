@@ -16,7 +16,7 @@ Ask how many countries. The default is the first 5.
 
 ## 1. Scholarships
 
-Not with `funding` `self`, unless they ask. The schemes on file for them, then those of the universities. On the official page of each: whether their passport and the country they live in may apply, the lowest grade, the language test, years of work, the fields, what it pays, how many are given, the closing date for their start, how to apply, and whether their own government must nominate them, and whether its holder may work next to the degree.
+Not with `funding` `self`, unless they ask. The schemes on file for them, then those of the universities. On the official page of each: whether their passport and the country they live in may apply, the lowest grade, the language test, years of work, the fields, what it pays, how many are given, the closing date for their start, how to apply, and whether their own government must nominate them, whether its holder may work next to the degree, and whether they must go home after it. With `after` `stay`, a duty to go home is a "does not meet".
 
 Write for each what it does **not** pay, with the amount in USD when a page gives one: application fees, tests, translations, visa, flight, deposit, the first weeks before the first payment. Somebody without money needs this before anything else.
 
