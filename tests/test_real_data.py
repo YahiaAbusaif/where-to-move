@@ -323,7 +323,7 @@ class RealDataTest(unittest.TestCase):
 
     def test_version(self):
         with open(MANIFESTS / "plugin.json", encoding="utf-8") as f:
-            self.assertEqual(json.load(f)["version"], "0.7.0")
+            self.assertEqual(json.load(f)["version"], "0.8.0")
 
     def test_no_seed_coverage_text(self):
         for path in (README, SKILL):

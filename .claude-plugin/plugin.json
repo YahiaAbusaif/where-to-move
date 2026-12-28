@@ -1,11 +1,11 @@
 {
   "name": "where-to-move",
-  "description": "Helps a person choose which country to move to, ranked against their passports, income, budget and priorities, with residence routes checked on official sources.",
-  "version": "0.7.0",
+  "description": "Helps a person choose which country to move to, ranked against their passports, income, budget and priorities, with residence routes checked on official sources. Also for a bachelor's or master's abroad.",
+  "version": "0.8.0",
   "author": {"name": "Yahia Abusaif"},
   "homepage": "https://github.com/YahiaAbusaif/where-to-move#readme",
   "repository": "https://github.com/YahiaAbusaif/where-to-move",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
-  "keywords": ["relocation", "emigration", "visa", "country", "moving abroad"]
+  "keywords": ["relocation", "emigration", "visa", "country", "moving abroad", "study abroad", "scholarship"]
 }

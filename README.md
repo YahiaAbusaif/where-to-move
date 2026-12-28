@@ -1,6 +1,6 @@
 # where-to-move
 
-A free, open source (MIT) skill for AI assistants that helps anyone, of any nationality, choose a country to move to. It works in Claude Code, Codex, Antigravity (Google's Gemini) and others that read Agent Skills.
+A free, open source (MIT) skill for AI assistants that helps anyone, of any nationality, choose a country to move to, or to study in. It works in Claude Code, Codex, Antigravity (Google's Gemini) and others that read Agent Skills.
 
 **What you need:** an AI assistant that works with files on your computer, and Python 3.9 or newer. A chat in the browser is not enough. No account, no server, no cost beyond your assistant.
 
@@ -111,6 +111,23 @@ Each country is also set next to home. Some rows for the first one:
 
 </details>
 
+## Studying abroad
+
+For a bachelor's or a master's degree the same skill takes another path. Say that you want to study, and it asks for the degree, the field and why, the money, the start, and what comes first for you. That changes the list. One fictional person with a Kenyan passport, a master's in public health, 1,100 USD a month, run on 2026-12-28 with version 0.8.0:
+
+| Starts from | What decides the order | Countries left | First three, with living and fees until graduation (USD) |
+| :--- | :--- | ---: | :--- |
+| A scholarship | countries with a scholarship on file for that passport | 29 | Ireland (51,129), Australia (98,174), Germany (49,044) |
+| A limited budget | living and fees within 1,100 USD a month | 17 | Malaysia (18,204), Tanzania (16,628), India (16,240) |
+| The level of the university | research in health, then the total | 70 | Australia (98,174), Singapore (79,640), Hong Kong (42,602) |
+| Good value, pays without help | the total, with the cost until graduation next to it | 70 | Singapore (79,640), Australia (98,174), Ireland (51,129) |
+
+Without a scholarship most of these cost more than that person has, and the ranking says so for each. The answers are in `tests/fixtures/personas_study/`.
+
+- **Stored:** teaching languages, fees, work next to the degree, the stay after it and the money to show for 79 countries, 120 scholarship schemes of governments with who may apply, and the research level of 2,546 universities in 110 countries (CWTS Leiden Ranking Open Edition).
+- **Always read live, with the link:** single programmes, their fees and closing dates, scholarships of universities, and whether you meet what each one asks.
+- **Not covered:** a PhD, exchange semesters, language courses, and most countries at war or under sanctions. The level of a university measures research, not teaching. It never says that you will be admitted.
+
 ## Install
 
 **Codex, Antigravity, Gemini CLI, Cursor and others.** Download it once and copy it to `~/.agents/skills`, the folder they share (`python` on Windows):
@@ -146,7 +163,7 @@ The scripts need Python 3.9 or newer and nothing else. The assistant must be abl
 
 Ask something like "help me decide where to move". The first question is how you want to start:
 
-- **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 10 to 21 short choices.
+- **Quick start with a profile** (early career or student, family with children, retired on savings, remote worker): one typed message and 10 to 21 short choices. A degree abroad has its own questions.
 - **Full setup:** every question, about 35.
 - **Tell me in your own words:** you write what bothers you and what you want, and it asks only for what is missing.
 

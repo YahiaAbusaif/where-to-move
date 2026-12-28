@@ -1,6 +1,6 @@
 {
   "name": "where-to-move",
-  "description": "One free plugin: a skill that helps anyone choose a country to move to.",
+  "description": "One free plugin: a skill that helps anyone choose a country to move to or to study in.",
   "owner": {"name": "Yahia Abusaif"},
   "plugins": [
     {

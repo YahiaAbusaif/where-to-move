@@ -63,10 +63,10 @@ class PackagingTest(unittest.TestCase):
 
     def test_readme_is_short_and_in_order(self):
         text = README.read_text(encoding="utf-8")
-        self.assertLess(len(text.splitlines()), 240)
+        self.assertLess(len(text.splitlines()), 260)
         headings = re.findall(r"^## (.+)$", text, re.M)
         self.assertEqual(headings, [
-            "What it does", "How it helps you", "Four profiles for a quick start", "Install", "Your first run", "Your private data", "How fresh the data is", "How to refresh it",
+            "What it does", "How it helps you", "Four profiles for a quick start", "Studying abroad", "Install", "Your first run", "Your private data", "How fresh the data is", "How to refresh it",
             "Map of the files", "Run the tests", "Sources and licences",
             "Limits"])
 
@@ -104,6 +104,20 @@ class PackagingTest(unittest.TestCase):
             if name == "student":
                 continue  # it is not offered at the start, the README has a part of its own for it
             self.assertIn(f"| **{profile['label']}** |", section)
+
+    def test_readme_study_section(self):
+        """The counts are the ones of the data, and the run says when and from whom."""
+        section = README.read_text(encoding="utf-8").split("## Studying abroad", 1)[1].split("\n## ", 1)[0]
+        data = helpers.SKILL_DIR / "data"
+        universities = load(data / "universities.json")["universities"]
+        self.assertIn(f"{len(load(data / 'study.json')['countries'])} countries", section)
+        self.assertIn(f"{len(load(data / 'scholarships.json'))} scholarship", section)
+        self.assertIn(f"{len(universities):,} universities in {len({row[1] for row in universities})} countries", section)
+        self.assertRegex(section, r"un on \d{4}-\d{2}-\d{2} with version \d+\.\d+\.\d+")
+        self.assertIn("fictional", section)
+        self.assertIn("Leiden", section)
+        self.assertIn("PhD", section)
+        self.assertTrue((helpers.REPO / re.search(r"tests/fixtures/personas_study/", section).group(0)).is_dir())
 
     def test_every_relative_link_resolves(self):
         pages = [README, *sorted((helpers.SKILL_DIR / "references").glob("*.md"))]
