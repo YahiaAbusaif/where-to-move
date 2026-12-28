@@ -20,7 +20,7 @@ from wtm.rank import NO_COUNTRY, rank, write_outputs  # noqa: E402
 from wtm.rarity import rarity, rarity_md  # noqa: E402
 from wtm.scoring import live_cost, make_context  # noqa: E402
 from wtm.study import prepare  # noqa: E402
-from wtm.study_data import merge_facts, validate_study, validate_study_facts  # noqa: E402
+from wtm.study_data import merge_facts, merge_schemes, validate_study, validate_study_facts  # noqa: E402
 from wtm.validate import CODE_HINTS, validate_answers, validate_live_costs, validate_weights  # noqa: E402
 from wtm.weights import propose_weights  # noqa: E402
 from wtm.whatif import parse_changes, what_if_md  # noqa: E402
@@ -78,7 +78,7 @@ def _load_for_person(args, answers, say_no_table=True, ready=True):
         if not usable:
             return None
         ctx.study = merge_facts(ctx.study, (own or {}).get("countries", {}))
-        ctx.schemes = ctx.schemes + (own or {}).get("scholarships", [])
+        ctx.schemes = merge_schemes(ctx.schemes, (own or {}).get("scholarships", []))
     return prepare(ctx, answers) if ready else ctx
 
 

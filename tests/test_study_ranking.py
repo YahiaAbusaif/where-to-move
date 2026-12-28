@@ -228,6 +228,22 @@ class FilesTest(unittest.TestCase):
         ctx.today = datetime.date(2026, 11, 1)
         self.assertNotIn("Usually closed by now", files(person(start=None, date_fixed=None), ctx)[0])
 
+    def test_a_closed_round_of_a_scheme_for_many_countries(self):
+        for fixed, line in ((True, "Next round, closed for September 2027: Worldwide (several countries)."),
+                            (False, "a later start reaches the next round: Worldwide (several countries).")):
+            ctx = world()
+            ctx.schemes, ctx.today = [s for s in ctx.schemes if s["key"] == "worldwide"], datetime.date(2027, 3, 1)
+            text, stored = files(person(start="2027-09", date_fixed=fixed, move_by="2027-09"), ctx)
+            self.assertIn(line, text)
+            self.assertEqual([s["key"] for s in stored["study"]["many"]], [] if fixed else ["worldwide"])
+            self.assertEqual("Schemes across many countries" in text, not fixed)
+
+    def test_the_university_table_leaves_out_what_is_already_out(self):
+        everything = files(person(lead="university"))[0]
+        self.assertIn("| Beta University |", everything)
+        for out in ({"blacklist": ["BB"]}, {"route_failed": ["BB"]}):
+            self.assertNotIn("| Beta University |", files(person(lead="university", **out))[0], out)
+
     def test_the_cost_until_graduation_says_that_a_full_scholarship_pays_the_fees(self):
         full = "Until graduation counts living alone, because a full scholarship pays the fees,"
         self.assertIn(full, files(person(funding="full"))[0])

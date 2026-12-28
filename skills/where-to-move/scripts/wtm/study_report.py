@@ -14,6 +14,7 @@ from .study import (
     parts,
     round_passed,
     schemes_for,
+    split_rounds,
     study_fact,
     teaching_for,
     university_rows,
@@ -25,6 +26,7 @@ NO_LIMIT = "no limit"
 # Zero hours are stored also where a job at the university or in the breaks is allowed.
 NO_WORK = "none off campus"
 ALWAYS = 168
+MANY = "several countries"
 SCHEMES_SHOWN = 10
 UNIVERSITIES_SHOWN = 20
 WORK_WORDS = {"allowed": "allowed", "limited": "limited", "not_allowed": "not allowed", None: "not stated, ask"}
@@ -157,19 +159,25 @@ def report(result, answers, ctx):
         for scheme in now:
             if round_passed(scheme, answers, ctx.today):
                 closed.setdefault(scheme["name"], []).append(ctx.countries[code]["name"])
+    many, passed = split_rounds([s for s in open_schemes(answers, ctx) if s["hosts"] == "many"], answers, ctx.today)
+    late.update((s["name"], [MANY]) for s in passed)
+    closed.update((s["name"], [MANY]) for s in many if round_passed(s, answers, ctx.today))
+    # The live search starts from this table, so what they or the route check took out does not fill it.
+    gone = {code for key in ("blacklist", "route_failed", "too_late") for code in answers.get(key) or []}
+    best = [u for u in university_rows(answers, ctx) if u[1] not in gone][:UNIVERSITIES_SHOWN]
     top = [scheme for row in result.ranked[:SCHEMES_SHOWN] for scheme in schemes_for(row.code, answers, ctx)[0]]
     level = "university" in (study["lead"], study.get("then"))
     return {
         "covered": len(covered),
         "with_scheme": sum(1 for now, _late in found.values() if now),
-        "many": [s for s in open_schemes(answers, ctx) if s["hosts"] == "many"],
+        "many": many,
         "next_round": [{"name": name, "countries": where} for name, where in late.items()],
         "closed_now": [{"name": name, "countries": where} for name, where in closed.items()],
         "rows": [_row(row, answers, ctx) for row in result.ranked],
         "schemes": list({s["key"]: s for s in top}.values()),
         "universities": [{"name": name, "country": ctx.countries[code]["name"], "share": share,
                           "place": _where(code, result, ctx)}
-                         for name, code, share in university_rows(answers, ctx)[:UNIVERSITIES_SHOWN]] if level else [],
+                         for name, code, share in best] if level else [],
     }
 
 

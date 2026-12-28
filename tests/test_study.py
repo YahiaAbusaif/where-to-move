@@ -314,6 +314,34 @@ class SchemesTest(unittest.TestCase):
         a = student(field_area=None)
         self.assertEqual(len(schemes_for("BB", a, ctx)[0]), 1)
 
+    def opens(self, a, needs=None, **rule):
+        ctx = ready(a)
+        base = {"groups": [], "add": ["CC"], "except": [], "by": "passport"}
+        ctx.schemes = [dict(ctx.schemes[0], needs=needs or {}, open_to=dict(base, **rule))]
+        return bool(schemes_for("BB", a, ctx)[0])
+
+    def test_a_scheme_can_ask_for_the_passport_and_the_home(self):
+        for passport, home, counts in (("CC", "CC", True), ("CC", "DD", False), ("DD", "CC", False)):
+            self.assertEqual(self.opens(student(nationalities=[passport], current_country=home), by="both"), counts,
+                             (passport, home))
+
+    def test_a_passport_that_is_refused_rules_out_also_next_to_another(self):
+        a = student(nationalities=["DD", "AA"], current_country="CC")
+        self.assertTrue(self.opens(a, by="residence"))
+        self.assertFalse(self.opens(a, by="residence", refused=["AA"]))
+
+    def test_a_need_can_differ_by_degree(self):
+        needs = {"max_age": {"bachelor": 25, "master": 35}}
+        for degree, counts in (("bachelor", False), ("master", True)):
+            a = student(degree=degree, age_band="30_44", nationalities=["CC"])
+            ctx = ready(a)
+            ctx.schemes = [dict(ctx.schemes[0], levels=["bachelor", "master"], needs=needs)]
+            self.assertEqual(bool(schemes_for("BB", a, ctx)[0]), counts, degree)
+        a = student(age_band="30_44")
+        ctx = ready(a)
+        ctx.schemes = [dict(ctx.schemes[0], needs={"max_age": {"bachelor": 25}})]
+        self.assertTrue(schemes_for("BB", a, ctx)[0])
+
     def test_a_round_that_has_passed_does_not_count(self):
         both, late = (["beta-full", "beta-part"], []), (["beta-part"], ["beta-full"])
         fixed = {"start": "2027-09", "date_fixed": True}
@@ -334,6 +362,12 @@ class StudyDataTest(unittest.TestCase):
 
     def test_the_fixtures_are_valid(self):
         self.assertEqual(self.check(lambda parts: None), [])
+
+    def test_the_finer_rules_of_a_scheme_are_valid(self):
+        def change(parts):
+            parts["schemes"][0].update(needs={"max_age": {"bachelor": 25, "master": 35}})
+            parts["schemes"][0]["open_to"].update(by="both", refused=["AA"])
+        self.assertEqual(self.check(change), [])
 
     def test_check_data_reports_each_broken_study_record(self):
         def fact(name, value):
@@ -360,6 +394,8 @@ class StudyDataTest(unittest.TestCase):
             "unknown country": lambda p: p["study"]["countries"].update(QQ={"facts": {}}),
             "unknown host": scheme(hosts=["QQ"]), "funding": scheme(funding="some"), "level": scheme(levels=["phd"]),
             "link without https": scheme(link="http://example.org"), "same key": scheme(key="beta-part"),
+            "refused": opened(refused=["QQ"]), "need by degree": scheme(needs={"max_age": {"phd": 30}}),
+            "need by degree, value": scheme(needs={"max_age": {"master": "old"}}),
             "need": scheme(needs={"height": 2}), "need area": scheme(needs={"field_areas": ["art"]}),
             "months": scheme(closes_before_start=30),
             "return": scheme(return_home="yes"),

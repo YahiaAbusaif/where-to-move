@@ -5,6 +5,7 @@ import datetime
 import json
 import re
 import unittest
+from types import SimpleNamespace
 
 from tests import helpers
 from tools import common
@@ -16,7 +17,7 @@ from wtm.home import FEW, LEAVING, compared, home_numbers, homicide_fail, refere
 from wtm.persona import build_answers
 from wtm.rank import _ranking_md, rank
 from wtm.scoring import SERVICE_FACTS, living_cost, make_context, score_category
-from wtm.study import eligible
+from wtm.study import eligible, open_schemes
 from wtm.study_data import validate_study
 from wtm.validate import validate_answers
 from wtm.weights import propose_weights
@@ -312,6 +313,32 @@ class RealDataTest(unittest.TestCase):
         self.assertEqual({s["key"] for s in schemes if duty.search(s["conditions"])} - marked, set())
         self.assertLessEqual({"chevening", "commonwealth-masters", "commonwealth-shared", "australia-awards",
                               "fundacion-carolina-postgraduate", "gcub-international-mobility"}, marked)
+
+    def test_schemes_follow_their_own_conditions(self):
+        """Cases the first review found: each person is refused by a sentence of the scheme."""
+        schemes = {s["key"]: s for s in data.load_json(common.DATA_DIR / "scholarships.json")}
+        groups = data.load_json(common.DATA_DIR / "country-groups.json")
+
+        def counts(key, passports, home, degree="master", **more):
+            study = {"degree": degree, "funding": "partial", "field_area": more.pop("area", "maths_computing")}
+            person = dict({"nationalities": passports, "current_country": home, "study": study}, **more)
+            ctx = SimpleNamespace(schemes=[schemes[key]], groups=groups)
+            return bool(open_schemes(person, ctx))
+        ireland = "government-of-ireland-international-education"
+        self.assertTrue(counts(ireland, ["JO"], "JO"))
+        self.assertFalse(counts(ireland, ["BY", "DE"], "JO"))
+        self.assertFalse(counts("poland-my-first-choice-nawa", ["NG"], "JP"))
+        self.assertTrue(counts("poland-my-first-choice-nawa", ["JP"], "MX"))
+        self.assertFalse(counts("fao-hungarian-government", ["KE"], "DE", area="life_earth"))
+        self.assertFalse(counts("italian-government-maeci", ["VN"], "VN", "bachelor"))
+        self.assertFalse(counts("estonian-degree-scholarship", ["GE"], "GE", "bachelor"))
+        for key in ("beijing-government", "chinese-government-scholarship", "shanghai-government", "global-korea",
+                    "turkiye-scholarships", "brunei-government"):
+            self.assertTrue(counts(key, ["VN"], "VN", "bachelor", age_band="under_30"), key)
+            self.assertFalse(counts(key, ["VN"], "VN", "bachelor", age_band="30_44"), key)
+        self.assertTrue(counts("beijing-government", ["VN"], "VN", age_band="30_44"))
+        full = [s for s in schemes.values() if s["funding"] == "full" and s["hosts"] != "many"]
+        self.assertEqual([s["key"] for s in full if not re.search(r"tuition|fee", s["covers"], re.I)], [])
 
     def test_manaaki_offers_a_bachelors_only_where_its_page_does(self):
         schemes = [s for s in data.load_json(common.DATA_DIR / "scholarships.json") if s["key"].startswith("manaaki")]

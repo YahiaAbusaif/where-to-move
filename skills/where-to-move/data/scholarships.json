@@ -122,7 +122,7 @@
   "funding": "full",
   "work": null,
   "places": null,
-  "covers": "The award provides a living grant and regional tax reimbursement, with catering and housing benefits for eligible students.",
+  "covers": "The award provides a living grant, exemption from or a refund of tuition under each university's rules and a regional tax refund, with catering and housing benefits for eligible students.",
   "not_covered": "The page names nothing.",
   "closes_before_start": 2,
   "conditions": "Applicants must pursue an eligible degree in Puglia and meet household income, asset and academic credit requirements.",
@@ -403,7 +403,10 @@
    "by": "passport"
   },
   "needs": {
-   "max_age": 35
+   "max_age": {
+    "bachelor": 25,
+    "master": 35
+   }
   },
   "funding": "full",
   "work": null,
@@ -474,7 +477,10 @@
    "by": "passport"
   },
   "needs": {
-   "max_age": 35
+   "max_age": {
+    "bachelor": 25,
+    "master": 35
+   }
   },
   "funding": "full",
   "work": "not_allowed",
@@ -857,7 +863,10 @@
    "by": "passport"
   },
   "needs": {
-   "max_age": 34
+   "max_age": {
+    "bachelor": 24,
+    "master": 34
+   }
   },
   "funding": "full",
   "work": null,
@@ -1184,7 +1193,36 @@
     "ZM"
    ],
    "except": [],
-   "by": "passport"
+   "by": "passport",
+   "refused": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ]
   },
   "needs": {},
   "funding": "full",
@@ -1673,7 +1711,6 @@
    "EE"
   ],
   "levels": [
-   "bachelor",
    "master"
   ],
   "open_to": {
@@ -1797,7 +1834,7 @@
     "YE"
    ],
    "except": [],
-   "by": "passport"
+   "by": "both"
   },
   "needs": {
    "field_areas": [
@@ -2130,7 +2167,10 @@
    "by": "passport"
   },
   "needs": {
-   "max_age": 39
+   "max_age": {
+    "bachelor": 24,
+    "master": 39
+   }
   },
   "funding": "full",
   "work": "limited",
@@ -2191,7 +2231,11 @@
     "SI",
     "SK"
    ],
-   "by": "residence"
+   "by": "residence",
+   "refused": [
+    "BY",
+    "RU"
+   ]
   },
   "needs": {},
   "funding": "full",
@@ -2271,7 +2315,10 @@
    "by": "passport"
   },
   "needs": {
-   "max_age": 34
+   "max_age": {
+    "bachelor": 24,
+    "master": 34
+   }
   },
   "funding": "full",
   "work": null,
@@ -2575,7 +2622,7 @@
    ],
    "add": [],
    "except": [],
-   "by": "passport"
+   "by": "both"
   },
   "needs": {},
   "funding": "full",
@@ -2685,7 +2732,7 @@
     "ZW"
    ],
    "except": [],
-   "by": "passport"
+   "by": "both"
   },
   "needs": {
    "min_work_years": 2
@@ -2750,7 +2797,7 @@
     "WS"
    ],
    "except": [],
-   "by": "passport"
+   "by": "both"
   },
   "needs": {
    "min_work_years": 3
@@ -2773,7 +2820,6 @@
    "IT"
   ],
   "levels": [
-   "bachelor",
    "master"
   ],
   "open_to": {
@@ -3611,7 +3657,7 @@
     "WS"
    ],
    "except": [],
-   "by": "passport"
+   "by": "both"
   },
   "needs": {
    "min_work_years": 1
@@ -3654,7 +3700,7 @@
     "WS"
    ],
    "except": [],
-   "by": "passport"
+   "by": "both"
   },
   "needs": {},
   "funding": "full",
@@ -4312,7 +4358,10 @@
    "by": "passport"
   },
   "needs": {
-   "max_age": 33
+   "max_age": {
+    "bachelor": 23,
+    "master": 33
+   }
   },
   "funding": "partial",
   "work": "allowed",
@@ -4418,7 +4467,7 @@
     "UY"
    ],
    "except": [],
-   "by": "either"
+   "by": "passport"
   },
   "needs": {},
   "funding": "full",
@@ -4802,7 +4851,12 @@
    ],
    "by": "passport"
   },
-  "needs": {},
+  "needs": {
+   "max_age": {
+    "bachelor": 25,
+    "master": 35
+   }
+  },
   "funding": "full",
   "work": null,
   "places": null,
@@ -5583,7 +5637,10 @@
    "by": "passport"
   },
   "needs": {
-   "max_age": 29
+   "max_age": {
+    "bachelor": 20,
+    "master": 29
+   }
   },
   "funding": "full",
   "work": null,
@@ -5723,10 +5780,13 @@
     "ZW"
    ],
    "except": [],
-   "by": "passport"
+   "by": "both"
   },
   "needs": {
-   "max_age": 45
+   "max_age": {
+    "bachelor": 35,
+    "master": 45
+   }
   },
   "funding": "full",
   "work": "limited",

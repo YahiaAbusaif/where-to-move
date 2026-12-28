@@ -8,7 +8,7 @@ SCHEME_TEXTS = ("key", "name", "covers", "not_covered", "conditions")
 # May its holder earn money next to the degree? Null when the page says nothing.
 WORK = ("allowed", "limited", "not_allowed", None)
 NEEDS = ("min_work_years", "max_age", "field_areas")
-OPEN_BY = ("passport", "residence", "either")
+OPEN_BY = ("passport", "residence", "either", "both")
 OFFERS = ("widely", "some")
 MOST_MONTHS = 24
 
@@ -19,6 +19,11 @@ def merge_facts(study, own):
     for code, record in own.items():
         out[code] = {"facts": {**(study.get(code) or {}).get("facts", {}), **record["facts"]}}
     return out
+
+
+def merge_schemes(stored, own):
+    """The stored schemes with those read for this person: one with the same key replaces the stored one."""
+    return list({s["key"]: s for s in [*stored, *own]}.values())
 
 
 def _codes(where, codes, countries):
@@ -105,9 +110,10 @@ def _countries(name, study, countries, languages):
 
 
 def _open_to(where, rule, groups, countries):
-    if not isinstance(rule, dict) or set(rule) != {"groups", "add", "except", "by"}:
-        return [f"{where}: expected groups, add, except and by"]
-    problems = [p for name in ("add", "except") for p in _codes(f"{where}.{name}", rule[name], countries)]
+    if not isinstance(rule, dict) or set(rule) - {"refused"} != {"groups", "add", "except", "by"}:
+        return [f"{where}: expected groups, add, except and by, and refused when a passport rules somebody out"]
+    problems = [p for name in ("add", "except", "refused")
+                for p in _codes(f"{where}.{name}", rule.get(name, []), countries)]
     unknown = [g for g in rule["groups"] if g != "all" and g not in groups]
     if unknown:
         problems.append(f"{where}.groups: {', '.join(map(repr, unknown))} is not in country-groups.json")
@@ -122,7 +128,13 @@ def _needs(where, needs):
     if not isinstance(needs, dict) or not set(needs) <= set(NEEDS):
         return [f"{where}: expected some of {', '.join(NEEDS)}"]
     problems = [f"{where}.{k}: must be a number, 0 or more" for k in NEEDS[:2]
-                if k in needs and not (_is_number(needs[k]) and needs[k] >= 0)]
+                if k in needs and not isinstance(needs[k], dict) and not (_is_number(needs[k]) and needs[k] >= 0)]
+    if isinstance(needs.get("min_work_years"), dict):
+        problems.append(f"{where}.min_work_years: must be a number, 0 or more")
+    ages = needs.get("max_age")
+    if isinstance(ages, dict) and not (ages and set(ages) <= set(DEGREES)
+                                       and all(_is_number(v) and v >= 0 for v in ages.values())):
+        problems.append(f"{where}.max_age: must be a number, or a number for {' and '.join(DEGREES)}")
     if "field_areas" in needs and not (needs["field_areas"] and set(needs["field_areas"]) <= set(AREAS)):
         problems.append(f"{where}.field_areas: must be some of {', '.join(AREAS)}")
     return problems

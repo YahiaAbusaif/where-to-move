@@ -113,10 +113,11 @@ Only schemes run by a government or a body that it funds, for a full bachelor's 
 - `key`: short kebab-case name, unique. `name`: the official name in English.
 - `hosts`: ISO2 codes of the countries where people study, or "many" when it pays for study in several countries chosen by the programme.
 - `levels`: some of "bachelor", "master".
-- `open_to`: `groups`, `add`, `except`, `by`.
+- `open_to`: `groups`, `add`, `except`, `by`, and `refused` when needed.
   - `groups`: "all", or some of africa, asia, europe, latin_america, oceania, middle_east_north_africa, sub_saharan_africa, eu, eea, commonwealth, oda (OECD list of countries that receive development aid), oic, asean, low, lower_middle, upper_middle (World Bank income levels). Use a group only when the page names that group or when its list is that group, and correct it with `add` and `except` (ISO2 codes). Otherwise leave `groups` empty and put the whole list of the scheme in `add`.
-  - `by`: "passport", "residence" (where somebody lives decides) or "either".
-- `needs`: only hard rules stated on the page: `min_work_years` (number), `max_age` (number, for a master's when it differs by level), `field_areas` (some of "health", "life_earth", "maths_computing", "physical_engineering", "social_humanities", only when other fields are refused). Leave out what is not stated.
+  - `by`: "passport", "residence" (where somebody lives decides), "either", or "both" when the page asks for the passport and for living in a listed country. Permanent residence alone is not "both": people who work abroad often keep it.
+  - `refused`: ISO2 codes of passports that rule somebody out even next to another one. `except` only takes a country off the list.
+- `needs`: only hard rules stated on the page: `min_work_years` (number), `max_age` (number, or `{"bachelor": 25, "master": 35}` when it differs by level, the last age that is still allowed), `field_areas` (some of "health", "life_earth", "maths_computing", "physical_engineering", "social_humanities", only when other fields are refused). Leave out what is not stated.
 - `funding`: "full" when it pays tuition and a living allowance, else "partial".
 - `work`: whether its holder may earn money next to the degree: "allowed", "limited" (with permission or up to some hours), "not_allowed", or null when the page says nothing. Open its regulations, handbook or FAQ before you write null. Look for it in the rules or the contract of the scheme, not in the rules of the student permit.
 - `return_home`: true when the page asks its holder to leave the country or go home after the degree, or expects it. Left out when the page does not say.

@@ -112,26 +112,30 @@ def fees_month(code, answers, ctx):
 
 
 def eligible(scheme, answers, groups):
-    """Whether one of their passports, or the country they live in, may apply. Never the host's own people."""
-    rule, codes = scheme["open_to"], set()
-    if rule["by"] in ("passport", "either"):
-        codes |= set(answers.get("nationalities", []))
-    if rule["by"] in ("residence", "either"):
-        codes.add(answers.get("current_country"))
-    if scheme["hosts"] != "many":
-        codes -= set(scheme["hosts"])
-    codes -= set(rule["except"])
-    if "all" in rule["groups"]:
-        return bool(codes)
-    members = set(rule["add"]).union(*(groups[g]["members"] for g in rule["groups"]))
-    return bool(codes & members)
+    """Whether one of their passports, the country they live in, or both, may apply. Never the host's own people, and
+    never a passport that the scheme refuses, whatever else they hold."""
+    rule = scheme["open_to"]
+    passports = set(answers.get("nationalities", []))
+    if passports & set(rule.get("refused", ())):
+        return False
+    out = set(rule["except"]) | (set() if scheme["hosts"] == "many" else set(scheme["hosts"]))
+    members = set(rule["add"]).union(*(groups[g]["members"] for g in rule["groups"] if g != "all"))
+
+    def opens(codes):
+        left = codes - out
+        return bool(left if "all" in rule["groups"] else left & members)
+    passport, home = opens(passports), opens({answers.get("current_country")} - {None})
+    return {"passport": passport, "residence": home, "either": passport or home, "both": passport and home}[rule["by"]]
 
 
 def _ruled_out(needs, answers):
     """A hard rule of the scheme that their answers do not meet. An answer that is missing rules nothing out."""
     years, area = (answers["study"].get(k) for k in ("work_years", "field_area"))
+    oldest = needs.get("max_age")
+    if isinstance(oldest, dict):
+        oldest = oldest.get(answers["study"]["degree"])
     return (("min_work_years" in needs and years is not None and years < needs["min_work_years"])
-            or ("max_age" in needs and AGE_FROM.get(answers.get("age_band"), 0) > needs["max_age"])
+            or (oldest is not None and AGE_FROM.get(answers.get("age_band"), 0) > oldest)
             or ("field_areas" in needs and area is not None and area not in needs["field_areas"]))
 
 
@@ -155,8 +159,13 @@ def open_schemes(answers, ctx):
 def schemes_for(code, answers, ctx):
     """(the schemes on file they may apply for, those whose round for a fixed start is over)."""
     found = [s for s in open_schemes(answers, ctx) if s["hosts"] != "many" and code in s["hosts"]]
-    late = [s for s in found if answers.get("date_fixed") and round_passed(s, answers, ctx.today)]
-    return [s for s in found if s not in late], late
+    return split_rounds(found, answers, ctx.today)
+
+
+def split_rounds(schemes, answers, today):
+    """(the schemes that count, those whose round for a fixed start is over)."""
+    late = [s for s in schemes if answers.get("date_fixed") and round_passed(s, answers, today)]
+    return [s for s in schemes if s not in late], late
 
 
 def university_rows(answers, ctx):

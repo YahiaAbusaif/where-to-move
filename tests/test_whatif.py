@@ -78,6 +78,19 @@ class StudyChangeTest(unittest.TestCase):
         self.assertEqual(new["importance"]["cost"], "none")
         self.assertEqual(notes, ["budget_usd and the cost are not counted: a full scholarship pays for living there"])
 
+    def test_full_funding_moves_a_budget_lead_to_the_scholarship(self):
+        note = "study.lead: budget to scholarship, because a full scholarship leaves no budget to start from"
+        new, notes = changed_answers(student(lead="budget", then="scholarship"), [("study.funding", "full")], PERSONAS)
+        self.assertEqual((new["study"]["lead"], "then" in new["study"]), ("scholarship", False))
+        self.assertIn(note, notes)
+        new, _notes = changed_answers(student(lead="budget", then="university"),
+                                      [("study.funding", "full"), ("study.lead", "value")], PERSONAS)
+        self.assertEqual((new["study"]["lead"], new["study"]["then"]), ("value", "university"))
+
+    def test_another_home_asks_for_a_new_study_check(self):
+        new, _notes = changed_answers(student(route_failed=["BB"]), [("current_country", "AA")], PERSONAS)
+        self.assertEqual(new["route_failed"], [])
+
     def test_a_study_answer_asks_for_a_new_check(self):
         a = student(route_failed=["BB"], too_late=["AA"], start="2027-09", date_fixed=True)
         for change in (("study.after", "return"), ("languages", ["pt"]), ("budget_usd", 700)):

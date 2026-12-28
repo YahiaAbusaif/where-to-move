@@ -8,7 +8,7 @@ Ask how many countries. The default is the first 5.
 
 | `study.lead` | Start |
 | :--- | :--- |
-| `scholarship` | The schemes on file that they may apply for, those across many countries included. Then look for scholarships of single universities, also in up to 5 countries that went out only because no scheme is on file. One that is found goes in `study-facts.json`, and `rank` runs again |
+| `scholarship` | The schemes on file that they may apply for, those across many countries included. Then look for scholarships of single universities, also in up to 5 countries that went out only because no scheme is on file. One that is found goes in `study-facts.json`, and `rank` runs again. A scheme on file whose page now says something else goes there whole, with the same `key`: it replaces the stored one |
 | `university` | The table `Universities by level` of `ranking.md`, and the QS, THE and Shanghai lists for their subject, read live and linked. Take the first 10 that teach the field at their level in their language, then the steps below for the countries they are in |
 | `budget`, `balance`, `value` | The first countries of `ranking.md` |
 

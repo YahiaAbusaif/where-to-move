@@ -23,7 +23,7 @@ ROUTE_KEYS = {"nationalities", "spouse_nationalities", "income_source", "monthly
               "savings_usd", "savings_band_max", "family", "adults", "children", "age_band", "stay", "invest",
               "need_local_job"}
 # The search for a degree also rests on these.
-STUDY_ROUTE_KEYS = {"study", "languages", "budget_usd"}
+STUDY_ROUTE_KEYS = {"study", "languages", "budget_usd", "current_country"}
 # With these a country can also come too late. Where they live decides which consulate takes the papers.
 TIME_KEYS = ROUTE_KEYS | {"move_by", "date_fixed", "current_country"}
 BANDS = {"monthly_income_usd": "income_band_max", "savings_usd": "savings_band_max"}
@@ -81,6 +81,17 @@ def _check(answers, countries):
         raise ValueError("; ".join(problems))
 
 
+def _lead_with_full_funding(new, paths):
+    """A full scholarship leaves no budget to start from, so the scholarship leads, unless they named another lead."""
+    study = new.get("study") or {}
+    if study.get("funding") != "full" or study.get("lead") != "budget" or "study.lead" in paths:
+        return []
+    study["lead"] = "scholarship"
+    if study.get("then") == "scholarship":
+        del study["then"]
+    return ["study.lead: budget to scholarship, because a full scholarship leaves no budget to start from"]
+
+
 def changed_answers(answers, changes, personas, countries=None):
     """(a changed copy, one line for each other answer that moved with it)."""
     new = copy.deepcopy(answers)
@@ -94,10 +105,12 @@ def changed_answers(answers, changes, personas, countries=None):
             new[BANDS[path]] = None
     if "family" in paths and "children" in assumed:
         del assumed["children"], new["children"]  # the profile assumes it again when it applies
+    lead = _lead_with_full_funding(new, paths)
     new, counted = settle(new), new
     if new is not counted and answers.get("budget_usd") is not None:
         paths.add("budget_usd")
         settled = ["budget_usd and the cost are not counted: a full scholarship pays for living there"]
+    settled += lead
     if new.get("persona") in personas:
         _check(new, countries)
         new = build_answers(new["persona"], new, personas)[0]

@@ -113,6 +113,18 @@ class CliTest(unittest.TestCase):
                 self.assertEqual("work_hours" in p.stdout, bool(code), args)
                 self.assertNotIn("Traceback", p.stderr, args)
 
+    def test_a_scholarship_read_live_replaces_the_stored_one(self):
+        self.add_study_files()
+        self.write_answers(student(savings_usd=20000, budget_usd=1600, auto_exclusions_kept=["CC"]))
+        self.run_cli("weights", str(self.ws))
+        own = dict(load("scholarships")[4], name="Corrected Award")
+        (self.ws / "study-facts.json").write_text(json.dumps({"countries": {}, "scholarships": [own]}), encoding="utf-8")
+        p = self.run_cli("rank", str(self.ws))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        text = (self.ws / "ranking.md").read_text(encoding="utf-8")
+        self.assertIn("Schemes across many countries: Corrected Award", text)
+        self.assertNotIn("Worldwide", text)
+
     def test_study_facts_are_not_read_for_others(self):
         self.write_answers(known(importance=dict({k: "none" for k in CATEGORY_KEYS}, cost="very")))
         (self.ws / "study-facts.json").write_text("{", encoding="utf-8")
