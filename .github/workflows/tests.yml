@@ -34,3 +34,4 @@ jobs:
       - run: python skills/where-to-move/scripts/wtm.py check-data
       - run: python -m tools.coverage
       - run: python -m tools.status --check
+      - run: python -m tools.contributions --check

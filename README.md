@@ -232,6 +232,7 @@ python3 -m unittest discover -s tests -t .
 python3 skills/where-to-move/scripts/wtm.py check-data
 python3 -m tools.coverage
 python3 -m tools.status --check
+python3 -m tools.contributions --check
 ```
 
 ## Sources and licences

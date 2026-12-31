@@ -45,7 +45,7 @@ class PackagingTest(unittest.TestCase):
         workflow = (helpers.REPO / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
         section = README.read_text(encoding="utf-8").split("## Run the tests", 1)[1].split("\n## ", 1)[0]
         commands = re.findall(r"^python3 (.+)$", section, re.M)
-        self.assertEqual(len(commands), 4)
+        self.assertEqual(len(commands), 5)
         for command in commands:
             self.assertIn(f"python {command}", workflow)
         for part in ("ubuntu-latest", "windows-latest", '"3.9"', "contents: read"):

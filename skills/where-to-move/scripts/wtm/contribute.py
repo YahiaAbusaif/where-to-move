@@ -96,13 +96,13 @@ def _route(route):
     return out
 
 
-def _bare(key, value):
+def bare(key, value):
     return [_route(r) for r in value] if key == "residence_routes" and isinstance(value, list) else value
 
 
-def _same(key, one, two):
+def same_value(key, one, two):
     if key == "residence_routes" and isinstance(one, list) and isinstance(two, list):
-        one, two = (sorted(json.dumps(r, sort_keys=True) for r in _bare(key, v)) for v in (one, two))
+        one, two = (sorted(json.dumps(r, sort_keys=True) for r in bare(key, v)) for v in (one, two))
     return one == two
 
 
@@ -110,7 +110,7 @@ def _undated(scheme):
     return {k: v for k, v in scheme.items() if k in SCHEME and k != "date"}
 
 
-def _entries(content):
+def entries(content):
     """(where, country code or None, key, record) of everything in a contribution or in a person's files."""
     for part in PARTS[:2]:
         for code, country in content.get(part, {}).items():
@@ -120,7 +120,7 @@ def _entries(content):
         yield scheme["key"], None, scheme["key"], scheme
 
 
-def _on_file(code, key, stored):
+def on_file(code, key, stored):
     """The stored record of a fact, or the stored scholarship with this key. None when there is none."""
     if code is None:
         return next((s for s in stored.schemes if s["key"] == key), None)
@@ -129,7 +129,7 @@ def _on_file(code, key, stored):
 
 
 def _equal(code, key, one, two):
-    return _undated(one) == _undated(two) if code is None else _same(key, one["value"], two["value"])
+    return _undated(one) == _undated(two) if code is None else same_value(key, one["value"], two["value"])
 
 
 def _kind(code, key, old, new, today):
@@ -145,7 +145,7 @@ def _kind(code, key, old, new, today):
 
 def title(content):
     """The title of an issue, a pull request and a commit: a number and the id, nothing about a person or a plan."""
-    return f"Updated facts: {sum(1 for _ in _entries(content))} ({content_id(content)})"
+    return f"Updated facts: {sum(1 for _ in entries(content))} ({content_id(content)})"
 
 
 # --- the check of a contribution ---
@@ -284,7 +284,7 @@ def check_contribution(content, stored, today):
         keys = [s["key"] for s in schemes]
         problems += [f"{k}: is there twice" for k in sorted({k for k in keys if keys.count(k) > 1})]
     try:
-        count = sum(1 for _ in _entries(content))
+        count = sum(1 for _ in entries(content))
     except ODD:
         return problems
     if not count:
@@ -321,7 +321,7 @@ def _picked(found, part):
         for key, record in country["facts"].items():
             kept = {k: record[k] for k in RECORD}
             if part == "countries" and key in PUBLIC_FACTS:
-                kept["value"] = _bare(key, kept["value"])
+                kept["value"] = bare(key, kept["value"])
             yield code, key, kept
 
 
@@ -339,16 +339,16 @@ def _reason(code, key, record, old, private, problems):
 def build(country_facts, study_facts, stored, today, private=(), leave_out=(), sent=()):
     """(the contribution, [(what stayed out, why)]). Facts that say nothing new are not named."""
     content = {"format": 1, "countries": {}, "study": {}, "scholarships": []}
-    skipped, before = [], [{(code, key): record for _w, code, key, record in _entries(c)} for c in sent]
+    skipped, before = [], [{(code, key): record for _w, code, key, record in entries(c)} for c in sent]
 
     def wanted(code, key, record):
-        old = _on_file(code, key, stored)
+        old = on_file(code, key, stored)
         if _kind(code, key, old, record, today) is None:
             return False
         return all(_kind(code, key, c[code, key], record, today) == "changed" for c in before if (code, key) in c)
 
     def take(code, key, record, problems):
-        reason = _reason(code, key, record, _on_file(code, key, stored), private, problems)
+        reason = _reason(code, key, record, on_file(code, key, stored), private, problems)
         if reason:
             skipped.append((key if code is None else f"{code}.{key}", reason))
         return reason is None
@@ -373,12 +373,12 @@ def build(country_facts, study_facts, stored, today, private=(), leave_out=(), s
 def rows(content, stored):
     """One row per fact, for the table the person reads and for the maintainer. The content has passed the check."""
     out = []
-    for where, code, key, record in _entries(content):
-        old = _on_file(code, key, stored)
+    for where, code, key, record in entries(content):
+        old = on_file(code, key, stored)
         kind = "new" if old is None else "confirmed" if _equal(code, key, old, record) else "changed"
         name = record["name"] if code is None else stored.countries[code]["name"]
         before, now = (None if old is None else _undated(old), _undated(record)) if code is None else (
-            None if old is None else _bare(key, old["value"]), record["value"])
+            None if old is None else bare(key, old["value"]), record["value"])
         out.append(Row(where, name, "scholarship" if code is None else key, before, now, link_of(record), kind,
                        None if old is None else old["date"], record))
     return out
@@ -448,7 +448,7 @@ def private_values(folder, answers):
 
 def private_in(content, private):
     """Where a contribution repeats something about the person."""
-    return [where for where, _code, _key, record in _entries(content) if repeats(record, private)]
+    return [where for where, _code, _key, record in entries(content) if repeats(record, private)]
 
 
 def issue_link(content, repo):
