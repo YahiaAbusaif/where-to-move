@@ -8,7 +8,8 @@ Offer it once per plan: after the recommendation, or earlier when they say they 
 
 1. Look in `STATUS.md` first. When it holds a line `Send back:`, it was offered already: say nothing.
 2. Run `contribute relocation-plan/<person>`. It reads `country-facts.json` and `study-facts.json`, compares them with the stored data and sends nothing. When it prints `Nothing to send`, say nothing about it and write no line.
-3. Otherwise make the offer below, in their language, after everything they asked for is done and never in the middle of it.
+3. Read the rows. When a value says something else than its source text (3 years, while the text says 5 for everybody without a family there), correct `country-facts.json` by `research-rubric.md` and run the command again.
+4. Otherwise make the offer below, in their language, after everything they asked for is done and never in the middle of it.
 
 Write the answer in `STATUS.md` at once: `Send back: no (2026-12-30)`. After a no, or no answer to it, it is not asked again in this plan, also not in a later chat or with newer facts. Do not ask why, and do not praise a yes.
 

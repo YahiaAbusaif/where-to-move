@@ -812,6 +812,9 @@ class ContributingTest(unittest.TestCase):
         self.assertRegex(self.text, r"[Nn]ever create an account")
         self.assertIn("never open the link yourself", self.text)
 
+    def test_a_row_that_contradicts_its_source_is_corrected_first(self):
+        self.in_order(self.text, "says something else than its source text", "## The offer")
+
     def test_privacy_names_one_exception(self):
         text = (REFS / "privacy.md").read_text(encoding="utf-8")
         rule = next(line for line in text.splitlines() if line.startswith("- Never commit, push, upload"))
