@@ -35,8 +35,8 @@ class ContributeCliTest(CliCase):
 
     def test_contribute_shows_the_table_and_the_id(self):
         number, out = self.shown(pr_years=self.FACT, naturalization_years=dict(self.FACT, source="asks 14,250, https://e.org"))
-        self.assertIn("| Country | Fact | On file | Read now | Link |", out)
-        self.assertIn("| Alphaland | pr_years | 5 | 4 | https://example.gov/law |", out)
+        self.assertIn("| Country | Fact | On file | Read now | Date, tier | Link |", out)
+        self.assertIn("| Alphaland | pr_years | 5 | 4 | 2026-12, A | https://example.gov/law |", out)
         self.assertRegex(out, "AA.naturalization_years: its text repeats")
         content = json.loads((self.person / "contribution.json").read_text(encoding="utf-8"))
         self.assertEqual(content["countries"], {"AA": {"facts": {"pr_years": self.FACT}}})
@@ -90,6 +90,19 @@ class ContributeCliTest(CliCase):
         p = self.contribute("--issue", content_id(content))
         self.assertEqual(p.returncode, 1)
         self.assertNotIn("https://", p.stdout)
+
+    def test_a_text_with_their_country_is_neither_offered_nor_sent(self):
+        home = "Betaland"
+        text = f"3 years for {home}, https://example.gov/law"
+        p = self.contribute(facts={"AA": {"facts": {"pr_years": dict(self.FACT, source=text)}}})
+        self.assertIn("Nothing to send", p.stdout)
+        self.assertNotIn(home, p.stdout)
+        self.shown()
+        path = self.person / "contribution.json"
+        content = json.loads(path.read_text(encoding="utf-8"))
+        content["countries"]["AA"]["facts"]["pr_years"]["source"] = text
+        path.write_text(json.dumps(content), encoding="utf-8")
+        self.assertEqual(self.contribute("--issue", content_id(content)).returncode, 1)
 
     def test_the_issue_link_holds_the_content_and_nothing_else(self):
         number, _ = self.shown()

@@ -72,7 +72,10 @@ def _waiting(folder):
 # --- the list ---
 
 def _host(link):
-    host = (urllib.parse.urlsplit(link).hostname or "").lower()
+    try:
+        host = (urllib.parse.urlsplit(link).hostname or "").lower()
+    except ValueError:
+        return ""
     return host[4:] if host.startswith("www.") else host
 
 
@@ -105,6 +108,13 @@ def _big_change(row):
     return any(abs(n - before[at]) > abs(before[at]) / 2 for at, n in _numbers(row.new) if at in before)
 
 
+def _gone(old, new):
+    """What a list of routes would take away, such as "without 1 of 2 investor". The list replaces the one on file."""
+    before, after = ([r["type"] for r in routes] for routes in (old or [], new))
+    return ", ".join(f"without {before.count(t) - after.count(t)} of {before.count(t)} {t}"
+                     for t in dict.fromkeys(before) if after.count(t) < before.count(t))
+
+
 def _marks(row, hosts, old):
     """What to look at more closely before this row is accepted."""
     found = []
@@ -112,9 +122,8 @@ def _marks(row, hosts, old):
         found.append(f"new website {_host(row.link)}")
     if _big_change(row):
         found.append("big change")
-    if row.fact == "residence_routes" and row.old:
-        gone = sorted({r["type"] for r in row.old} - {r["type"] for r in row.new})
-        found += [f"without {', '.join(gone)}, which is on file"] if gone else []
+    if row.fact == "residence_routes" and _gone(row.old, row.new):
+        found.append(f"{_gone(row.old, row.new)} routes on file")
     if old is not None and row.record["date"] < old["date"]:
         found.append("older than on file")
     if old is not None and row.record["tier"] > old["tier"]:
@@ -196,6 +205,25 @@ def _merge(content, wanted, stored):
     return countries, merge_facts(stored.study, own), merged, problems, notes
 
 
+def _held_back(key, record, old):
+    """Why a fact is only taken when it is named with --only, or None."""
+    if old is not None and record["date"] < old["date"]:
+        return "older than on file"
+    if key == "residence_routes" and old is not None and _gone(old["value"], record["value"]):
+        return f"{_gone(old['value'], record['value'])} routes on file"
+    return None
+
+
+def _write(args, stored, countries, study, schemes):
+    if countries != stored.countries:
+        write_data(args.data_dir, dict(load_data(args.data_dir)[0], countries=countries), stored.languages)
+    if study != stored.study:
+        write_study(args.data_dir, "study", {"countries": study})
+    if schemes != stored.schemes:
+        write_study(args.data_dir, "scholarships", schemes)
+    return status.main(["--data-dir", str(args.data_dir)])
+
+
 def _accept(args, stored, today):
     path = args.folder / f"{args.accept}.json"
     if not NAME_RE.fullmatch(args.accept) or not path.exists():
@@ -215,10 +243,15 @@ def _accept(args, stored, today):
         skipped = {where: "" for where in every if where not in only}
     else:
         for where, (code, key, record) in every.items():
-            old = on_file(code, key, stored)
-            if old is not None and record["date"] < old["date"]:
-                skipped[where] = ", older than on file"
+            why = _held_back(key, record, on_file(code, key, stored))
+            if why:
+                skipped[where] = f", {why}"
     wanted = set(every) - set(skipped)
+    if not wanted:
+        for where, why in skipped.items():
+            print(f"not taken: {where}{why}")
+        print("Nothing was taken and the file stays. Name what you want all the same with --only")
+        return 1
     countries, study, schemes, problems, notes = _merge(content, wanted, stored)
     universities = load_study(args.data_dir)[2]
     problems += data.validate(countries, stored.languages)
@@ -226,19 +259,20 @@ def _accept(args, stored, today):
     if problems:
         _report(path.name, problems)
         return 1
-    doc = dict(load_data(args.data_dir)[0], countries=countries)
-    if countries != stored.countries:
-        write_data(args.data_dir, doc, stored.languages)
-    if study != stored.study:
-        write_study(args.data_dir, "study", {"countries": study})
-    if schemes != stored.schemes:
-        write_study(args.data_dir, "scholarships", schemes)
+    # The file goes last, so that a write that fails can be tried again.
+    try:
+        code = _write(args, stored, countries, study, schemes)
+    except OSError as e:
+        print(f"Not everything was written: {_plain(e)}. The file stays, run the same command again")
+        return 1
+    if code:
+        return code
     path.unlink()
     for where in every:
         print(f"not taken: {where}{skipped[where]}" if where in skipped else f"taken: {where}")
     for note in notes:
         print(note)
-    return status.main(["--data-dir", str(args.data_dir)])
+    return 0
 
 
 # --- taking over an issue ---

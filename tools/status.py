@@ -18,7 +18,7 @@ FACT_HEADER = ["Fact", "Value", "Tier", "Read", "Data year", "Source"]
 
 
 def _cell(value):
-    text = str(value).replace("\\", "\\\\").replace("|", "\\|")
+    text = str(value).replace("\\", "\\\\").replace("|", "\\|").replace("](", "]\\(")
     return "<br>".join(text.splitlines())
 
 

@@ -29,6 +29,9 @@ RENEW_MONTHS = 6
 MOST_LINK = 6000
 MOST_SOURCE, MOST_TEXT, MOST_FACTS, MOST_KB, MOST_NUMBER = 1500, 600, 200, 64, 10 ** 12
 LINK_RE = re.compile(r"https://[^\s<>\"'()\[\]{}|\\^`]+")
+ANY_LINK_RE = re.compile(r"https?://[^\s<>\"'()\[\]{}|\\^`]+", re.IGNORECASE)
+# An ordinary website: plain letters, no name or password before it and no port after it.
+SITE_RE = re.compile(r"https?://(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]+(?:[/?#].*)?", re.IGNORECASE)
 MONTH_RE = re.compile(r"20[0-9]{2}-(0[1-9]|1[0-2])")
 KEY_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,59}")
 ODD = (TypeError, ValueError, AttributeError, KeyError, IndexError, OverflowError, RecursionError)
@@ -183,6 +186,8 @@ def _common(where, record, keys, most, today):
         problems.append(f"{where}: a text has '<'")
     if any(len(t) > most for t in texts):
         problems.append(f"{where}: a text is longer than {most} characters")
+    if any(not SITE_RE.fullmatch(link.rstrip(".,;:")) for t in texts for link in ANY_LINK_RE.findall(t)):
+        problems.append(f"{where}: a link does not name an ordinary website")
     if any(not abs(n) <= MOST_NUMBER for n in _numbers(record)):
         problems.append(f"{where}: a number is too large")
     date = record.get("date")
@@ -304,15 +309,31 @@ def _pattern(private):
             groups = f"{int(text):,}".split(",")
             parts.append(r"(?<!\d)(?<!\d[,.])" + r"[,.'’\s]?".join(groups) + r"(?!\d|[,.]\d{3}(?!\d))")
         else:
-            words = r"[-\s]+".join(map(re.escape, unicodedata.normalize("NFC", text).split()))
-            parts.append(rf"(?<!\w){words}(?!\w)")
+            words = r"[-_\s]+".join(map(re.escape, unicodedata.normalize("NFC", text).split()))
+            parts.append(rf"(?<![^\W_]){words}(?![^\W_])")
     return re.compile("|".join(parts), re.IGNORECASE) if parts else None
+
+
+def _readings(text):
+    """A text as it is written, and with the %2C of an address turned into what it stands for."""
+    for _ in range(4):
+        yield unicodedata.normalize("NFC", text)
+        plain = urllib.parse.unquote(text)
+        if plain == text:
+            return
+        text = plain
 
 
 def repeats(record, private):
     """Whether a text of the record holds a name or a number of the person."""
     pattern = _pattern(private)
-    return pattern is not None and any(pattern.search(unicodedata.normalize("NFC", t)) for t in _strings(record))
+    return pattern is not None and any(pattern.search(r) for t in _strings(record) for r in _readings(t))
+
+
+def _theirs(code, private, homes):
+    """What must not be in a record of this country: a text about another country that names theirs tells their passport.
+    A scholarship names the countries it is open to, so there only the name and the amounts count."""
+    return tuple(private) + (() if code is None else tuple(name for home, name in homes.items() if home != code))
 
 
 def _picked(found, part):
@@ -325,7 +346,7 @@ def _picked(found, part):
             yield code, key, kept
 
 
-def _reason(code, key, record, old, private, problems):
+def _reason(record, old, private, problems):
     """Why something new or changed stays out, or None."""
     if problems:
         return problems[0].split(": ", 1)[-1]
@@ -336,8 +357,8 @@ def _reason(code, key, record, old, private, problems):
     return None
 
 
-def build(country_facts, study_facts, stored, today, private=(), leave_out=(), sent=()):
-    """(the contribution, [(what stayed out, why)]). Facts that say nothing new are not named."""
+def build(country_facts, study_facts, stored, today, private=(), leave_out=(), sent=(), homes=None):
+    """(the contribution, [(what stayed out, why)]). Facts that say nothing new are not named. `sent` is oldest first."""
     content = {"format": 1, "countries": {}, "study": {}, "scholarships": []}
     skipped, before = [], [{(code, key): record for _w, code, key, record in entries(c)} for c in sent]
 
@@ -345,10 +366,11 @@ def build(country_facts, study_facts, stored, today, private=(), leave_out=(), s
         old = on_file(code, key, stored)
         if _kind(code, key, old, record, today) is None:
             return False
-        return all(_kind(code, key, c[code, key], record, today) == "changed" for c in before if (code, key) in c)
+        last = next((c[code, key] for c in reversed(before) if (code, key) in c), None)
+        return last is None or _kind(code, key, last, record, today) is not None
 
     def take(code, key, record, problems):
-        reason = _reason(code, key, record, on_file(code, key, stored), private, problems)
+        reason = _reason(record, on_file(code, key, stored), _theirs(code, private, homes or {}), problems)
         if reason:
             skipped.append((key if code is None else f"{code}.{key}", reason))
         return reason is None
@@ -401,7 +423,8 @@ def shown(value):
 
 
 def cell(value):
-    return str(value).replace("\\", "\\\\").replace("|", "\\|")
+    """Text for a table: it cannot end its cell, and it cannot hide an address behind other words."""
+    return str(value).replace("\\", "\\\\").replace("|", "\\|").replace("](", "]\\(")
 
 
 def _scheme_text(scheme, other=None):
@@ -418,12 +441,12 @@ def _cells(row):
     else:
         old = _scheme_text(row.old, row.new) if row.fact == "scholarship" else shown(row.old)
     new = _scheme_text(row.new) if row.fact == "scholarship" else shown(row.new)
-    return [row.name, row.fact, old, new, row.link]
+    return [row.name, row.fact, old, new, f"{row.record['date']}, {row.record['tier']}", row.link]
 
 
 def table(found):
     """What would be sent: one line per fact, then the text that goes with each."""
-    lines = ["| Country | Fact | On file | Read now | Link |", "| --- | --- | --- | --- | --- |"]
+    lines = ["| Country | Fact | On file | Read now | Date, tier | Link |", "| --- | --- | --- | --- | --- | --- |"]
     lines += ["| " + " | ".join(cell(c) for c in _cells(row)) + " |" for row in found]
     texts = [f"- {row.where}: {cell(row.record['source'])}" for row in found if row.fact != "scholarship"]
     return "\n".join(lines + (["", "The source text that goes with them:", *texts] if texts else []))
@@ -446,9 +469,18 @@ def private_values(folder, answers):
     return tuple(dict.fromkeys(names + amounts))
 
 
-def private_in(content, private):
+def home_names(answers, countries):
+    """The countries of their passports, of their wife's or husband's, and where they live, as {code: name}."""
+    answers = answers if isinstance(answers, dict) else {}
+    codes = [answers.get("current_country")]
+    for key in ("nationalities", "spouse_nationalities"):
+        codes += answers[key] if isinstance(answers.get(key), list) else []
+    return {c: countries[c]["name"] for c in codes if isinstance(c, str) and c in countries}
+
+
+def private_in(content, private, homes=None):
     """Where a contribution repeats something about the person."""
-    return [where for where, _code, _key, record in entries(content) if repeats(record, private)]
+    return [where for where, code, _key, record in entries(content) if repeats(record, _theirs(code, private, homes or {}))]
 
 
 def issue_link(content, repo):

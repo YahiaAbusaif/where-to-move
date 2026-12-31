@@ -84,7 +84,23 @@ class ListTest(ToolCase):
     def test_a_route_type_that_would_disappear_is_marked(self):
         self.store("AA", "residence_routes", rec([route(), route("investor")], "2026-01"))
         self.put(content(country_facts(residence_routes=rec([{k: v for k, v in route().items() if k != "excluded_nationalities"}]))))
-        self.assertIn("without investor", self.marks(self.run_tool()[1], "AA.residence_routes"))
+        self.assertIn("without 1 of 1 investor", self.marks(self.run_tool()[1], "AA.residence_routes"))
+
+    def test_one_of_two_routes_of_a_type_that_would_disappear(self):
+        two = [route(min_age=18, excluded_nationalities=["CC"]), route(min_age=30, excluded_nationalities=["DD"])]
+        self.store("AA", "residence_routes", rec(two, "2026-01"))
+        number = self.put(content(country_facts(pr_path=rec(False), residence_routes=rec(
+            [{k: v for k, v in two[0].items() if k != "excluded_nationalities"}]))))
+        self.assertIn("without 1 of 2 work_permit", self.marks(self.run_tool()[1], "AA.residence_routes"))
+        code, out = self.run_tool("--accept", number)
+        self.assertEqual(code, 0, out)
+        self.assertIn("not taken: AA.residence_routes, without 1 of 2 work_permit", out)
+        self.assertEqual(self.facts("AA")["residence_routes"]["value"], two)
+
+    def test_an_address_that_cannot_be_read_stops_nothing(self):
+        self.store("AA", "climate", rec(["cold"], source="https://example.gov\uff1a80/x"))
+        self.put(content(country_facts(pr_years=rec(4))))
+        self.assertEqual(self.run_tool()[0], 0)
 
     def test_an_empty_folder_and_a_bad_file(self):
         self.assertEqual(self.run_tool(), (0, "Nothing waits.\n"))
@@ -177,8 +193,23 @@ class AcceptTest(ToolCase):
         other = self.put(content(country_facts(residence_routes=self.bare(route(min_age=19)))))
         code, out = self.run_tool("--accept", other)
         self.assertEqual(code, 1)
+        self.assertIn("--only", out)
+        code, out = self.run_tool("--accept", other, "--only", "AA.residence_routes")
+        self.assertEqual(code, 1)
         self.assertIn("by hand", out)
         self.assertTrue((self.folder / f"{other}.json").exists())
+
+    def test_a_failed_write_keeps_the_contribution(self):
+        number = self.put(content(country_facts(pr_years=rec(4))))
+        for name in ("write_data", "status.main"):
+            with self.subTest(name=name), mock.patch.object(*((contributions.status, "main") if "." in name else (contributions, name)),
+                                                            side_effect=OSError("disk full")):
+                code, out = self.run_tool("--accept", number)
+                self.assertEqual(code, 1)
+                self.assertIn("disk full", out)
+                self.assertTrue((self.folder / f"{number}.json").exists())
+        self.assertEqual(self.run_tool("--accept", number)[0], 0)
+        self.assertEqual(self.facts("AA")["pr_years"]["value"], 4)
 
     def test_accept_with_a_problem_changes_nothing(self):
         good = content(country_facts(pr_years=rec(4)))

@@ -2,6 +2,7 @@
 where the first one stopped."""
 
 import base64
+import hashlib
 import json
 import os
 import re
@@ -54,9 +55,36 @@ class _Gh:
         return json.loads(self._call(args if body is None else [*args, "--input", "-"], body))
 
 
-def _first_link(found):
-    """The address of the first pull request in a list, or None."""
-    return found[0]["html_url"] if found else None
+def _only_the_file(files, content):
+    """Whether a list of changed files is the one new file that was shown, byte for byte."""
+    text = file_text(content).encode("utf-8")
+    sha = hashlib.sha1(b"blob %d\0" % len(text) + text, usedforsecurity=False).hexdigest()  # how git names a content
+    want = (f"contributions/{content_id(content)}.json", "added", sha)
+    return [(f["filename"], f["status"], f["sha"]) for f in files] == [want]
+
+
+def _existing(gh, repo, listing, content):
+    """The address of the pull request that is there already, or None. It must hold what was shown and nothing else."""
+    found = gh.api("GET", listing)
+    if not found:
+        return None
+    link = found[0]["html_url"]
+    if not _only_the_file(gh.api("GET", f"repos/{repo}/pulls/{int(found[0]['number'])}/files"), content):
+        raise _Refused(f"{link} has the same branch, but something else is in it")
+    return link
+
+
+def _check_branch(gh, repo, head, content, wait):
+    """The branch adds the file that was shown and nothing else, also when it was there before."""
+    for left in reversed(range(TRIES)):
+        found = gh.api("GET", f"repos/{repo}/compare/main...{head}")
+        if found["total_commits"]:
+            break
+        if not left:
+            raise _Refused("the branch adds nothing, the same file may be in the repo already")
+        wait(PAUSE)
+    if found["total_commits"] != 1 or not _only_the_file(found["files"], content):
+        raise _Refused(f"the branch {head} has something else in it, so no pull request was opened")
 
 
 def _wait_for(gh, fork, wait):
@@ -96,7 +124,7 @@ def _open(gh, repo, listing, content, head):
     try:
         return gh.api("POST", f"repos/{repo}/pulls", {"title": title(content), "head": head, "base": "main", "body": BODY})["html_url"]
     except _Refused:
-        link = _first_link(gh.api("GET", listing))
+        link = _existing(gh, repo, listing, content)
         if link is None:
             raise
         return link
@@ -111,7 +139,7 @@ def _steps(gh, content, repo, wait, done):
     who = {"name": login, "email": f"{int(user['id'])}+{login}@users.noreply.github.com"}
     branch = f"contribution-{content_id(content)}"
     listing = f"repos/{repo}/pulls?state=all&head={login}:{branch}"
-    link = _first_link(gh.api("GET", listing))
+    link = _existing(gh, repo, listing, content)
     if link is not None:
         return link
     own = login.lower() == repo.split("/")[0].lower()
@@ -127,6 +155,7 @@ def _steps(gh, content, repo, wait, done):
     _make_branch(gh, home, branch, sha)
     done.append(f"the branch {branch} in {home}")
     _put_file(gh, home, branch, content, who)
+    _check_branch(gh, repo, f"{login}:{branch}", content, wait)
     return _open(gh, repo, listing, content, f"{login}:{branch}")
 
 

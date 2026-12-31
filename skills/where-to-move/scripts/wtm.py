@@ -355,7 +355,7 @@ def _contribution(args, stored):
     return (general, study) if usable and study_usable else None
 
 
-def _show_contribution(args, stored, private, sent):
+def _show_contribution(args, stored, private, homes, sent):
     """Writes contribution.json and prints exactly what is in it. Nothing is sent."""
     path = args.workspace / CONTRIBUTION
     if path.exists():
@@ -370,7 +370,7 @@ def _show_contribution(args, stored, private, sent):
     if unknown:
         print(f"Cannot leave out {', '.join(unknown)}: not a country code and not a scholarship in study-facts.json")
         return 1
-    content, skipped = contribute.build(*found, stored, args.today, private, out, [s["content"] for s in sent])
+    content, skipped = contribute.build(*found, stored, args.today, private, out, [s["content"] for s in sent], homes)
     rows = contribute.rows(content, stored)
     if rows:
         problems = contribute.check_contribution(content, stored, args.today)
@@ -390,7 +390,7 @@ def _show_contribution(args, stored, private, sent):
     return 0
 
 
-def _approved(args, number, stored, private):
+def _approved(args, number, stored, private, homes):
     """The content of contribution.json when it is the one that was shown and may go out. None otherwise."""
     if args.leave_out:
         print("Run contribute with --leave-out alone first, show the new table, then send that one")
@@ -407,7 +407,7 @@ def _approved(args, number, stored, private):
         problems = [f"the content is not what was shown under {number}"]
     if not problems:
         problems = [f"{where}: its text repeats something about the person"
-                    for where in contribute.private_in(content, private)]
+                    for where in contribute.private_in(content, private, homes)]
     if problems:
         _report(f"{CONTRIBUTION} is not sent. Run contribute again and show the new table:", problems)
         return None
@@ -462,10 +462,11 @@ def cmd_contribute(args):
         print(f"answers.json or contributed.json is not valid JSON: {e}")
         return 1
     private = contribute.private_values(args.workspace.resolve(), answers)
+    homes = contribute.home_names(answers, ctx.countries)
     number = args.issue or args.pull_request
     if number is None:
-        return _show_contribution(args, stored, private, sent)
-    content = _approved(args, number, stored, private)
+        return _show_contribution(args, stored, private, homes, sent)
+    content = _approved(args, number, stored, private, homes)
     if content is None:
         return 1
     return (_send_issue if args.issue else _send_pull_request)(args, content, sent)

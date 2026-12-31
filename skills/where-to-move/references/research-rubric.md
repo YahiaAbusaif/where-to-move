@@ -141,7 +141,7 @@ What was read live while working on a plan is kept as records in the person's fo
 
 - Facts: `pr_path`, `pr_years`, `naturalization_years`, `dual_citizenship`, `citizenship_by_birth`, `children_follow`, `spouse_follows`, `residence_routes`, `foreign_property`, `business_without_partner`, `sales_tax_pct`, `income_tax_pct`, `foreign_income_taxed`. Study facts go in `study-facts.json`.
 - Only what a page says that you opened in this plan, with its full https address in `source`. A search result is not a page you opened.
-- `source` is one line about the rule: the page, the article, the original amount and rate. Nothing about the person: no "they", no "enough for", no comparison with their money.
+- `source` is one line about the rule: the page, the article, the original amount and rate. Nothing about the person: no "they", no "enough for", no comparison with their money, no word on their passport, faith, job or family. The same holds for the sources in their `study-facts.json`. What the rule means for them goes in `route-screen.md`, the deep dive or `study-options.md`.
 - The value is the general rule, not the case of their passport. When the page only settles their case, leave the fact out.
 - `residence_routes` is the whole list. Start from the stored one in `data/countries.json`, change the routes you read, and name in `source` which ones you read. A list with only the route that fits them would drop the others.
 

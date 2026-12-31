@@ -151,8 +151,8 @@ def _scheme(where, scheme, groups, countries):
         problems.append(f"{where}.levels: must be some of {', '.join(DEGREES)}")
     if scheme.get("funding") not in ("full", "partial"):
         problems.append(f"{where}.funding: must be full or partial")
-    if closes is not None and not (_is_number(closes) and 0 <= closes <= MOST_MONTHS):
-        problems.append(f"{where}.closes_before_start: must be 0 to {MOST_MONTHS} months, or null")
+    if closes is not None and not (type(closes) is int and 0 <= closes <= MOST_MONTHS):
+        problems.append(f"{where}.closes_before_start: must be 0 to {MOST_MONTHS} whole months, or null")
     if places is not None and not (_is_number(places) and places > 0):
         problems.append(f"{where}.places: must be a number above 0, or null")
     if scheme.get("work") not in WORK:

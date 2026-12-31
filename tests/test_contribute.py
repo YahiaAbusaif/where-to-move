@@ -8,7 +8,9 @@ import unittest
 import urllib.parse
 
 from tests.study_helpers import load
-from wtm.contribute import (Stored, build, check_contribution, content_id, issue_link, private_values, rows, table, title,
+from wtm import contribute
+from wtm.contribute import (Stored, build, check_contribution, content_id, issue_link, private_in, private_values,
+                            rows, table, title,
                             validate_country_facts)
 
 TODAY = datetime.date(2026, 12, 31)
@@ -130,6 +132,34 @@ class BuildTest(ContributeCase):
         content, skipped = self.build(None, {"scholarships": [scheme(key="n", conditions="Ask Mona.")]}, private=private)
         self.assertEqual((self.names(content), [w for w, _ in skipped]), ([], ["n"]))
 
+    def test_theirs_is_found_inside_an_address(self):
+        for text in ("https://example.gov/mona_case", "https://example.gov/?q=3%2C725", "https://example.gov/%4Dona",
+                     "https://example.gov/?a=3%252C725", "https://example.gov/for+mona"):
+            with self.subTest(text=text):
+                facts = country_facts(pr_years=rec(4, source=f"Law, {text}"))
+                content, skipped = self.build(facts, private=("Mona", "3725"))
+                self.assertEqual((self.names(content), len(skipped)), ([], 1))
+                self.assertEqual(private_in(self.build(facts)[0], ("Mona", "3725")), ["AA.pr_years"])
+
+    def test_a_text_that_names_their_own_country_stays_out(self):
+        homes = contribute.home_names({"nationalities": ["BB"], "current_country": "CC", "spouse_nationalities": ["XX"]}, self.stored.countries)
+        self.assertEqual(sorted(homes), ["BB", "CC"])
+        name = homes["BB"]
+        facts = {"countries": {code: {"facts": {"pr_years": rec(4, source=f"3 years for {name}, {LINK}")}} for code in ("AA", "BB")}}
+        content, skipped = self.build(facts, homes=homes)
+        self.assertEqual(self.names(content), ["BB.pr_years"])  # its own rules have to name it
+        self.assertEqual([where for where, _why in skipped], ["AA.pr_years"])
+        self.assertEqual(private_in(self.build(facts)[0], (), homes), ["AA.pr_years"])
+
+    def test_what_was_sent_long_ago_can_be_sent_again(self):
+        facts = lambda value, date: country_facts(pr_years=rec(value, date))
+        january = {"format": 1, "countries": facts(4, "2026-01")["countries"], "study": {}, "scholarships": []}
+        october = {"format": 1, "countries": facts(3, "2026-10")["countries"], "study": {}, "scholarships": []}
+        self.assertEqual(self.names(self.build(facts(4, "2026-12"), sent=[january])[0]), ["AA.pr_years"])
+        self.assertEqual(self.names(self.build(facts(4, "2026-01"), sent=[january])[0]), [])
+        self.assertEqual(self.names(self.build(facts(4, "2026-12"), sent=[january, october])[0]), ["AA.pr_years"])
+        self.assertEqual(self.names(self.build(facts(3, "2026-12"), sent=[january, october])[0]), [])
+
     def test_what_was_sent_is_not_offered_again(self):
         first, _ = self.build(country_facts(pr_years=rec(4)), {"scholarships": [scheme(key="n")]})
         again, _ = self.build(country_facts(pr_years=rec(4), naturalization_years=rec(9)),
@@ -182,12 +212,24 @@ class ShowTest(ContributeCase):
         content, _ = self.build(country_facts(pr_years=rec(4, source=f"A | B {LINK}"), naturalization_years=rec(5),
                                               residence_routes=rec([route(min_income_usd_month=2100, leads_to_pr=False)])))
         text = table(rows(content, self.stored))
-        self.assertIn("| Country | Fact | On file | Read now | Link |", text)
+        self.assertIn("| Country | Fact | On file | Read now | Date, tier | Link |", text)
         self.assertIn(f"| Alphaland | pr_years | 5 | 4 | {LINK} |", text)
         self.assertIn(f"| Alphaland | naturalization_years | the same, read 2026-01 | 5 | {LINK} |", text)
         self.assertIn("work_permit, min_income_usd_month 2100, leads_to_pr no", text)
         self.assertIn(f"- AA.pr_years: A \\| B {LINK}", text)
         self.assertEqual(sum(line.startswith("| Alphaland") for line in text.splitlines()), 3)
+
+    def test_everything_that_is_published_is_shown(self):
+        self.stored.countries["AA"]["facts"].pop("pr_years", None)
+        for date, tier in (("2026-12", "A"), ("2026-11", "B")):
+            content = self.build(country_facts(pr_years=rec(4, date, tier)))[0]
+            self.assertIn(f"| {date}, {tier} |", table(rows(content, self.stored)))
+        grant = self.build(None, {"scholarships": [scheme(key="n", date="2026-12")]})[0]
+        self.assertIn("| 2026-12, A |", table(rows(grant, self.stored)))
+
+    def test_a_text_cannot_hide_an_address_behind_words(self):
+        content = self.build(country_facts(pr_years=rec(4, source=f"Law, {LINK} [official page](https://odd.example/x)")))[0]
+        self.assertNotIn("](", table(rows(content, self.stored)))
 
     def test_a_changed_scholarship_shows_what_changed(self):
         content, _ = self.build(None, {"scholarships": [scheme(conditions="A good degree.")]})
@@ -296,6 +338,22 @@ class CheckTest(ContributeCase):
         for reason, change in cases.items():
             with self.subTest(reason=reason):
                 self.assertIn(reason, "\n".join(self.problems(change)))
+
+    def test_a_link_needs_an_ordinary_website(self):
+        for link in ("https://example.gov\uff1a80/x", "https://user@example.gov/x", "https://ex\u0430mple.gov/x", "https://localhost/x",
+                     "https://example.gov:99999/x", "https://example.gov:8080/x"):
+            with self.subTest(link=link):
+                content = {"format": 1, "countries": country_facts(pr_years=rec(4, source=f"Law, {link}"))["countries"],
+                           "study": {}, "scholarships": []}
+                self.assertTrue(check_contribution(content, self.stored, TODAY))
+                second = {**content, "countries": country_facts(pr_years=rec(4, source=f"Law, {LINK} and {link}"))["countries"]}
+                self.assertTrue(check_contribution(second, self.stored, TODAY))
+                grant = {**content, "countries": {}, "scholarships": [scheme(key="n", link=link)]}
+                self.assertTrue(check_contribution(grant, self.stored, TODAY))
+
+    def test_months_of_a_scholarship_are_whole(self):
+        grant = {"format": 1, "countries": {}, "study": {}, "scholarships": [scheme(key="n", closes_before_start=1.5)]}
+        self.assertIn("closes_before_start", " ".join(check_contribution(grant, self.stored, TODAY)))
 
     def test_hostile_shapes_are_problems_and_no_crash(self):
         def fact(value):

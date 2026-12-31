@@ -183,5 +183,10 @@ class ShippedFilesTest(unittest.TestCase):
         self.assertEqual(len({c.lower() for c in codes}), len(codes))
 
 
+class LinkTest(unittest.TestCase):
+    def test_a_source_cannot_hide_an_address_behind_words(self):
+        self.assertNotIn("](", status._cell("[official page](https://odd.example/x)"))
+
+
 if __name__ == "__main__":
     unittest.main()

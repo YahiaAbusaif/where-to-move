@@ -798,6 +798,7 @@ class ContributingTest(unittest.TestCase):
         self.assertEqual(places, sorted(places), parts)
 
     def test_the_offer_comes_once_and_a_no_is_kept(self):
+        self.in_order(self.text, "`Send back: offered", "## The offer")
         for part in ("once per plan", "`STATUS.md`", "not asked again", "Nothing to send"):
             self.assertIn(part, self.text)
         skill = SKILL.read_text(encoding="utf-8")
@@ -832,7 +833,8 @@ class ContributingTest(unittest.TestCase):
         part = part.split("\n## ", 1)[0]
         for key in PUBLIC_FACTS:
             self.assertIn(f"`{key}`", part)
-        self.assertIn("whole list", part)
+        for words in ("whole list", "`study-facts.json`", "passport", "faith"):
+            self.assertIn(words, part)
         shape = json.loads(re.search(r"```json\n(.*?)```", part, re.S).group(1))
         data_dir = helpers.SKILL_DIR / "data"
         countries = json.loads((data_dir / "countries.json").read_text(encoding="utf-8"))["countries"]

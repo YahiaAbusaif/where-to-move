@@ -2,6 +2,7 @@
 
 import base64
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
@@ -21,6 +22,10 @@ CONTENT = {"format": 1, "countries": {"AA": {"facts": {"pr_years": {
 ID = content_id(CONTENT)
 BRANCH = f"contribution-{ID}"
 PR = "https://github.com/up/skill/pull/7"
+TEXT = pull_request.file_text(CONTENT).encode("utf-8")
+FILE = {"filename": f"contributions/{ID}.json", "status": "added", "sha": hashlib.sha1(b"blob %d\0" % len(TEXT) + TEXT).hexdigest()}
+OTHER = {"filename": "README.md", "status": "modified", "sha": "1" * 40}
+OPEN = [{"html_url": PR, "number": 7}]
 
 
 class FakeGh:
@@ -32,7 +37,7 @@ class FakeGh:
             "auth": {}, "GET user": {"login": login, "id": 42}, "GET pulls": [],
             "POST forks": {"full_name": f"{login}/skill"}, "GET main": {"object": {"sha": "abc"}},
             "GET fork main": {"object": {"sha": "old"}}, "POST refs": {}, "PUT file": {}, "GET file": "HTTP 404",
-            "POST pulls": {"html_url": PR}}
+            "POST pulls": {"html_url": PR}, "GET compare": {"total_commits": 1, "files": [FILE]}, "GET files": [FILE]}
         self.queues = {k: list(v) for k, v in answers.items() if isinstance(v, tuple)}
         self.answers.update({k: v for k, v in answers.items() if not isinstance(v, tuple)})
 
@@ -45,6 +50,8 @@ class FakeGh:
             return f"{method} user"
         if path.endswith("git/ref/heads/main"):
             return f"{method} main" if path.startswith("repos/up/") else f"{method} fork main"
+        if "/compare/" in path:
+            return f"{method} compare"
         last = "file" if "/contents/" in path else path.rsplit("/", 1)[-1]
         return f"{method} {last}"
 
@@ -84,7 +91,7 @@ class SendTest(unittest.TestCase):
         gh = FakeGh()
         self.assertEqual(self.send(gh), PR)
         self.assertEqual(gh.names(), ["auth", "GET user", "GET pulls", "POST forks", "GET main", "GET fork main",
-                                      "POST refs", "PUT file", "POST pulls"])
+                                      "POST refs", "PUT file", "GET compare", "POST pulls"])
         self.assertIn(f"head=mia:{BRANCH}", " ".join(gh.args("GET pulls")))
         self.assertEqual(gh.body("POST refs"), {"ref": f"refs/heads/{BRANCH}", "sha": "abc"})
         self.assertIn("repos/mia/skill/git/refs", gh.args("POST refs"))
@@ -110,9 +117,32 @@ class SendTest(unittest.TestCase):
         self.assertIn("repos/up/skill/git/refs", gh.args("POST refs"))
 
     def test_an_existing_pull_request_is_named_and_nothing_is_sent(self):
-        gh = FakeGh(**{"GET pulls": [{"html_url": PR}]})
+        gh = FakeGh(**{"GET pulls": OPEN})
         self.assertEqual(self.send(gh), PR)
-        self.assertEqual(gh.names(), ["auth", "GET user", "GET pulls"])
+        self.assertEqual(gh.names(), ["auth", "GET user", "GET pulls", "GET files"])
+        self.assertIn("repos/up/skill/pulls/7/files", gh.args("GET files"))
+
+    def test_a_pull_request_with_something_else_in_it_is_not_theirs(self):
+        for files in ([FILE, OTHER], [OTHER], [], [dict(FILE, sha="2" * 40)], [dict(FILE, status="modified")]):
+            for gh in (FakeGh(**{"GET pulls": OPEN, "GET files": files}),
+                       FakeGh(**{"GET pulls": ([], OPEN), "POST pulls": "HTTP 422", "GET files": files})):
+                self.assertIn(PR, self.fails(gh))
+
+    def test_a_branch_with_more_than_the_file_is_not_opened(self):
+        for found in ({"total_commits": 2, "files": [FILE, OTHER]}, {"total_commits": 2, "files": [FILE]},
+                      {"total_commits": 1, "files": [dict(FILE, sha="2" * 40)]}, {}):
+            with self.subTest(found=found):
+                gh = FakeGh(**{"POST refs": "HTTP 422: Reference already exists", "GET compare": found})
+                self.fails(gh)
+                self.assertNotIn("POST pulls", gh.names())
+        self.assertIn(f"repos/up/skill/compare/main...mia:{BRANCH}", gh.args("GET compare"))
+
+    def test_a_commit_that_is_not_seen_yet_is_waited_for(self):
+        late = {"total_commits": 0, "files": []}
+        gh = FakeGh(**{"GET compare": (late, {"total_commits": 1, "files": [FILE]})})
+        self.assertEqual(self.send(gh), PR)
+        self.assertEqual(self.waits, [2])
+        self.assertIn("already", self.fails(FakeGh(**{"GET compare": late})))
 
     def test_a_second_try_goes_on_after_a_failure(self):
         same = {"content": base64.encodebytes(pull_request.file_text(CONTENT).encode()).decode()}
@@ -127,7 +157,7 @@ class SendTest(unittest.TestCase):
         self.assertNotIn("POST pulls", gh.names())
 
     def test_a_pull_request_made_meanwhile_is_named(self):
-        gh = FakeGh(**{"GET pulls": ([], [{"html_url": PR}]), "POST pulls": "HTTP 422: A pull request already exists"})
+        gh = FakeGh(**{"GET pulls": ([], OPEN), "POST pulls": "HTTP 422: A pull request already exists"})
         self.assertEqual(self.send(gh), PR)
 
     def test_a_new_fork_is_waited_for(self):

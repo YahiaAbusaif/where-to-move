@@ -11,7 +11,7 @@ Offer it once per plan: after the recommendation, or earlier when they say they 
 3. Read the rows. When a value says something else than its source text (3 years, while the text says 5 for everybody without a family there), correct `country-facts.json` by `research-rubric.md` and run the command again.
 4. Otherwise make the offer below, in their language, after everything they asked for is done and never in the middle of it.
 
-Write the answer in `STATUS.md` at once: `Send back: no (2026-12-30)`. After a no, or no answer to it, it is not asked again in this plan, also not in a later chat or with newer facts. Do not ask why, and do not praise a yes.
+Write `Send back: offered (2026-12-30)` in `STATUS.md` before you ask, so that a chat that ends there does not bring the question back. Put the answer in its place at once: `Send back: no (2026-12-30)`. After a no, or no answer to it, it is not asked again in this plan, also not in a later chat or with newer facts. Do not ask why, and do not praise a yes.
 
 ## The offer
 
@@ -33,4 +33,4 @@ Then write `Send back: pull request <link> (2026-12-30)` or `Send back: issue (2
 
 ## What goes in
 
-`contribute` picks it, not you: rules on residence, citizenship, tax and property, the study facts and government scholarships, each read on a page with an https link, tier A or B. Rules for single nationalities, facts about religion, statistics, living costs, scores and everything about the person stay out. Never edit `contribution.json`, and never write an issue, a comment or a pull request by hand from a plan.
+`contribute` picks it, not you: rules on residence, citizenship, tax and property, the study facts and government scholarships, each read on a page with an https link, tier A or B. Rules for single nationalities, facts about religion, statistics, living costs, scores and everything about the person stay out. So does a text that names the country of their passport or home next to the rule of another country. Never edit `contribution.json`, and never write an issue, a comment or a pull request by hand from a plan.

@@ -192,7 +192,7 @@ The rules it follows: [privacy.md](skills/where-to-move/references/privacy.md).
 
 While it works on your plan, the assistant reads rules on official pages. When some are newer than the stored ones, it asks once, at the end, whether you want to send them to this repo, so the next person starts from them. A no is saved and never asked again.
 
-- You see every fact first: country, value on file, value read now, link. You can leave out any country.
+- You see every fact first: country, value on file, value read now, date, link. You can leave out any country.
 - It holds rules on residence, citizenship, tax, property and studying, each with its link. Nothing about you, your money or your plan is in it.
 - It is public. Your GitHub name stands next to these countries, so somebody may guess that you are interested in them.
 - It goes out as a pull request when the GitHub command line `gh` is signed in, else as a filled in issue that you send yourself. Both need a GitHub account.
