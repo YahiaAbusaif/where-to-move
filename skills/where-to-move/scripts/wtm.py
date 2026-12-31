@@ -16,6 +16,7 @@ from wtm.constants import PERSONAS  # noqa: E402
 from wtm.explain import explain_md  # noqa: E402
 from wtm.knockouts import proposed_exclusions  # noqa: E402
 from wtm.persona import build_answers  # noqa: E402
+from wtm.pull_request import SendError, send  # noqa: E402
 from wtm.rank import NO_COUNTRY, rank, write_outputs  # noqa: E402
 from wtm.rarity import rarity, rarity_md  # noqa: E402
 from wtm.scoring import live_cost, make_context  # noqa: E402
@@ -434,6 +435,17 @@ def _send_issue(args, content, sent):
     return 0
 
 
+def _send_pull_request(args, content, sent):
+    try:
+        link = send(content, args.repo)
+    except SendError as e:
+        print(e)
+        return 1
+    print(f"The pull request: {link}")
+    _sent(args, sent, content, "pull request", link)
+    return 0
+
+
 def cmd_contribute(args):
     if not args.workspace.is_dir():
         print(f"There is no folder {args.workspace}")
@@ -450,10 +462,13 @@ def cmd_contribute(args):
         print(f"answers.json or contributed.json is not valid JSON: {e}")
         return 1
     private = contribute.private_values(args.workspace.resolve(), answers)
-    if not args.issue:
+    number = args.issue or args.pull_request
+    if number is None:
         return _show_contribution(args, stored, private, sent)
-    content = _approved(args, args.issue, stored, private)
-    return 1 if content is None else _send_issue(args, content, sent)
+    content = _approved(args, number, stored, private)
+    if content is None:
+        return 1
+    return (_send_issue if args.issue else _send_pull_request)(args, content, sent)
 
 
 def main(argv=None):
@@ -482,11 +497,13 @@ def main(argv=None):
     what_if.add_argument("workspace", type=pathlib.Path)
     what_if.add_argument("--set", action="append", required=True, metavar="ANSWER=VALUE",
                          help="budget_usd=1500 or importance.cost=must, once per change")
-    send = sub.add_parser("contribute")
-    send.add_argument("workspace", type=pathlib.Path)
-    send.add_argument("--leave-out", help="country codes and scholarship keys, such as PT,beta-full")
-    send.add_argument("--repo", default=contribute.REPO, help="owner/name, default the repo of the skill")
-    send.add_argument("--issue", metavar="ID", help="the id under the table: print the link of a filled in issue")
+    back = sub.add_parser("contribute")
+    back.add_argument("workspace", type=pathlib.Path)
+    back.add_argument("--leave-out", help="country codes and scholarship keys, such as PT,beta-full")
+    back.add_argument("--repo", default=contribute.REPO, help="owner/name, default the repo of the skill")
+    way = back.add_mutually_exclusive_group()
+    way.add_argument("--issue", metavar="ID", help="the id under the table: print the link of a filled in issue")
+    way.add_argument("--pull-request", metavar="ID", help="the id under the table: make a pull request with gh")
     args = parser.parse_args(argv)
     handlers = {
         "check-data": cmd_check_data,
