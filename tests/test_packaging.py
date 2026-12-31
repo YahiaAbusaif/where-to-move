@@ -63,12 +63,17 @@ class PackagingTest(unittest.TestCase):
 
     def test_readme_is_short_and_in_order(self):
         text = README.read_text(encoding="utf-8")
-        self.assertLess(len(text.splitlines()), 260)
+        self.assertLess(len(text.splitlines()), 275)
         headings = re.findall(r"^## (.+)$", text, re.M)
         self.assertEqual(headings, [
-            "What it does", "How it helps you", "Four profiles for a quick start", "Studying abroad", "Install", "Your first run", "Your private data", "How fresh the data is", "How to refresh it",
+            "What it does", "How it helps you", "Four profiles for a quick start", "Studying abroad", "Install", "Your first run", "Your private data", "Send back what you learned", "How fresh the data is", "How to refresh it",
             "Map of the files", "Run the tests", "Sources and licences",
             "Limits"])
+
+    def test_readme_says_what_sending_back_shows(self):
+        section = README.read_text(encoding="utf-8").split("## Send back what you learned", 1)[1].split("\n## ", 1)[0]
+        for part in ("GitHub name", "guess", "leave out", "pull request", "issue", "MIT", "contributing.md", "never"):
+            self.assertIn(part, section)
 
     def test_readme_names_what_a_stranger_needs(self):
         text = README.read_text(encoding="utf-8")

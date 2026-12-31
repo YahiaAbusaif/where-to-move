@@ -61,12 +61,11 @@ All state lives in `relocation-plan/<person>/` in the current folder, one privat
 | `route-screen.md` | you | route check for the top N, with the time each route takes |
 | `living-costs.md`, `live-costs.json` | you | real costs for their way of living in the first 5, the second one is read by the script |
 | `deep-dives/NN-<country>.md` | you | one file per country |
+| `country-facts.json` | you | public rules read live, as records, in the shape of `references/research-rubric.md` ("Facts read for one person") |
 | `study-options.md`, `study-facts.json` | you | only for a degree abroad: programmes, scholarships and dates, and the study facts read live |
 | `recommendation.md` | you | the pick and backups |
 
-**Resume:** run `person relocation-plan`. When the request is about the person of a folder (`me` for themselves), read its `STATUS.md` and `facts.md` and continue from the next step, without restarting the intake. When it is not about the person named, or there are several and they did not say, ask who this is about before you open a folder. `STATUS.md` directly in `relocation-plan/` is a plan of an older version: go on there, with `facts.md` next to it.
-
-**After every stage:** update `STATUS.md` with the stage number, what was done and the next step, so a new chat can pick up.
+**Resume:** run `person relocation-plan`. When the request is about the person of a folder (`me` for themselves), read its `STATUS.md` and `facts.md` and continue from the next step, without restarting the intake. When it is not about the person named, or there are several and they did not say, ask who this is about before you open a folder. `STATUS.md` directly in `relocation-plan/` is a plan of an older version: go on there, with `facts.md` next to it. **After every stage:** update `STATUS.md` with the stage number, what was done and the next step, so a new chat can pick up.
 
 ## The script
 
@@ -103,7 +102,7 @@ python3 "<skill folder>/scripts/wtm.py" check-data                      # mainta
 | 5 | Ranking | `references/categories-and-scoring.md` | Run `rank` and `compare`, show the result, then the three offers | `ranking.md`, `comparison.md` |
 | 6 | Route screen | `references/route-screen.md`, with `study`: `references/study-search.md` | Live check of residence routes and their time for the top N (default 20), then the real costs of the first 5 that pass (`references/live-costs.md`) | `route-screen.md`, `living-costs.md` |
 | 7 | Deep dives | `references/deep-dive-template.md` | Ask the scope, research each country, write verified scores, re-run `rank` | `deep-dives/` |
-| 8 | Recommendation | `references/recommendation-template.md` | One country, one or two backups, confidence, first steps | `recommendation.md` |
+| 8 | Recommendation | `references/recommendation-template.md` | One country, one or two backups, confidence, first steps. Then, once per plan, the offer of `references/contributing.md` | `recommendation.md` |
 
 Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` carries the thread.
 
@@ -115,6 +114,7 @@ Stages 0 to 5 fit one sitting. Stages 6 to 8 can span many chats; `STATUS.md` ca
 - **Stage 4:** show the number of exclusions, then one line per reason with its count (the first line `exclusions` prints). By name, only countries they mentioned, neighbours of their home, and at most 8 that share their language. The full list on request. They stay out unless the person asks to keep one. Extra categories have no cached data: estimate 0 to 10 for every country with facts in `data/countries.json`, in one pass, into `custom-scores.json`, marked [C], before `rarity` when they are "must have" or "very important".
 - **Stage 5:** after `rank`, run `compare`, unless no country passed: then follow the reality checks instead. If `rent_now_usd` is missing or null in `answers.json`, leave housing out of the chat, and, only when it is missing, offer the rent question in one line; save the answer and run `compare` again.
 - **Stage 7:** when a deep dive changes a score, write it to `verified-scores.json` (`{"PT": {"religion": 7.0}}`), a cost to `live-costs.json`, and re-run `rank`. If the person changes weights later, re-run `rank`; finished deep dives stay.
+- **Stages 6 to 8:** write each rule you read on an official page into `country-facts.json` too, also when it is the same as the stored one. When the plan is done, or they say they are done, read `references/contributing.md`: with their yes to its content, `contribute` can send these public facts, and nothing about them, to the repo of the skill.
 
 ## Showing a result
 

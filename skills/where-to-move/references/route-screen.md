@@ -23,6 +23,8 @@ Early career: for the first ten countries also look up the income tax and social
    - **fail**: official pages show no route they meet.
    - **unverified**: only tier B or C sources, or the threshold is close to their band.
 
+Write the rules you read into `country-facts.json` as well: what goes in and its shape are in `research-rubric.md`, "Facts read for one person".
+
 ## Time
 
 For every country that passes, count from today to the day they could live there. Skip the count when `move_by` is null, see the last point.

@@ -129,6 +129,22 @@ Only schemes run by a government or a body that it funds, for a full bachelor's 
 
 A batch is a list of schemes. Merge it with `python3 -m tools.merge_study research/<file>.json --schemes`: a scheme replaces the stored one with the same `key`. A second reader checks every scheme. A deadline is never stored, only how many months before the start a round usually closes.
 
+## Facts read for one person
+
+What was read live while working on a plan is kept as records in the person's folder, `country-facts.json`, in the shape and with the meanings of this file. The ranking does not read it. It is what `contribute` can offer to send back (`contributing.md`), so it holds public rules only.
+
+```json
+{"countries": {"PT": {"facts": {
+  "pr_years": {"value": 5, "date": "2026-12", "source": "AIMA, permanent residence page, https://aima.gov.pt/pt/viver", "tier": "A"}
+}}}}
+```
+
+- Facts: `pr_path`, `pr_years`, `naturalization_years`, `dual_citizenship`, `citizenship_by_birth`, `children_follow`, `spouse_follows`, `residence_routes`, `foreign_property`, `business_without_partner`, `sales_tax_pct`, `income_tax_pct`, `foreign_income_taxed`. Study facts go in `study-facts.json`.
+- Only what a page says that you opened in this plan, with its full https address in `source`. A search result is not a page you opened.
+- `source` is one line about the rule: the page, the article, the original amount and rate. Nothing about the person: no "they", no "enough for", no comparison with their money.
+- The value is the general rule, not the case of their passport. When the page only settles their case, leave the fact out.
+- `residence_routes` is the whole list. Start from the stored one in `data/countries.json`, change the routes you read, and name in `source` which ones you read. A list with only the route that fits them would drop the others.
+
 ## Batch procedure
 
 Batches are defined in `tools/batches.json`. A batch file lives in `research/<B>.json` (git-ignored).

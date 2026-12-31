@@ -93,4 +93,4 @@ In chat, show at most 5 rows, over at least 2 countries when there are 2, then t
 
 A country where no programme and no way to pay is left goes in `route_failed` in `answers.json`, with a row in `removed.md` below the script's block, as in `route-screen.md`. Then the next country of the ranking takes its place. After 5 of those in a row stop, and say what keeps failing (the grade, the test, the date, a full scholarship) and which single change opens most, from `what-if`.
 
-Correct a stored fact that turned out different in `study-facts.json` and run `rank` again. Update `STATUS.md`.
+Correct a stored fact that turned out different in `study-facts.json` and run `rank` again. General rules you read on the way (residence, citizenship, tax) go in `country-facts.json`, by the part "Facts read for one person" of `research-rubric.md`. Update `STATUS.md`.

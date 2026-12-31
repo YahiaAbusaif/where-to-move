@@ -182,11 +182,23 @@ python3 skills/where-to-move/scripts/wtm.py compare relocation-plan/example
 - What you tell the assistant is saved in `relocation-plan/<person>/`, in the folder you work in. `facts.md` holds what you said, `answers.json` what the ranking uses.
 - Each person has a folder of their own, so you can make a plan for yourself, a friend and a parent.
 - Income and savings can be ranges. It never asks for passport, ID or bank numbers.
-- The skill tells the assistant never to put it in a web search, a form, a commit or an upload. Git ignores the folder.
+- The skill tells the assistant never to put it in a web search, a form, a commit or an upload. Git ignores the folder. Only public facts about countries can be sent back, and only when you say yes (next part).
 - The files are not encrypted, and your chat goes to the company behind your assistant, under its terms.
 - Ask it to show, change or delete what it saved, or delete the folder yourself.
 
 The rules it follows: [privacy.md](skills/where-to-move/references/privacy.md).
+
+## Send back what you learned
+
+While it works on your plan, the assistant reads rules on official pages. When some are newer than the stored ones, it asks once, at the end, whether you want to send them to this repo, so the next person starts from them. A no is saved and never asked again.
+
+- You see every fact first: country, value on file, value read now, link. You can leave out any country.
+- It holds rules on residence, citizenship, tax, property and studying, each with its link. Nothing about you, your money or your plan is in it.
+- It is public. Your GitHub name stands next to these countries, so somebody may guess that you are interested in them.
+- It goes out as a pull request when the GitHub command line `gh` is signed in, else as a filled in issue that you send yourself. Both need a GitHub account.
+- What you send is published under the MIT licence of this repo. Nothing enters the data before the maintainer has opened its link.
+
+To do it by hand: `python3 skills/where-to-move/scripts/wtm.py contribute relocation-plan/<person>` shows what could go, and sends nothing. The steps the assistant follows: [contributing.md](skills/where-to-move/references/contributing.md).
 
 ## How fresh the data is
 
@@ -212,7 +224,7 @@ This renews statistics only. What stays by hand (visa table, laws and other rese
 | :--- | :--- |
 | `.claude-plugin/` | plugin name, version and icon |
 | `docs/` | the pictures of this page |
-| `.github/` | the tests that run on every push |
+| `.github/` | the tests that run on every push, and the form for facts people send |
 | `skills/` | the skill. `skills/where-to-move/SKILL.md` is what the assistant follows |
 | `skills/where-to-move/references/` | questions, scoring rules, research rules, templates |
 | `skills/where-to-move/scripts/` | the command line, `wtm.py` |

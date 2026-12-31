@@ -81,6 +81,11 @@ class ListTest(ToolCase):
         self.assertIn("new website odd.example", self.marks(out, "AA.sales_tax_pct"))
         self.assertIn("big change", self.marks(out, "AA.residence_routes"))
 
+    def test_a_route_type_that_would_disappear_is_marked(self):
+        self.store("AA", "residence_routes", rec([route(), route("investor")], "2026-01"))
+        self.put(content(country_facts(residence_routes=rec([{k: v for k, v in route().items() if k != "excluded_nationalities"}]))))
+        self.assertIn("without investor", self.marks(self.run_tool()[1], "AA.residence_routes"))
+
     def test_an_empty_folder_and_a_bad_file(self):
         self.assertEqual(self.run_tool(), (0, "Nothing waits.\n"))
         self.put(dict(content(), format=2))

@@ -25,7 +25,7 @@ What a person tells you is theirs. It is kept for them in one folder on their co
 - A web search or a page address holds only the rule you look up: passport, permit type, country. "Portugal D8 income requirement Brazilian citizen" is fine. A search for rents names the city and the kind of flat. A search for a degree holds the degree, the field, the passport and the country, never grades, test scores, money or the university they are at now. Never a name, employer, home address, exact income or savings, health or family story. Compare the numbers yourself, on their computer.
 - Never fill in an online form, calculator or chat with their data.
 - Another agent or model that helps you gets the same general question as a web search. Compare its answer with their numbers yourself.
-- Never commit, push, upload, publish or post anything from `relocation-plan/`, and never put it in an issue, a pull request, a test or the skill's own folder.
+- Never commit, push, upload, publish or post anything from `relocation-plan/`, and never put it in an issue, a pull request, a test or the skill's own folder. One exception: `contribution.json`, made by `contribute` from public facts only, after they saw its content and said yes to it. The steps are in `contributing.md`.
 - Share only when they ask for it, and then only what they name. Say what will be in it and who can see it, and wait for their yes.
 
 ## What to tell them

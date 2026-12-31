@@ -112,6 +112,9 @@ def _marks(row, hosts, old):
         found.append(f"new website {_host(row.link)}")
     if _big_change(row):
         found.append("big change")
+    if row.fact == "residence_routes" and row.old:
+        gone = sorted({r["type"] for r in row.old} - {r["type"] for r in row.new})
+        found += [f"without {', '.join(gone)}, which is on file"] if gone else []
     if old is not None and row.record["date"] < old["date"]:
         found.append("older than on file")
     if old is not None and row.record["tier"] > old["tier"]:

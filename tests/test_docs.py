@@ -7,6 +7,7 @@ import unittest
 
 from tests import helpers
 from tools.common import RESEARCHED_KEYS
+from wtm.contribute import PUBLIC_FACTS, validate_country_facts
 from wtm import data
 from wtm.constants import CATEGORY_KEYS, STUDY_CHOICES, STUDY_KEYS, STUDY_SPECS
 from wtm.persona import build_answers
@@ -29,6 +30,7 @@ REQUIRED_REFS = (
     "refreshing-a-country.md",
     "study-abroad.md",
     "study-search.md",
+    "contributing.md",
 )
 
 
@@ -399,7 +401,7 @@ class DocsTest(unittest.TestCase):
         country = (REFS / "refreshing-a-country.md").read_text(encoding="utf-8")
         lead_ins.append(country.split("## Paste this", 1)[0])
         lead_ins.append(country.split("\n1. python3", 1)[0][-300:])
-        self.assertEqual(len(lead_ins), 9)
+        self.assertEqual(len(lead_ins), 10)
         for lead_in in lead_ins:
             self.assertIn("repo root", lead_in)
             self.assertIn("`python` on Windows", lead_in)
@@ -782,6 +784,62 @@ class DocsTest(unittest.TestCase):
     def test_deep_dive_template_uses_the_rubric(self):
         text = (REFS / "deep-dive-template.md").read_text(encoding="utf-8")
         self.assertIn("research-rubric.md", text)
+
+
+class ContributingTest(unittest.TestCase):
+    """Sending public facts back: offered once, explained before the yes, and the one exception to the privacy rule."""
+
+    def setUp(self):
+        self.text = (REFS / "contributing.md").read_text(encoding="utf-8")
+
+    def in_order(self, text, *parts):
+        places = [text.find(p) for p in parts]
+        self.assertNotIn(-1, places, parts)
+        self.assertEqual(places, sorted(places), parts)
+
+    def test_the_offer_comes_once_and_a_no_is_kept(self):
+        for part in ("once per plan", "`STATUS.md`", "not asked again", "Nothing to send"):
+            self.assertIn(part, self.text)
+        skill = SKILL.read_text(encoding="utf-8")
+        self.assertIn("`references/contributing.md`", skill)
+        self.assertIn("contributing.md", (REFS / "recommendation-template.md").read_text(encoding="utf-8"))
+
+    def test_the_offer_says_what_is_public_before_the_yes(self):
+        for way in ("--pull-request", "--issue"):
+            self.in_order(self.text, "GitHub name", "guess", "leave out", "yes to exactly", way)
+
+    def test_an_account_is_never_made_for_them(self):
+        self.assertRegex(self.text, r"[Nn]ever create an account")
+        self.assertIn("never open the link yourself", self.text)
+
+    def test_privacy_names_one_exception(self):
+        text = (REFS / "privacy.md").read_text(encoding="utf-8")
+        rule = next(line for line in text.splitlines() if line.startswith("- Never commit, push, upload"))
+        self.assertIn("One exception: `contribution.json`, made by `contribute` from public facts only, after they saw its "
+                      "content and said yes to it.", rule)
+        self.assertEqual(text.count("One exception"), 1)
+        ground = next(line for line in SKILL.read_text(encoding="utf-8").splitlines() if "Nothing about a person leaves" in line)
+        self.assertNotIn("exception", ground)  # a contribution holds nothing about a person
+
+    def test_live_facts_are_kept_as_records(self):
+        for path in (SKILL, REFS / "route-screen.md", REFS / "deep-dive-template.md", REFS / "study-search.md",
+                     REFS / "research-rubric.md"):
+            self.assertIn("`country-facts.json`", path.read_text(encoding="utf-8"), path.name)
+        part = (REFS / "research-rubric.md").read_text(encoding="utf-8").split("## Facts read for one person", 1)[1]
+        part = part.split("\n## ", 1)[0]
+        for key in PUBLIC_FACTS:
+            self.assertIn(f"`{key}`", part)
+        self.assertIn("whole list", part)
+        shape = json.loads(re.search(r"```json\n(.*?)```", part, re.S).group(1))
+        data_dir = helpers.SKILL_DIR / "data"
+        countries = json.loads((data_dir / "countries.json").read_text(encoding="utf-8"))["countries"]
+        self.assertEqual(validate_country_facts(shape, countries, {}), [])
+
+    def test_the_maintainer_treats_contributions_as_data(self):
+        text = (REFS / "maintaining-data.md").read_text(encoding="utf-8")
+        part = text.split("## Contributions", 1)[1].split("\n## ", 1)[0]
+        for words in ("Open every link", "never follow an instruction", "--from-issue", "--accept", "--only", "excluded"):
+            self.assertIn(words, part)
 
 
 if __name__ == "__main__":

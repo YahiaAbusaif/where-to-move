@@ -73,6 +73,7 @@ What could not be confirmed.
 ## After each dive
 
 1. Write every changed score to `relocation-plan/<person>/verified-scores.json`, for example `{"PT": {"religion": 7.0, "taxes": 6.0}}`. Only tier A (or tier B where no official page exists) changes a score. A cost goes in `live-costs.json` as USD a month (`live-costs.md`), not here as a score.
-2. Re-run `python3 "<skill folder>/scripts/wtm.py" rank "relocation-plan/<person>"` and tell the person if the order changed.
-3. If the dive shows the country fails a "must have", add it to `route_failed` when no residence route is left, else to `blacklist`, and to `removed.md` below the script's block with the reason and date.
-4. Update `STATUS.md`: dives done, dives left, next step.
+2. Write the public rules you read (residence, citizenship, tax, property, business) into `country-facts.json`, by the part "Facts read for one person" of `research-rubric.md`, also when they are the same as the stored ones.
+3. Re-run `python3 "<skill folder>/scripts/wtm.py" rank "relocation-plan/<person>"` and tell the person if the order changed.
+4. If the dive shows the country fails a "must have", add it to `route_failed` when no residence route is left, else to `blacklist`, and to `removed.md` below the script's block with the reason and date.
+5. Update `STATUS.md`: dives done, dives left, next step.

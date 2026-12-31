@@ -62,3 +62,5 @@ Count the key facts behind the pick: entry, residence route, permanent residence
 - **Low:** any key fact rests on tier C only, or a "must have" is still `unknown-must`.
 
 Say why in one line. Update `STATUS.md` to "done" with the date, and suggest re-checking the route page before acting if more than 3 months pass.
+
+Last, when they have the recommendation: `contributing.md` says whether to offer sending the public facts back, once.
