@@ -1,0 +1,20 @@
+name: Updated facts
+description: Send public facts about countries or scholarships that the skill read on official pages.
+title: "Updated facts"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The skill fills this in when you ask it to send what it learned. It holds public facts about countries and scholarships, each with its link.
+
+        Nothing about you belongs here: no name, no income, no plan. This page is public.
+
+        By sending it you agree that the facts are published under the [MIT licence](../blob/main/LICENSE) of this repo.
+  - type: textarea
+    id: facts
+    attributes:
+      label: Facts
+      description: The text made by `wtm.py contribute`, as it is.
+      render: json
+    validations:
+      required: true

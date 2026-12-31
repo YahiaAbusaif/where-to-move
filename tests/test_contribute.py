@@ -3,10 +3,13 @@
 import copy
 import datetime
 import json
+import pathlib
 import unittest
+import urllib.parse
 
 from tests.study_helpers import load
-from wtm.contribute import (Stored, build, check_contribution, content_id, rows, validate_country_facts)
+from wtm.contribute import (Stored, build, check_contribution, content_id, issue_link, private_values, rows, table, title,
+                            validate_country_facts)
 
 TODAY = datetime.date(2026, 12, 31)
 LINK = "https://example.gov/law"
@@ -171,6 +174,67 @@ class RowsTest(ContributeCase):
                          ("AA.pr_years", "Alphaland", "pr_years", 5, 4, LINK, "changed"))
         self.assertEqual((grant.where, grant.name, grant.old, grant.kind, grant.link),
                          ("n", "New Grant", None, "new", "https://example.org"))
+
+
+class ShowTest(ContributeCase):
+    def test_the_table_has_one_line_per_fact_and_the_whole_text(self):
+        self.store("AA", "naturalization_years", rec(5, "2026-01"))
+        content, _ = self.build(country_facts(pr_years=rec(4, source=f"A | B {LINK}"), naturalization_years=rec(5),
+                                              residence_routes=rec([route(min_income_usd_month=2100, leads_to_pr=False)])))
+        text = table(rows(content, self.stored))
+        self.assertIn("| Country | Fact | On file | Read now | Link |", text)
+        self.assertIn(f"| Alphaland | pr_years | 5 | 4 | {LINK} |", text)
+        self.assertIn(f"| Alphaland | naturalization_years | the same, read 2026-01 | 5 | {LINK} |", text)
+        self.assertIn("work_permit, min_income_usd_month 2100, leads_to_pr no", text)
+        self.assertIn(f"- AA.pr_years: A \\| B {LINK}", text)
+        self.assertEqual(sum(line.startswith("| Alphaland") for line in text.splitlines()), 3)
+
+    def test_a_changed_scholarship_shows_what_changed(self):
+        content, _ = self.build(None, {"scholarships": [scheme(conditions="A good degree.")]})
+        line = next(x for x in table(rows(content, self.stored)).splitlines() if "Beta Full" in x)
+        old, new = line.split(" | ")[2:4]
+        self.assertEqual(old, "conditions: A first degree.")
+        self.assertIn("conditions: A good degree.", new)
+        self.assertIn("funding: full", new)
+
+    def test_the_title_has_the_number_and_the_id_only(self):
+        content, _ = self.build(country_facts(pr_years=rec(4)))
+        self.assertEqual(title(content), f"Updated facts: 1 ({content_id(content)})")
+
+    def test_the_issue_link_holds_the_content(self):
+        content, _ = self.build(country_facts(pr_years=rec(4)))
+        link, rest = issue_link(content, "o/r")
+        self.assertIsNone(rest)
+        parts = urllib.parse.urlsplit(link)
+        fields = dict(urllib.parse.parse_qsl(parts.query))
+        self.assertEqual((parts.netloc, parts.path), ("github.com", "/o/r/issues/new"))
+        self.assertEqual(set(fields), {"template", "title", "facts"})
+        self.assertEqual((fields["template"], fields["title"]), ("facts.yml", title(content)))
+        self.assertEqual(json.loads(fields["facts"]), content)
+
+    def test_a_long_link_leaves_the_content_for_a_file(self):
+        content, _ = self.build(None, {"scholarships": [scheme(key=f"n{i}", conditions="long " * 100) for i in range(15)]})
+        link, rest = issue_link(content, "o/r")
+        self.assertEqual(json.loads(rest), content)
+        self.assertEqual(set(dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(link).query))), {"template", "title"})
+
+    def test_what_is_private(self):
+        full = {"budget_usd": 1800, "rent_now_usd": 950, "monthly_income_usd": 3725, "savings_usd": 14250.75,
+                "income_band_max": None, "savings_band_max": None}
+        root = pathlib.Path("relocation-plan")
+        self.assertEqual(set(private_values(root / "mona", full)), {"mona", "1800", "950", "3725", "14250"})
+        self.assertEqual(set(private_values(root / "me", dict(full, income_band_max=5000, savings_band_max=50000))),
+                         {"1800", "950"})
+        self.assertEqual(set(private_values(root / "mona-hassan-al", {})), {"mona hassan al", "mona", "hassan"})
+        # 0 and small numbers are in every text, and the plan folder of an old version has nobody's name.
+        self.assertEqual(private_values(root, {"budget_usd": 0, "savings_usd": 20, "monthly_income_usd": "x"}), ())
+        self.assertEqual(private_values(root / "me", ["odd"]), ())
+
+    def test_a_name_of_two_words_is_found_however_it_is_joined(self):
+        private = private_values(pathlib.Path("x/al-bo"), {})
+        for text, stays in (("by Al Bo", False), ("by al-bo", False), ("al is", True)):
+            content, _ = self.build(country_facts(pr_years=rec(4, source=f"{text} {LINK}")), private=private)
+            self.assertEqual(bool(self.names(content)), stays, text)
 
 
 class CheckTest(ContributeCase):

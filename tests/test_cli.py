@@ -19,7 +19,9 @@ def known(**overrides):
     return answers(**dict({"nationalities": ["BB"]}, **overrides))
 
 
-class CliTest(unittest.TestCase):
+class CliCase(unittest.TestCase):
+    """A folder with the invented data and an empty plan."""
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         root = pathlib.Path(self.tmp.name)
@@ -42,6 +44,12 @@ class CliTest(unittest.TestCase):
     def write_answers(self, a):
         (self.ws / "answers.json").write_text(json.dumps(a), encoding="utf-8")
 
+    def add_study_files(self):
+        for name in ("study", "scholarships", "universities", "country-groups"):
+            shutil.copy(helpers.FIXTURES / f"{name}.json", self.data_dir / f"{name}.json")
+
+
+class CliTest(CliCase):
     def test_cli_check_data_on_fixture_exits_0(self):
         p = self.run_cli("check-data")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
@@ -84,10 +92,6 @@ class CliTest(unittest.TestCase):
     def test_a_verified_cost_with_a_lifestyle_is_named(self):
         (self.ws / "verified-scores.json").write_text(json.dumps({"BB": {"cost": 9}}), encoding="utf-8")
         self.assertIn("verified cost score of BB", self.rank_with_live({}).stdout)
-
-    def add_study_files(self):
-        for name in ("study", "scholarships", "universities", "country-groups"):
-            shutil.copy(helpers.FIXTURES / f"{name}.json", self.data_dir / f"{name}.json")
 
     def test_check_data_reads_the_study_files(self):
         self.add_study_files()

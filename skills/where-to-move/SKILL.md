@@ -82,12 +82,12 @@ python3 "<skill folder>/scripts/wtm.py" rank relocation-plan/me            # wri
 python3 "<skill folder>/scripts/wtm.py" compare relocation-plan/me         # write comparison.md, --codes PT,MY picks countries
 python3 "<skill folder>/scripts/wtm.py" explain relocation-plan/me --codes PT  # why a country stands there, or every reason it is out
 python3 "<skill folder>/scripts/wtm.py" what-if relocation-plan/me --set budget_usd=1500  # what one change moves, saves nothing
+python3 "<skill folder>/scripts/wtm.py" contribute relocation-plan/me      # show the public facts that could be sent back, sends nothing
 python3 "<skill folder>/scripts/wtm.py" check-data                      # maintainers: validate the cached data
 ```
 
 - `persona` takes `early_career`, `family`, `retired` or `remote_worker`, and `student` for a degree abroad (never offered as a profile). It keeps every answer you wrote, adds the rest, lists what it assumed and what is not counted, and exits 1 naming the answers it still needs.
-- `rarity` exits 0 also when no country fits. `weights` overwrites `weights.json`, and exits 1 when every category is "Doesn't matter". `rank` exits 1 without `weights.json`.
-- `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and overwrites `comparison.md`. It exits 1 when there is no country or a code is not in the data.
+- `rarity` exits 0 also when no country fits. `weights` overwrites `weights.json`, and exits 1 when every category is "Doesn't matter". `rank` exits 1 without `weights.json`. `compare` takes the first 10 of `ranking.json` unless `--codes` is given, and overwrites `comparison.md`. It exits 1 when there is no country or a code is not in the data.
 - `explain` and `what-if` only print, no file changes. `explain` also says what each step down in their way of living saves there. `what-if` takes `--set` once per change, with the keys of `answers.json` (`importance.cost=must`, `preferences.taxes=low`, `preferences.language.mode=speak`, `monthly_income_usd=4000`). A list is written as JSON: `'why_move=["cost"]'`.
 - Every command exits 1 and lists the problems when `answers.json` does not match its shape, `rank` also for `weights.json`: fix the file and run again.
 

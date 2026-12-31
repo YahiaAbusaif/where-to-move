@@ -1,5 +1,5 @@
 """where-to-move command line: check-data, person, persona, weights, exclusions, rarity, rank, compare, explain,
-what-if."""
+what-if, contribute."""
 
 import argparse
 import datetime
@@ -10,7 +10,7 @@ from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from wtm import data, people, visa  # noqa: E402
+from wtm import contribute, data, people, visa  # noqa: E402
 from wtm.compare import comparison_md  # noqa: E402
 from wtm.constants import PERSONAS  # noqa: E402
 from wtm.explain import explain_md  # noqa: E402
@@ -342,6 +342,120 @@ def cmd_compare(args):
     return 0
 
 
+CONTRIBUTION = "contribution.json"
+
+
+def _contribution(args, stored):
+    """(country facts, study facts) read live for this person. None when a file has problems."""
+    general, usable = _own_file(args, "country-facts.json", lambda found: contribute.validate_country_facts(
+        found, stored.countries, stored.languages))
+    study, study_usable = _own_file(args, "study-facts.json", lambda found: validate_study_facts(
+        found, stored.groups, stored.countries, stored.languages))
+    return (general, study) if usable and study_usable else None
+
+
+def _show_contribution(args, stored, private, sent):
+    """Writes contribution.json and prints exactly what is in it. Nothing is sent."""
+    path = args.workspace / CONTRIBUTION
+    if path.exists():
+        path.unlink()  # so that nothing but the table below can be sent
+    out = [x.strip() for x in (args.leave_out or "").split(",") if x.strip()]
+    out = [x.upper() if x.upper() in stored.countries else x for x in out]
+    found = _contribution(args, stored)
+    if found is None:
+        return 1
+    keys = {s["key"] for s in (found[1] or {}).get("scholarships", [])}
+    unknown = [x for x in out if x not in stored.countries and x not in keys]
+    if unknown:
+        print(f"Cannot leave out {', '.join(unknown)}: not a country code and not a scholarship in study-facts.json")
+        return 1
+    content, skipped = contribute.build(*found, stored, args.today, private, out, [s["content"] for s in sent])
+    rows = contribute.rows(content, stored)
+    if rows:
+        problems = contribute.check_contribution(content, stored, args.today)
+        if problems:
+            _report("Too much for one contribution. Leave a country out:", problems)
+            return 1
+        print(contribute.table(rows))
+    else:
+        print("Nothing to send.")
+    if skipped:
+        print()
+        _report("Stays here:", [f"{where}: {why}" for where, why in skipped])
+    if rows:
+        data.write_text(path, json.dumps(content, ensure_ascii=False, indent=1) + "\n")
+        number = contribute.content_id(content)
+        print(f"\nNothing is sent yet. After their yes to exactly this: --pull-request {number} or --issue {number}")
+    return 0
+
+
+def _approved(args, number, stored, private):
+    """The content of contribution.json when it is the one that was shown and may go out. None otherwise."""
+    if args.leave_out:
+        print("Run contribute with --leave-out alone first, show the new table, then send that one")
+        return None
+    try:
+        content = _optional_json(args.workspace / CONTRIBUTION)
+    except ValueError:
+        content = None
+    if content is None:
+        print(f"There is no {CONTRIBUTION} to send. Run contribute first and show the table")
+        return None
+    problems = contribute.check_contribution(content, stored, args.today)
+    if not problems and contribute.content_id(content) != number:
+        problems = [f"the content is not what was shown under {number}"]
+    if not problems:
+        problems = [f"{where}: its text repeats something about the person"
+                    for where in contribute.private_in(content, private)]
+    if problems:
+        _report(f"{CONTRIBUTION} is not sent. Run contribute again and show the new table:", problems)
+        return None
+    return content
+
+
+def _sent(args, sent, content, how, link):
+    """Remembers what went out, so that it is not offered again."""
+    number = contribute.content_id(content)
+    new = {"id": number, "how": how, "link": link, "date": args.today.isoformat(), "content": content}
+    kept = [s for s in sent if (s["id"], s["how"]) != (number, how)]
+    data.write_text(args.workspace / "contributed.json", json.dumps([*kept, new], ensure_ascii=False, indent=1) + "\n")
+
+
+def _send_issue(args, content, sent):
+    link, text = contribute.issue_link(content, args.repo)
+    if text is not None:
+        path = args.workspace / "contribution-issue.txt"
+        data.write_text(path, text + "\n")
+        print(f"Too long for a link. They open the link, paste the text of {path} into the field Facts, and press Create:")
+    else:
+        print("They open this link, read it once more, and press Create:")
+    print(link)
+    _sent(args, sent, content, "issue", f"https://github.com/{args.repo}/issues")
+    return 0
+
+
+def cmd_contribute(args):
+    if not args.workspace.is_dir():
+        print(f"There is no folder {args.workspace}")
+        return 1
+    if not contribute.REPO_RE.fullmatch(args.repo):
+        print(f"{args.repo!r} is not a repository. Write it as owner/name")
+        return 1
+    ctx = _load(args.data_dir, args.today)
+    stored = contribute.Stored(ctx.countries, ctx.study, ctx.schemes, ctx.groups, ctx.languages)
+    try:
+        answers = _optional_json(args.workspace / "answers.json")
+        sent = _optional_json(args.workspace / "contributed.json") or []
+    except ValueError as e:
+        print(f"answers.json or contributed.json is not valid JSON: {e}")
+        return 1
+    private = contribute.private_values(args.workspace.resolve(), answers)
+    if not args.issue:
+        return _show_contribution(args, stored, private, sent)
+    content = _approved(args, args.issue, stored, private)
+    return 1 if content is None else _send_issue(args, content, sent)
+
+
 def main(argv=None):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -368,6 +482,11 @@ def main(argv=None):
     what_if.add_argument("workspace", type=pathlib.Path)
     what_if.add_argument("--set", action="append", required=True, metavar="ANSWER=VALUE",
                          help="budget_usd=1500 or importance.cost=must, once per change")
+    send = sub.add_parser("contribute")
+    send.add_argument("workspace", type=pathlib.Path)
+    send.add_argument("--leave-out", help="country codes and scholarship keys, such as PT,beta-full")
+    send.add_argument("--repo", default=contribute.REPO, help="owner/name, default the repo of the skill")
+    send.add_argument("--issue", metavar="ID", help="the id under the table: print the link of a filled in issue")
     args = parser.parse_args(argv)
     handlers = {
         "check-data": cmd_check_data,
@@ -380,6 +499,7 @@ def main(argv=None):
         "compare": cmd_compare,
         "explain": cmd_explain,
         "what-if": cmd_what_if,
+        "contribute": cmd_contribute,
     }
     return handlers[args.command](args)
 

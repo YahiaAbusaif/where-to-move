@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import unicodedata
+import urllib.parse
 from dataclasses import dataclass
 
 from .constants import STUDY_SPECS
@@ -22,7 +23,10 @@ RECORD = ("value", "date", "source", "tier")
 ROUTE = ("type", *ROUTE_NUMBERS, "max_months", "leads_to_pr")
 SCHEME = ("key", "name", "hosts", "levels", "open_to", "needs", "funding", "work", "places", "covers", "not_covered",
           "closes_before_start", "conditions", "return_home", "link", "date", "tier")
+REPO = "YahiaAbusaif/where-to-move"
+REPO_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+")
 RENEW_MONTHS = 6
+MOST_LINK = 6000
 MOST_SOURCE, MOST_TEXT, MOST_FACTS, MOST_KB, MOST_NUMBER = 1500, 600, 200, 64, 10 ** 12
 LINK_RE = re.compile(r"https://[^\s<>\"'()\[\]{}|\\^`]+")
 MONTH_RE = re.compile(r"20[0-9]{2}-(0[1-9]|1[0-2])")
@@ -50,6 +54,8 @@ class Row:
     new: object
     link: str
     kind: str
+    old_date: str
+    record: dict
 
 
 def validate_country_facts(found, countries, languages):
@@ -135,6 +141,11 @@ def _kind(code, key, old, new, today):
     if not _equal(code, key, old, new):
         return "changed"
     return "confirmed" if new["date"] > old["date"] and months_between(old["date"], today) > RENEW_MONTHS else None
+
+
+def title(content):
+    """The title of an issue, a pull request and a commit: a number and the id, nothing about a person or a plan."""
+    return f"Updated facts: {sum(1 for _ in _entries(content))} ({content_id(content)})"
 
 
 # --- the check of a contribution ---
@@ -293,7 +304,8 @@ def _pattern(private):
             groups = f"{int(text):,}".split(",")
             parts.append(r"(?<!\d)(?<!\d[,.])" + r"[,.'’\s]?".join(groups) + r"(?!\d|[,.]\d{3}(?!\d))")
         else:
-            parts.append(rf"(?<!\w){re.escape(text)}(?!\w)")
+            words = r"[-\s]+".join(map(re.escape, unicodedata.normalize("NFC", text).split()))
+            parts.append(rf"(?<!\w){words}(?!\w)")
     return re.compile("|".join(parts), re.IGNORECASE) if parts else None
 
 
@@ -367,5 +379,85 @@ def rows(content, stored):
         name = record["name"] if code is None else stored.countries[code]["name"]
         before, now = (None if old is None else _undated(old), _undated(record)) if code is None else (
             None if old is None else _bare(key, old["value"]), record["value"])
-        out.append(Row(where, name, "scholarship" if code is None else key, before, now, link_of(record), kind))
+        out.append(Row(where, name, "scholarship" if code is None else key, before, now, link_of(record), kind,
+                       None if old is None else old["date"], record))
     return out
+
+
+# --- showing one ---
+
+def shown(value):
+    """A value in words for a table: every part that has something in it."""
+    if value is None:
+        return "none"
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, list):
+        return ("; " if any(isinstance(v, dict) for v in value) else ", ").join(map(shown, value)) or "none"
+    if isinstance(value, dict):
+        kind = [value["type"]] if "type" in value else []
+        return ", ".join(kind + [f"{k} {shown(v)}" for k, v in value.items() if k != "type" and not (kind and v is None)])
+    return str(value)
+
+
+def cell(value):
+    return str(value).replace("\\", "\\\\").replace("|", "\\|")
+
+
+def _scheme_text(scheme, other=None):
+    """The parts of a scholarship, or only those that are not the same in the other one."""
+    return ". ".join(f"{k}: {shown(v)}".rstrip(".") for k, v in scheme.items()
+                     if k != "link" and (other is None or other.get(k) != v)) + "."
+
+
+def _cells(row):
+    if row.kind == "new":
+        old = "nothing"
+    elif row.kind == "confirmed":
+        old = f"the same, read {row.old_date}"
+    else:
+        old = _scheme_text(row.old, row.new) if row.fact == "scholarship" else shown(row.old)
+    new = _scheme_text(row.new) if row.fact == "scholarship" else shown(row.new)
+    return [row.name, row.fact, old, new, row.link]
+
+
+def table(found):
+    """What would be sent: one line per fact, then the text that goes with each."""
+    lines = ["| Country | Fact | On file | Read now | Link |", "| --- | --- | --- | --- | --- |"]
+    lines += ["| " + " | ".join(cell(c) for c in _cells(row)) + " |" for row in found]
+    texts = [f"- {row.where}: {cell(row.record['source'])}" for row in found if row.fact != "scholarship"]
+    return "\n".join(lines + (["", "The source text that goes with them:", *texts] if texts else []))
+
+
+# --- sending one ---
+
+def private_values(folder, answers):
+    """The name of the folder and the exact amounts in the answers. A text with one of them is not sent. Amounts under
+    100 are left out, because they are in every text."""
+    name = "" if folder.name == "me" or folder.name.startswith("relocation") else folder.name
+    words = [w for w in re.split(r"[-\s]+", name) if w]
+    names = [" ".join(words), *(w for w in words if len(w) > 3)] if words else []
+    answers = answers if isinstance(answers, dict) else {}
+    keys = ["budget_usd", "rent_now_usd"]
+    keys += [key for key, band in (("monthly_income_usd", "income_band_max"), ("savings_usd", "savings_band_max"))
+             if answers.get(band) is None]
+    amounts = [answers.get(key) for key in keys]
+    amounts = [str(int(a)) for a in amounts if isinstance(a, (int, float)) and not isinstance(a, bool) and a >= 100]
+    return tuple(dict.fromkeys(names + amounts))
+
+
+def private_in(content, private):
+    """Where a contribution repeats something about the person."""
+    return [where for where, _code, _key, record in _entries(content) if repeats(record, private)]
+
+
+def issue_link(content, repo):
+    """(the address of a filled in issue, the text to paste when it is too long for an address)."""
+    text = json.dumps(content, ensure_ascii=False, separators=(",", ":"))
+    fields = {"template": "facts.yml", "title": title(content)}
+
+    def address(**more):
+        return f"https://github.com/{repo}/issues/new?" + urllib.parse.urlencode({**fields, **more}, quote_via=urllib.parse.quote)
+
+    link = address(facts=text)
+    return (link, None) if len(link) <= MOST_LINK else (address(), json.dumps(content, ensure_ascii=False, indent=1))
