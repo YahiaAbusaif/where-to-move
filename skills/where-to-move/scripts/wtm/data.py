@@ -218,6 +218,19 @@ def check_record(where, record, problems):
     return "value" in record
 
 
+def check_facts(code, facts, languages):
+    """Problems of the facts of one country, each a record by its key."""
+    problems = []
+    for key, record in facts.items():
+        where = f"{code}.{key}"
+        spec = FACT_SPECS.get(key)
+        if spec is None:
+            problems.append(f"{where}: unknown fact")
+        elif check_record(where, record, problems):
+            _check_value(where, record["value"], spec, languages, problems)
+    return problems
+
+
 def validate(countries, languages):
     problems = []
     for code, lang in languages.items():
@@ -232,14 +245,7 @@ def validate(countries, languages):
         capital = country.get("capital") or {}
         if not (_is_number(capital.get("lat")) and _is_number(capital.get("lon"))):
             problems.append(f"{code}: capital needs numeric lat and lon")
-        for key, record in country.get("facts", {}).items():
-            where = f"{code}.{key}"
-            spec = FACT_SPECS.get(key)
-            if spec is None:
-                problems.append(f"{where}: unknown fact")
-                continue
-            if check_record(where, record, problems):
-                _check_value(where, record["value"], spec, languages, problems)
+        problems += check_facts(code, country.get("facts", {}), languages)
     return problems
 
 

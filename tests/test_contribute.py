@@ -1,0 +1,271 @@
+"""What a plan can send back to the repo: which facts go in, and what a file from a stranger must look like."""
+
+import copy
+import datetime
+import json
+import unittest
+
+from tests.study_helpers import load
+from wtm.contribute import (Stored, build, check_contribution, content_id, rows, validate_country_facts)
+
+TODAY = datetime.date(2026, 12, 31)
+LINK = "https://example.gov/law"
+
+
+def rec(value, date="2026-12", tier="A", source=f"Law on residence, {LINK}"):
+    return {"value": value, "date": date, "source": source, "tier": tier}
+
+
+def route(kind="work_permit", **changes):
+    return dict({"type": kind, "min_income_usd_month": None, "min_funds_usd": None, "min_investment_usd": None,
+                 "min_age": None, "leads_to_pr": True, "excluded_nationalities": []}, **changes)
+
+
+def scheme(**changes):
+    return dict(load("scholarships")[0], **changes)
+
+
+def stored():
+    return Stored(load("countries")["countries"], load("study")["countries"], load("scholarships"),
+                  load("country-groups"), load("languages"))
+
+
+def country_facts(code="AA", **facts):
+    return {"countries": {code: {"facts": facts}}}
+
+
+class ContributeCase(unittest.TestCase):
+    def setUp(self):
+        self.stored = stored()
+
+    def build(self, facts=None, study=None, **kw):
+        return build(facts, study, self.stored, TODAY, **kw)
+
+    def store(self, code, key, record):
+        self.stored.countries[code]["facts"][key] = record
+
+    def names(self, content):
+        return ([f"{code}.{key}" for part in ("countries", "study") for code, c in content[part].items() for key in c["facts"]]
+                + [s["key"] for s in content["scholarships"]])
+
+
+class BuildTest(ContributeCase):
+    def test_only_public_facts_with_a_link_go_in(self):
+        content, skipped = self.build(country_facts(
+            pr_years=rec(4), cpi=rec(60), climate=rec(["cold"], tier="C"), dual_citizenship=rec("no", source="the law"),
+            foreign_property=rec("no", tier="C")))
+        self.assertEqual(self.names(content), ["AA.pr_years"])
+        self.assertEqual(sorted(where for where, _why in skipped),
+                         ["AA.climate", "AA.cpi", "AA.dual_citizenship", "AA.foreign_property"])
+
+    def test_religion_and_statistics_are_no_public_facts(self):
+        content, _ = self.build(country_facts(religious_restrictions=rec("high"), religion_shares=rec({"islam": 1})))
+        self.assertEqual(self.names(content), [])
+
+    def test_rules_for_a_nationality_stay_out(self):
+        teaching = {"bachelor": [], "master": []}
+        content, _ = self.build(
+            country_facts(residence_routes=rec([route(excluded_nationalities=["DD"])])),
+            {"countries": {"AA": {"facts": {"work_hours": rec(20), "equal_treatment": rec(
+                {"passports": ["DD"], "teaching": teaching, "no_limits": True})}}}})
+        self.assertEqual(self.names(content), ["AA.residence_routes", "AA.work_hours"])
+        for word in ("excluded_nationalities", "equal_treatment", "DD"):
+            self.assertNotIn(word, json.dumps(content))
+
+    def test_routes_that_differ_only_in_nationalities_are_unchanged(self):
+        self.store("AA", "residence_routes", rec([route(excluded_nationalities=["CC"]), route("study")]))
+        content, _ = self.build(country_facts(residence_routes=rec([route("study"), route()])))
+        self.assertEqual(self.names(content), [])
+
+    def test_only_the_known_parts_of_a_record_go_in(self):
+        content, _ = self.build(
+            country_facts(residence_routes=dict(rec([route(note="good for Mona")]), note="she likes it")),
+            {"scholarships": [scheme(key="new", note="for Mona")]})
+        self.assertEqual(self.names(content), ["AA.residence_routes", "new"])
+        self.assertNotIn("note", json.dumps(content))
+
+    def test_what_counts_as_worth_sending(self):
+        for old, new, kind in (((5, "2026-12"), (4, "2026-12"), "changed"), ((5, "2026-05"), (5, "2026-12"), "confirmed"),
+                               ((5, "2026-06"), (5, "2026-12"), None), ((5, "2026-12"), (4, "2026-11"), None),
+                               ((5, "2026-05"), (5, "2026-05"), None), (None, (4, "2026-12"), "new")):
+            with self.subTest(old=old, new=new):
+                self.stored.countries["AA"]["facts"].pop("pr_years", None)
+                if old:
+                    self.store("AA", "pr_years", rec(*old))
+                content, _ = self.build(country_facts(pr_years=rec(*new)))
+                self.assertEqual([r.kind for r in rows(content, self.stored)], [kind] if kind else [])
+
+    def test_a_study_fact_that_was_not_found_stays_out(self):
+        content, skipped = self.build(None, {"countries": {"AA": {"facts": {"proof_funds_usd": rec(None)}}}})
+        self.assertEqual((self.names(content), [w for w, _ in skipped]), ([], ["AA.proof_funds_usd"]))
+
+    def test_tier_b_does_not_replace_tier_a(self):
+        for old_tier, taken in (("A", []), ("B", ["AA.pr_years"]), ("C", ["AA.pr_years"])):
+            self.store("AA", "pr_years", rec(5, "2026-01", old_tier))
+            content, skipped = self.build(country_facts(pr_years=rec(4, tier="B")))
+            self.assertEqual(self.names(content), taken)
+            self.assertEqual(len(skipped), 1 - len(taken))
+
+    def test_a_country_or_scheme_can_be_left_out(self):
+        facts = {"countries": {"AA": {"facts": {"pr_years": rec(4)}}, "BB": {"facts": {"pr_years": rec(9)}}}}
+        study = {"countries": {"AA": {"facts": {"work_hours": rec(33)}}},
+                 "scholarships": [scheme(key="s-aa", hosts=["AA", "CC"]), scheme(key="s-bb"), scheme(key="s-bb2")]}
+        content, _ = self.build(facts, study, leave_out=["AA", "s-bb2"])
+        self.assertEqual(self.names(content), ["BB.pr_years", "s-bb"])
+
+    def test_text_with_something_of_theirs_is_left_out(self):
+        private = ("Mona", "3725")
+        for text, stays in (("needs 3,725 a month", False), ("needs 3725", False), ("needs 3.725 euro", False),
+                            ("needs 3 725", False), ("needs 3,725.50", False), ("told to mona", False), ("MONA's page", False),
+                            ("needs 13725", True), ("needs 13,725", True), ("needs 3,725,000", True), ("needs 37255", True),
+                            ("Monaco law", True)):
+            with self.subTest(text=text):
+                content, skipped = self.build(country_facts(pr_years=rec(4, source=f"{text}, {LINK}")), private=private)
+                self.assertEqual(self.names(content), ["AA.pr_years"] if stays else [])
+                self.assertEqual([w for w, _ in skipped], [] if stays else ["AA.pr_years"])
+                self.assertNotIn("3725", str(skipped))
+        content, skipped = self.build(None, {"scholarships": [scheme(key="n", conditions="Ask Mona.")]}, private=private)
+        self.assertEqual((self.names(content), [w for w, _ in skipped]), ([], ["n"]))
+
+    def test_what_was_sent_is_not_offered_again(self):
+        first, _ = self.build(country_facts(pr_years=rec(4)), {"scholarships": [scheme(key="n")]})
+        again, _ = self.build(country_facts(pr_years=rec(4), naturalization_years=rec(9)),
+                              {"scholarships": [scheme(key="n")]}, sent=[first])
+        self.assertEqual(self.names(again), ["AA.naturalization_years"])
+        changed, _ = self.build(country_facts(pr_years=rec(3)), sent=[first])
+        self.assertEqual(self.names(changed), ["AA.pr_years"])
+
+    def test_the_id_follows_the_content_and_not_its_order(self):
+        a = rec(4)
+        one, _ = self.build(country_facts(pr_years=a, naturalization_years=rec(9)),
+                            {"scholarships": [scheme(key="n"), scheme(key="m")]})
+        two, _ = self.build(country_facts(naturalization_years=rec(9), pr_years=dict(reversed(list(a.items())))),
+                            {"scholarships": [scheme(key="m"), scheme(key="n")]})
+        self.assertRegex(content_id(one), r"^[0-9a-f]{12}$")
+        self.assertEqual(content_id(one), content_id(two))
+        self.assertNotEqual(content_id(one), content_id(self.build(country_facts(pr_years=a))[0]))
+
+    def test_what_the_check_refuses_is_left_out_and_named(self):
+        for record in (rec(4, source=f"a <b>law</b> {LINK}"), rec(4, source=f"one\ntwo {LINK}"), rec(4, date="2027-02"),
+                       rec(4, source="x" * 1500 + LINK)):
+            content, skipped = self.build(country_facts(pr_years=record))
+            self.assertEqual((self.names(content), [w for w, _ in skipped]), ([], ["AA.pr_years"]))
+
+    def test_a_built_contribution_passes_the_check(self):
+        content, _ = self.build(
+            country_facts(pr_years=rec(4), residence_routes=rec([route(max_months=12), route("study", min_age=18)])),
+            {"countries": {"BB": {"facts": {"work_hours": rec(33)}}}, "scholarships": [scheme(key="n")]})
+        self.assertEqual(len(self.names(content)), 4)
+        self.assertEqual(check_contribution(json.loads(json.dumps(content)), self.stored, TODAY), [])
+
+    def test_nothing_to_send_is_an_empty_content(self):
+        content, skipped = self.build()
+        self.assertEqual((self.names(content), skipped), ([], []))
+
+
+class RowsTest(ContributeCase):
+    def test_a_row_says_what_changes_and_where_it_was_read(self):
+        content, _ = self.build(country_facts(pr_years=rec(4)), {"scholarships": [scheme(key="n", name="New Grant")]})
+        fact, grant = rows(content, self.stored)
+        self.assertEqual((fact.where, fact.name, fact.fact, fact.old, fact.new, fact.link, fact.kind),
+                         ("AA.pr_years", "Alphaland", "pr_years", 5, 4, LINK, "changed"))
+        self.assertEqual((grant.where, grant.name, grant.old, grant.kind, grant.link),
+                         ("n", "New Grant", None, "new", "https://example.org"))
+
+
+class CheckTest(ContributeCase):
+    def setUp(self):
+        super().setUp()
+        self.good, _ = self.build(country_facts(pr_years=rec(4), residence_routes=rec([route(min_age=21)])),
+                                  {"countries": {"AA": {"facts": {"work_hours": rec(33)}}}, "scholarships": [scheme(key="n")]})
+
+    def problems(self, change):
+        content = copy.deepcopy(self.good)
+        content = change(content) or content
+        return check_contribution(content, self.stored, TODAY)
+
+    def test_the_good_one_is_good(self):
+        self.assertEqual(self.problems(lambda c: None), [])
+
+    def test_a_bad_contribution_is_refused_with_the_reason(self):
+        def fact(**changes):
+            return lambda c: c["countries"]["AA"]["facts"]["pr_years"].update(changes)
+
+        def grant(**changes):
+            return lambda c: c["scholarships"][0].update(changes)
+
+        def routes(*value):
+            return lambda c: c["countries"]["AA"]["facts"]["residence_routes"].update(value=list(value))
+
+        bare = {k: v for k, v in route().items() if k != "excluded_nationalities"}
+        many = {f"k{i}": rec(4) for i in range(201)}
+        cases = {
+            "format": lambda c: c.update(format=2),
+            "extra": lambda c: c.update(extra={}),
+            "ZZ": lambda c: c["countries"].update(ZZ={"facts": {"pr_years": rec(4)}}),
+            "AA.cpi": lambda c: c["countries"]["AA"]["facts"].update(cpi=rec(60)),
+            "AA.equal_treatment": lambda c: c["study"]["AA"]["facts"].update(equal_treatment=rec(None)),
+            "whole number": fact(value="4"),
+            "tier": fact(tier="C"),
+            "future": fact(date="2027-02"),
+            "date": fact(date="2026-13"),
+            "https": fact(source="the law"),
+            "https link": fact(source="http://example.gov"),
+            "one line": fact(source=f"a\nb {LINK}"),
+            "control": fact(source=f"a\x07b {LINK}"),
+            "control character": fact(source=f"a\u202eb {LINK}"),
+            "'<'": fact(source=f"<img src=x> {LINK}"),
+            "1500": fact(source=LINK + "x" * 1500),
+            "600": grant(conditions="x" * 601),
+            "excluded_nationalities": routes(route()),
+            "unknown part note": routes(dict(bare, note="x")),
+            "below 0": routes(dict(bare, min_funds_usd=-1)),
+            "twice": routes(bare, bare),
+            "unknown part extra": fact(extra=1),
+            "unknown part whatever": grant(whatever=1),
+            "link": grant(link="javascript:alert(1)"),
+            "200 facts": lambda c: c["countries"]["AA"].update(facts=many),
+            "64 KB": lambda c: c["scholarships"].extend(scheme(key=f"n{i}", conditions="x" * 590) for i in range(120)),
+            "nothing": lambda c: c.update(countries={}, study={}, scholarships=[]),
+            "object": lambda c: ["a list"],
+        }
+        for reason, change in cases.items():
+            with self.subTest(reason=reason):
+                self.assertIn(reason, "\n".join(self.problems(change)))
+
+    def test_hostile_shapes_are_problems_and_no_crash(self):
+        def fact(value):
+            return lambda c: c["countries"]["AA"]["facts"]["pr_years"].update(value=value)
+
+        def set_part(name, value):
+            return lambda c: c.update({name: value})
+
+        teaching = {"bachelor": [{"language": ["en"], "offer": {}, "low": 1, "high": 2}], "master": []}
+        cases = [fact(float("nan")), fact(float("inf")), fact(10 ** 400), fact([[]]), fact("\ud800"),
+                 set_part("countries", []), set_part("countries", {"AA": None}), set_part("countries", {"AA": {"facts": []}}),
+                 set_part("study", {"AA": {"facts": {"teaching": rec(teaching)}}}), set_part("scholarships", {}),
+                 set_part("scholarships", [None]), set_part("scholarships", [scheme(key=["a"])]),
+                 set_part("scholarships", [scheme(hosts=[{}])]), set_part("scholarships", [scheme(levels=[[]])]),
+                 set_part("scholarships", [scheme(open_to={"groups": None, "add": [], "except": [], "by": "passport"})]),
+                 set_part("scholarships", [scheme(places=float("nan"))])]
+        for i, change in enumerate(cases):
+            with self.subTest(i=i):
+                self.assertTrue(self.problems(change))
+
+
+class CountryFactsTest(ContributeCase):
+    def check(self, found):
+        return "\n".join(validate_country_facts(found, self.stored.countries, self.stored.languages))
+
+    def test_a_good_file_and_each_problem(self):
+        self.assertEqual(self.check(country_facts(pr_years=rec(4), climate=rec(["cold"]))), "")
+        self.assertIn("ZZ", self.check(country_facts("ZZ", pr_years=rec(4))))
+        self.assertIn("AA.nonsense", self.check(country_facts(nonsense=rec(4))))
+        self.assertIn("AA.pr_years", self.check(country_facts(pr_years=rec("4"))))
+        for bad in ([], {"AA": {}}, {"countries": []}, {"countries": {"AA": []}}, {"countries": {"AA": {"facts": 3}}},
+                    {"countries": {"AA": {"facts": {"pr_years": 4}}}}):
+            self.assertIn("country-facts.json", self.check(bad))
+
+
+if __name__ == "__main__":
+    unittest.main()
